@@ -79,6 +79,7 @@ El README del ejercicio es la **única** copia de la guía: se lee en GitHub y e
 - `brief`: ruta del README **en este repositorio**, aunque el código esté en otro.
 - `time`: duración estimada.
 - `tests`: solo si hay corrección automática. `repo` tiene que ser público y `branch` es la rama en la que trabaja quien estudia. Cuando los tests pasan, la app marca el módulo como «Superado».
+- `tests.grader`: para los proyectos que cada persona tiene en su propio repositorio, como HelpDesk IA. Es el `propietario/nombre` del repositorio con los tests originales, y entonces `repo` lleva solo el nombre (`"helpdesk-ia"`). La app busca ese nombre en la cuenta de quien estudia y solo cuenta las ejecuciones corregidas por un workflow de `grader`. El build no puede comparar los títulos de los objetivos con ese workflow: revísalos a mano.
 
 El build exige un título `# …` en la primera línea, enlaces `https` (los relativos solo funcionan en GitHub) y estas secciones. Puede haber otras, con el formato, las reglas o los ejemplos:
 

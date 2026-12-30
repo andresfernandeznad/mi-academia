@@ -4,6 +4,8 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { timeout } from 'rxjs';
 import { ProjectRef } from '../content/content.model';
 import { NOW } from '../review/today';
+import { LearnerRepoService } from './learner-repo.service';
+import { WorkflowRun, isOfficial } from './project-feedback';
 
 /** `pending`: GitHub answered and no run has passed. `unknown`: GitHub could not be asked. */
 export type ProjectStatus = 'checking' | 'passed' | 'pending' | 'unknown';
@@ -20,6 +22,7 @@ export const PROJECT_STATUS_STORAGE_KEY = 'mi-academia:project-status';
 const RECHECK_MS = 10 * 60 * 1000;
 const TIMEOUT_MS = 10_000;
 
+/** Of a resolved project, so that two learners on this device never see each other's results. */
 const keyOf = (project: ProjectRef) => `${project.repo}/${project.workflow}`;
 
 /**
@@ -32,6 +35,7 @@ export class ProjectStatusService {
   private readonly http = inject(HttpClient);
   private readonly now = inject(NOW);
   private readonly destroyRef = inject(DestroyRef);
+  private readonly repos = inject(LearnerRepoService);
 
   private readonly stored = signal<Record<string, StoredStatus>>(readStored());
   /** Failed for lack of connection. Not stored: worth retrying as soon as there is a chance. */
@@ -53,7 +57,9 @@ export class ProjectStatusService {
     });
   }
 
-  of(project: ProjectRef): ProjectStatus {
+  of(entry: ProjectRef): ProjectStatus {
+    const project = this.repos.resolve(entry);
+    if (!project) return 'pending';
     const key = keyOf(project);
     if (this.stored()[key]?.status === 'passed') return 'passed';
     return this.unreachable().has(key) ? 'unknown' : (this.stored()[key]?.status ?? 'checking');
@@ -61,7 +67,9 @@ export class ProjectStatusService {
 
   /** Asks GitHub about the projects that need it; cheap to call on every visit. */
   check(projects: readonly ProjectRef[]): void {
-    for (const project of projects) {
+    for (const entry of projects) {
+      const project = this.repos.resolve(entry);
+      if (!project) continue;
       const key = keyOf(project);
       this.watched.set(key, project);
       if (!this.running.has(key) && this.isDue(this.stored()[key])) this.ask(key, project);
@@ -85,14 +93,16 @@ export class ProjectStatusService {
     this.running.add(key);
     // event=push leaves out runs from pull requests, which anyone could open from a fork.
     this.http
-      .get<{ total_count?: unknown } | null>(
+      .get<{ total_count?: unknown; workflow_runs?: WorkflowRun[] } | null>(
         `https://api.github.com/repos/${project.repo}/actions/workflows/${project.workflow}/runs`,
-        { params: { status: 'success', event: 'push', per_page: 1 } },
+        { params: { status: 'success', event: 'push', per_page: project.grader ? 20 : 1 } },
       )
       .pipe(timeout(TIMEOUT_MS), takeUntilDestroyed(this.destroyRef))
       .subscribe({
         next: (body) => {
-          const count = body?.total_count;
+          // With a grader, a success only counts if it comes from the original tests.
+          const official = body?.workflow_runs?.filter((run) => isOfficial(run, project)).length;
+          const count = project.grader ? official : body?.total_count;
           this.answered(key, typeof count !== 'number' ? 'unknown' : count > 0 ? 'passed' : 'pending');
         },
         error: (error: unknown) => {

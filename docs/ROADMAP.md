@@ -55,8 +55,8 @@ Ordenadas por prioridad. Cada una tiene un criterio de terminado verificable.
 ### Después del criterio de éxito (del diseño)
 
 4. ~~**Proyecto por módulo con tests en GitHub Actions.**~~ Hecho el 30 de diciembre de 2026. Un módulo queda superado cuando los tests de su proyecto pasan una vez, en cualquier rama; no depende de las lecciones.
-5. **Repo `helpdesk-ia`** (Spring Boot + Angular) como proyecto vivo a partir de la fase 1.
-6. **Contenido de la fase 1:** bases de datos, concurrencia y seguridad. El módulo de HTTP (`http-apis`, 15 lecciones) ya está escrito; falta su proyecto práctico, que depende del repo `helpdesk-ia`. El módulo 2.1 (Angular moderno) puede ir en paralelo.
+5. **Repo `helpdesk-ia`** (Spring Boot + Angular) como proyecto vivo a partir de la fase 1. Empezado el 30 de diciembre de 2026: averías y reclamaciones de un operador local de internet, con el ejercicio del módulo de HTTP. Cada persona trabaja en su copia de `helpdesk-ia-base`.
+6. **Contenido de la fase 1:** bases de datos, concurrencia y seguridad. El módulo de HTTP (`http-apis`, 15 lecciones) y su proyecto práctico ya están escritos. El módulo 2.1 (Angular moderno) puede ir en paralelo.
 7. ~~**Módulo 0.2, «Desarrollar con agentes»**~~ (`desarrollar-con-agentes`, 15 lecciones). Escrito el 30 de diciembre de 2026. La última lección es una práctica guiada sobre la CLI del Curso 0, sin corrección automática.
 
 ### Plan completo

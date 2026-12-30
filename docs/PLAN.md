@@ -27,12 +27,12 @@ Comprobado en el código el 30 de diciembre de 2026, incluidos los PR 1, 2 y 3, 
 | --- | --- | --- |
 | La sincronización no funciona: el proyecto de Supabase ya no existe | A todos | A1 |
 | ~~El progreso del navegador no está separado por cuenta. Si entra otra persona en el mismo dispositivo, se sube a su cuenta el progreso de la anterior~~ | A quien comparta dispositivo | A2, hecho |
-| «Superado» (PR 2) consulta siempre el repositorio de Andrés: otra persona vería como suyo el resultado de él | A cualquier otra persona | A3 |
+| «Superado» del Curso 0 consulta siempre el repositorio de Andrés. En los proyectos de HelpDesk IA cada persona ya ve lo suyo | A cualquier otra persona | A3 |
 | No se puede exportar ni borrar el progreso, ni hay aviso de privacidad | A cualquier otra persona | A4, A5 |
 | El repositorio es público, pero no tiene licencia: nadie más tiene permiso claro para reutilizarlo | A cualquier otra persona | A5 |
 | No hay bienvenida, ni explicación del método, ni prueba de nivel | A quien llega nuevo | B1, B2, B7 |
 | Todas las preguntas se responden eligiendo una opción o una línea | A todos | C1, C2 |
-| Solo hay contenido para 2 módulos y proyecto para 1 | A todos | C3, D |
+| Solo hay contenido para 3 módulos y proyecto para 2 | A todos | C3, D |
 
 ## El método que la app tiene que apoyar
 
@@ -65,7 +65,7 @@ Sin esto no se debe invitar a nadie más.
 | --- | --- | --- | --- |
 | A1 | **Recuperar la sincronización** (PR 1 y su configuración manual) | S | El progreso aparece en un segundo dispositivo |
 | A2 | **Hecho.** **Separar el progreso por cuenta** en el dispositivo. El progreso anónimo se une a la primera cuenta que entra, previa confirmación | M | Con dos cuentas en un navegador, ninguna ve ni sube datos de la otra, y nadie pierde progreso al actualizar |
-| A3 | **«Superado» por persona:** consultar el repositorio de prácticas de quien estudia, no uno fijo | M | Dos personas con resultados distintos ven cada una el suyo |
+| A3 | **Hecho para HelpDesk IA;** falta mover ahí el Curso 0. **«Superado» por persona:** consultar el repositorio de prácticas de quien estudia, no uno fijo | M | Dos personas con resultados distintos ven cada una el suyo |
 | A4 | **Exportar, importar y borrar** el progreso desde «Cuenta» | M | Se recupera todo en un navegador limpio desde el fichero; al borrar, desaparecen las filas de Supabase y los datos locales |
 | A5 | **Licencia y aviso de privacidad:** qué se guarda, dónde y cómo borrarlo | S | Hay `LICENSE` y una página enlazada desde «Cuenta» |
 | A6 | **Tests de extremo a extremo** de lección, repaso, sin conexión y cambio de cuenta | M | Se ejecutan antes de publicar y un fallo lo impide |
@@ -91,14 +91,14 @@ Sin esto no se debe invitar a nadie más.
 | --- | --- | --- | --- |
 | C1 | **Respuesta abierta:** escribes, ves la respuesta modelo con sus criterios y te autoevalúas | M | El validador admite el tipo y cada lección nueva incluye al menos una |
 | C2 | **Revisar un cambio completo:** un diff con varios fallos o ninguno, y marcas dónde está cada uno | L | Distingue fallos encontrados, omitidos y falsas alarmas, y es usable a 390 px |
-| C3 | **Repositorio `helpdesk-ia`** (Spring Boot + Angular) con el proyecto de cada módulo, sus tests y su workflow | L | Otra persona lo copia, resuelve un módulo y la app se lo marca como superado |
+| C3 | **Empezado: módulo 1.1.** **Repositorio `helpdesk-ia`** (Spring Boot + Angular) con el proyecto de cada módulo, sus tests y su workflow | L | Otra persona lo copia, resuelve un módulo y la app se lo marca como superado |
 | C4 | **Guía de ejercicio en dos partes:** a mano y con un agente. **Hecho:** la guía con finalidad, objetivos, resultado del último push y portfolio, en todos los módulos con ejercicio. **Falta:** las dos partes en un mismo módulo | M | El módulo 1.1 tiene sus dos partes y se siguen sin leer el repositorio entero |
 | C5 | **Preguntar a tu propia IA:** botón que copia un prompt con la lección y la orden de guiar sin dar la solución | S | Funciona con cualquier asistente y la app no llama a ninguna API |
 | C6 | **Reto a los 30 días:** ejercicio corto sin ayuda, distinto del original, que propone la pantalla «Hoy» | M | La página del módulo muestra si está superado, demostrado o por reforzar |
 
 **Regla de todos los ejercicios, también los de los retos (C6):** parten de una idea de negocio o de una finalidad real, tienen una guía con objetivos y terminan en algo presentable en un portfolio. Cuando hay que salir de la app, se dice qué abrir, cómo hacerlo y qué se aprende. El formato está en [CONTENIDO.md](CONTENIDO.md) y el build lo exige.
 
-**Cómo se copia `helpdesk-ia` (A3 y C3).** Propuesta: cada persona hace un **fork**, porque así puede traerse los módulos nuevos, y Andrés trabaja en ramas del original. La app consultaría `<usuario>/helpdesk-ia`. Hay que probarlo antes de construirlo: en un fork, los workflows se activan a mano. El proyecto del Curso 0 se movería a ese repositorio.
+**Cómo se copia `helpdesk-ia` (A3 y C3).** Decidido el 30 de diciembre de 2026: cada persona, también Andrés, crea su `helpdesk-ia` desde la plantilla [`helpdesk-ia-base`](https://github.com/andresfernandeznad/helpdesk-ia-base). Se descartó el fork porque sus commits no cuentan en el perfil de GitHub y porque la solución de Andrés quedaría junto a los enunciados. La rama `grader` de la base guarda los tests originales y el workflow que corrige cada copia. Falta probarlo con una copia resuelta y decidir cómo se traen los módulos nuevos (al preparar el 1.2).
 
 ### Hito D. Contenido completo
 
@@ -114,7 +114,7 @@ El temario pasa a **24 módulos y unas 385 horas**, repartidas en un tronco com�
 | Orden | Módulos | Estado |
 | --- | --- | --- |
 | 1 | 0.1 Java esencial | Hecho |
-| 2 | 1.1 HTTP y APIs | Lecciones publicadas; falta el proyecto (C3) |
+| 2 | 1.1 HTTP y APIs | Lecciones y proyecto publicados; faltan las respuestas abiertas (C1), la revisión de cambios (C2) y el reto (C6) |
 | 3 | **0.2 Desarrollar con agentes** (nuevo) | 15 lecciones escritas, con una práctica guiada sobre la CLI del Curso 0; faltan las respuestas abiertas (C1), la revisión de cambios (C2) y el reto a los 30 días (C6). Caduca antes que el resto: revisarlo en marzo de 2027 |
 | 4 | 1.2 Bases de datos, 1.3 Concurrencia, 1.4 Seguridad web | Pendiente |
 | 5 | 2.1 Angular, 2.2 Tests, 2.3 Observabilidad y despliegue, **2.4 Nube e infraestructura** (nuevo) | Pendiente |

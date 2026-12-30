@@ -188,6 +188,17 @@ describe('validateProject', () => {
     ]);
   });
 
+  it('accepts a project that each learner keeps in their own repository, if someone else grades it', () => {
+    const own = { ...valid, tests: { ...tests, repo: 'hello-world', grader: 'octocat/base' } };
+    assert.deepEqual(validateProject(own), { project: own, errors: [] });
+    assert.deepEqual(validateProject({ ...own, tests: { ...own.tests, repo: 'octocat/hello-world' } }).errors, [
+      'project.tests.repo must be only a name when there is a grader: each learner has their own copy',
+    ]);
+    assert.deepEqual(validateProject({ ...own, tests: { ...own.tests, grader: 'base' } }).errors, [
+      'project.tests.grader must look like "owner/name"',
+    ]);
+  });
+
   it('rejects a value that is not an object', () => {
     assert.deepEqual(validateProject('x').errors, ['project must be an object with brief, time and optionally tests']);
   });

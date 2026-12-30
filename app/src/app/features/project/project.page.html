@@ -26,12 +26,46 @@
             <span class="bar" aria-hidden="true">
               <span class="bar-fill" [style.width.%]="(progress.done.size / progress.total) * 100"></span>
             </span>
-            @if (project.tests; as tests) {
+            @if (project.tests?.grader) {
+              @if (tests() && !editingRepo()) {
+                <p>
+                  Tu repositorio: <code>{{ tests()!.repo }}</code>
+                  <button type="button" class="link" (click)="editingRepo.set(true)">Cambiar</button>
+                </p>
+              } @else {
+                <form class="repo" (submit)="chooseRepo($event, repo.value)">
+                  <label for="repo">Tu usuario de GitHub, o la dirección de tu repositorio</label>
+                  <input
+                    #repo
+                    id="repo"
+                    type="text"
+                    autocapitalize="none"
+                    autocomplete="off"
+                    spellcheck="false"
+                    [value]="tests()?.repo ?? ''"
+                    [attr.aria-invalid]="invalidRepo()"
+                    aria-describedby="repo-help"
+                  />
+                  <button type="submit" class="button">Guardar</button>
+                  <p id="repo-help" class="meta" role="status">
+                    @if (invalidRepo()) {
+                      Escribe solo tu usuario, o una dirección como https://github.com/usuario/{{ project.tests!.repo }}.
+                    } @else {
+                      La app lee ahí el resultado de tus tests. Tiene que ser público.
+                    }
+                  </p>
+                </form>
+              }
+            }
+            @if (tests(); as tests) {
               <div role="status">
                 @if (feedback.problem(tests); as problem) {
                   <p>
                     @if (problem === 'offline') {
                       Sin conexión con GitHub.
+                    } @else if (tests.grader) {
+                      GitHub no ha dado el resultado. Comprueba que <code>{{ tests.repo }}</code> existe y es público. Si lo
+                      es, suele ser su límite de consultas por hora: prueba más tarde.
                     } @else {
                       GitHub no ha respondido. Suele ser su límite de consultas por hora: prueba más tarde.
                     }
@@ -52,6 +86,12 @@
                   @case ('running') {
                     <p>GitHub está ejecutando los tests de tu último push. Compruébalo otra vez en un momento.</p>
                   }
+                  @case ('ungraded') {
+                    <p>
+                      Tu último push no ha usado los tests originales, así que no cuenta. Recupera el fichero
+                      <code>.github/workflows/{{ tests.workflow }}</code> de <code>{{ tests.grader }}</code>.
+                    </p>
+                  }
                   @case ('broken') {
                     <p>
                       Tu último push no ha llegado a los tests: lo más probable es que el código no compile. Ejecuta
@@ -68,7 +108,7 @@
             }
             <div class="actions">
               <button type="button" class="button" (click)="goals.scrollIntoView()">Ver objetivos</button>
-              @if (project.tests; as tests) {
+              @if (tests(); as tests) {
                 <button type="button" class="button" [disabled]="feedback.isAsking(tests)" (click)="feedback.ask(tests)">
                   {{ feedback.isAsking(tests) ? 'Comprobando…' : 'Comprobar mi último push' }}
                 </button>
@@ -90,7 +130,7 @@
             @let done = !!progress()?.done?.has(objective.id);
             <li [class.done]="done">
               @if (objective.tested) {
-                @let result = this.result(project()?.tests, objective.title);
+                @let result = this.result(tests(), objective.title);
                 <span class="mark" aria-hidden="true">{{ done ? '✓' : result ? '✗' : '·' }}</span>
                 <div>
                   <strong>{{ objective.title }}</strong>
@@ -121,7 +161,7 @@
           }
         </ul>
       }
-      @if (project()?.tests; as tests) {
+      @if (tests(); as tests) {
         <a class="runs" [href]="'https://github.com/' + tests.repo + '/actions/workflows/' + tests.workflow">
           Ver todas las ejecuciones en GitHub
         </a>

@@ -87,6 +87,7 @@ Así se cambia el almacenamiento sin tocar la lógica, y los tests no dependen d
 ### Módulo superado
 
 - Un módulo está superado cuando los tests de su proyecto han pasado **alguna vez** en GitHub Actions, en cualquier rama. No depende de las lecciones, y un push posterior en rojo no lo quita.
+- **HelpDesk IA vive en el repositorio de cada persona** (`tests.grader` en `module.json`). `LearnerRepoService` decide cuál: el que haya indicado o, si no, el de su cuenta de GitHub. Su workflow llama al de la rama `grader` de `helpdesk-ia-base`, que sustituye los tests por los originales. La app lo comprueba en `referenced_workflows` de la API de GitHub: un verde de otro workflow no cuenta. No impide copiar la solución de otra persona; es una ayuda para aprender, no un certificado.
 - `module.json` declara el repositorio y el workflow. La app pregunta a la API pública de GitHub si ese workflow tiene ejecuciones correctas, sin token.
 - Solo cuentan las ejecuciones de `push`: una de `pull_request` podría venir del fork de cualquiera.
 - El límite anónimo es de 60 peticiones por hora e IP. Por eso «Superado» se guarda en `localStorage` y no se vuelve a consultar, y lo demás se consulta como mucho cada 10 minutos.
