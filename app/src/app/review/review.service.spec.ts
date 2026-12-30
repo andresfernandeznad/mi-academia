@@ -22,7 +22,10 @@ describe('ReviewService', () => {
     return service;
   };
 
-  beforeEach(() => (today = '2026-10-30'));
+  beforeEach(() => {
+    today = '2026-10-30';
+    localStorage.clear();
+  });
 
   it('loads the stored cards on start', async () => {
     const service = await create([{ questionId: 'q1', box: 2, due: '2026-10-29' }]);
@@ -101,5 +104,59 @@ describe('ReviewService', () => {
     const service = await create(stored);
 
     expect(service.allCards()).toEqual(stored);
+  });
+
+  describe('daily limit', () => {
+    const cards = (count: number): CardState[] =>
+      Array.from({ length: count }, (_, i) => ({ questionId: `q${i}`, box: 1, due: '2026-10-30' }));
+
+    it('leaves fewer reviews for today with each rating', async () => {
+      const service = await create(cards(25));
+      expect(service.leftToday()).toBe(20);
+
+      await service.rate('q0', 'easy');
+
+      expect(service.leftToday()).toBe(19);
+      expect(service.due().length).toBe(24);
+    });
+
+    it('takes the review off the limit at the same time as the card, so no extra question flashes', async () => {
+      const service = await create(cards(1));
+      let leftWhileSaving: number | undefined;
+      vi.spyOn(repository, 'save').mockImplementation(async () => {
+        leftWhileSaving = service.leftToday();
+      });
+
+      await service.rate('q0', 'easy');
+
+      expect(leftWhileSaving).toBe(19);
+    });
+
+    it('does not count first answers in a lesson', async () => {
+      const service = await create();
+
+      await service.recordFirstAnswer('q1', 'correct');
+
+      expect(service.leftToday()).toBe(20);
+    });
+
+    it('starts again the next day', async () => {
+      const service = await create(cards(1));
+      await service.rate('q0', 'easy');
+
+      today = '2026-10-31';
+      service.refreshToday();
+
+      expect(service.leftToday()).toBe(20);
+    });
+
+    it('gives another round when the learner asks for more', async () => {
+      const service = await create(cards(1));
+      await service.rate('q0', 'easy');
+
+      service.reviewMoreToday();
+
+      expect(service.leftToday()).toBe(20);
+    });
   });
 });

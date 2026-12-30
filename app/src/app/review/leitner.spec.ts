@@ -1,4 +1,4 @@
-import { CardState, addDays, dueCards, localDate, review } from './leitner';
+import { CardState, addDays, daysBetween, dueCards, localDate, review } from './leitner';
 
 describe('localDate', () => {
   it('uses the local calendar day, not the UTC one', () => {
@@ -17,6 +17,14 @@ describe('addDays', () => {
     // Europe moves clocks back on 2026-10-25.
     expect(addDays('2026-10-24', 1)).toBe('2026-10-25');
     expect(addDays('2026-10-25', 1)).toBe('2026-10-26');
+  });
+});
+
+describe('daysBetween', () => {
+  it('counts calendar days across months and daylight saving changes', () => {
+    expect(daysBetween('2026-10-24', '2026-11-28')).toBe(35);
+    expect(daysBetween('2026-10-30', '2026-10-30')).toBe(0);
+    expect(daysBetween('2026-10-30', '2026-10-29')).toBe(-1);
   });
 });
 
@@ -50,10 +58,18 @@ describe('review', () => {
     expect(review(card, 'failed', 'q1', today)).toEqual({ questionId: 'q1', box: 1, due: '2026-10-31' });
   });
 
-  it('never goes beyond box 5 (every 16 days)', () => {
-    const card: CardState = { questionId: 'q1', box: 5, due: today };
+  it('spaces well-known cards further apart: 16, 35 and 90 days', () => {
+    const rate = (box: number) => review({ questionId: 'q1', box, due: today }, 'easy', 'q1', today);
 
-    expect(review(card, 'easy', 'q1', today)).toEqual({ questionId: 'q1', box: 5, due: '2026-11-15' });
+    expect(rate(4)).toEqual({ questionId: 'q1', box: 5, due: '2026-11-15' });
+    expect(rate(5)).toEqual({ questionId: 'q1', box: 6, due: '2026-12-04' });
+    expect(rate(6)).toEqual({ questionId: 'q1', box: 7, due: '2027-01-28' });
+  });
+
+  it('never goes beyond box 7 (every 90 days)', () => {
+    const card: CardState = { questionId: 'q1', box: 7, due: today };
+
+    expect(review(card, 'easy', 'q1', today)).toEqual({ questionId: 'q1', box: 7, due: '2027-01-28' });
   });
 });
 

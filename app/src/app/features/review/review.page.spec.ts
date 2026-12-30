@@ -5,6 +5,7 @@ import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { indexFixture } from '../../content/content.fixtures';
 import { ReviewQuestion } from '../../content/content.model';
+import { DailyLimit } from '../../review/daily-limit';
 import { CardState } from '../../review/leitner';
 import { InMemoryReviewRepository, ReviewRepository } from '../../review/review.repository';
 import { ReviewService } from '../../review/review.service';
@@ -23,7 +24,8 @@ describe('ReviewPage', () => {
   let repository: InMemoryReviewRepository;
   let harness: RouterTestingHarness;
 
-  const open = async (cards: CardState[]) => {
+  const open = async (cards: CardState[], reviewedToday = 0) => {
+    localStorage.clear();
     repository = new InMemoryReviewRepository(cards);
     TestBed.configureTestingModule({
       providers: [
@@ -36,6 +38,7 @@ describe('ReviewPage', () => {
     });
     http = TestBed.inject(HttpTestingController);
     await TestBed.inject(ReviewService).ready;
+    for (let i = 0; i < reviewedToday; i++) TestBed.inject(DailyLimit).spend('2026-10-30');
     harness = await RouterTestingHarness.create('/repaso');
     http.expectOne('content/questions.json').flush(questions);
     // ContentService loads the index eagerly; a pending request would keep the app from becoming stable.
@@ -121,5 +124,37 @@ describe('ReviewPage', () => {
       'Dudoso',
       'Fallado',
     ]);
+  });
+
+  it('stops at the daily limit and says what is left for the next days', async () => {
+    const el = await open(
+      [
+        { questionId: 'q1', box: 1, due: '2026-10-30' },
+        { questionId: 'q2', box: 2, due: '2026-10-30' },
+      ],
+      19,
+    );
+    expect(el.textContent).toContain('Quedan 1');
+
+    await click(el, 'Sí');
+    await click(el, 'Fácil');
+
+    expect(el.textContent).toContain('Has completado el repaso de hoy');
+    expect(el.textContent).toContain('Queda 1 pregunta');
+    expect(el.textContent).not.toContain('Pregunta dos');
+  });
+
+  it('lets the learner keep going after the daily limit', async () => {
+    const el = await open([{ questionId: 'q2', box: 2, due: '2026-10-30' }], 20);
+
+    await click(el, 'Repasar más');
+
+    expect(el.textContent).toContain('Pregunta dos');
+  });
+
+  it('ignores cards whose question no longer exists when it counts what is left', async () => {
+    const el = await open([{ questionId: 'gone', box: 1, due: '2026-10-30' }], 20);
+
+    expect(el.textContent).toContain('No tienes preguntas pendientes');
   });
 });
