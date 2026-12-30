@@ -81,3 +81,25 @@ h2 {
   font-size: 0.875rem;
   font-weight: 600;
 }
+
+.exercises {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  margin-top: 20px;
+  padding: 10px 16px;
+  border: 1px solid var(--border-strong);
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    background: var(--inset);
+  }
+
+  .sub {
+    display: block;
+    font-weight: 400;
+  }
+}

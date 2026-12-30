@@ -22,7 +22,7 @@ La decisión clave es **quedarte en Java para la parte de IA** en lugar de cambi
 1. **Toda lección cita su fuente oficial.** Documentación, especificaciones o repos abiertos. Si una afirmación no tiene fuente, no entra.
 2. **Solo fuentes libres.** Documentación oficial, artículos abiertos y repos open source. Los cursos de pago y vídeos sirven solo para decidir qué temas importan, nunca como contenido.
 3. **Móvil para entender y repasar, ordenador para construir.** Cada módulo tiene ambas partes; ninguno se da por superado solo con la del móvil.
-4. **Un proyecto vivo atraviesa todo el roadmap.** Cada módulo añade algo a la misma aplicación de negocio, en lugar de ejercicios sueltos.
+4. **Un proyecto vivo atraviesa todo el roadmap.** Cada módulo añade algo a la misma aplicación de negocio, en lugar de ejercicios sueltos. Todo ejercicio tiene una finalidad real y acaba en algo presentable en un portfolio.
 5. **Un solo roadmap hasta que se demuestre útil.** Criterio de éxito: estudiar al menos 5 días por semana durante 3 semanas seguidas.
 6. **El contenido es código.** Se escribe en ficheros versionados en Git; corregir un error es un commit, no una base de datos.
 7. **Lo que merece la pena aprender entra en el temario.** Si un tema es interesante o indispensable para el perfil destino, se añade al roadmap aunque HelpDesk IA no lo use.

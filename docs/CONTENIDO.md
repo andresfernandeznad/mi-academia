@@ -15,7 +15,7 @@ content/
 
 - Un módulo que aparece en `roadmap.json` sin carpeta se muestra como «Próximamente».
 - El `id` de `module.json` tiene que coincidir con el nombre de la carpeta.
-- `project` en `module.json` es opcional: el proyecto de práctica del módulo. `repo` es `propietario/nombre` de un repositorio público y `workflow`, el nombre del fichero del workflow que ejecuta sus tests. `brief` es la ruta de su README en este repositorio (`proyectos/…/README.md`), que la app muestra como página del proyecto. Con ellos, la app marca el módulo como «Superado» cuando los tests pasan.
+- `project` en `module.json` es opcional: el ejercicio práctico del módulo. Está explicado en «Ejercicio práctico».
 - `lessons` en `module.json` lista los nombres de fichero sin extensión, en orden: `"01-java-hoy"`.
 
 ## Lección
@@ -48,13 +48,67 @@ Criterios de redacción, del [diseño](DISENO.md):
 - **Fuentes:** las mismas URLs del frontmatter, con un texto descriptivo.
 - **Tono:** español con «tú», frases cortas, sin relleno.
 
-## Enunciado de un proyecto
+### Cuando la lección pide hacer algo fuera de la app
 
-El README del proyecto es la **única** copia del enunciado: se lee en GitHub y en la app (`/m/<módulo>/proyecto`). El build exige:
+Añade `outside` al frontmatter. La app muestra un aviso antes de las preguntas:
 
-- un título `# …` en la primera línea;
-- la sección `## Cómo empezar`, con los pasos y los comandos desde cero;
-- enlaces `https`: los relativos solo funcionan en GitHub.
+```yaml
+outside:
+  open: "Una terminal en tu ordenador."          # qué abrir
+  how: "Ejecuta «java -version»."                # cómo hacerlo
+  learn: "A distinguir qué JDK ejecuta."         # qué se aprende
+  project: true                                   # opcional: enlaza a la guía del ejercicio del módulo
+```
+
+Es obligatorio siempre que la lección mande abrir una terminal, un editor, una web o cualquier otra herramienta. Los tres textos van sin Markdown. Las fuentes no lo necesitan: la app ya avisa de que son opcionales y se abren fuera.
+
+## Ejercicio práctico
+
+**Regla para todos, presentes y futuros:** cada ejercicio parte de una idea de negocio o de una finalidad real, y termina en algo que se puede enseñar en un portfolio. Si la empresa o los datos son un supuesto, el enunciado lo dice y el portfolio también.
+
+El README del ejercicio es la **única** copia de la guía: se lee en GitHub y en la app (`/m/<módulo>/proyecto`). Se declara en `module.json`:
+
+```json
+"project": {
+  "brief": "proyectos/curso-0-tickets-cli/README.md",
+  "time": "3–6 h",
+  "tests": { "repo": "propietario/nombre", "workflow": "curso-0-tickets-cli.yml", "branch": "curso-0" }
+}
+```
+
+- `brief`: ruta del README **en este repositorio**, aunque el código esté en otro.
+- `time`: duración estimada.
+- `tests`: solo si hay corrección automática. `repo` tiene que ser público y `branch` es la rama en la que trabaja quien estudia. Cuando los tests pasan, la app marca el módulo como «Superado».
+
+El build exige un título `# …` en la primera línea, enlaces `https` (los relativos solo funcionan en GitHub) y estas secciones. Puede haber otras, con el formato, las reglas o los ejemplos:
+
+| Sección | Qué cuenta |
+| --- | --- |
+| `## Para qué sirve` | Quién tiene el problema, qué le cuesta y qué cambia con la solución |
+| `## Qué vas a aprender` | Lo que sabrás hacer al terminar |
+| `## Qué necesitas` | Programas y cuentas, con enlaces y cómo comprobarlos |
+| `## Cómo empezar` | Pasos y comandos desde cero |
+| `## Objetivos` | La lista que se va completando |
+| `## Para tu portfolio` | Cómo publicarlo y qué contar, incluido qué venía dado |
+
+**Objetivos.** Van en una o dos listas, con estos títulos exactos y una línea por objetivo:
+
+```markdown
+## Objetivos
+
+### Los comprueban los tests
+
+- [ ] **Leer prioridades y estados.** Qué hay que conseguir, qué tests lo comprueban y qué lecciones ayudan.
+
+### Los compruebas tú
+
+- [ ] **Prueba con datos tuyos.** Qué hacer y cómo saber que está terminado.
+```
+
+- Escribe resultados que se puedan comprobar, no tareas («el informe dice qué corregir», no «hacer el informe»), y nunca la solución.
+- La app guarda los marcados por el título: si lo cambias, se desmarcan.
+
+**Corrección automática.** El workflow tiene un paso `Compile` y un paso `Objetivo: <título>` por cada objetivo con tests; el build comprueba que coinciden si el workflow está en este repositorio. Todos se ejecutan aunque falle uno anterior. [`report-test-failures.py`](../.github/scripts/report-test-failures.py) publica cada test fallido como anotación, y la app la muestra junto a su objetivo. Usa [`curso-0-tickets-cli.yml`](../.github/workflows/curso-0-tickets-cli.yml) como plantilla.
 
 Ninguna lección puede tener el id `proyecto`, porque es la dirección de esta página.
 
@@ -84,4 +138,4 @@ Las opciones se **barajan** al mostrarlas, así que da igual en qué posición p
 
 1. Crea `content/<id>/module.json` con el mismo `id` que tiene en `roadmap.json`.
 2. Añade las lecciones y sus preguntas.
-3. Si tiene proyecto práctico, créalo en `proyectos/<id>-<nombre>/` con un README que haga de enunciado, tests en rojo y una solución de referencia **fuera del repo** que demuestre que los tests se pueden cumplir.
+3. Si tiene proyecto práctico, créalo en `proyectos/<id>-<nombre>/` con su guía (ver «Ejercicio práctico»), tests en rojo y una solución de referencia **fuera del repo** que demuestre que los tests se pueden cumplir.

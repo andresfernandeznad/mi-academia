@@ -6,6 +6,11 @@ sources:
   - https://dev.java/learn/
   - https://openjdk.org/jeps/512
   - https://maven.apache.org/guides/introduction/introduction-to-the-standard-directory-layout.html
+outside:
+  open: "Una terminal en tu ordenador. Desde el móvil, déjalo para luego: las preguntas no lo necesitan."
+  how: "Ejecuta «java -version» y «mvn -version». Los dos tienen que decir 25. Si falta alguno, la guía del ejercicio enlaza las descargas."
+  learn: "A distinguir qué JDK ejecuta y cuál usa Maven para compilar, y a dejar listo el ordenador para el ejercicio del módulo."
+  project: true
 ---
 ## Por qué importa
 

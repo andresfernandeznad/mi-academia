@@ -43,6 +43,16 @@ import { StudyDaysService } from '../../study-days/study-days.service';
           </ol>
         </div>
 
+        @if (exercises(); as count) {
+          <a class="exercises" routerLink="/ejercicios">
+            <span>
+              Ejercicios prácticos
+              <span class="sub meta">{{ count }} para hacer en el ordenador</span>
+            </span>
+            <span aria-hidden="true">→</span>
+          </a>
+        }
+
         @for (phase of index.phases; track phase.id; let p = $index) {
           <section>
             <h2>{{ phase.title }}</h2>
@@ -58,7 +68,7 @@ import { StudyDaysService } from '../../study-days/study-days.service';
                         <span class="sub">
                           {{ done.done }} de {{ done.total }} {{ done.total === 1 ? 'lección' : 'lecciones' }}
                         </span>
-                        @if (module.project && projects.of(module.project) === 'passed') {
+                        @if (module.project?.tests && projects.of(module.project!.tests!) === 'passed') {
                           <span class="sub"><span class="passed"><span aria-hidden="true">✓</span> Superado</span></span>
                         }
                         <span class="bar" aria-hidden="true">
@@ -105,12 +115,16 @@ export class RoadmapPage {
     return { modules: modules.length, hours: modules.reduce((sum, module) => sum + module.hours, 0) };
   });
 
+  protected readonly exercises = computed(
+    () => this.content.index.value()?.phases.flatMap((phase) => phase.modules.filter((m) => m.project)).length ?? 0,
+  );
+
   constructor() {
     effect(() => {
       // hasValue() first: reading value() throws when the content could not be loaded.
       if (!this.content.index.hasValue()) return;
       const modules = this.content.index.value().phases.flatMap((phase) => phase.modules);
-      const projects = modules.flatMap((module) => module.project ?? []);
+      const projects = modules.flatMap((module) => module.project?.tests ?? []);
       untracked(() => this.projects.check(projects));
     });
   }

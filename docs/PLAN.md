@@ -92,9 +92,11 @@ Sin esto no se debe invitar a nadie más.
 | C1 | **Respuesta abierta:** escribes, ves la respuesta modelo con sus criterios y te autoevalúas | M | El validador admite el tipo y cada lección nueva incluye al menos una |
 | C2 | **Revisar un cambio completo:** un diff con varios fallos o ninguno, y marcas dónde está cada uno | L | Distingue fallos encontrados, omitidos y falsas alarmas, y es usable a 390 px |
 | C3 | **Repositorio `helpdesk-ia`** (Spring Boot + Angular) con el proyecto de cada módulo, sus tests y su workflow | L | Otra persona lo copia, resuelve un módulo y la app se lo marca como superado |
-| C4 | **Página de proyecto en dos partes:** a mano y con un agente, con enunciado, criterios y lista de revisión | M | El módulo 1.1 tiene sus dos partes y se siguen sin leer el repositorio entero |
+| C4 | **Guía de ejercicio en dos partes:** a mano y con un agente. **Hecho:** la guía con finalidad, objetivos, resultado del último push y portfolio, en todos los módulos con ejercicio. **Falta:** las dos partes en un mismo módulo | M | El módulo 1.1 tiene sus dos partes y se siguen sin leer el repositorio entero |
 | C5 | **Preguntar a tu propia IA:** botón que copia un prompt con la lección y la orden de guiar sin dar la solución | S | Funciona con cualquier asistente y la app no llama a ninguna API |
 | C6 | **Reto a los 30 días:** ejercicio corto sin ayuda, distinto del original, que propone la pantalla «Hoy» | M | La página del módulo muestra si está superado, demostrado o por reforzar |
+
+**Regla de todos los ejercicios, también los de los retos (C6):** parten de una idea de negocio o de una finalidad real, tienen una guía con objetivos y terminan en algo presentable en un portfolio. Cuando hay que salir de la app, se dice qué abrir, cómo hacerlo y qué se aprende. El formato está en [CONTENIDO.md](CONTENIDO.md) y el build lo exige.
 
 **Cómo se copia `helpdesk-ia` (A3 y C3).** Propuesta: cada persona hace un **fork**, porque así puede traerse los módulos nuevos, y Andrés trabaja en ramas del original. La app consultaría `<usuario>/helpdesk-ia`. Hay que probarlo antes de construirlo: en un fork, los workflows se activan a mano. El proyecto del Curso 0 se movería a ese repositorio.
 
@@ -124,7 +126,7 @@ El temario pasa a **24 módulos y unas 385 horas**, repartidas en un tronco com�
 
 **Un módulo está terminado cuando** tiene:
 - lecciones y preguntas verificadas contra sus fuentes, con al menos una respuesta abierta por lección y una revisión de cambios por módulo;
-- proyecto en dos partes, con una solución de referencia probada fuera del repositorio;
+- proyecto en dos partes, con finalidad real, objetivos y salida al portfolio, y una solución de referencia probada fuera del repositorio;
 - reto a los 30 días;
 - revisión de una persona, no solo de la IA que lo escribió.
 

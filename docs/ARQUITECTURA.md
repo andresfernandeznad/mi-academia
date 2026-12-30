@@ -38,11 +38,12 @@ Angular 22: componentes standalone, signals, sin Zone.js y `OnPush`. Cada págin
 | Carpeta | Responsabilidad |
 | --- | --- |
 | `content/` | `ContentService`: carga el JSON compilado con `httpResource`, con URLs relativas al `base href` |
-| `features/` | Páginas (contenedores): roadmap, módulo, lección, proyecto (`/m/<módulo>/proyecto`), repaso (`/repaso`) y cuenta (`/cuenta`) |
+| `features/` | Páginas (contenedores): roadmap, módulo, lección, ejercicios (`/ejercicios`), guía de un ejercicio (`/m/<módulo>/proyecto`), repaso (`/repaso`) y cuenta (`/cuenta`) |
 | `quiz/` | Corrección pura (`grading.ts`), tarjeta de pregunta y bloque de preguntas de la lección (presentacionales) |
 | `progress/` | Progreso por lección derivado de las tarjetas (`progress.ts`, puro) y `ProgressService` |
 | `study-days/` | Racha y semana puras (`study-days.ts`), `StudyDaysService` y el puerto `StudyDaysRepository` con sus adaptadores |
-| `project-status/` | `ProjectStatusService`: si los tests del proyecto de un módulo han pasado en GitHub Actions |
+| `project-status/` | `ProjectStatusService`: si los tests del proyecto de un módulo han pasado alguna vez. `ProjectFeedbackService`: qué cumple y qué falla el último push |
+| `exercises/` | Objetivos marcados a mano (`ObjectivesService`), avance de cada ejercicio y el aviso de «fuera de la app» |
 | `account/` | De quién es el progreso que se ve (`ActiveAccount`) y cómo se une el guardado sin cuenta (`UnclaimedProgressService`) |
 | `storage/` | Apertura de la base IndexedDB de cada cuenta y sus versiones |
 | `review/` | Leitner puro (`leitner.ts`), `ReviewService` y el puerto `ReviewRepository` con sus adaptadores (IndexedDB y memoria) |
@@ -91,6 +92,15 @@ Así se cambia el almacenamiento sin tocar la lógica, y los tests no dependen d
 - El límite anónimo es de 60 peticiones por hora e IP. Por eso «Superado» se guarda en `localStorage` y no se vuelve a consultar, y lo demás se consulta como mucho cada 10 minutos.
 - Sin conexión, un módulo superado sigue superado y el resto muestra «No se pudo comprobar» en su página. Se reintenta al recuperar la conexión o al volver a la app. Ojo: sin red, el service worker de Angular responde un 504, no un error de red.
 - No se sincroniza con Supabase: cada dispositivo puede preguntar a GitHub.
+
+### Resultado del último push
+
+- La guía de un ejercicio pregunta a la API pública de GitHub por la última ejecución **de la rama de trabajo** (`branch` en `module.json`). `main` no sirve: ahí el ejercicio siempre está sin resolver.
+- El resultado de cada objetivo es el de su paso `Objetivo: <título>`. Los mensajes de los tests llegan como **anotaciones**, porque leer los logs exige un token.
+- Son tres peticiones por resultado nuevo y una si no hay cambios. Al entrar se consulta como mucho cada 2 minutos; el botón pregunta siempre.
+- La última respuesta se guarda en `localStorage` y se puede leer sin conexión.
+- Si ningún objetivo llega a ejecutarse, lo más probable es que el código no compile, y la app lo dice así.
+- Los objetivos que marca quien estudia se guardan en `localStorage`, separados por cuenta. No se sincronizan.
 
 ### Progreso por cuenta
 

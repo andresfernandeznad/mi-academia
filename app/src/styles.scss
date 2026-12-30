@@ -358,6 +358,13 @@ a.row {
     text-underline-offset: 3px;
   }
 
+  // Links that leave the app say so.
+  a[href^='https://']::after {
+    content: ' ↗';
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+  }
+
   // Links that stand alone in a list (the sources) were 22px tall: hard to tap. Grow the hit area
   // to 34px without moving the text; it stays clear of the next line's.
   li > a {

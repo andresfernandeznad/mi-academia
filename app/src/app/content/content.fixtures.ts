@@ -42,15 +42,22 @@ export const lessonFixture: Lesson = {
 };
 
 export const projectFixture: ProjectSummary = {
-  repo: 'octocat/hello',
-  workflow: 'curso-0.yml',
   title: 'Importador de tickets',
+  time: '3–6 h',
+  tests: { repo: 'octocat/hello', workflow: 'curso-0.yml', branch: 'curso-0' },
+  objectives: [
+    { id: 'leer', title: 'Leer prioridades', tested: true },
+    { id: 'importar', title: 'Importar', tested: true },
+    { id: 'publicalo', title: 'Publícalo', tested: false },
+  ],
 };
 
 export const briefFixture: ProjectBrief = {
   moduleId: 'curso-0-java',
   title: 'Importador de tickets',
   html: '<p>Una CLI.</p><h2>Cómo empezar</h2><pre><code>mvn test</code></pre>',
+  objectives: projectFixture.objectives.map((objective) => ({ ...objective, html: `Detalle de ${objective.id}.` })),
+  htmlAfter: '<h2>Para tu portfolio</h2>',
 };
 
 /** The same index with a practice project in its first module. */

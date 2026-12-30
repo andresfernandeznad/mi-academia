@@ -41,33 +41,69 @@ export interface LessonSummary {
   questionIds: string[];
 }
 
+/** Something the learner does outside the app because of a lesson. */
+export interface OutsideTask {
+  /** What to open. */
+  open: string;
+  /** What to do there. */
+  how: string;
+  /** What it teaches. */
+  learn: string;
+  /** True when it is the project of the module, which has its own page. */
+  project?: boolean;
+}
+
 export interface Lesson extends Omit<LessonSummary, 'questionIds'> {
   moduleId: string;
   sources: string[];
+  outside?: OutsideTask;
   /** Lesson body, rendered from Markdown at build time. */
   html: string;
   questions: Question[];
 }
 
-/** Practice project of a module: its tests run in a GitHub Actions workflow. */
+/** The workflow that grades a practice project in GitHub Actions. */
 export interface ProjectRef {
   /** "owner/name" of a public repository. */
   repo: string;
   /** File name of the workflow, e.g. "curso-0-tickets-cli.yml". */
   workflow: string;
+  /** Branch where the learner works: the feedback comes from its latest push. */
+  branch: string;
 }
 
-/** What the index says about a project: enough to name it, link to it and ask GitHub about it. */
-export interface ProjectSummary extends ProjectRef {
+/** One goal of a project. `tested` ones are checked by the workflow; the learner ticks the rest. */
+export interface ObjectiveSummary {
+  /** Slug of the title: renaming an objective unticks it. */
+  id: string;
   title: string;
+  tested: boolean;
+}
+
+export interface Objective extends ObjectiveSummary {
+  /** What to do and how to know it is done, rendered from Markdown at build time. */
+  html: string;
+}
+
+/** What the index says about a project: enough to list it and show its progress. */
+export interface ProjectSummary {
+  title: string;
+  /** Estimated time, e.g. "3–6 h". */
+  time: string;
+  /** Absent when nothing is graded automatically. */
+  tests?: ProjectRef;
+  objectives: ObjectiveSummary[];
 }
 
 /** Compiled to /content/<module>/proyecto.json from the README of the project. */
 export interface ProjectBrief {
   moduleId: string;
   title: string;
-  /** README without its title, rendered from Markdown at build time. */
+  /** README up to its objectives, without the title, rendered from Markdown at build time. */
   html: string;
+  objectives: Objective[];
+  /** README after its objectives. */
+  htmlAfter: string;
 }
 
 export interface ModuleSummary {

@@ -6,6 +6,11 @@ sources:
   - https://docs.junit.org/current/user-guide/
   - https://assertj.github.io/doc/
   - https://maven.apache.org/surefire/maven-surefire-plugin/examples/inclusion-exclusion.html
+outside:
+  open: "La guía del ejercicio, en tu ordenador, junto a una terminal y tu editor."
+  how: "Descarga el código, ejecuta los tests y ponlos en verde objetivo a objetivo. Después de cada push, la guía te dice qué cumples y qué falla."
+  learn: "A usar juntas las lecciones del módulo en una herramienta que importa datos con errores, como las que hacen falta al cambiar de sistema."
+  project: true
 ---
 ## Por qué importa
 

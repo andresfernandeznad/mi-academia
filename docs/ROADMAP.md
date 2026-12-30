@@ -25,7 +25,7 @@ Además del plan original:
 - **Progreso por lección** (feature 2): lecciones completadas con ✓, barra por módulo y botón «Continuar» en el roadmap.
 - **Identidad de la PWA** (feature 3): iconos y favicon propios.
 - **Módulos superados** (feature 4): el Curso 0 se marca como «Superado» cuando los tests de su proyecto pasan en GitHub Actions.
-- **Página de proyecto** (primer paso de C4): el enunciado y los pasos para empezar se leen en la app.
+- **Ejercicios prácticos** (primera parte de C4): guía con finalidad real, objetivos que se van completando, qué falla en el último push y cómo llevarlo al portfolio. Hay un apartado propio en `/ejercicios`, y las lecciones avisan de lo que se hace fuera de la app.
 - **Días de estudio y racha** (feature 1): racha, «X de 5 días esta semana» y los siete días marcados en el roadmap.
 - **Progreso por cuenta** (tarea A2 del [plan](PLAN.md)): cada cuenta ve y sincroniza solo lo suyo en un dispositivo compartido. El progreso guardado sin cuenta se une a la tuya cuando lo confirmas.
 - **Repaso sostenible** (tarea B4 del [plan](PLAN.md)): intervalos de hasta 90 días y un máximo de 20 repasos al día, con opción de seguir.
@@ -69,6 +69,7 @@ Todo lo que falta, con su orden y su criterio de terminado, está en [PLAN.md](P
 | --- | --- | --- |
 | La sincronización usa los relojes de cada dispositivo («gana la última escritura»); se observaron unos 30 s de desfase | Un conflicto entre dos dispositivos con segundos de diferencia puede resolverse mal | Asignar `updated_at` en el servidor con un trigger y un contador de versión |
 | Los fragmentos de código de las lecciones 02 a 11 usan nombres en español; la regla dice código en inglés | Inconsistencia con el proyecto CLI (en inglés) | Decidir la convención y, si toca, pasarlos al inglés |
+| Los objetivos marcados a mano solo se guardan en el dispositivo | En otro dispositivo aparecen sin marcar | Sincronizarlos con Supabase (tabla nueva) e incluirlos en la exportación (A4) |
 | La descarga de `review_cards` no pagina y la API de Supabase devuelve [1.000 filas como máximo](https://supabase.com/docs/reference/javascript/select) por defecto; con los 24 módulos habrá unas 936 tarjetas | Por encima de 1.000, un dispositivo nuevo no recibiría todo el progreso | Paginar la lectura antes de acercarse a esa cifra |
 | Sin tests end-to-end | Login, offline y aviso de versión solo se han verificado a mano | Playwright con un par de flujos críticos |
 | Maven 3.8.6 en local | Avisos con JDK 25 | Actualizar a Maven 3.9 |

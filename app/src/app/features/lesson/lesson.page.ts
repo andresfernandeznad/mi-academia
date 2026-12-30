@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ContentService } from '../../content/content.service';
+import { OutsideNote } from '../../exercises/outside-note';
 import { LessonQuiz } from '../../quiz/lesson-quiz';
 import { QuestionAnswer } from '../../quiz/question-card';
 import { ReviewService } from '../../review/review.service';
@@ -8,7 +9,7 @@ import { StudyDaysService } from '../../study-days/study-days.service';
 
 @Component({
   selector: 'app-lesson-page',
-  imports: [RouterLink, LessonQuiz],
+  imports: [RouterLink, LessonQuiz, OutsideNote],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './lesson.page.scss',
   template: `
@@ -29,6 +30,12 @@ import { StudyDaysService } from '../../study-days/study-days.service';
         </header>
         <!-- Trusted HTML rendered from our own Markdown at build time; Angular still sanitizes it. -->
         <article class="prose" [innerHTML]="lesson.html"></article>
+        <p class="sources-note meta">
+          Las fuentes se abren fuera de la app. No hacen falta para seguir: sirven para comprobar lo leído y ampliar.
+        </p>
+        @if (lesson.outside; as task) {
+          <app-outside-note [moduleId]="moduleId()" [task]="task" />
+        }
         <app-lesson-quiz [questions]="lesson.questions" (answered)="onAnswered($event)" />
       </div>
       <nav class="pager" aria-label="Lecciones">

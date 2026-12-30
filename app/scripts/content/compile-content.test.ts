@@ -154,46 +154,64 @@ describe('compileContent', () => {
     assert.ok(errors.some((e) => e.includes('curso-0-java/module.json')));
   });
 
-  const project = { repo: 'octocat/hello', workflow: 'curso-0.yml', brief: 'proyectos/curso-0/README.md' };
+  const tests = { repo: 'octocat/hello', workflow: 'curso-0.yml', branch: 'curso-0' };
+  const project = { brief: 'proyectos/curso-0/README.md', time: '3–6 h', tests };
+  const brief = `# Importador
+
+## Para qué sirve
+## Qué vas a aprender
+## Qué necesitas
+## Cómo empezar
+
+Ejecuta \`mvn test\`.
+
+## Objetivos
+
+### Los comprueban los tests
+
+- [ ] **Leer estados.** Con \`parse\`.
+
+## Para tu portfolio
+`;
   const writeProject = (overrides = {}) =>
     write(
       'curso-0-java/module.json',
       JSON.stringify({ id: 'curso-0-java', lessons: ['01-java-hoy', '02-tipos'], project: { ...project, ...overrides } }),
     );
 
-  it('includes the practice project of a module in the index, with the title of its brief', () => {
+  it('includes the practice project of a module in the index, with its title and objectives', () => {
     writeProject();
-    write(project.brief, '# Importador\n\n## Cómo empezar\n');
+    write(project.brief, brief);
 
     const { index, errors } = compileContent(dir, dir);
 
     assert.deepEqual(errors, []);
     assert.deepEqual(index.phases[0].modules[0].project, {
-      repo: 'octocat/hello',
-      workflow: 'curso-0.yml',
       title: 'Importador',
+      time: '3–6 h',
+      tests,
+      objectives: [{ id: 'leer-estados', title: 'Leer estados', tested: true }],
     });
     assert.equal(index.phases[0].modules[1].project, undefined);
   });
 
   it('renders the brief of each project to HTML', () => {
     writeProject();
-    write(project.brief, '# Importador\n\n## Cómo empezar\n\nEjecuta `mvn test`.\n');
+    write(project.brief, brief);
 
     const { briefs } = compileContent(dir, dir);
 
     assert.equal(briefs.length, 1);
     assert.equal(briefs[0].moduleId, 'curso-0-java');
-    assert.equal(briefs[0].title, 'Importador');
     assert.match(briefs[0].html, /<h2>Cómo empezar<\/h2>\n<p>Ejecuta <code>mvn test<\/code>/);
+    assert.equal(briefs[0].objectives[0].html, 'Con <code>parse</code>.');
+    assert.match(briefs[0].htmlAfter, /^<h2>Para tu portfolio<\/h2>/);
   });
 
   it('reports an invalid practice project', () => {
-    writeProject({ repo: 'hello' });
+    writeProject({ time: undefined });
 
-    const { errors } = compileContent(dir, dir);
-
-    assert.deepEqual(errors, ['curso-0-java/module.json: project.repo must look like "owner/name"']);
+    assert.deepEqual(compileContent(dir, dir).errors, ['curso-0-java/module.json: project.time is required']);
   });
 
   it('reports a brief that is missing or invalid, with its path', () => {
@@ -202,9 +220,42 @@ describe('compileContent', () => {
       'proyectos/curso-0/README.md: file not found (project.brief in curso-0-java/module.json)',
     ]);
 
-    write(project.brief, '# Importador\n');
+    write(project.brief, brief.replace('## Para tu portfolio', ''));
     assert.deepEqual(compileContent(dir, dir).errors, [
-      'proyectos/curso-0/README.md: missing section "## Cómo empezar"',
+      'proyectos/curso-0/README.md: missing section "## Para tu portfolio"',
+    ]);
+  });
+
+  it('reports tested objectives that nothing grades', () => {
+    writeProject({ tests: undefined });
+    write(project.brief, brief);
+
+    assert.deepEqual(compileContent(dir, dir).errors, [
+      'proyectos/curso-0/README.md: tested objectives need project.tests in module.json',
+    ]);
+  });
+
+  it('reports workflow steps and tested objectives that do not match', () => {
+    writeProject();
+    write(project.brief, brief);
+    write('.github/workflows/curso-0.yml', "steps:\n  - name: 'Objetivo: Leer estados'\n");
+    assert.deepEqual(compileContent(dir, dir).errors, []);
+
+    write('.github/workflows/curso-0.yml', "steps:\n  - name: 'Objetivo: Leer'\n");
+    assert.deepEqual(compileContent(dir, dir).errors, [
+      '.github/workflows/curso-0.yml: no step "Objetivo: Leer estados" (tested objective of proyectos/curso-0/README.md)',
+      '.github/workflows/curso-0.yml: step "Objetivo: Leer" is not a tested objective of proyectos/curso-0/README.md',
+    ]);
+  });
+
+  it('reports a lesson that points to the project of a module without one', () => {
+    write(
+      'curso-0-java/lessons/01-java-hoy.md',
+      lesson('java-hoy').replace('---\n## Por', 'outside: { open: a, how: b, learn: c, project: true }\n---\n## Por'),
+    );
+
+    assert.deepEqual(compileContent(dir).errors, [
+      'curso-0-java/lessons/01-java-hoy.md: outside.project needs a project in curso-0-java/module.json',
     ]);
   });
 

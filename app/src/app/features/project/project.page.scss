@@ -1,27 +1,133 @@
 header {
-  margin-bottom: 20px;
+  margin-bottom: 28px;
 
   > .meta {
     margin: 0 0 10px;
   }
+
+  > .facts {
+    margin: 10px 0 20px;
+  }
 }
 
-.status {
+.summary {
+  max-width: var(--measure);
+  padding: 16px;
+  border: 1px solid var(--border-strong);
+
+  h2 {
+    margin: 0 0 4px;
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+
+  p {
+    margin: 12px 0 0;
+  }
+
+  .count {
+    margin: 0 0 8px;
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+  }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+  }
+}
+
+.actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  column-gap: 16px;
-  margin-top: 8px;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.goals {
+  scroll-margin-top: 72px;
+
+  h3 {
+    margin: 1.25rem 0 0.25rem;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  ul {
+    margin: 0 0 1rem;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    column-gap: 12px;
+    margin: 0;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  input {
+    width: 24px;
+    height: 24px;
+    margin: 2px 0 0;
+    accent-color: var(--accent-ink);
+  }
+
+  label {
+    cursor: pointer;
+  }
+
+  .mark {
+    font-family: var(--font-mono);
+    text-align: center;
+    color: var(--muted);
+  }
+
+  .done .mark {
+    color: var(--correct);
+  }
+
+  .meta,
+  .detail {
+    display: block;
+  }
+
+  .passed {
+    color: var(--correct);
+  }
+
+  .failed {
+    color: var(--incorrect);
+  }
+
+  summary {
+    min-height: 44px;
+    padding: 10px 0;
+    cursor: pointer;
+  }
+
+  // Assertion messages are long sentences: wrap them instead of scrolling.
+  details pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .test {
+    margin: 0 0 4px;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    overflow-wrap: anywhere;
+  }
 }
 
 .runs {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
-  text-underline-offset: 3px;
+}
 
-  &:hover {
-    color: var(--ink);
-  }
+.after {
+  margin-top: 28px;
 }

@@ -13,28 +13,8 @@
 }
 
 .project {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  display: block;
   margin-bottom: 24px;
-  padding: 14px 16px;
-  border: 1px solid var(--border-strong);
-  text-decoration: none;
-  transition: background-color 120ms ease-out;
-
-  &:hover {
-    background: var(--inset);
-  }
-}
-
-.project-text {
-  display: grid;
-  gap: 2px;
-}
-
-.project-title {
-  font-weight: 600;
 }
 
 .row.done .index {
