@@ -1,0 +1,35 @@
+[
+  {
+    "id": "permisos-aislamiento-1",
+    "type": "find-the-bug",
+    "prompt": "Con esta configuración de Claude Code, git status queda bloqueado. ¿Qué línea lo causa?",
+    "code": "{\n  \"permissions\": {\n    \"allow\": [\"Bash(git status)\", \"Bash(mvn test *)\"],\n    \"ask\": [\"Bash(docker *)\"],\n    \"deny\": [\"Bash(git *)\", \"Read(./.env)\"]\n  }\n}",
+    "answer": 5,
+    "explanation": "Denegar se evalúa antes que permitir, y una regla más específica no crea una excepción. Hay que denegar solo lo peligroso, por ejemplo Bash(git push *), o pasarlo a preguntar."
+  },
+  {
+    "id": "permisos-aislamiento-2",
+    "type": "quiz",
+    "prompt": "Has denegado Read(./.env). ¿Por dónde podría llegar aun así su contenido al agente?",
+    "options": [
+      "Con la herramienta de lectura de ficheros del agente",
+      "Con un script que abra el fichero",
+      "Por ninguna vía: la regla lo impide siempre",
+      "Solo si cambias de modelo a mitad de sesión"
+    ],
+    "answer": 1,
+    "explanation": "La regla cubre las herramientas de ficheros y comandos reconocibles como cat .env, pero no lo que abre un programa por dentro. Si el secreto importa de verdad, no debe estar en una máquina a la que el agente tenga acceso."
+  },
+  {
+    "id": "permisos-aislamiento-3",
+    "type": "design-decision",
+    "prompt": "Quieres dejar a un agente actualizando dependencias toda la noche, sin preguntar. ¿Dónde lo ejecutas?",
+    "options": [
+      "En tu portátil, sin permisos que lo frenen, para que acabe antes",
+      "En tu portátil, aprobando cada paso desde el móvil",
+      "En un contenedor sin secretos, con su rama y un límite de gasto"
+    ],
+    "answer": 2,
+    "explanation": "Sin nadie mirando, el límite tiene que estar en el entorno. El peor resultado es una rama que descartas por la mañana. Fusionar sigue siendo decisión tuya."
+  }
+]

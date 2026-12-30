@@ -1,0 +1,30 @@
+[
+  {
+    "id": "revisar-cambios-1",
+    "type": "find-the-bug",
+    "prompt": "Se pidió «añadir un filtro por estado a la lista de tickets». El agente presenta este resumen de ficheros. ¿Cuál miras primero?",
+    "code": "M  src/main/java/tickets/TicketController.java   +12  -2\nM  src/main/java/tickets/TicketRepository.java    +6  -0\nM  src/main/java/security/SecurityConfig.java     +1  -1\nA  src/test/java/tickets/TicketFilterTest.java   +48  -0",
+    "answer": 3,
+    "explanation": "Un filtro no debería tocar la configuración de seguridad. Es una sola línea, pero podría abrir un endpoint a todo el mundo. El tamaño del cambio no indica su riesgo."
+  },
+  {
+    "id": "revisar-cambios-2",
+    "type": "find-the-bug",
+    "prompt": "¿Qué línea de este código generado oculta un fallo a quien lo llama?",
+    "code": "public List<Ticket> findOpen(long customerId) {\n    try {\n        return repository.findOpenByCustomer(customerId);\n    } catch (DataAccessException exception) {\n        log.error(\"Could not load tickets\", exception);\n        return List.of();\n    }\n}",
+    "answer": 6,
+    "explanation": "Si la base de datos cae, la pantalla dirá «no tienes tickets abiertos». Devolver una lista vacía convierte un fallo en un dato falso. Debe propagarse para que la API responda con un error."
+  },
+  {
+    "id": "revisar-cambios-3",
+    "type": "design-decision",
+    "prompt": "Recibes un cambio de 1.400 líneas de un agente. Los tests pasan y lo necesitas hoy. ¿Qué haces?",
+    "options": [
+      "Pedir que lo divida y revisar cada parte por orden",
+      "Aprobarlo, porque los tests están en verde y corre prisa",
+      "Pedir a otro agente que lo revise y lo apruebe por ti"
+    ],
+    "answer": 0,
+    "explanation": "Dividirlo ahora cuesta poco, porque lo hace el agente, y te permite entregar antes lo urgente. Otro agente puede señalar fallos, pero la responsabilidad de aceptar sigue siendo tuya."
+  }
+]

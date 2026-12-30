@@ -1,0 +1,40 @@
+[
+  {
+    "id": "dividir-trabajo-1",
+    "type": "quiz",
+    "prompt": "Dos agentes trabajan en worktrees distintos del mismo repositorio. ¿Qué pueden seguir pisándose?",
+    "options": [
+      "Los ficheros fuente que edita cada uno",
+      "La rama en la que hace commit cada uno",
+      "La base de datos local de los tests",
+      "Nada: un worktree aísla todo el entorno de trabajo"
+    ],
+    "answer": 2,
+    "explanation": "Cada worktree tiene su copia de los ficheros y su rama. Los recursos externos al repositorio, como la base de datos o un puerto, siguen siendo los mismos."
+  },
+  {
+    "id": "dividir-trabajo-2",
+    "type": "quiz",
+    "prompt": "¿Cuál de estos cambios es más fácil de revisar con garantías?",
+    "options": [
+      "Mover TicketService de paquete, sin nada más",
+      "Mover TicketService y añadirle un filtro por estado",
+      "Añadir el filtro y reformatear los ficheros cercanos",
+      "Añadir el filtro ahora y los tests en otro cambio"
+    ],
+    "answer": 0,
+    "explanation": "Hace una sola cosa, y los tests existentes deben seguir pasando sin tocarlos. En los demás, la lógica nueva queda escondida entre ruido o llega sin comprobación."
+  },
+  {
+    "id": "dividir-trabajo-3",
+    "type": "design-decision",
+    "prompt": "Quieres comentarios en los tickets: tabla, API y pantalla. ¿Cómo lo repartes?",
+    "options": [
+      "Un agente con todo en un solo cambio, para que quede coherente",
+      "Tres agentes a la vez, uno por capa, y unir las piezas al final",
+      "Ver comentarios de principio a fin; luego, crearlos y editarlos"
+    ],
+    "answer": 2,
+    "explanation": "Cada trozo funciona y se puede probar antes de seguir. Repartir por capas a la vez exige acordar antes el contrato; sin él, los errores aparecen al unir las piezas."
+  }
+]

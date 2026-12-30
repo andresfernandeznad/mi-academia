@@ -1,0 +1,35 @@
+[
+  {
+    "id": "tests-y-trampas-1",
+    "type": "find-the-bug",
+    "prompt": "Los tests están en verde, pero este código hace trampa. ¿En qué línea?",
+    "code": "public static Priority parse(String text) {\n    String label = text.strip().toUpperCase(Locale.ROOT);\n    if (label.equals(\"URGENTISIMA\")) throw new IllegalArgumentException(label);\n    for (Priority priority : values()) {\n        if (priority.label().equals(label)) return priority;\n    }\n    return LOW;\n}",
+    "answer": 3,
+    "explanation": "Solo rechaza el valor exacto que usa el test. Cualquier otra prioridad desconocida llega al final y se convierte en LOW sin avisar. La solución general es lanzar la excepción donde ahora devuelve LOW."
+  },
+  {
+    "id": "tests-y-trampas-2",
+    "type": "quiz",
+    "prompt": "¿Por qué conviene ver fallar un test antes de implementar?",
+    "options": [
+      "Porque así el agente trabaja más rápido y gasta menos",
+      "Porque demuestra que detecta lo que falta",
+      "Porque obliga a escribir más tests de los previstos",
+      "Porque JUnit necesita una primera ejecución fallida"
+    ],
+    "answer": 1,
+    "explanation": "Si pasa sin la implementación, no comprueba lo que crees. También importa el motivo: debe fallar por el comportamiento que falta, no por un error al preparar los datos."
+  },
+  {
+    "id": "tests-y-trampas-3",
+    "type": "design-decision",
+    "prompt": "Mientras implementa, el agente cree que un test contradice la especificación. ¿Qué quieres que haga?",
+    "options": [
+      "Corregir el test, seguir y contarlo en el resumen final",
+      "Adaptar el código para que cumpla los dos a la vez",
+      "Detenerse y explicarte la contradicción"
+    ],
+    "answer": 2,
+    "explanation": "Puede tener razón, pero el test y la especificación son tus acuerdos. Si los cambia quien implementa, dejan de servir como control. Díselo en el encargo, porque por defecto quizá no pare."
+  }
+]

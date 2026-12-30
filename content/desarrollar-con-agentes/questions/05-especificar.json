@@ -1,0 +1,35 @@
+[
+  {
+    "id": "especificar-1",
+    "type": "find-the-bug",
+    "prompt": "¿Qué criterio de esta especificación no se puede convertir en un test tal como está?",
+    "code": "1. Un ticket sin prioridad se guarda como MEDIA.\n2. El id repetido se rechaza y se conserva el primero.\n3. La importación de ficheros grandes es rápida.\n4. Un fichero vacío produce cero tickets y cero errores.",
+    "answer": 3,
+    "explanation": "«Grandes» y «rápida» no tienen un valor que comprobar. Por ejemplo: «un CSV de 100.000 líneas se importa en menos de 5 segundos en CI»."
+  },
+  {
+    "id": "especificar-2",
+    "type": "quiz",
+    "prompt": "¿Para qué sirve la sección «Fuera de alcance»?",
+    "options": [
+      "Para listar los errores conocidos que se corregirán más adelante",
+      "Para justificar el plazo y el presupuesto ante el cliente",
+      "Para que el agente lo haga si termina antes de lo previsto",
+      "Para que nadie dé por incluido lo que no toca"
+    ],
+    "answer": 3,
+    "explanation": "Un agente completa lo que parece lógico. Decir qué no hacer evita código que nadie pidió y da a la revisión un motivo claro para rechazarlo."
+  },
+  {
+    "id": "especificar-3",
+    "type": "design-decision",
+    "prompt": "Hay que corregir una errata en un mensaje de error. ¿Qué proceso sigues?",
+    "options": [
+      "Especificación, plan, sesión nueva y revisión contra la especificación",
+      "Un encargo directo, y mirar el diff y los tests",
+      "Pedir primero tres propuestas y compararlas"
+    ],
+    "answer": 1,
+    "explanation": "El proceso debe pesar menos que el cambio. Especificar compensa cuando hay decisiones que tomar o varias piezas que encajar."
+  }
+]

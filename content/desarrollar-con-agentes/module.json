@@ -1,0 +1,21 @@
+{
+  "id": "desarrollar-con-agentes",
+  "description": "Trabajar con agentes de código sin perder el control del resultado: dar contexto, especificar, dividir, verificar, revisar, limitar permisos y decidir qué no delegar. Se usa en todos los módulos siguientes.",
+  "lessons": [
+    "01-bucle-agente",
+    "02-contexto-agente",
+    "03-instrucciones-repositorio",
+    "04-encargo-claro",
+    "05-especificar",
+    "06-dividir-trabajo",
+    "07-verificacion",
+    "08-tests-y-trampas",
+    "09-revisar-cambios",
+    "10-dependencias-inventadas",
+    "11-permisos-aislamiento",
+    "12-inyeccion-instrucciones",
+    "13-ampliar-agente",
+    "14-cuando-no-delegar",
+    "15-practica-ampliar-cli"
+  ]
+}

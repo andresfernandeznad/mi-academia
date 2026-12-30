@@ -1,0 +1,40 @@
+[
+  {
+    "id": "bucle-agente-1",
+    "type": "quiz",
+    "prompt": "¿Qué diferencia a un agente de código de un chat que escribe código?",
+    "options": [
+      "Usa un modelo entrenado solo con código y documentación técnica",
+      "Usa herramientas y decide el siguiente paso según el resultado",
+      "Comprueba siempre que el código compila antes de responder",
+      "Conoce de antemano todo tu repositorio y su historial"
+    ],
+    "answer": 1,
+    "explanation": "El modelo puede ser el mismo. Lo que cambia es el bucle: actúa con herramientas, lee el resultado y decide de nuevo. Tu repositorio lo descubre leyéndolo en cada sesión."
+  },
+  {
+    "id": "bucle-agente-2",
+    "type": "quiz",
+    "prompt": "El agente dice: «Todos los tests pasan». ¿Qué es una prueba de ello?",
+    "options": [
+      "Que lo confirme cuando se lo preguntas otra vez",
+      "Que el resumen detalle cada cambio y su motivo",
+      "La salida del comando que lanzó los tests",
+      "Que el código parezca correcto al leerlo por encima"
+    ],
+    "answer": 2,
+    "explanation": "El resumen es texto del modelo. La salida del comando viene de fuera de él y dice qué se ejecutó de verdad y con qué resultado."
+  },
+  {
+    "id": "bucle-agente-3",
+    "type": "design-decision",
+    "prompt": "Ves que el agente empieza a reescribir una clase que no tiene relación con lo que pediste. ¿Qué haces?",
+    "options": [
+      "Interrumpir ahora y explicarle qué queda fuera",
+      "Dejarle acabar y deshacer después los cambios que sobren",
+      "Cerrar la sesión y terminar la tarea tú a mano"
+    ],
+    "answer": 0,
+    "explanation": "Cada paso se apoya en el anterior, así que una desviación crece. Interrumpir pronto es barato y conserva lo que ya ha entendido."
+  }
+]

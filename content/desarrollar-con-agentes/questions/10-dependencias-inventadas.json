@@ -1,0 +1,35 @@
+[
+  {
+    "id": "dependencias-inventadas-1",
+    "type": "find-the-bug",
+    "prompt": "Una de estas líneas usa un método que no existe en el JDK. ¿Cuál?",
+    "code": "Optional<Ticket> oldest = tickets.stream()\n    .filter(ticket -> ticket.status() != Status.CLOSED)\n    .min(Comparator.comparing(Ticket::createdOn));\nTicket ticket = oldest.orElseNull();",
+    "answer": 4,
+    "explanation": "Optional tiene orElse, orElseGet y orElseThrow, pero no orElseNull. Suena bien, que es justo cómo se inventa una API. Aquí te salva el compilador; con una dependencia no tendrías esa red."
+  },
+  {
+    "id": "dependencias-inventadas-2",
+    "type": "quiz",
+    "prompt": "Dos asistentes distintos te recomiendan el mismo paquete de npm, y el paquete existe. ¿Qué demuestra eso?",
+    "options": [
+      "Que es seguro, porque dos modelos distintos coinciden",
+      "Que es el paquete oficial del proyecto",
+      "Que alguien registró ese nombre, nada más",
+      "Que tiene muchos usuarios y está mantenido"
+    ],
+    "answer": 2,
+    "explanation": "Los modelos comparten nombres inventados, y un atacante puede registrarlos. Llega al paquete desde la documentación oficial del proyecto y mira quién lo mantiene."
+  },
+  {
+    "id": "dependencias-inventadas-3",
+    "type": "design-decision",
+    "prompt": "Para leer un CSV con comillas y separadores dentro de los campos, el agente propone una librería conocida y mantenida. Hoy usas split(\";\"). ¿Qué haces?",
+    "options": [
+      "Rechazarla: cada dependencia nueva es un riesgo que evitar",
+      "Comprobarla, y aceptarla si recibirás esos ficheros",
+      "Pedir al agente que escriba su propio lector de CSV completo"
+    ],
+    "answer": 1,
+    "explanation": "El CSV con comillas tiene muchos casos límite, y una librería madura ya los resuelve. Si tu formato nunca lleva comillas, split basta. La pregunta es si hace falta, no si las dependencias son malas."
+  }
+]
