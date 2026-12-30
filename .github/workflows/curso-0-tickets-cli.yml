@@ -1,0 +1,37 @@
+name: 'Curso 0: tickets CLI'
+
+# Grades the Curso 0 project. The app marks the module as "Superado" once a push run of this
+# workflow succeeds. The tests are red on purpose until the exercise is solved, so this stays
+# apart from deploy.yml: a red run here never blocks publishing the app.
+# The app looks this workflow up by file name (project.workflow in content/curso-0-java/module.json).
+on:
+  push:
+    paths:
+      - 'proyectos/curso-0-tickets-cli/**'
+      - '.github/workflows/curso-0-tickets-cli.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: proyectos/curso-0-tickets-cli
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+          cache-dependency-path: proyectos/curso-0-tickets-cli/pom.xml
+
+      # A step of its own: a red "Compile" is a broken project, a red "Test" is the pending exercise.
+      - name: Compile
+        run: mvn --batch-mode --no-transfer-progress test-compile
+
+      - name: Test
+        run: mvn --batch-mode --no-transfer-progress test

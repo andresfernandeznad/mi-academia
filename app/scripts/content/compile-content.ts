@@ -2,7 +2,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { marked } from 'marked';
 import type { ContentIndex, Lesson, ModuleSummary, Phase, ReviewQuestion } from '../../src/app/content/content.model.ts';
-import { parseLesson, validateQuestions } from './validators.ts';
+import { parseLesson, validateProject, validateQuestions } from './validators.ts';
 
 export interface CompiledContent {
   index: ContentIndex;
@@ -55,11 +55,16 @@ export function compileContent(contentDir: string): CompiledContent {
       return summary;
     }
 
-    const meta = readJson(moduleFile) as { id?: string; description?: string; lessons?: unknown } | undefined;
+    const meta = readJson(moduleFile) as
+      | { id?: string; description?: string; lessons?: unknown; project?: unknown }
+      | undefined;
     if (!meta) return summary;
     if (meta.id !== entry.id) {
       errors.push(`${moduleFile}: id "${String(meta.id)}" must match its folder "${entry.id}"`);
     }
+    const checkedProject = meta.project === undefined ? undefined : validateProject(meta.project);
+    errors.push(...(checkedProject?.errors ?? []).map((e) => `${moduleFile}: ${e}`));
+
     if (!Array.isArray(meta.lessons) || meta.lessons.length === 0) {
       errors.push(`${moduleFile}: lessons must be a non-empty array of file slugs`);
       return summary;
@@ -101,7 +106,12 @@ export function compileContent(contentDir: string): CompiledContent {
       }
     }
 
-    return { ...summary, available: true, description: meta.description };
+    return {
+      ...summary,
+      available: true,
+      description: meta.description,
+      ...(checkedProject?.project && { project: checkedProject.project }),
+    };
   };
 
   const phases: Phase[] = roadmap.phases.map((phase) => ({
