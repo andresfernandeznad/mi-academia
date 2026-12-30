@@ -15,6 +15,7 @@ content/
 
 - Un módulo que aparece en `roadmap.json` sin carpeta se muestra como «Próximamente».
 - El `id` de `module.json` tiene que coincidir con el nombre de la carpeta.
+- `project` en `module.json` es opcional: el proyecto de práctica del módulo. `repo` es `propietario/nombre` de un repositorio público y `workflow`, el nombre del fichero del workflow que ejecuta sus tests. Con él, la app marca el módulo como «Superado» cuando los tests pasan.
 - `lessons` en `module.json` lista los nombres de fichero sin extensión, en orden: `"01-java-hoy"`.
 
 ## Lección

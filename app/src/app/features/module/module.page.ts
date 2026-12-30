@@ -1,7 +1,8 @@
-import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, effect, inject, input, untracked } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ContentService } from '../../content/content.service';
 import { ProgressService } from '../../progress/progress.service';
+import { ProjectStatusService } from '../../project-status/project-status.service';
 
 @Component({
   selector: 'app-module-page',
@@ -25,6 +26,30 @@ import { ProgressService } from '../../progress/progress.service';
             <span class="bar-fill" [style.width.%]="(done.done / done.total) * 100"></span>
           </span>
         </div>
+        @if (module.project; as project) {
+          <div class="project">
+            <p class="meta" role="status">
+              Proyecto:
+              @switch (projects.of(project)) {
+                @case ('passed') {
+                  <span class="passed"><span aria-hidden="true">✓</span> Superado</span>
+                }
+                @case ('pending') {
+                  Tests pendientes
+                }
+                @case ('unknown') {
+                  No se pudo comprobar
+                }
+                @default {
+                  Comprobando…
+                }
+              }
+            </p>
+            <a class="project-link meta" [href]="'https://github.com/' + project.repo + '/actions/workflows/' + project.workflow">
+              Ver los tests en GitHub
+            </a>
+          </div>
+        }
         <ol class="rows">
           @for (lesson of module.lessons; track lesson.id; let i = $index) {
             @let completed = progress.isCompleted(lesson);
@@ -55,4 +80,13 @@ export class ModulePage {
   protected readonly content = inject(ContentService);
   protected readonly module = this.content.module(this.moduleId);
   protected readonly progress = inject(ProgressService);
+  protected readonly projects = inject(ProjectStatusService);
+
+  constructor() {
+    effect(() => {
+      // hasValue() first: reading the module throws when the content could not be loaded.
+      const project = this.content.index.hasValue() ? this.module()?.project : undefined;
+      if (project) untracked(() => this.projects.check([project]));
+    });
+  }
 }

@@ -154,6 +154,31 @@ describe('compileContent', () => {
     assert.ok(errors.some((e) => e.includes('curso-0-java/module.json')));
   });
 
+  it('includes the practice project of a module in the index', () => {
+    const project = { repo: 'octocat/hello', workflow: 'curso-0.yml' };
+    write(
+      'curso-0-java/module.json',
+      JSON.stringify({ id: 'curso-0-java', lessons: ['01-java-hoy', '02-tipos'], project }),
+    );
+
+    const { index, errors } = compileContent(dir);
+
+    assert.deepEqual(errors, []);
+    assert.deepEqual(index.phases[0].modules[0].project, project);
+    assert.equal(index.phases[0].modules[1].project, undefined);
+  });
+
+  it('reports an invalid practice project', () => {
+    write(
+      'curso-0-java/module.json',
+      JSON.stringify({ id: 'curso-0-java', lessons: ['01-java-hoy'], project: { repo: 'hello', workflow: 'x.yml' } }),
+    );
+
+    const { errors } = compileContent(dir);
+
+    assert.deepEqual(errors, ['curso-0-java/module.json: project.repo must look like "owner/name"']);
+  });
+
   it('prefixes every error with the offending file', () => {
     write('curso-0-java/lessons/01-java-hoy.md', lesson('java-hoy').replace('minutes: 6', 'minutes: 60'));
 

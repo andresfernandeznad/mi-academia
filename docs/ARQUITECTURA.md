@@ -41,6 +41,7 @@ Angular 22: componentes standalone, signals, sin Zone.js y `OnPush`. Cada págin
 | `quiz/` | Corrección pura (`grading.ts`), tarjeta de pregunta y bloque de preguntas de la lección (presentacionales) |
 | `progress/` | Progreso por lección derivado de las tarjetas (`progress.ts`, puro) y `ProgressService` |
 | `study-days/` | Racha y semana puras (`study-days.ts`), `StudyDaysService` y el puerto `StudyDaysRepository` con sus adaptadores |
+| `project-status/` | `ProjectStatusService`: si los tests del proyecto de un módulo han pasado en GitHub Actions |
 | `storage/` | Apertura de la base IndexedDB compartida y sus versiones |
 | `review/` | Leitner puro (`leitner.ts`), `ReviewService` y el puerto `ReviewRepository` con sus adaptadores (IndexedDB y memoria) |
 | `sync/` | Merge puro (`merge.ts`), `SyncService`, `AuthService` y el puerto `RemoteReviewStore` con su adaptador Supabase |
@@ -77,6 +78,15 @@ Así se cambia el almacenamiento sin tocar la lógica, y los tests no dependen d
 - La racha no se rompe hasta que acaba el día: si estudiaste ayer y hoy todavía no, sigue viva. La semana va de lunes a domingo.
 - La primera vez, el servicio recupera días a partir del `updatedAt` de las tarjetas. Es una recuperación parcial, porque cada repaso pisa la fecha anterior.
 - IndexedDB está en la **versión 2**. `onupgradeneeded` solo crea los almacenes que faltan, así que subir de versión no borra los datos. Un test abre una base v1 real y comprueba que las tarjetas siguen ahí.
+
+### Módulo superado
+
+- Un módulo está superado cuando los tests de su proyecto han pasado **alguna vez** en GitHub Actions, en cualquier rama. No depende de las lecciones, y un push posterior en rojo no lo quita.
+- `module.json` declara el repositorio y el workflow. La app pregunta a la API pública de GitHub si ese workflow tiene ejecuciones correctas, sin token.
+- Solo cuentan las ejecuciones de `push`: una de `pull_request` podría venir del fork de cualquiera.
+- El límite anónimo es de 60 peticiones por hora e IP. Por eso «Superado» se guarda en `localStorage` y no se vuelve a consultar, y lo demás se consulta como mucho cada 10 minutos.
+- Sin conexión, un módulo superado sigue superado y el resto muestra «No se pudo comprobar» en su página. Se reintenta al recuperar la conexión o al volver a la app. Ojo: sin red, el service worker de Angular responde un 504, no un error de red.
+- No se sincroniza con Supabase: cada dispositivo puede preguntar a GitHub.
 
 ### Sincronización
 
@@ -121,6 +131,7 @@ Valores medidos en la auditoría de diseño:
 | Puertos para la persistencia | IndexedDB y Supabase cambian sin tocar la lógica, y los tests son rápidos | Llamar a IndexedDB desde los servicios |
 | Progreso derivado de las tarjetas de repaso | Una sola fuente de verdad: sincroniza gratis y nunca contradice al repaso | Tabla `lesson_progress` con un botón «Marcar como terminada» |
 | Días de estudio como conjunto que solo crece | La unión no tiene conflictos ni depende de los relojes | Deducirlos de `review_cards.updated_at`, que pierde días |
+| «Superado» es definitivo y se guarda en el dispositivo | Gasta una sola petición, funciona sin conexión y no castiga experimentar después | Mostrar siempre el resultado del último push |
 | Gana la última escritura, por tarjeta | Suficiente para una persona en pocos dispositivos | Marcas temporales del servidor o CRDT |
 | PKCE en vez del flujo implícito | El token no queda en la URL ni en el historial | El valor por defecto de supabase-js |
 | Fuentes alojadas en la app | Funcionan offline, sin CDN | Google Fonts |
@@ -131,7 +142,7 @@ Valores medidos en la auditoría de diseño:
 - **Contenido:** `node:test` sobre el validador y el compilador, con ficheros temporales.
 - **App:** Vitest con jsdom. Las páginas se prueban con `RouterTestingHarness` y `HttpTestingController`. Ojo: si `ContentService` deja una petición pendiente, `whenStable()` no resuelve, así que hay que responder también `index.json`.
 - **Proyectos Java:** JUnit 6 + AssertJ; se entregan con los tests en rojo.
-- **CI:** `deploy.yml` ejecuta `npm run test:all`. Los proyectos Java no se ejecutan en CI, porque fallan a propósito.
+- **CI:** `deploy.yml` ejecuta `npm run test:all`. Cada proyecto Java tiene su propio workflow (`curso-0-tickets-cli.yml`), con un paso para compilar y otro para los tests. Está en rojo a propósito hasta resolver el ejercicio y no bloquea el despliegue.
 
 ## Entorno local: trampas conocidas
 

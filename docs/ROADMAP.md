@@ -2,7 +2,7 @@
 
 Estado de la plataforma, qué viene después y la deuda técnica conocida. El temario de estudio está en [DISENO.md](DISENO.md); esto trata de la **app**.
 
-Última actualización: 31 de octubre de 2026.
+Última actualización: 30 de diciembre de 2026.
 
 ## Estado: MVP completo
 
@@ -24,6 +24,7 @@ Además del plan original:
 - **Keepalive de Supabase.**
 - **Progreso por lección** (feature 2): lecciones completadas con ✓, barra por módulo y botón «Continuar» en el roadmap.
 - **Identidad de la PWA** (feature 3): iconos y favicon propios.
+- **Módulos superados** (feature 4): el Curso 0 se marca como «Superado» cuando los tests de su proyecto pasan en GitHub Actions.
 - **Días de estudio y racha** (feature 1): racha, «X de 5 días esta semana» y los siete días marcados en el roadmap.
 
 **Congelación de features:** del 2 al 22 de noviembre no se añaden features. Solo se corrigen errores que impidan estudiar.
@@ -48,9 +49,7 @@ Ordenadas por prioridad. Cada una tiene un criterio de terminado verificable.
 
 ### Después del criterio de éxito (del diseño)
 
-4. **Proyecto por módulo con tests en GitHub Actions.** El diseño dice que, cuando los tests de una rama pasan en Actions, el módulo se marca como superado.
-   - **Qué:** consultar el estado de los workflows en la API pública de GitHub.
-   - **Hecho cuando:** el Curso 0 aparece como «Superado» al poner en verde los tests de la CLI.
+4. ~~**Proyecto por módulo con tests en GitHub Actions.**~~ Hecho el 30 de diciembre de 2026. Un módulo queda superado cuando los tests de su proyecto pasan una vez, en cualquier rama; no depende de las lecciones.
 5. **Repo `helpdesk-ia`** (Spring Boot + Angular) como proyecto vivo a partir de la fase 1.
 6. **Contenido de la fase 1:** HTTP, bases de datos, concurrencia y seguridad. El módulo 2.1 (Angular moderno) puede ir en paralelo.
 
@@ -66,7 +65,6 @@ Ordenadas por prioridad. Cada una tiene un criterio de terminado verificable.
 | Tema | Impacto | Propuesta |
 | --- | --- | --- |
 | La sincronización usa los relojes de cada dispositivo («gana la última escritura»); se observaron unos 30 s de desfase | Un conflicto entre dos dispositivos con segundos de diferencia puede resolverse mal | Asignar `updated_at` en el servidor con un trigger y un contador de versión |
-| Los proyectos Java no se compilan en CI | Un cambio en un test o una firma podría romper el enunciado sin que nadie lo note | Workflow que haga `mvn test-compile` del esqueleto |
 | Los fragmentos de código de las lecciones 02 a 11 usan nombres en español; la regla dice código en inglés | Inconsistencia con el proyecto CLI (en inglés) | Decidir la convención y, si toca, pasarlos al inglés |
 | Sin tests end-to-end | Login, offline y aviso de versión solo se han verificado a mano | Playwright con un par de flujos críticos |
 | Maven 3.8.6 en local | Avisos con JDK 25 | Actualizar a Maven 3.9 |

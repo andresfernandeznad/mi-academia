@@ -292,6 +292,13 @@ a.row {
   color: var(--muted);
 }
 
+// A module whose project tests pass. The word carries the meaning; the color only supports it.
+.passed {
+  color: var(--correct);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 // Progress bar: decorative, the text next to it carries the number for screen readers.
 .bar {
   display: block;
