@@ -52,6 +52,12 @@ export class StudyDaysService {
     await this.store(days);
   }
 
+  /** Days the learner brings into this account from this same device: a local change, so it syncs. */
+  async adopt(days: readonly string[]): Promise<void> {
+    await this.applyRemote(days);
+    this.localChanges.update((n) => n + 1);
+  }
+
   private async load(): Promise<void> {
     const stored = await this.repository.load();
     this.days.set(new Set(stored));
@@ -68,7 +74,8 @@ export class StudyDaysService {
   private async store(days: readonly string[]): Promise<void> {
     const fresh = days.filter((day) => !this.days().has(day));
     if (fresh.length === 0) return;
-    this.days.update((current) => new Set([...current, ...fresh]));
+    // Disk before memory: a day that failed to save must not look saved on retry.
     await this.repository.add(fresh);
+    this.days.update((current) => new Set([...current, ...fresh]));
   }
 }

@@ -1,6 +1,6 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { Grade } from '../quiz/grading';
-import { CardState, Rating, dueCards, review } from './leitner';
+import { CardState, Rating, dueCards, review, supersedes } from './leitner';
 import { ReviewRepository } from './review.repository';
 import { NOW, TODAY } from './today';
 
@@ -51,7 +51,24 @@ export class ReviewService {
   /** Newer cards from another device. Not a local change, or every download would trigger an upload. */
   async applyRemote(cards: readonly CardState[]): Promise<void> {
     await this.ready;
-    for (const card of cards) await this.store(card);
+    for (const card of cards) await this.storeIfNewer(card);
+  }
+
+  /** Cards the learner brings into this account from this same device: a local change, so it syncs. */
+  async adopt(cards: readonly CardState[]): Promise<void> {
+    await this.applyRemote(cards);
+    this.localChanges.update((n) => n + 1);
+  }
+
+  /**
+   * The learner may answer while cards arrive, so each one is compared with what is there right
+   * now. It goes to disk before memory: a card that failed to save must not look saved on retry.
+   */
+  private async storeIfNewer(card: CardState): Promise<void> {
+    const isNewer = () => supersedes(card, this.cards().get(card.questionId));
+    if (!isNewer()) return;
+    await this.repository.save(card);
+    if (isNewer()) this.cards.update((cards) => new Map(cards).set(card.questionId, card));
   }
 
   private async storeLocalChange(card: CardState): Promise<void> {

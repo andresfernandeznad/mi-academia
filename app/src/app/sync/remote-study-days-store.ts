@@ -14,9 +14,10 @@ export abstract class RemoteStudyDaysStore {
 export class SupabaseStudyDaysStore extends RemoteStudyDaysStore {
   private readonly supabase = inject(SupabaseClientProvider);
 
-  async fetchAll(): Promise<string[]> {
+  async fetchAll(userId: string): Promise<string[]> {
     const client = await this.requireClient();
-    const { data, error } = await client.from('study_days').select('day');
+    // Same reason as in SupabaseReviewStore: never the rows of an account another tab signed in.
+    const { data, error } = await client.from('study_days').select('day').eq('user_id', userId);
     if (error) throw error;
     return (data as { day: string }[]).map((row) => row.day);
   }

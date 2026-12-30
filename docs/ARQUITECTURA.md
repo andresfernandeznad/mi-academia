@@ -42,7 +42,8 @@ Angular 22: componentes standalone, signals, sin Zone.js y `OnPush`. Cada págin
 | `progress/` | Progreso por lección derivado de las tarjetas (`progress.ts`, puro) y `ProgressService` |
 | `study-days/` | Racha y semana puras (`study-days.ts`), `StudyDaysService` y el puerto `StudyDaysRepository` con sus adaptadores |
 | `project-status/` | `ProjectStatusService`: si los tests del proyecto de un módulo han pasado en GitHub Actions |
-| `storage/` | Apertura de la base IndexedDB compartida y sus versiones |
+| `account/` | De quién es el progreso que se ve (`ActiveAccount`) y cómo se une el guardado sin cuenta (`UnclaimedProgressService`) |
+| `storage/` | Apertura de la base IndexedDB de cada cuenta y sus versiones |
 | `review/` | Leitner puro (`leitner.ts`), `ReviewService` y el puerto `ReviewRepository` con sus adaptadores (IndexedDB y memoria) |
 | `sync/` | Merge puro (`merge.ts`), `SyncService`, `AuthService` y el puerto `RemoteReviewStore` con su adaptador Supabase |
 | `theme/` | Tema sistema, claro o noche, guardado por dispositivo y aplicado antes del primer pintado |
@@ -87,6 +88,15 @@ Así se cambia el almacenamiento sin tocar la lógica, y los tests no dependen d
 - El límite anónimo es de 60 peticiones por hora e IP. Por eso «Superado» se guarda en `localStorage` y no se vuelve a consultar, y lo demás se consulta como mucho cada 10 minutos.
 - Sin conexión, un módulo superado sigue superado y el resto muestra «No se pudo comprobar» en su página. Se reintenta al recuperar la conexión o al volver a la app. Ojo: sin red, el service worker de Angular responde un 504, no un error de red.
 - No se sincroniza con Supabase: cada dispositivo puede preguntar a GitHub.
+
+### Progreso por cuenta
+
+- Cada cuenta tiene **su propia base IndexedDB**: `mi-academia:github:<id>`. La base original, `mi-academia`, guarda el progreso sin cuenta. Por eso, al publicar este cambio no hubo que migrar datos.
+- La cuenta se identifica por el **id de GitHub**, no por el de Supabase. Supabase da un id nuevo a la misma persona en cada proyecto, así que cambiar de proyecto dejaría atrás el progreso local.
+- **Cambiar de cuenta recarga la app.** Ningún servicio, escritura pendiente o sincronización en marcha de una cuenta llega a la siguiente.
+- La cuenta activa se recuerda aparte de la sesión, en `localStorage`. Sin conexión, una sesión caducada no se puede renovar, y aun así tienes que ver tu progreso. Solo «Salir» la olvida.
+- El progreso sin cuenta **se une solo si lo confirmas**. Primero se copia (gana la tarjeta más reciente) y al final se borra el original: si algo falla, no se pierde nada.
+- Al salir, el progreso de la cuenta deja de verse, pero sigue en el dispositivo sin cifrar. Borrarlo es la tarea A4 del [plan](PLAN.md).
 
 ### Sincronización
 
@@ -133,6 +143,7 @@ Valores medidos en la auditoría de diseño:
 | Días de estudio como conjunto que solo crece | La unión no tiene conflictos ni depende de los relojes | Deducirlos de `review_cards.updated_at`, que pierde días |
 | «Superado» es definitivo y se guarda en el dispositivo | Gasta una sola petición, funciona sin conexión y no castiga experimentar después | Mostrar siempre el resultado del último push |
 | Gana la última escritura, por tarjeta | Suficiente para una persona en pocos dispositivos | Marcas temporales del servidor o CRDT |
+| Una base IndexedDB por cuenta | El aislamiento no depende de filtrar bien cada consulta, y la base existente no se toca | Añadir la cuenta a la clave de cada almacén, que obliga a migrar la única copia del progreso |
 | PKCE en vez del flujo implícito | El token no queda en la URL ni en el historial | El valor por defecto de supabase-js |
 | Fuentes alojadas en la app | Funcionan offline, sin CDN | Google Fonts |
 | JUnit 6 en los proyectos Java | Es la versión actual y mantiene el mismo API que JUnit 5 | JUnit 5 (solo mantenimiento) |

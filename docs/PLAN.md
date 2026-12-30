@@ -26,7 +26,7 @@ Comprobado en el código el 30 de diciembre de 2026, incluidos los PR 1, 2 y 3, 
 | Qué pasa | A quién afecta | Se arregla en |
 | --- | --- | --- |
 | La sincronización no funciona: el proyecto de Supabase ya no existe | A todos | A1 |
-| El progreso del navegador no está separado por cuenta. Si entra otra persona en el mismo dispositivo, se sube a su cuenta el progreso de la anterior | A quien comparta dispositivo | A2 |
+| ~~El progreso del navegador no está separado por cuenta. Si entra otra persona en el mismo dispositivo, se sube a su cuenta el progreso de la anterior~~ | A quien comparta dispositivo | A2, hecho |
 | «Superado» (PR 2) consulta siempre el repositorio de Andrés: otra persona vería como suyo el resultado de él | A cualquier otra persona | A3 |
 | No se puede exportar ni borrar el progreso, ni hay aviso de privacidad | A cualquier otra persona | A4, A5 |
 | El repositorio es público, pero no tiene licencia: nadie más tiene permiso claro para reutilizarlo | A cualquier otra persona | A5 |
@@ -64,7 +64,7 @@ Sin esto no se debe invitar a nadie más.
 | Id | Qué | Tamaño | Hecho cuando |
 | --- | --- | --- | --- |
 | A1 | **Recuperar la sincronización** (PR 1 y su configuración manual) | S | El progreso aparece en un segundo dispositivo |
-| A2 | **Separar el progreso por cuenta** en el dispositivo. El progreso anónimo se une a la primera cuenta que entra, previa confirmación | M | Con dos cuentas en un navegador, ninguna ve ni sube datos de la otra, y nadie pierde progreso al actualizar |
+| A2 | **Hecho.** **Separar el progreso por cuenta** en el dispositivo. El progreso anónimo se une a la primera cuenta que entra, previa confirmación | M | Con dos cuentas en un navegador, ninguna ve ni sube datos de la otra, y nadie pierde progreso al actualizar |
 | A3 | **«Superado» por persona:** consultar el repositorio de prácticas de quien estudia, no uno fijo | M | Dos personas con resultados distintos ven cada una el suyo |
 | A4 | **Exportar, importar y borrar** el progreso desde «Cuenta» | M | Se recupera todo en un navegador limpio desde el fichero; al borrar, desaparecen las filas de Supabase y los datos locales |
 | A5 | **Licencia y aviso de privacidad:** qué se guarda, dónde y cómo borrarlo | S | Hay `LICENSE` y una página enlazada desde «Cuenta» |

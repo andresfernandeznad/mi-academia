@@ -28,8 +28,22 @@
 <main class="app-main">
   <router-outlet />
 </main>
+@if (unclaimed.asking() && unclaimed.found(); as found) {
+  <div class="banner unclaimed-banner" role="status">
+    <span>
+      En este dispositivo hay progreso guardado sin cuenta: {{ found | unclaimedSummary }}. ¿Es tuyo?
+      @if (unclaimed.failed()) {
+        <strong>No se pudo unir. No se ha perdido nada: inténtalo de nuevo.</strong>
+      }
+    </span>
+    <span class="banner-actions">
+      <button type="button" class="button primary" [disabled]="unclaimed.busy()" (click)="unclaimed.claim()">Sí, unir a mi cuenta</button>
+      <button type="button" class="button" [disabled]="unclaimed.busy()" (click)="unclaimed.decline()">No es mío</button>
+    </span>
+  </div>
+}
 @if (updates.available()) {
-  <div class="update-banner" role="status">
+  <div class="banner update-banner" role="status">
     <span>Hay una versión nueva de Mi Academia.</span>
     <button type="button" class="button primary" (click)="updates.reload()">Recargar</button>
   </div>
