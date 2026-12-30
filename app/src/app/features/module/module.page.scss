@@ -14,26 +14,27 @@
 
 .project {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  column-gap: 16px;
-  margin-bottom: 12px;
+  gap: 16px;
+  margin-bottom: 24px;
+  padding: 14px 16px;
+  border: 1px solid var(--border-strong);
+  text-decoration: none;
+  transition: background-color 120ms ease-out;
 
-  p {
-    margin: 0;
+  &:hover {
+    background: var(--inset);
   }
 }
 
-.project-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  text-underline-offset: 3px;
+.project-text {
+  display: grid;
+  gap: 2px;
+}
 
-  &:hover {
-    color: var(--ink);
-  }
+.project-title {
+  font-weight: 600;
 }
 
 .row.done .index {

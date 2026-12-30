@@ -154,29 +154,68 @@ describe('compileContent', () => {
     assert.ok(errors.some((e) => e.includes('curso-0-java/module.json')));
   });
 
-  it('includes the practice project of a module in the index', () => {
-    const project = { repo: 'octocat/hello', workflow: 'curso-0.yml' };
+  const project = { repo: 'octocat/hello', workflow: 'curso-0.yml', brief: 'proyectos/curso-0/README.md' };
+  const writeProject = (overrides = {}) =>
     write(
       'curso-0-java/module.json',
-      JSON.stringify({ id: 'curso-0-java', lessons: ['01-java-hoy', '02-tipos'], project }),
+      JSON.stringify({ id: 'curso-0-java', lessons: ['01-java-hoy', '02-tipos'], project: { ...project, ...overrides } }),
     );
 
-    const { index, errors } = compileContent(dir);
+  it('includes the practice project of a module in the index, with the title of its brief', () => {
+    writeProject();
+    write(project.brief, '# Importador\n\n## Cómo empezar\n');
+
+    const { index, errors } = compileContent(dir, dir);
 
     assert.deepEqual(errors, []);
-    assert.deepEqual(index.phases[0].modules[0].project, project);
+    assert.deepEqual(index.phases[0].modules[0].project, {
+      repo: 'octocat/hello',
+      workflow: 'curso-0.yml',
+      title: 'Importador',
+    });
     assert.equal(index.phases[0].modules[1].project, undefined);
   });
 
-  it('reports an invalid practice project', () => {
-    write(
-      'curso-0-java/module.json',
-      JSON.stringify({ id: 'curso-0-java', lessons: ['01-java-hoy'], project: { repo: 'hello', workflow: 'x.yml' } }),
-    );
+  it('renders the brief of each project to HTML', () => {
+    writeProject();
+    write(project.brief, '# Importador\n\n## Cómo empezar\n\nEjecuta `mvn test`.\n');
 
-    const { errors } = compileContent(dir);
+    const { briefs } = compileContent(dir, dir);
+
+    assert.equal(briefs.length, 1);
+    assert.equal(briefs[0].moduleId, 'curso-0-java');
+    assert.equal(briefs[0].title, 'Importador');
+    assert.match(briefs[0].html, /<h2>Cómo empezar<\/h2>\n<p>Ejecuta <code>mvn test<\/code>/);
+  });
+
+  it('reports an invalid practice project', () => {
+    writeProject({ repo: 'hello' });
+
+    const { errors } = compileContent(dir, dir);
 
     assert.deepEqual(errors, ['curso-0-java/module.json: project.repo must look like "owner/name"']);
+  });
+
+  it('reports a brief that is missing or invalid, with its path', () => {
+    writeProject();
+    assert.deepEqual(compileContent(dir, dir).errors, [
+      'proyectos/curso-0/README.md: file not found (project.brief in curso-0-java/module.json)',
+    ]);
+
+    write(project.brief, '# Importador\n');
+    assert.deepEqual(compileContent(dir, dir).errors, [
+      'proyectos/curso-0/README.md: missing section "## Cómo empezar"',
+    ]);
+  });
+
+  it('reports a lesson called "proyecto", the address of the project page', () => {
+    write('curso-0-java/module.json', JSON.stringify({ id: 'curso-0-java', lessons: ['01-proyecto'] }));
+    write('curso-0-java/lessons/01-proyecto.md', lesson('proyecto'));
+    write('curso-0-java/questions/01-proyecto.json', questions('proyecto'));
+
+    assert.deepEqual(compileContent(dir).errors, [
+      'curso-0-java/lessons/01-proyecto.md: id "proyecto" is reserved for the project page',
+    ]);
   });
 
   it('prefixes every error with the offending file', () => {

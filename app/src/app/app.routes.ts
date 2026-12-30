@@ -3,6 +3,11 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
   { path: '', loadComponent: () => import('./features/roadmap/roadmap.page').then((m) => m.RoadmapPage) },
   { path: 'm/:moduleId', loadComponent: () => import('./features/module/module.page').then((m) => m.ModulePage) },
+  // Before the lesson route: "proyecto" is a reserved lesson id (compile-content.ts).
+  {
+    path: 'm/:moduleId/proyecto',
+    loadComponent: () => import('./features/project/project.page').then((m) => m.ProjectPage),
+  },
   {
     path: 'm/:moduleId/:lessonId',
     loadComponent: () => import('./features/lesson/lesson.page').then((m) => m.LessonPage),
