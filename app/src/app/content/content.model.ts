@@ -57,6 +57,19 @@ export interface ProjectRef {
   workflow: string;
 }
 
+/** What the index says about a project: enough to name it, link to it and ask GitHub about it. */
+export interface ProjectSummary extends ProjectRef {
+  title: string;
+}
+
+/** Compiled to /content/<module>/proyecto.json from the README of the project. */
+export interface ProjectBrief {
+  moduleId: string;
+  title: string;
+  /** README without its title, rendered from Markdown at build time. */
+  html: string;
+}
+
 export interface ModuleSummary {
   id: string;
   title: string;
@@ -65,7 +78,7 @@ export interface ModuleSummary {
   available: boolean;
   description?: string;
   /** Absent when the module has no practice project yet. */
-  project?: ProjectRef;
+  project?: ProjectSummary;
   lessons: LessonSummary[];
 }
 

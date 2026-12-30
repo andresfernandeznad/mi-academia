@@ -67,14 +67,19 @@ describe('ModulePage', () => {
     expect(page.querySelector('.passed')?.textContent).toContain('Superado');
   });
 
-  it('shows the project as pending while its tests fail, with a link to the runs', async () => {
+  it('names the project and links to its page', async () => {
+    const page = await open('/m/curso-0-java', [], (request) => request.flush({ total_count: 0 }));
+
+    const link = project(page);
+    expect(link?.textContent).toContain('Importador de tickets');
+    expect(link?.getAttribute('href')).toBe('/m/curso-0-java/proyecto');
+  });
+
+  it('shows the project as pending while its tests fail', async () => {
     const page = await open('/m/curso-0-java', [], (request) => request.flush({ total_count: 0 }));
 
     expect(project(page)?.textContent).toContain('Tests pendientes');
     expect(page.querySelector('.passed')).toBeNull();
-    expect(project(page)?.querySelector('a')?.getAttribute('href')).toBe(
-      'https://github.com/octocat/hello/actions/workflows/curso-0.yml',
-    );
   });
 
   it('says that the project could not be checked when offline', async () => {

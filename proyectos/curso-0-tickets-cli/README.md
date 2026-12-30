@@ -1,18 +1,52 @@
-# Proyecto del Curso 0: importador de tickets por línea de comandos
+# Importador de tickets por línea de comandos
 
-Primera pieza de **HelpDesk IA**: una CLI que lee un CSV de tickets, los valida y saca estadísticas por estado y prioridad. Usa casi todo el Curso 0: records, enums, colecciones, streams, excepciones, fechas y tests.
+Proyecto del Curso 0 y primera pieza de **HelpDesk IA**: una CLI que lee un CSV de tickets, los valida y saca estadísticas por estado y prioridad. Usa casi todo el Curso 0: records, enums, colecciones, streams, excepciones, fechas y tests.
 
-**Cómo se corrige:** los tests de `src/test/java` ya están escritos y ahora fallan. El trabajo es ponerlos en verde sin tocarlos.
+**Se hace en el ordenador, no en la app.** El código ya está empezado y los tests de `src/test/java` ya están escritos, pero ahora fallan. Tu trabajo es completar las clases de `src/main/java` hasta que pasen, sin tocar los tests.
 
-Cada push que toque este proyecto ejecuta los tests en GitHub Actions, en cualquier rama. Cuando pasan, la app marca el Curso 0 como «Superado».
+## Qué necesitas
 
-## Requisitos
+- [Git](https://git-scm.com/downloads) y tu editor de siempre.
+- [JDK 25](https://adoptium.net/temurin/releases/?version=25).
+- [Maven](https://maven.apache.org/download.cgi) 3.8.6 o superior.
 
-- **JDK 25** y **Maven 3.8.6 o superior** (probado con 3.8.6). Comprueba que Maven usa el JDK 25: `mvn -version` debe decir `Java version: 25`. Si dice otra, apunta `JAVA_HOME` al JDK 25 (es el «error típico» de la lección 1).
+Comprueba que Maven usa el JDK 25: `mvn -version` debe decir `Java version: 25`. Si dice otra, apunta `JAVA_HOME` al JDK 25 (es el «error típico» de la lección 1).
+
+## Cómo empezar
+
+**1. Descarga el código y crea una rama.** En una terminal:
+
+```bash
+git clone https://github.com/andresfernandeznad/mi-academia.git
+cd mi-academia/proyectos/curso-0-tickets-cli
+git switch -c curso-0
+```
+
+Si ya tenías el repositorio, entra en él, ejecuta `git switch main` y `git pull`, y crea la rama desde ahí.
+
+**2. Ejecuta los tests.** Tienen que fallar: es el punto de partida.
 
 ```bash
 mvn test
 ```
+
+**3. Programa clase a clase.** Empieza por `Priority.parse` y sigue el orden sugerido más abajo. Para ejecutar solo los tests de una clase:
+
+```bash
+mvn test -Dtest=PriorityTest
+```
+
+**4. Guarda y sube tu trabajo.** Puedes hacerlo tantas veces como quieras, aunque queden tests en rojo:
+
+```bash
+git add .
+git commit -m "feat: parse ticket priority"
+git push -u origin curso-0
+```
+
+Cada push ejecuta los tests en GitHub, en cualquier rama. Cuando pasan todos, la app marca el módulo como «Superado».
+
+Si el repositorio no es tuyo, haz antes un fork y clona el tuyo. La app todavía solo comprueba los tests del repositorio original.
 
 ## El formato
 
@@ -56,8 +90,6 @@ T-102;media;en_curso;2026-10-27
 | 3 | `TicketImporter` | 7, 10, 11 |
 | 4 | `TicketStats` | 7, 9 |
 | 5 | `Report` | 2 |
-
-Ejecuta solo una clase de tests mientras avanzas: `mvn test -Dtest=PriorityTest`.
 
 ## Probarlo con el CSV de ejemplo
 

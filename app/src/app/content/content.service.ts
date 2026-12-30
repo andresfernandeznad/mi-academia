@@ -1,6 +1,6 @@
 import { Injectable, Signal, computed } from '@angular/core';
 import { httpResource } from '@angular/common/http';
-import { ContentIndex, Lesson, ModuleSummary, ReviewQuestion } from './content.model';
+import { ContentIndex, Lesson, ModuleSummary, ProjectBrief, ReviewQuestion } from './content.model';
 
 /**
  * Read-only access to the compiled content under /content.
@@ -24,5 +24,10 @@ export class ContentService {
   /** Must be called in an injection context (e.g. a component field initializer). */
   lesson(moduleId: Signal<string>, lessonId: Signal<string>) {
     return httpResource<Lesson>(() => `content/${moduleId()}/${lessonId()}.json`);
+  }
+
+  /** Must be called in an injection context (e.g. a component field initializer). */
+  projectBrief(moduleId: Signal<string>) {
+    return httpResource<ProjectBrief>(() => `content/${moduleId()}/proyecto.json`);
   }
 }

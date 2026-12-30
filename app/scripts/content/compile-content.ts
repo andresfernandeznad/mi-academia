@@ -1,15 +1,27 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { marked } from 'marked';
-import type { ContentIndex, Lesson, ModuleSummary, Phase, ReviewQuestion } from '../../src/app/content/content.model.ts';
-import { parseLesson, validateProject, validateQuestions } from './validators.ts';
+import type {
+  ContentIndex,
+  Lesson,
+  ModuleSummary,
+  Phase,
+  ProjectBrief,
+  ProjectSummary,
+  ReviewQuestion,
+} from '../../src/app/content/content.model.ts';
+import { parseBrief, parseLesson, validateProject, validateQuestions } from './validators.ts';
 
 export interface CompiledContent {
   index: ContentIndex;
   lessons: Lesson[];
   questions: ReviewQuestion[];
+  briefs: ProjectBrief[];
   errors: string[];
 }
+
+/** The project page lives at /m/<module>/proyecto, next to the lessons. */
+const PROJECT_PAGE_ID = 'proyecto';
 
 interface RoadmapModule {
   id: string;
@@ -27,10 +39,12 @@ interface RoadmapPhase {
  * Reads the content/ folder and returns the compiled index and lessons.
  * Every problem is collected (prefixed with its file) instead of stopping at the first one,
  * so a single run shows everything that needs fixing.
+ * Project briefs are READMEs outside content/, so their paths start at `repoDir`.
  */
-export function compileContent(contentDir: string): CompiledContent {
+export function compileContent(contentDir: string, repoDir = join(contentDir, '..')): CompiledContent {
   const errors: string[] = [];
   const lessons: Lesson[] = [];
+  const briefs: ProjectBrief[] = [];
   const questionOwners = new Map<string, string>();
 
   const readJson = (file: string): unknown => {
@@ -45,8 +59,28 @@ export function compileContent(contentDir: string): CompiledContent {
   const roadmap = readJson('roadmap.json') as { title?: string; phases?: RoadmapPhase[] } | undefined;
   if (!roadmap || typeof roadmap.title !== 'string' || !Array.isArray(roadmap.phases)) {
     if (roadmap) errors.push('roadmap.json: needs a title and a phases array');
-    return { index: { title: '', phases: [] }, lessons, questions: [], errors };
+    return { index: { title: '', phases: [] }, lessons, questions: [], briefs, errors };
   }
+
+  const compileProject = (moduleId: string, data: unknown): ProjectSummary | undefined => {
+    const moduleFile = `${moduleId}/module.json`;
+    const checked = validateProject(data);
+    errors.push(...checked.errors.map((e) => `${moduleFile}: ${e}`));
+    if (!checked.project) return undefined;
+
+    const { brief: briefFile, ...ref } = checked.project;
+    if (!existsSync(join(repoDir, briefFile))) {
+      errors.push(`${briefFile}: file not found (project.brief in ${moduleFile})`);
+      return undefined;
+    }
+    const parsed = parseBrief(readFileSync(join(repoDir, briefFile), 'utf8'));
+    errors.push(...parsed.errors.map((e) => `${briefFile}: ${e}`));
+    if (!parsed.brief) return undefined;
+
+    const { title, markdown } = parsed.brief;
+    briefs.push({ moduleId, title, html: marked.parse(markdown, { async: false }) });
+    return { ...ref, title };
+  };
 
   const compileModule = (entry: RoadmapModule): ModuleSummary => {
     const summary: ModuleSummary = { id: entry.id, title: entry.title, hours: entry.hours, available: false, lessons: [] };
@@ -62,8 +96,7 @@ export function compileContent(contentDir: string): CompiledContent {
     if (meta.id !== entry.id) {
       errors.push(`${moduleFile}: id "${String(meta.id)}" must match its folder "${entry.id}"`);
     }
-    const checkedProject = meta.project === undefined ? undefined : validateProject(meta.project);
-    errors.push(...(checkedProject?.errors ?? []).map((e) => `${moduleFile}: ${e}`));
+    const project = meta.project === undefined ? undefined : compileProject(entry.id, meta.project);
 
     if (!Array.isArray(meta.lessons) || meta.lessons.length === 0) {
       errors.push(`${moduleFile}: lessons must be a non-empty array of file slugs`);
@@ -80,6 +113,9 @@ export function compileContent(contentDir: string): CompiledContent {
       }
       const parsed = parseLesson(slug, readFileSync(join(contentDir, lessonFile), 'utf8'));
       errors.push(...parsed.errors.map((e) => `${lessonFile}: ${e}`));
+      if (parsed.lesson?.id === PROJECT_PAGE_ID) {
+        errors.push(`${lessonFile}: id "${PROJECT_PAGE_ID}" is reserved for the project page`);
+      }
 
       const rawQuestions = readJson(questionsFile);
       const checked = rawQuestions === undefined ? undefined : validateQuestions(rawQuestions);
@@ -110,7 +146,7 @@ export function compileContent(contentDir: string): CompiledContent {
       ...summary,
       available: true,
       description: meta.description,
-      ...(checkedProject?.project && { project: checkedProject.project }),
+      ...(project && { project }),
     };
   };
 
@@ -124,5 +160,5 @@ export function compileContent(contentDir: string): CompiledContent {
     lesson.questions.map((q) => ({ ...q, moduleId: lesson.moduleId, lessonId: lesson.id, lessonTitle: lesson.title })),
   );
 
-  return { index: { title: roadmap.title, phases }, lessons, questions, errors };
+  return { index: { title: roadmap.title, phases }, lessons, questions, briefs, errors };
 }

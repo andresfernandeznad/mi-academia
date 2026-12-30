@@ -26,6 +26,7 @@ La app no tiene backend propio: todo es estático salvo la copia del progreso en
 - `app/scripts/build-content.ts` corre antes de `start` y `build`. Valida todo y, si hay errores, los lista **todos**, cada uno con su fichero, y corta el build. Si no hay errores, genera:
   - `index.json`: el roadmap con el resumen de cada módulo;
   - `<módulo>/<lección>.json`: el HTML de la lección y sus preguntas;
+  - `<módulo>/proyecto.json`: el enunciado del proyecto, a partir de su README en `proyectos/`;
   - `questions.json`: todas las preguntas con su origen, para el repaso.
 - El Markdown se convierte a HTML **en el build** con `marked`: la app no carga ningún parser.
 - Los scripts son TypeScript que Node 24 ejecuta directamente (type stripping), con tests en `node:test`. El modelo de datos compartido está en [`content.model.ts`](../app/src/app/content/content.model.ts).
@@ -37,7 +38,7 @@ Angular 22: componentes standalone, signals, sin Zone.js y `OnPush`. Cada págin
 | Carpeta | Responsabilidad |
 | --- | --- |
 | `content/` | `ContentService`: carga el JSON compilado con `httpResource`, con URLs relativas al `base href` |
-| `features/` | Páginas (contenedores): roadmap, módulo, lección, repaso (`/repaso`) y cuenta (`/cuenta`) |
+| `features/` | Páginas (contenedores): roadmap, módulo, lección, proyecto (`/m/<módulo>/proyecto`), repaso (`/repaso`) y cuenta (`/cuenta`) |
 | `quiz/` | Corrección pura (`grading.ts`), tarjeta de pregunta y bloque de preguntas de la lección (presentacionales) |
 | `progress/` | Progreso por lección derivado de las tarjetas (`progress.ts`, puro) y `ProgressService` |
 | `study-days/` | Racha y semana puras (`study-days.ts`), `StudyDaysService` y el puerto `StudyDaysRepository` con sus adaptadores |

@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseLesson, validateProject, validateQuestions } from './validators.ts';
+import { parseBrief, parseLesson, validateProject, validateQuestions } from './validators.ts';
 
 const validLesson = `---
 id: java-hoy
@@ -131,7 +131,7 @@ describe('validateQuestions', () => {
 });
 
 describe('validateProject', () => {
-  const valid = { repo: 'octocat/hello-world', workflow: 'curso-0.yml' };
+  const valid = { repo: 'octocat/hello-world', workflow: 'curso-0.yml', brief: 'proyectos/curso-0/README.md' };
 
   it('accepts a GitHub repository and a workflow file', () => {
     assert.deepEqual(validateProject(valid), { project: valid, errors: [] });
@@ -152,6 +152,44 @@ describe('validateProject', () => {
   });
 
   it('rejects a value that is not an object', () => {
-    assert.deepEqual(validateProject('curso-0.yml').errors, ['project must be an object with repo and workflow']);
+    assert.deepEqual(validateProject('curso-0.yml').errors, ['project must be an object with repo, workflow and brief']);
+  });
+
+  it('rejects a brief that is not a Markdown path inside this repository', () => {
+    for (const brief of [undefined, 'proyectos/curso-0', '/etc/README.md', '../otro/README.md', 'proyectos/../../README.md']) {
+      assert.deepEqual(validateProject({ ...valid, brief }).errors, [
+        'project.brief must be the path of a .md file from the root of this repository',
+      ]);
+    }
+  });
+});
+
+describe('parseBrief', () => {
+  const valid = '# Importador de tickets\n\nUna CLI.\n\n## Cómo empezar\n\n1. Clona el repositorio.\n';
+
+  it('takes the title from the heading and leaves it out of the body', () => {
+    const { brief, errors } = parseBrief(valid.replace(/\n/g, '\r\n'));
+
+    assert.deepEqual(errors, []);
+    assert.equal(brief?.title, 'Importador de tickets');
+    assert.equal(brief?.markdown, 'Una CLI.\n\n## Cómo empezar\n\n1. Clona el repositorio.');
+  });
+
+  it('rejects a brief that does not start with a title', () => {
+    assert.deepEqual(parseBrief(valid.replace('# Importador de tickets', '')).errors, [
+      'the brief must start with a "# Title" heading',
+    ]);
+  });
+
+  it('rejects a brief that does not explain how to start', () => {
+    assert.deepEqual(parseBrief(valid.replace('## Cómo empezar', '## Reglas')).errors, [
+      'missing section "## Cómo empezar"',
+    ]);
+  });
+
+  it('rejects relative links, which would be broken inside the app', () => {
+    assert.deepEqual(parseBrief(`${valid}\nMira [el CSV](tickets.csv) y [Maven](https://maven.apache.org/).`).errors, [
+      'link must be an https URL: tickets.csv',
+    ]);
   });
 });

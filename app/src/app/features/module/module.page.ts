@@ -2,11 +2,12 @@ import { ChangeDetectionStrategy, Component, effect, inject, input, untracked } 
 import { RouterLink } from '@angular/router';
 import { ContentService } from '../../content/content.service';
 import { ProgressService } from '../../progress/progress.service';
+import { ProjectState } from '../../project-status/project-state';
 import { ProjectStatusService } from '../../project-status/project-status.service';
 
 @Component({
   selector: 'app-module-page',
-  imports: [RouterLink],
+  imports: [RouterLink, ProjectState],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './module.page.scss',
   template: `
@@ -27,28 +28,14 @@ import { ProjectStatusService } from '../../project-status/project-status.servic
           </span>
         </div>
         @if (module.project; as project) {
-          <div class="project">
-            <p class="meta" role="status">
-              Proyecto:
-              @switch (projects.of(project)) {
-                @case ('passed') {
-                  <span class="passed"><span aria-hidden="true">✓</span> Superado</span>
-                }
-                @case ('pending') {
-                  Tests pendientes
-                }
-                @case ('unknown') {
-                  No se pudo comprobar
-                }
-                @default {
-                  Comprobando…
-                }
-              }
-            </p>
-            <a class="project-link meta" [href]="'https://github.com/' + project.repo + '/actions/workflows/' + project.workflow">
-              Ver los tests en GitHub
-            </a>
-          </div>
+          <a class="project" [routerLink]="['/m', module.id, 'proyecto']">
+            <span class="project-text">
+              <span class="project-kind meta">Proyecto práctico</span>
+              <span class="project-title">{{ project.title }}</span>
+              <app-project-state [status]="projects.of(project)" />
+            </span>
+            <span aria-hidden="true">→</span>
+          </a>
         }
         <ol class="rows">
           @for (lesson of module.lessons; track lesson.id; let i = $index) {

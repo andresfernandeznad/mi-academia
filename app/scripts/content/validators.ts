@@ -1,3 +1,4 @@
+import { marked } from 'marked';
 import { parse as parseYaml } from 'yaml';
 import type { Lesson, ProjectRef, Question, QuestionType } from '../../src/app/content/content.model.ts';
 
@@ -6,6 +7,7 @@ export type ParsedLesson = Omit<Lesson, 'moduleId' | 'questions' | 'html'> & { m
 const REQUIRED_SECTIONS = ['## Por qué importa', '## Idea central', '## Error típico', '## Fuentes'];
 const QUESTION_TYPES: QuestionType[] = ['quiz', 'find-the-bug', 'design-decision'];
 const MIN_QUESTIONS = 3;
+const BRIEF_START_SECTION = '## Cómo empezar';
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -68,20 +70,51 @@ export function parseLesson(slug: string, source: string): { lesson?: ParsedLess
   };
 }
 
+/** `project` of `module.json`: what the app needs plus the path of the README used as brief. */
+export type ProjectEntry = ProjectRef & { brief: string };
+
 /** Validates the optional `project` of `module.json`. */
-export function validateProject(data: unknown): { project?: ProjectRef; errors: string[] } {
+export function validateProject(data: unknown): { project?: ProjectEntry; errors: string[] } {
   if (!isRecord(data)) {
-    return { errors: ['project must be an object with repo and workflow'] };
+    return { errors: ['project must be an object with repo, workflow and brief'] };
   }
   const errors: string[] = [];
-  const { repo, workflow } = data;
+  const { repo, workflow, brief } = data;
   if (typeof repo !== 'string' || !/^[\w.-]+\/[\w.-]+$/.test(repo)) {
     errors.push('project.repo must look like "owner/name"');
   }
   if (typeof workflow !== 'string' || !/^[\w.-]+\.ya?ml$/.test(workflow)) {
     errors.push('project.workflow must be a file name ending in .yml or .yaml');
   }
-  return errors.length > 0 ? { errors } : { project: { repo: repo as string, workflow: workflow as string }, errors };
+  if (typeof brief !== 'string' || !/^[\w.-]+(\/[\w.-]+)*\.md$/.test(brief) || brief.split('/').includes('..')) {
+    errors.push('project.brief must be the path of a .md file from the root of this repository');
+  }
+  return errors.length > 0
+    ? { errors }
+    : { project: { repo: repo as string, workflow: workflow as string, brief: brief as string }, errors };
+}
+
+/**
+ * Parses the README of a practice project, which is also its page in the app: a title, a section
+ * that explains how to start, and no relative links, because they only work on GitHub.
+ */
+export function parseBrief(source: string): { brief?: { title: string; markdown: string }; errors: string[] } {
+  const match = /^# (.+)\n([\s\S]*)$/.exec(source.replace(/\r\n/g, '\n').trim() + '\n');
+  if (!match) {
+    return { errors: ['the brief must start with a "# Title" heading'] };
+  }
+  const markdown = match[2].trim();
+
+  const errors: string[] = [];
+  if (!new RegExp(`^${BRIEF_START_SECTION}\\s*$`, 'm').test(markdown)) {
+    errors.push(`missing section "${BRIEF_START_SECTION}"`);
+  }
+  marked.walkTokens(marked.lexer(markdown), (token) => {
+    if ((token.type === 'link' || token.type === 'image') && !token.href.startsWith('https://')) {
+      errors.push(`${token.type} must be an https URL: ${token.href}`);
+    }
+  });
+  return errors.length > 0 ? { errors } : { brief: { title: match[1].trim(), markdown }, errors };
 }
 
 /** Validates the parsed content of `questions/<slug>.json`. */
