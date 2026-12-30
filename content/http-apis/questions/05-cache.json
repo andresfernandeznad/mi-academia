@@ -1,0 +1,35 @@
+[
+  {
+    "id": "cache-1",
+    "type": "quiz",
+    "prompt": "¿Qué hace Cache-Control: no-cache?",
+    "options": [
+      "Permite guardar la respuesta, pero obliga a revalidarla antes de usarla",
+      "Prohíbe guardar la respuesta en cualquier caché",
+      "Borra las copias que ya estén guardadas",
+      "Solo afecta a las cachés compartidas"
+    ],
+    "answer": 0,
+    "explanation": "no-cache permite almacenar, pero exige validar con el servidor antes de reutilizar. Para que no se guarde nada está no-store."
+  },
+  {
+    "id": "cache-2",
+    "type": "find-the-bug",
+    "prompt": "GET /me/tickets devuelve los tickets del usuario, que se identifica con una cookie. Hay una CDN delante. ¿Qué línea puede filtrar datos entre usuarios?",
+    "code": "HTTP/1.1 200 OK\nContent-Type: application/json\nCache-Control: public, max-age=600\nETag: \"a1b2\"",
+    "answer": 3,
+    "explanation": "public permite que la CDN, una caché compartida, guarde la respuesta y la sirva a otra persona durante diez minutos. Para datos personales usa private, normalmente con no-cache."
+  },
+  {
+    "id": "cache-3",
+    "type": "design-decision",
+    "prompt": "El catálogo de categorías cambia una vez al mes y no pasa nada si se ve el antiguo durante una hora. ¿Qué cabecera eliges?",
+    "options": [
+      "no-store, para no servir nunca datos viejos",
+      "Ninguna, y que decida el navegador",
+      "max-age=3600"
+    ],
+    "answer": 2,
+    "explanation": "El negocio tolera una hora de retraso, así que max-age=3600 elimina casi todas las peticiones con un riesgo conocido. no-store descarta la caché sin necesidad y no poner nada deja la decisión a cada caché."
+  }
+]

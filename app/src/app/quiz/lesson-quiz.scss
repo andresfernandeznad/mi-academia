@@ -16,6 +16,8 @@ ol {
   margin: 0;
   padding: 0;
   display: grid;
+  // minmax(0, …) lets long code scroll inside its block instead of widening the page.
+  grid-template-columns: minmax(0, 1fr);
   gap: 32px;
   counter-reset: question;
 }

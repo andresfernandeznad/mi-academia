@@ -1,0 +1,35 @@
+[
+  {
+    "id": "anatomia-peticion-1",
+    "type": "quiz",
+    "prompt": "Envías un ticket en XML a un endpoint que solo lee JSON. ¿Qué código describe el problema?",
+    "options": [
+      "406 Not Acceptable",
+      "415 Unsupported Media Type",
+      "404 Not Found",
+      "409 Conflict"
+    ],
+    "answer": 1,
+    "explanation": "415 indica que el servidor no admite el formato del contenido que envías (Content-Type). 406 es el caso contrario: no puede producir el formato que pides en Accept."
+  },
+  {
+    "id": "anatomia-peticion-2",
+    "type": "find-the-bug",
+    "prompt": "Esta petición recibe un 415, aunque el endpoint acepta JSON y el cuerpo es válido. ¿Qué línea lo provoca?",
+    "code": "POST /tickets HTTP/1.1\nHost: api.helpdesk.example\nAccept: application/json\nContent-Type: text/plain\n\n{\"title\": \"Printer offline\"}",
+    "answer": 4,
+    "explanation": "Content-Type declara el cuerpo como texto plano, así que el servidor no lo trata como JSON. Accept solo afecta al formato de la respuesta."
+  },
+  {
+    "id": "anatomia-peticion-3",
+    "type": "design-decision",
+    "prompt": "La API devuelve los textos de ayuda en español o en inglés según Accept-Language, con una caché compartida delante. ¿Qué haces?",
+    "options": [
+      "Desactivar la caché en toda la API",
+      "Guardar el idioma del usuario en la memoria del servidor",
+      "Añadir Vary: Accept-Language a esas respuestas"
+    ],
+    "answer": 2,
+    "explanation": "Vary avisa a la caché de que la respuesta depende de esa cabecera y guarda una variante por idioma. Desactivar la caché renuncia al beneficio, y guardar el idioma en memoria rompe la ausencia de estado."
+  }
+]

@@ -1,0 +1,35 @@
+[
+  {
+    "id": "paginacion-1",
+    "type": "quiz",
+    "prompt": "¿Por qué se vuelve lenta una consulta con OFFSET 200000?",
+    "options": [
+      "Porque el cliente recibe las 200.000 filas",
+      "Porque la base de datos calcula las filas que después descarta",
+      "Porque OFFSET impide usar LIMIT",
+      "Porque bloquea la tabla entera"
+    ],
+    "answer": 1,
+    "explanation": "Las filas saltadas no se envían, pero el servidor de base de datos tiene que calcularlas. Un cursor empieza directamente en el punto donde te quedaste."
+  },
+  {
+    "id": "paginacion-2",
+    "type": "find-the-bug",
+    "prompt": "Al paginar por cursor, a veces falta algún ticket creado en el mismo instante que otro. ¿Qué línea causa la pérdida?",
+    "code": "SELECT id, title, created_at\nFROM ticket\nWHERE created_at < :lastCreatedAt\nORDER BY created_at DESC, id DESC\nLIMIT 20;",
+    "answer": 3,
+    "explanation": "Si la página termina entre dos tickets con la misma fecha, el segundo queda excluido por el <. Hay que comparar la pareja: (created_at, id) < (:lastCreatedAt, :lastId)."
+  },
+  {
+    "id": "paginacion-3",
+    "type": "design-decision",
+    "prompt": "La app móvil muestra los tickets más recientes con desplazamiento infinito y entran tickets nuevos todo el rato. ¿Qué paginación eliges?",
+    "options": [
+      "Por offset, porque permite saltar a cualquier página",
+      "Sin paginar, y que filtre la app",
+      "Por cursor, sin total"
+    ],
+    "answer": 2,
+    "explanation": "Nadie salta a la página 7 en un desplazamiento infinito, y el cursor no repite filas cuando entran tickets nuevos. El total no se muestra, así que no hace falta calcularlo."
+  }
+]

@@ -13,6 +13,7 @@ Antes de proponer cambios, lee:
 - **El contenido se genera en sesiones de Claude, no en la app.** La app solo lee ficheros estáticos de `content/`.
 - **Idioma:** contenido y UI en español; código, nombres de variables y commits en inglés.
 - **Simple antes que completo.** El MVP está terminado. Las nuevas features salen de `docs/ROADMAP.md`; no amplíes el alcance sin preguntar.
+- **El temario no se limita al proyecto práctico.** Si un tema es interesante o indispensable de aprender, se añade al roadmap aunque HelpDesk IA no lo use.
 - **Cada lección cita fuentes oficiales y libres** (documentación oficial, RFC, repos open source). Nunca copiar contenido de cursos de pago ni de vídeos.
 - Antes de usar una versión concreta de una librería, compruébala con `npm view` o en Maven Central (`maven-metadata.xml` del repositorio, no el buscador); no la supongas.
 
@@ -52,7 +53,7 @@ Las reglas completas están en `docs/CONTENIDO.md`, y el validador las aplica en
 
 MVP completo y publicado en <https://andresfernandeznad.github.io/mi-academia/>.
 
-Criterio de éxito: Andrés la usa al menos 5 días por semana durante 3 semanas (del 2 al 22 de noviembre de 2026). Hasta entonces, no se genera más contenido.
+Criterio de éxito cumplido: Andrés la usó al menos 5 días por semana durante 3 semanas (del 2 al 22 de noviembre de 2026). Ya se puede generar contenido de la fase 1, empezando por `http-apis`.
 
 ## Comandos (en `app/`)
 

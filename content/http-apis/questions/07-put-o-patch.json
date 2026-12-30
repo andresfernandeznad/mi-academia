@@ -1,0 +1,35 @@
+[
+  {
+    "id": "put-o-patch-1",
+    "type": "quiz",
+    "prompt": "Un ticket tiene tags: [\"vpn\", \"urgent\"]. Llega un merge patch con {\"tags\": [\"office\"]}. ¿Cómo queda?",
+    "options": [
+      "[\"vpn\", \"urgent\", \"office\"]",
+      "[\"office\"]",
+      "Da error, porque no se pueden modificar listas",
+      "[\"vpn\", \"urgent\"]"
+    ],
+    "answer": 1,
+    "explanation": "JSON Merge Patch no combina listas: reemplaza el valor entero. Para añadir un elemento hay que enviar la lista completa o modelarlo como un recurso."
+  },
+  {
+    "id": "put-o-patch-2",
+    "type": "find-the-bug",
+    "prompt": "Con este código es imposible dejar un ticket sin asignar. ¿Qué línea lo impide?",
+    "code": "record TicketPatch(String title, String assignee) {}\n\nvoid apply(Ticket ticket, TicketPatch patch) {\n    if (patch.title() != null) ticket.rename(patch.title());\n    if (patch.assignee() != null) ticket.assignTo(patch.assignee());\n}",
+    "answer": 5,
+    "explanation": "Un null puede significar «quita la persona asignada» o «no lo he enviado», y aquí ambos se ignoran. Hay que distinguirlos, por ejemplo leyendo el cuerpo como JsonNode."
+  },
+  {
+    "id": "put-o-patch-3",
+    "type": "design-decision",
+    "prompt": "La app móvil cambia solo el estado de un ticket y puede que no conozca los campos más nuevos. ¿Qué usas?",
+    "options": [
+      "PUT con los campos que conoce la app",
+      "GET, modificar y PUT, sin comprobar la versión",
+      "PATCH con el campo status"
+    ],
+    "answer": 2,
+    "explanation": "PATCH solo toca lo que menciona, así que una app antigua no borra campos que no conoce. PUT con datos incompletos los perdería, y GET más PUT sin If-Match puede pisar cambios ajenos."
+  }
+]

@@ -30,7 +30,8 @@
       "title": "3. Diseño de sistemas",
       "modules": [
         { "id": "arquitectura-dominio", "title": "Arquitectura y dominio", "hours": 20 },
-        { "id": "escalabilidad-mensajeria", "title": "Escalabilidad y mensajería", "hours": 20 }
+        { "id": "escalabilidad-mensajeria", "title": "Escalabilidad y mensajería", "hours": 20 },
+        { "id": "estilos-api", "title": "Más allá de REST: GraphQL, gRPC y WebSockets", "hours": 10 }
       ]
     },
     {

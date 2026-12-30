@@ -1,0 +1,35 @@
+[
+  {
+    "id": "evolucionar-api-1",
+    "type": "quiz",
+    "prompt": "¿Cuál de estos cambios rompe a los clientes que ya existen?",
+    "options": [
+      "Añadir el campo opcional tags a la respuesta",
+      "Añadir un endpoint nuevo",
+      "Exigir el campo category en POST /tickets",
+      "Aceptar un filtro opcional en GET /tickets"
+    ],
+    "answer": 2,
+    "explanation": "Los clientes actuales no envían category, así que sus peticiones empezarían a fallar. Hazlo opcional con un valor por defecto o introdúcelo por fases."
+  },
+  {
+    "id": "evolucionar-api-2",
+    "type": "find-the-bug",
+    "prompt": "Hay clientes en producción que leen assignee. ¿Qué línea de este cambio los rompe?",
+    "code": "  record TicketResponse(\n      String id,\n      String title,\n+     List<String> tags,\n-     String assignee,\n+     String assignedTo) {}",
+    "answer": 5,
+    "explanation": "Quitar assignee deja sin dato a los clientes actuales. Añadir tags y assignedTo es compatible: lo correcto es mantener assignee junto a assignedTo durante la transición."
+  },
+  {
+    "id": "evolucionar-api-3",
+    "type": "design-decision",
+    "prompt": "Quieres renombrar user a requester. La API solo la usan tu PWA y una integración de otro equipo. ¿Qué haces?",
+    "options": [
+      "Publicar los dos campos, migrar a los clientes y quitar el antiguo",
+      "Crear /v2 con el nombre nuevo",
+      "Renombrarlo y avisar al otro equipo el mismo día"
+    ],
+    "answer": 0,
+    "explanation": "Ampliar y reducir evita la rotura sin duplicar la API. Incluso tu propia PWA puede estar abierta con una versión anterior. Una /v2 por un campo cuesta mucho más de lo que aporta."
+  }
+]

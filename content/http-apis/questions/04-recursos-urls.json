@@ -1,0 +1,35 @@
+[
+  {
+    "id": "recursos-urls-1",
+    "type": "quiz",
+    "prompt": "¿Qué diseño expresa mejor «listar los comentarios del ticket 42»?",
+    "options": [
+      "GET /getComments?ticketId=42",
+      "POST /tickets/42/listComments",
+      "GET /comments/ticket/42/all",
+      "GET /tickets/42/comments"
+    ],
+    "answer": 3,
+    "explanation": "La ruta nombra la colección que pertenece al ticket y GET ya indica que es una lectura. Los verbos en la ruta repiten lo que dice el método."
+  },
+  {
+    "id": "recursos-urls-2",
+    "type": "find-the-bug",
+    "prompt": "¿Qué línea rompe el estilo del resto de la API?",
+    "code": "GET    /tickets?status=open\nPOST   /tickets\nGET    /tickets/42\nPOST   /tickets/42/removeTicket\nGET    /tickets/42/comments",
+    "answer": 4,
+    "explanation": "La acción va en la ruta y no en el método. DELETE /tickets/42 dice lo mismo, es idempotente y sigue la convención de las demás."
+  },
+  {
+    "id": "recursos-urls-3",
+    "type": "design-decision",
+    "prompt": "Hay que poder escalar un ticket con un motivo y ver después quién lo escaló. ¿Qué diseño eliges?",
+    "options": [
+      "POST /tickets/42/escalations",
+      "PATCH /tickets/42 con {\"escalated\": true}",
+      "GET /tickets/42/escalate?reason=..."
+    ],
+    "answer": 0,
+    "explanation": "La escalada tiene datos e historia, así que merece ser un recurso que se crea y se consulta. El booleano pierde el motivo y el autor, y un GET no debe cambiar nada."
+  }
+]
