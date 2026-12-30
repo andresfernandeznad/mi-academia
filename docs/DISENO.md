@@ -25,23 +25,25 @@ La decisión clave es **quedarte en Java para la parte de IA** en lugar de cambi
 4. **Un proyecto vivo atraviesa todo el roadmap.** Cada módulo añade algo a la misma aplicación de negocio, en lugar de ejercicios sueltos.
 5. **Un solo roadmap hasta que se demuestre útil.** Criterio de éxito: estudiar al menos 5 días por semana durante 3 semanas seguidas.
 6. **El contenido es código.** Se escribe en ficheros versionados en Git; corregir un error es un commit, no una base de datos.
+7. **Lo que merece la pena aprender entra en el temario.** Si un tema es interesante o indispensable para el perfil destino, se añade al roadmap aunque HelpDesk IA no lo use.
 
 ## Temario del roadmap 1
 
-Son un curso 0 de Java y 4 fases con 12 módulos, unas 235 horas estimadas: a 6–8 horas por semana, entre 7 y 9 meses. El proyecto vivo es **HelpDesk IA**, una aplicación de tickets de soporte para una empresa. Cada módulo le añade una pieza.
+Son un curso 0 de Java y 4 fases con 13 módulos, unas 245 horas estimadas: a 6–8 horas por semana, entre 7 y 9 meses. El proyecto vivo es **HelpDesk IA**, una aplicación de tickets de soporte para una empresa. Cada módulo le añade una pieza.
 
 | Fase | Módulo | Qué aprendes | Qué añade a HelpDesk IA | Horas aprox. | Fuente principal |
 | --- | --- | --- | --- | --- | --- |
 | 0. Arranque | 0.1 Java esencial (curso rápido) | Java moderno de base a extendido: ver sección siguiente | CLI que importa tickets desde CSV | 15 | [dev.java](https://dev.java/learn/) |
-| 1. Fundamentos | 1.1 HTTP y APIs a fondo | Métodos, códigos, caché, idempotencia, REST bien hecho | API de tickets en Spring Boot con contrato OpenAPI | 15 | [MDN HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP) |
+| 1. Fundamentos | 1.1 HTTP y APIs a fondo | Métodos, códigos, caché, idempotencia, REST bien hecho, consumo de APIs, operaciones largas, versiones de HTTP | API de tickets en Spring Boot con contrato OpenAPI | 15 | [MDN HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP) |
 | 1. Fundamentos | 1.2 Bases de datos | Modelado, índices, transacciones, niveles de aislamiento | Esquema PostgreSQL y migraciones | 20 | [PostgreSQL docs](https://www.postgresql.org/docs/current/) |
 | 1. Fundamentos | 1.3 Concurrencia y JVM | Hilos, virtual threads, java.util.concurrent, memoria y GC | Servicio de asignación concurrente | 15 | [dev.java](https://dev.java/learn/) |
-| 1. Fundamentos | 1.4 Seguridad web | OWASP Top 10, Spring Security, OAuth2/OIDC | Login y roles | 15 | [OWASP Top 10](https://owasp.org/www-project-top-ten/) |
+| 1. Fundamentos | 1.4 Seguridad web | OWASP Top 10 y API Security Top 10, CORS, Spring Security, OAuth2/OIDC | Login y roles | 15 | [OWASP Top 10](https://owasp.org/www-project-top-ten/) |
 | 2. Full stack actual | 2.1 Angular moderno | Signals, standalone, change detection sin Zone.js | Frontend de tickets | 15 | [angular.dev](https://angular.dev) |
 | 2. Full stack actual | 2.2 Tests de verdad | Pirámide de tests, Testcontainers, tests de contrato | Suite que corre en CI | 20 | [Testcontainers](https://testcontainers.com/guides/) |
 | 2. Full stack actual | 2.3 Observabilidad y despliegue | Logs, métricas, trazas, Docker, CI/CD | App en contenedores y pipeline | 15 | [OpenTelemetry](https://opentelemetry.io/docs/) |
 | 3. Diseño de sistemas | 3.1 Arquitectura y dominio | Capas, hexagonal, DDD táctico, cuándo no usar microservicios | Refactor a arquitectura hexagonal | 20 | [System Design Primer](https://github.com/donnemartin/system-design-primer) |
-| 3. Diseño de sistemas | 3.2 Escalabilidad y mensajería | Colas, eventos, consistencia eventual, cachés | Notificaciones por eventos | 20 | [System Design Primer](https://github.com/donnemartin/system-design-primer) |
+| 3. Diseño de sistemas | 3.2 Escalabilidad y mensajería | Colas, eventos, webhooks, consistencia eventual, cachés | Notificaciones por eventos | 20 | [System Design Primer](https://github.com/donnemartin/system-design-primer) |
+| 3. Diseño de sistemas | 3.3 Más allá de REST | GraphQL, gRPC y WebSockets: cómo funcionan y cuándo elegir cada uno | Ejercicios comparativos; no es imprescindible para HelpDesk IA | 10 | [Spring for GraphQL](https://docs.spring.io/spring-graphql/reference/) |
 | 4. Producto con IA | 4.1 LLMs para ingenieros | Tokens, contexto, prompts, salida estructurada, coste | Clasificación automática de tickets | 20 | [Spring AI docs](https://docs.spring.io/spring-ai/reference/) |
 | 4. Producto con IA | 4.2 RAG y herramientas | Embeddings, búsqueda vectorial, tool calling, MCP | Asistente que responde con la base de conocimiento | 25 | [Spring AI docs](https://docs.spring.io/spring-ai/reference/) |
 | 4. Producto con IA | 4.3 Evaluación y producción | Evals, guardrails, observabilidad de LLMs, revisar código generado por IA | Suite de evals y panel de calidad | 20 | [Spring AI docs](https://docs.spring.io/spring-ai/reference/) |
