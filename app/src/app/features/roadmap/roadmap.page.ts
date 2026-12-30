@@ -1,7 +1,8 @@
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, untracked } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ContentService } from '../../content/content.service';
 import { ProgressService } from '../../progress/progress.service';
+import { ProjectStatusService } from '../../project-status/project-status.service';
 import { StudyDaysService } from '../../study-days/study-days.service';
 
 @Component({
@@ -56,6 +57,9 @@ import { StudyDaysService } from '../../study-days/study-days.service';
                         <span class="title">{{ module.title }}</span>
                         <span class="sub">
                           {{ done.done }} de {{ done.total }} {{ done.total === 1 ? 'lección' : 'lecciones' }}
+                          @if (module.project && projects.of(module.project) === 'passed') {
+                            · <span class="passed"><span aria-hidden="true">✓</span> Superado</span>
+                          }
                         </span>
                         <span class="bar" aria-hidden="true">
                           <span class="bar-fill" [style.width.%]="(done.done / done.total) * 100"></span>
@@ -88,6 +92,7 @@ export class RoadmapPage {
   protected readonly content = inject(ContentService);
   protected readonly progress = inject(ProgressService);
   protected readonly studyDays = inject(StudyDaysService);
+  protected readonly projects = inject(ProjectStatusService);
 
   /** The success criterion: study at least 5 days a week. */
   protected readonly weeklyGoal = 5;
@@ -99,4 +104,14 @@ export class RoadmapPage {
     const modules = this.content.index.value()?.phases.flatMap((phase) => phase.modules) ?? [];
     return { modules: modules.length, hours: modules.reduce((sum, module) => sum + module.hours, 0) };
   });
+
+  constructor() {
+    effect(() => {
+      // hasValue() first: reading value() throws when the content could not be loaded.
+      if (!this.content.index.hasValue()) return;
+      const modules = this.content.index.value().phases.flatMap((phase) => phase.modules);
+      const projects = modules.flatMap((module) => module.project ?? []);
+      untracked(() => this.projects.check(projects));
+    });
+  }
 }
