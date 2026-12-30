@@ -29,7 +29,7 @@ export class App {
   private readonly sync = inject(SyncService);
   protected readonly unclaimed = inject(UnclaimedProgressService);
   protected readonly theme = inject(ThemeService);
-  protected readonly dueCount = computed(() => this.reviews.due().length);
+  protected readonly dueCount = computed(() => Math.min(this.reviews.due().length, this.reviews.leftToday()));
 
   /** Says the current theme and what a tap does, since the icon alone cannot. */
   protected readonly themeLabel = computed(() => {

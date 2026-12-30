@@ -28,6 +28,7 @@ Además del plan original:
 - **Ejercicios prácticos** (primera parte de C4): guía con finalidad real, objetivos que se van completando, qué falla en el último push y cómo llevarlo al portfolio. Hay un apartado propio en `/ejercicios`, y las lecciones avisan de lo que se hace fuera de la app.
 - **Días de estudio y racha** (feature 1): racha, «X de 5 días esta semana» y los siete días marcados en el roadmap.
 - **Progreso por cuenta** (tarea A2 del [plan](PLAN.md)): cada cuenta ve y sincroniza solo lo suyo en un dispositivo compartido. El progreso guardado sin cuenta se une a la tuya cuando lo confirmas.
+- **Repaso sostenible** (tarea B4 del [plan](PLAN.md)): intervalos de hasta 90 días y un máximo de 20 repasos al día, con opción de seguir.
 
 **Congelación de features:** terminó el 22 de noviembre de 2026, con el periodo de prueba.
 
@@ -60,7 +61,7 @@ Ordenadas por prioridad. Cada una tiene un criterio de terminado verificable.
 
 ### Plan completo
 
-Todo lo que falta, con su orden y su criterio de terminado, está en [PLAN.md](PLAN.md): base fiable, guía diaria, práctica, contenido y mantenimiento. Las features 5 y 6 corresponden ahí a C3 y al hito D. Las antiguas «mejoras a valorar» son B6, E3, E4 y E5.
+Todo lo que falta, con su orden y su criterio de terminado, está en [PLAN.md](PLAN.md): base fiable, guía diaria, práctica, contenido, mantenimiento y demostrar lo aprendido. Las features 5 y 6 corresponden ahí a C3 y al hito D. Las antiguas «mejoras a valorar» son B6, E3, E4 y E5.
 
 ## Deuda técnica
 
@@ -69,6 +70,7 @@ Todo lo que falta, con su orden y su criterio de terminado, está en [PLAN.md](P
 | La sincronización usa los relojes de cada dispositivo («gana la última escritura»); se observaron unos 30 s de desfase | Un conflicto entre dos dispositivos con segundos de diferencia puede resolverse mal | Asignar `updated_at` en el servidor con un trigger y un contador de versión |
 | Los fragmentos de código de las lecciones 02 a 11 usan nombres en español; la regla dice código en inglés | Inconsistencia con el proyecto CLI (en inglés) | Decidir la convención y, si toca, pasarlos al inglés |
 | Los objetivos marcados a mano solo se guardan en el dispositivo | En otro dispositivo aparecen sin marcar | Sincronizarlos con Supabase (tabla nueva) e incluirlos en la exportación (A4) |
+| La descarga de `review_cards` no pagina y la API de Supabase devuelve [1.000 filas como máximo](https://supabase.com/docs/reference/javascript/select) por defecto; con los 24 módulos habrá unas 936 tarjetas | Por encima de 1.000, un dispositivo nuevo no recibiría todo el progreso | Paginar la lectura antes de acercarse a esa cifra |
 | Sin tests end-to-end | Login, offline y aviso de versión solo se han verificado a mano | Playwright con un par de flujos críticos |
 | Maven 3.8.6 en local | Avisos con JDK 25 | Actualizar a Maven 3.9 |
 

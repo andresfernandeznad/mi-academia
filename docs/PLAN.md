@@ -55,7 +55,7 @@ El ciclo completo es una decisión de diseño razonada, no un método demostrado
 
 ## Hitos
 
-Van en orden de prioridad. El tamaño es relativo: **S** (un cambio acotado), **M** (varias piezas) y **L** (conviene dividirlo).
+Los hitos A a E van en orden de prioridad. El F son funciones de la plataforma y empieza cuando estén `helpdesk-ia` (C3) y el repaso nuevo (B4). El tamaño es relativo: **S** (un cambio acotado), **M** (varias piezas) y **L** (conviene dividirlo).
 
 ### Hito A. Base fiable
 
@@ -77,13 +77,13 @@ Sin esto no se debe invitar a nadie más.
 | B1 | **Bienvenida y «Cómo estudiar»:** objetivo, ciclo, ritmo y preparación del ordenador (JDK, Node, Docker, Git, agente de código) | S | Una persona nueva llega a su primera lección y tiene el entorno listo solo con la guía |
 | B2 | **Diagnóstico por módulo** con las preguntas de sus lecciones. Solo los aciertos crean tarjeta, así que las lecciones ya sabidas quedan completadas y el resto sigue pendiente | M | Acertar todas las preguntas de una lección la completa; fallar una la deja pendiente |
 | B3 | **Pantalla «Hoy»:** repaso pendiente, siguiente lección y paso del proyecto, según el tiempo disponible | M | Al abrir la app hay una sola acción principal y el plan cabe en los minutos elegidos |
-| B4 | **Repaso sostenible:** intervalos más largos y límite diario | M | Ver «Carga de repaso» |
+| B4 | **Hecho.** **Repaso sostenible:** intervalos más largos y límite diario | M | Ver «Carga de repaso» |
 | B5 | **Objetivo semanal ajustable** (hoy son 5 días fijos) | S | La racha y la semana usan el objetivo elegido y se sincroniza |
 | B6 | **Recordatorio por calendario:** descargar un `.ics` recurrente, sin servidor ni coste | S | El evento se importa en el calendario del móvil y enlaza al repaso |
 | B7 | **Documentación dentro de la app:** objetivo, salidas, método, temario con lo que se aprende en cada módulo y situación del sector, generada desde estos mismos documentos | M | Se entiende todo sin abrir GitHub, funciona sin conexión y no hay texto duplicado que mantener |
 | B8 | **Elegir salida:** tronco común más product engineer, FDE o ambas. Se puede cambiar sin perder progreso | M | El roadmap y «Hoy» muestran solo lo que toca, y las horas totales se ajustan |
 
-**Carga de repaso (B4).** El intervalo máximo actual es de 16 días. Con 24 módulos de unas 13 lecciones y 3 preguntas serían unas 936 tarjetas y, con todas en la última caja, unas 59 preguntas al día. Añadir cajas de 35 y 90 días lo baja a unas 10, más las que se fallen. La base de datos limita hoy la caja a 5, así que hace falta una migración. Se empieza ampliando Leitner; FSRS queda para cuando haya historial con el que ajustar algo.
+**Carga de repaso (B4).** El intervalo máximo era de 16 días. Con 24 módulos de unas 13 lecciones y 3 preguntas serían unas 936 tarjetas y, con todas en la última caja, unas 59 preguntas al día. Añadir cajas de 35 y 90 días lo baja a unas 10, más las que se fallen. El límite es de 20 repasos al día, con opción de seguir. La base de datos solo admite cajas de 1 a 5, pero no ha hecho falta migrarla: las dos nuevas se deducen del intervalo (ver [ARQUITECTURA.md](ARQUITECTURA.md)). Se empieza ampliando Leitner; FSRS queda para cuando haya historial con el que ajustar algo.
 
 ### Hito C. Practicar como se trabaja hoy
 
@@ -143,16 +143,30 @@ El temario pasa a **24 módulos y unas 385 horas**, repartidas en un tronco com�
 | E5 | **Resaltado de sintaxis** en el build | S | No añade JavaScript a la app |
 | E6 | **Revisión trimestral del temario** con ofertas y fuentes actuales | S | [SECTOR.md](SECTOR.md) tiene fecha nueva y queda anotado qué se añade, qué se quita y por qué |
 
+### Hito F. Demostrar lo que sabes hacer
+
+Son **funciones de la plataforma, no temario**: no añaden módulos ni horas de estudio. Van en este orden, después de C3 y B4, porque sin proyectos ni repaso no habría nada que demostrar.
+
+| Id | Qué | Se apoya en | Tamaño | Hecho cuando |
+| --- | --- | --- | --- | --- |
+| F1 | **Mapa de competencias con pruebas:** cada habilidad de la tabla de [SECTOR.md](SECTOR.md), enlazada a lo que la demuestra, y lo que falta para full stack, product engineer o FDE | A3, B8, C2, C3, C6 | L | Cada habilidad demostrada enlaza a un proyecto superado, un reto sin ayuda o una revisión acertada. Leer lecciones no cuenta como prueba, y lo que no la tiene aparece como pendiente |
+| F2 | **Tutor en tu propio asistente:** instrucciones para tu agente de código, incluidas en el repositorio de prácticas, que conocen el ejercicio, hacen preguntas y revisan sin dar la solución. Amplía C5, que solo copia un prompt de la lección | C3, C5 | M | Probado en el módulo 1.1 con dos agentes distintos: ante «dame la solución», ambos responden con preguntas o pistas. La app no llama a ninguna API |
+| F3 | **Simulacros de trabajo real:** una caída con sus logs, un cliente que pide algo ambiguo o un cambio de un agente con fallos escondidos. Decides y comparas con una decisión razonada. El tercer tipo reutiliza C2 | C1, C2 | L | Hay un simulacro de cada tipo, se hacen sin ayuda y la comparación usa criterios visibles, revisados por una persona |
+| F4 | **Portfolio generado:** página pública con tus proyectos, el problema que resuelven y las decisiones que tomaste | C3, F1 | M | Se genera con lo que ya hay en la app y en tu repositorio, se publica en tu GitHub a 0 € y solo incluye lo que eliges, tras verlo antes |
+| F5 | **Entrevistas de práctica:** defender tu proyecto y tu diseño ante las preguntas de tu asistente | F2, F4 | M | Hay un guion con criterios para cada salida, las preguntas se basan en tu proyecto y terminas con una lista de puntos débiles enlazados a su módulo |
+
+**Límite de F2 y F5.** La app no puede comprobar lo que pasa en tu asistente. Por eso el tutor y las entrevistas sirven para practicar, pero no cuentan como prueba en el mapa (F1).
+
 ## Cuándo se puede usar
 
 | Momento | Qué hace falta |
 | --- | --- |
-| **Andrés sigue estudiando** | Ya: Curso 0, y HTTP al fusionar el PR 3 |
+| **Andrés sigue estudiando** | Ya: Curso 0, «Desarrollar con agentes» y HTTP |
 | **Andrés estudia con el método nuevo** | A1, B4, C1, C3, C4 y el módulo 0.2 |
 | **Invitar a otra persona** | Hitos A y B, C3, C4 y las fases 0 y 1 con contenido |
-| **Completa** | Hitos A a D, y la comprobación con otra persona |
+| **Completa** | Hitos A a D y F, y la comprobación con otra persona. El hito E no termina: es mantenimiento |
 
-**Primeros pasos, en orden:** fusionar los PR abiertos (A1), A2, crear `helpdesk-ia` con el proyecto de HTTP (C3) junto con A3, el módulo 0.2 y después B4. El resto sigue el orden de los hitos.
+**Siguientes pasos, en orden:** confirmar la sincronización (A1), crear `helpdesk-ia` con el proyecto de HTTP (C3) junto con A3, B4 y después F1 y F2. El resto sigue el orden de los hitos, con F3 a F5 a continuación de las tareas en las que se apoyan.
 
 ## Decisiones pendientes
 
@@ -166,7 +180,7 @@ El temario pasa a **24 módulos y unas 385 horas**, repartidas en un tronco com�
 
 ## Lo que no entra
 
-- **Corrección con IA dentro de la app:** requiere pagar una API. Se usa el asistente de cada uno (C5).
+- **Corrección con IA dentro de la app:** requiere pagar una API. Se usa el asistente de cada uno (C5, F2 y F5).
 - **Foros, clasificaciones o pagos:** no ayudan al objetivo.
 - **Más salidas** (ciencia de datos, móvil, DevOps): primero hay que demostrar que estas dos funcionan.
 - **Certificados:** la prueba es el proyecto publicado y saber defenderlo.
