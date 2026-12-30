@@ -6,7 +6,7 @@ Versión del 30 de octubre de 2026. Documento original: https://claude.ai/artifa
 
 ## Objetivo y perfil destino
 
-El roadmap 1 te lleva de full stack Java + Angular a **full stack con criterio de arquitecto que integra IA en productos de negocio**. No se trata de cambiar de stack, sino de añadir encima tres capas que la IA no sustituye con facilidad.
+El roadmap 1 te lleva de full stack Java + Angular a **full stack del futuro con IA**: criterio de arquitecto, IA integrada en productos de negocio y dominio de los agentes de código. Encima de esa base hay dos salidas: **product engineer** y **forward deployed engineer** (FDE). Los datos del sector que lo justifican están en [SECTOR.md](SECTOR.md). No se trata de cambiar de stack, sino de añadir encima tres capas que la IA no sustituye con facilidad.
 
 | Capa | Qué significa en la práctica | Por qué es difícil de reemplazar |
 | --- | --- | --- |
@@ -29,11 +29,12 @@ La decisión clave es **quedarte en Java para la parte de IA** en lugar de cambi
 
 ## Temario del roadmap 1
 
-Son un curso 0 de Java y 4 fases con 13 módulos, unas 245 horas estimadas: a 6–8 horas por semana, entre 7 y 9 meses. El proyecto vivo es **HelpDesk IA**, una aplicación de tickets de soporte para una empresa. Cada módulo le añade una pieza.
+Son 7 fases (de la 0 a la 6), con 24 módulos y unas 385 horas estimadas. El **tronco común** son las fases 0 a 4 y el módulo 5.1: unas 305 horas, entre 9 y 12 meses a 6–8 horas por semana. El resto de la fase 5 es la salida a product engineer (35 horas) y la fase 6, la salida a FDE (45 horas). El proyecto vivo es **HelpDesk IA**, una aplicación de tickets de soporte para una empresa. Cada módulo le añade una pieza.
 
 | Fase | Módulo | Qué aprendes | Qué añade a HelpDesk IA | Horas aprox. | Fuente principal |
 | --- | --- | --- | --- | --- | --- |
 | 0. Arranque | 0.1 Java esencial (curso rápido) | Java moderno de base a extendido: ver sección siguiente | CLI que importa tickets desde CSV | 15 | [dev.java](https://dev.java/learn/) |
+| 0. Arranque | 0.2 Desarrollar con agentes | Dar contexto, especificar, dividir el trabajo, verificar, revisar cambios y saber cuándo no delegar | Instrucciones del repositorio y primera ampliación hecha con un agente | 15 | [Claude Code: buenas prácticas](https://code.claude.com/docs/en/best-practices) |
 | 1. Fundamentos | 1.1 HTTP y APIs a fondo | Métodos, códigos, caché, idempotencia, REST bien hecho, consumo de APIs, operaciones largas, versiones de HTTP | API de tickets en Spring Boot con contrato OpenAPI | 15 | [MDN HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP) |
 | 1. Fundamentos | 1.2 Bases de datos | Modelado, índices, transacciones, niveles de aislamiento | Esquema PostgreSQL y migraciones | 20 | [PostgreSQL docs](https://www.postgresql.org/docs/current/) |
 | 1. Fundamentos | 1.3 Concurrencia y JVM | Hilos, virtual threads, java.util.concurrent, memoria y GC | Servicio de asignación concurrente | 15 | [dev.java](https://dev.java/learn/) |
@@ -41,14 +42,23 @@ Son un curso 0 de Java y 4 fases con 13 módulos, unas 245 horas estimadas: a 6�
 | 2. Full stack actual | 2.1 Angular moderno | Signals, standalone, change detection sin Zone.js | Frontend de tickets | 15 | [angular.dev](https://angular.dev) |
 | 2. Full stack actual | 2.2 Tests de verdad | Pirámide de tests, Testcontainers, tests de contrato | Suite que corre en CI | 20 | [Testcontainers](https://testcontainers.com/guides/) |
 | 2. Full stack actual | 2.3 Observabilidad y despliegue | Logs, métricas, trazas, Docker, CI/CD | App en contenedores y pipeline | 15 | [OpenTelemetry](https://opentelemetry.io/docs/) |
+| 2. Full stack actual | 2.4 Nube e infraestructura | Servicios gestionados, contenedores en Kubernetes, infraestructura como código, permisos y coste | Entorno descrito con código y probado en un clúster local | 15 | [Kubernetes docs](https://kubernetes.io/docs/concepts/overview/) |
 | 3. Diseño de sistemas | 3.1 Arquitectura y dominio | Capas, hexagonal, DDD táctico, cuándo no usar microservicios | Refactor a arquitectura hexagonal | 20 | [System Design Primer](https://github.com/donnemartin/system-design-primer) |
 | 3. Diseño de sistemas | 3.2 Escalabilidad y mensajería | Colas, eventos, webhooks, consistencia eventual, cachés | Notificaciones por eventos | 20 | [System Design Primer](https://github.com/donnemartin/system-design-primer) |
 | 3. Diseño de sistemas | 3.3 Más allá de REST | GraphQL, gRPC y WebSockets: cómo funcionan y cuándo elegir cada uno | Ejercicios comparativos; no es imprescindible para HelpDesk IA | 10 | [Spring for GraphQL](https://docs.spring.io/spring-graphql/reference/) |
 | 4. Producto con IA | 4.1 LLMs para ingenieros | Tokens, contexto, prompts, salida estructurada, coste | Clasificación automática de tickets | 20 | [Spring AI docs](https://docs.spring.io/spring-ai/reference/) |
 | 4. Producto con IA | 4.2 RAG y herramientas | Embeddings, búsqueda vectorial, tool calling, MCP | Asistente que responde con la base de conocimiento | 25 | [Spring AI docs](https://docs.spring.io/spring-ai/reference/) |
 | 4. Producto con IA | 4.3 Evaluación y producción | Evals, guardrails, observabilidad de LLMs, revisar código generado por IA | Suite de evals y panel de calidad | 20 | [Spring AI docs](https://docs.spring.io/spring-ai/reference/) |
+| 4. Producto con IA | 4.4 Agentes y seguridad de LLM | Agentes con herramientas, permisos, aprobación humana, inyección de prompts, límites de coste | Agente que propone acciones sobre un ticket y pide aprobación | 15 | [OWASP Top 10 para LLM](https://genai.owasp.org/llm-top-10/) |
+| 5. Producto | 5.1 Descubrir qué construir | Entrevistas, problema frente a solución, priorizar, definir la versión mínima | Entrevistas con usuarios y una propuesta de una página | 15 | [GOV.UK: user research](https://www.gov.uk/service-manual/user-research) |
+| 5. Producto | 5.2 UX y accesibilidad | Flujos, estados de error y vacío, pruebas de usabilidad, WCAG | Prueba con usuarios y correcciones | 10 | [W3C WAI](https://www.w3.org/WAI/fundamentals/accessibility-intro/) |
+| 5. Producto | 5.3 Métricas y experimentos | Eventos, embudos, retención, feature flags, experimentos y cuándo no hacerlos | Plan de medición y una decisión tomada con datos | 15 | [PostHog: experiments](https://posthog.com/docs/experiments) |
+| 5. Producto | 5.4 React para quien viene de Angular | Componentes, estado, hooks y diferencias con Angular | Una pantalla de tickets rehecha en React | 10 | [react.dev](https://react.dev/learn) |
+| 6. Trabajo con clientes | 6.1 Python para IA y datos | Python para quien viene de Java, tipos, entornos, APIs, datos tabulares y scripts de evaluación | Evals y carga de datos en Python | 15 | [Tutorial de Python](https://docs.python.org/3/tutorial/) |
+| 6. Trabajo con clientes | 6.2 Integrar sistemas de un cliente | APIs heredadas, ficheros, datos sucios, SSO, permisos, reintentos y trazabilidad | Conector con un sistema externo y su importación de datos | 15 | [Spring Integration](https://docs.spring.io/spring-integration/reference/overview.html) |
+| 6. Trabajo con clientes | 6.3 Llevar un despliegue con un cliente | Descubrir, acotar, prototipar, hacer demos, decir que no, desplegar, formar y medir el resultado | Despliegue para un cliente real, con propuesta y resultados | 15 | [GOV.UK: agile delivery](https://www.gov.uk/service-manual/agile-delivery) |
 
-Las horas son una estimación, para ajustar tras el primer módulo. El orden por fases es orientativo: 2.1 puede ir en paralelo a la fase 1.
+Las horas son una estimación, para ajustar tras el primer módulo. El orden de estudio recomendado, que adelanta 5.1, está en [PLAN.md](PLAN.md). 2.1 puede ir en paralelo a la fase 1.
 
 ## Curso 0: Java esencial
 

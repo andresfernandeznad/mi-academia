@@ -1,10 +1,12 @@
 # Mi Academia — instrucciones para Claude Code
 
-Plataforma personal de aprendizaje (PWA) para un solo usuario: Andrés, desarrollador full stack Java + Angular (~7 años) que quiere un perfil de full stack con criterio de arquitecto que integra IA en productos de negocio.
+Plataforma personal de aprendizaje (PWA) para Andrés, desarrollador full stack Java + Angular (~7 años) que quiere ser un full stack del futuro con IA y poder pivotar a product engineer o a forward deployed engineer. También debe poder usarla por su cuenta otra persona con un perfil similar.
 
 Antes de proponer cambios, lee:
 - `docs/DISENO.md`: el diseño aprobado y el temario;
-- `docs/ROADMAP.md`: el estado, las siguientes features y la deuda técnica;
+- `docs/PLAN.md`: lo que falta para completar la app, en orden y con criterios de terminado;
+- `docs/SECTOR.md`: qué pide el sector y en qué módulo se aprende;
+- `docs/ROADMAP.md`: el estado y la deuda técnica;
 - `docs/ARQUITECTURA.md`: cómo está construida la app y por qué.
 
 ## Reglas del proyecto
@@ -12,7 +14,7 @@ Antes de proponer cambios, lee:
 - **Coste 0 €.** Nada que requiera pagar: sin API de IA en tiempo de ejecución, alojamiento en GitHub Pages, base de datos en el plan gratuito de Supabase.
 - **El contenido se genera en sesiones de Claude, no en la app.** La app solo lee ficheros estáticos de `content/`.
 - **Idioma:** contenido y UI en español; código, nombres de variables y commits en inglés.
-- **Simple antes que completo.** El MVP está terminado. Las nuevas features salen de `docs/ROADMAP.md`; no amplíes el alcance sin preguntar.
+- **Simple antes que completo.** El MVP está terminado. Las nuevas features salen de `docs/PLAN.md`; no amplíes el alcance sin preguntar.
 - **El temario no se limita al proyecto práctico.** Si un tema es interesante o indispensable de aprender, se añade al roadmap aunque HelpDesk IA no lo use.
 - **Cada lección cita fuentes oficiales y libres** (documentación oficial, RFC, repos open source). Nunca copiar contenido de cursos de pago ni de vídeos.
 - Antes de usar una versión concreta de una librería, compruébala con `npm view` o en Maven Central (`maven-metadata.xml` del repositorio, no el buscador); no la supongas.

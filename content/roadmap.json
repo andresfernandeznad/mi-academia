@@ -1,10 +1,13 @@
 {
-  "title": "Full stack con criterio de arquitecto e IA",
+  "title": "Full stack del futuro con IA",
   "phases": [
     {
       "id": "arranque",
       "title": "0. Arranque",
-      "modules": [{ "id": "curso-0-java", "title": "Java esencial", "hours": 15 }]
+      "modules": [
+        { "id": "curso-0-java", "title": "Java esencial", "hours": 15 },
+        { "id": "desarrollar-con-agentes", "title": "Desarrollar con agentes", "hours": 15 }
+      ]
     },
     {
       "id": "fundamentos",
@@ -22,7 +25,8 @@
       "modules": [
         { "id": "angular-moderno", "title": "Angular moderno", "hours": 15 },
         { "id": "tests", "title": "Tests de verdad", "hours": 20 },
-        { "id": "observabilidad-despliegue", "title": "Observabilidad y despliegue", "hours": 15 }
+        { "id": "observabilidad-despliegue", "title": "Observabilidad y despliegue", "hours": 15 },
+        { "id": "nube-infraestructura", "title": "Nube e infraestructura", "hours": 15 }
       ]
     },
     {
@@ -40,7 +44,27 @@
       "modules": [
         { "id": "llms-ingenieros", "title": "LLMs para ingenieros", "hours": 20 },
         { "id": "rag-herramientas", "title": "RAG y herramientas", "hours": 25 },
-        { "id": "evaluacion-produccion", "title": "Evaluación y producción", "hours": 20 }
+        { "id": "evaluacion-produccion", "title": "Evaluación y producción", "hours": 20 },
+        { "id": "agentes-seguridad-llm", "title": "Agentes y seguridad de LLM", "hours": 15 }
+      ]
+    },
+    {
+      "id": "producto",
+      "title": "5. Producto",
+      "modules": [
+        { "id": "descubrir-que-construir", "title": "Descubrir qué construir", "hours": 15 },
+        { "id": "ux-accesibilidad", "title": "UX y accesibilidad", "hours": 10 },
+        { "id": "metricas-experimentos", "title": "Métricas y experimentos", "hours": 15 },
+        { "id": "react-desde-angular", "title": "React para quien viene de Angular", "hours": 10 }
+      ]
+    },
+    {
+      "id": "clientes",
+      "title": "6. Trabajo con clientes (forward deployed)",
+      "modules": [
+        { "id": "python-ia-datos", "title": "Python para IA y datos", "hours": 15 },
+        { "id": "integrar-sistemas-cliente", "title": "Integrar sistemas de un cliente", "hours": 15 },
+        { "id": "despliegue-con-cliente", "title": "Llevar un despliegue con un cliente", "hours": 15 }
       ]
     }
   ]
