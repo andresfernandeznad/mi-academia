@@ -25,6 +25,7 @@ Además del plan original:
 - **Progreso por lección** (feature 2): lecciones completadas con ✓, barra por módulo y botón «Continuar» en el roadmap.
 - **Identidad de la PWA** (feature 3): iconos y favicon propios.
 - **Módulos superados** (feature 4): el Curso 0 se marca como «Superado» cuando los tests de su proyecto pasan en GitHub Actions.
+- **Página de proyecto** (primer paso de C4): el enunciado y los pasos para empezar se leen en la app.
 - **Días de estudio y racha** (feature 1): racha, «X de 5 días esta semana» y los siete días marcados en el roadmap.
 - **Progreso por cuenta** (tarea A2 del [plan](PLAN.md)): cada cuenta ve y sincroniza solo lo suyo en un dispositivo compartido. El progreso guardado sin cuenta se une a la tuya cuando lo confirmas.
 

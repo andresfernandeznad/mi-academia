@@ -1,0 +1,27 @@
+header {
+  margin-bottom: 20px;
+
+  > .meta {
+    margin: 0 0 10px;
+  }
+}
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 16px;
+  margin-top: 8px;
+}
+
+.runs {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-underline-offset: 3px;
+
+  &:hover {
+    color: var(--ink);
+  }
+}

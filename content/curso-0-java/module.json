@@ -3,7 +3,8 @@
   "description": "Repaso rápido de Java moderno tomando Java 25 (LTS) como referencia: de lo que ya usas a lo que añadieron las últimas versiones. Se cierra con una CLI que importa tickets desde CSV.",
   "project": {
     "repo": "andresfernandeznad/mi-academia",
-    "workflow": "curso-0-tickets-cli.yml"
+    "workflow": "curso-0-tickets-cli.yml",
+    "brief": "proyectos/curso-0-tickets-cli/README.md"
   },
   "lessons": [
     "01-java-hoy",
