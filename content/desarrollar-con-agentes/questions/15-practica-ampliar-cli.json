@@ -1,0 +1,35 @@
+[
+  {
+    "id": "practica-ampliar-cli-1",
+    "type": "find-the-bug",
+    "prompt": "La especificación dice: «estancado es un ticket no cerrado y creado hace MÁS de 14 días». ¿Qué línea no la cumple?",
+    "code": "static List<Ticket> stale(List<Ticket> tickets, LocalDate today) {\n    return tickets.stream()\n        .filter(ticket -> ticket.status() != Status.CLOSED)\n        .filter(ticket -> !ticket.createdOn().isAfter(today.minusDays(14)))\n        .sorted(Comparator.comparing(Ticket::createdOn).thenComparing(Ticket::id))\n        .toList();\n}",
+    "answer": 4,
+    "explanation": "«No posterior a hace 14 días» incluye el día 14 exacto. Para «más de 14» hace falta createdOn().isBefore(today.minusDays(14)). Solo lo detecta un test con el valor justo del límite."
+  },
+  {
+    "id": "practica-ampliar-cli-2",
+    "type": "quiz",
+    "prompt": "¿Por qué el cálculo debe recibir la fecha actual como parámetro?",
+    "options": [
+      "Porque LocalDate.now() es lento si hay muchos tickets",
+      "Para que el test dé lo mismo cualquier día",
+      "Porque un método estático no puede llamar a LocalDate.now()",
+      "Para no tener que elegir nunca una zona horaria"
+    ],
+    "answer": 1,
+    "explanation": "Con la fecha dentro, el resultado depende del día en que se ejecute. Al pasarla, el test fija la suya. La zona horaria se sigue eligiendo, pero una sola vez, donde se obtiene la fecha."
+  },
+  {
+    "id": "practica-ampliar-cli-3",
+    "type": "design-decision",
+    "prompt": "La nueva sección cambia la salida del informe y ReportTest falla. ¿Qué haces?",
+    "options": [
+      "Dejar que el agente actualice el texto esperado y seguir",
+      "Quitar la comparación exacta y buscar solo algunas palabras",
+      "Mirar si tu especificación pedía cambiar esa salida"
+    ],
+    "answer": 2,
+    "explanation": "El fallo es una pregunta: ¿querías cambiar un formato que alguien puede estar usando? Si la respuesta es sí, cambias el test a propósito y lo anotas en la especificación."
+  }
+]

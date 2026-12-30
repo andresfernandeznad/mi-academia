@@ -1,0 +1,40 @@
+[
+  {
+    "id": "cuando-no-delegar-1",
+    "type": "quiz",
+    "prompt": "¿Cuál de estas tareas es mejor candidata para delegarla entera?",
+    "options": [
+      "Decidir quién puede ver los tickets de otro departamento",
+      "Investigar una caída de producción que ocurre ahora",
+      "Migrar 40 tests a otra librería de aserciones",
+      "Definir qué significa «ticket urgente» para el cliente"
+    ],
+    "answer": 2,
+    "explanation": "Es repetitiva, acotada y fácil de comprobar: deben ejecutarse los mismos tests y comprobar lo mismo que antes. Las otras exigen decidir o tienen un error muy caro."
+  },
+  {
+    "id": "cuando-no-delegar-2",
+    "type": "quiz",
+    "prompt": "En la repetición del estudio de METR, el efecto estimado fue «18 % menos de tiempo», con un margen de 38 % menos a 9 % más. ¿Qué puedes concluir?",
+    "options": [
+      "Que la IA ahorra un 18 % de tiempo a cualquier equipo",
+      "Que la IA hace perder tiempo a quien tiene experiencia",
+      "Que el estudio demuestra una mejora de hasta el 38 %",
+      "Que apunta a una mejora, sin llegar a demostrarla"
+    ],
+    "answer": 3,
+    "explanation": "El margen incluye el cero. Además, METR avisa de sesgos en la selección de participantes y tareas. Leer el margen y no solo el titular es una costumbre útil con cualquier cifra sobre IA."
+  },
+  {
+    "id": "cuando-no-delegar-3",
+    "type": "design-decision",
+    "prompt": "Nunca has usado transacciones con bloqueo optimista y HelpDesk IA las necesita. ¿Cómo lo abordas?",
+    "options": [
+      "Delegarlo entero y revisar después el resultado con calma",
+      "Entenderlo, hacer tú el primer caso y delegar el resto",
+      "Evitar la IA en toda la tarea, también para las dudas"
+    ],
+    "answer": 1,
+    "explanation": "Así aprendes lo que necesitas para revisar los casos que delegues después. Delegarlo entero te deja aprobando algo que no sabes juzgar."
+  }
+]

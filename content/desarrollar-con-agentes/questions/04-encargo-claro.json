@@ -1,0 +1,35 @@
+[
+  {
+    "id": "encargo-claro-1",
+    "type": "quiz",
+    "prompt": "¿Qué le falta a este encargo? «En TicketImporter, los CSV de Excel fallan en la primera línea. Adjunto un fichero. No añadas dependencias».",
+    "options": [
+      "El objetivo",
+      "Cuándo está terminado",
+      "Las restricciones",
+      "El contexto del problema"
+    ],
+    "answer": 1,
+    "explanation": "Dice qué pasa, dónde y con qué límites, pero no cómo se comprueba. Por ejemplo: «un test que importe el fichero adjunto pasa, y los demás siguen en verde»."
+  },
+  {
+    "id": "encargo-claro-2",
+    "type": "find-the-bug",
+    "prompt": "¿Qué línea de este encargo presenta como hecho algo que nadie ha comprobado?",
+    "code": "Objetivo: el informe tarda 40 segundos con 50.000 tickets.\nContexto: el tiempo está medido con el CSV adjunto.\nCausa: la culpa es del ordenamiento de TicketStats.\nRestricciones: la salida no puede cambiar.\nHecho cuando: tarda menos de 2 segundos con el mismo CSV.",
+    "answer": 3,
+    "explanation": "Lo medido es el tiempo total, no la causa. Escrito así, el agente optimizará el ordenamiento aunque el problema esté en otra parte. Mejor: «sospechamos del ordenamiento; mide antes de cambiar»."
+  },
+  {
+    "id": "encargo-claro-3",
+    "type": "design-decision",
+    "prompt": "Quieres que las búsquedas de tickets sean más rápidas, pero no sabes si con un índice, una caché o cambiando la consulta. ¿Qué pides?",
+    "options": [
+      "Que mida y te proponga opciones antes de tocar código",
+      "Que añada una caché, que es lo más habitual en estos casos",
+      "Que implemente las tres para quedarte con la más rápida"
+    ],
+    "answer": 0,
+    "explanation": "La incertidumbre está en el diagnóstico, no en el código. Pedir primero mediciones y opciones te deja a ti la decisión y evita revisar tres implementaciones."
+  }
+]

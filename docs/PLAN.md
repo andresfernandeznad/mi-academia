@@ -112,8 +112,8 @@ El temario pasa a **24 módulos y unas 385 horas**, repartidas en un tronco com�
 | Orden | Módulos | Estado |
 | --- | --- | --- |
 | 1 | 0.1 Java esencial | Hecho |
-| 2 | 1.1 HTTP y APIs | Lecciones en el PR 3; falta el proyecto (C3) |
-| 3 | **0.2 Desarrollar con agentes** (nuevo) | Pendiente; el siguiente, porque se usa en todos los demás |
+| 2 | 1.1 HTTP y APIs | Lecciones publicadas; falta el proyecto (C3) |
+| 3 | **0.2 Desarrollar con agentes** (nuevo) | 15 lecciones escritas, con una práctica guiada sobre la CLI del Curso 0; faltan las respuestas abiertas (C1), la revisión de cambios (C2) y el reto a los 30 días (C6). Caduca antes que el resto: revisarlo en marzo de 2027 |
 | 4 | 1.2 Bases de datos, 1.3 Concurrencia, 1.4 Seguridad web | Pendiente |
 | 5 | 2.1 Angular, 2.2 Tests, 2.3 Observabilidad y despliegue, **2.4 Nube e infraestructura** (nuevo) | Pendiente |
 | 6 | **5.1 Descubrir qué construir** (nuevo) | Pendiente; se adelanta para decidir con usuarios qué hace la IA de la fase 4 |

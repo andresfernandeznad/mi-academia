@@ -1,0 +1,35 @@
+[
+  {
+    "id": "verificacion-1",
+    "type": "quiz",
+    "prompt": "¿Cuál de estas garantías no depende de que el modelo decida cumplirla?",
+    "options": [
+      "Una línea en AGENTS.md: «ejecuta siempre los tests»",
+      "Pedirle en el encargo que no pare hasta que pasen",
+      "Una rama protegida que exige CI en verde",
+      "Pedirle que confirme por escrito que los ha ejecutado"
+    ],
+    "answer": 2,
+    "explanation": "Las otras tres son texto que el modelo lee e interpreta. La rama protegida la aplica el servidor, haga lo que haga el agente."
+  },
+  {
+    "id": "verificacion-2",
+    "type": "find-the-bug",
+    "prompt": "El agente entrega esta salida como prueba de que el importador funciona. ¿Qué línea la invalida?",
+    "code": "[INFO] Compiling 6 source files with javac [debug release 25] to target/test-classes\n[INFO] Tests are skipped.\n[INFO] BUILD SUCCESS",
+    "answer": 2,
+    "explanation": "BUILD SUCCESS solo significa que nada ha fallado, y aquí no se ha ejecutado ningún test. Mira siempre cuántos han corrido y pide también el comando exacto: este llevaba -DskipTests."
+  },
+  {
+    "id": "verificacion-3",
+    "type": "design-decision",
+    "prompt": "Vas a pedir un refactor de TicketStats, que apenas tiene tests. ¿Por dónde empiezas?",
+    "options": [
+      "Por el refactor, y después pides tests para el código nuevo",
+      "Por tests que fijen el comportamiento actual",
+      "Por el refactor, revisando tú el diff con mucha atención"
+    ],
+    "answer": 1,
+    "explanation": "Un refactor promete no cambiar el comportamiento, y sin tests previos nadie puede comprobarlo. Si los escribes después, describirán lo que haga el código nuevo, con sus errores incluidos."
+  }
+]

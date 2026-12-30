@@ -1,0 +1,40 @@
+[
+  {
+    "id": "ampliar-agente-1",
+    "type": "quiz",
+    "prompt": "El formateador tiene que ejecutarse después de cada edición, sin excepciones. ¿Qué pieza usas?",
+    "options": [
+      "Una skill",
+      "Una línea en AGENTS.md",
+      "Un hook",
+      "Un subagente"
+    ],
+    "answer": 2,
+    "explanation": "El hook lo lanza el arnés, no el modelo. Las otras opciones dependen de que el modelo recuerde o decida hacerlo."
+  },
+  {
+    "id": "ampliar-agente-2",
+    "type": "quiz",
+    "prompt": "En MCP, ¿quién decide cuándo se usa una herramienta (tool)?",
+    "options": [
+      "El modelo",
+      "El servidor MCP",
+      "La persona, siempre a mano",
+      "El sistema operativo"
+    ],
+    "answer": 0,
+    "explanation": "Las herramientas las controla el modelo, aunque la aplicación puede pedir tu aprobación; los recursos, la aplicación; y los prompts, la persona. La especificación recomienda que haya siempre alguien que pueda denegar una llamada."
+  },
+  {
+    "id": "ampliar-agente-3",
+    "type": "design-decision",
+    "prompt": "Tu guía para publicar una versión ocupa 80 líneas y se usa una vez al mes. ¿Dónde la pones?",
+    "options": [
+      "En AGENTS.md, para que esté disponible en todas las sesiones",
+      "En una skill del repositorio que se lanza a mano",
+      "En una nota personal que pegas en el chat cada vez"
+    ],
+    "answer": 1,
+    "explanation": "En AGENTS.md ocuparía contexto en todas las tareas. La skill se carga solo cuando hace falta, se versiona y la comparte el equipo. Al tener efectos, conviene que solo la inicie una persona."
+  }
+]

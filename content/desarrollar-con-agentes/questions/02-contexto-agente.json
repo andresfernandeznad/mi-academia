@@ -1,0 +1,40 @@
+[
+  {
+    "id": "contexto-agente-1",
+    "type": "quiz",
+    "prompt": "¿Qué información merece la pena darle a un agente que puede leer todo el repositorio?",
+    "options": [
+      "La lista de paquetes y clases, con lo que hace cada una",
+      "Qué framework de tests se usa y dónde están los tests",
+      "Una copia de las clases que va a tener que modificar",
+      "Que el cliente exige conservar los tickets cerrados"
+    ],
+    "answer": 3,
+    "explanation": "Las otras tres las encuentra leyendo. La decisión del cliente no está en el código, así que sin ella propondrá algo razonable y equivocado."
+  },
+  {
+    "id": "contexto-agente-2",
+    "type": "quiz",
+    "prompt": "Has corregido el mismo error dos veces y el tercer intento sigue mal. ¿Qué suele funcionar mejor?",
+    "options": [
+      "Una sesión limpia con un encargo mejor",
+      "Repetir la corrección con más énfasis y en mayúsculas",
+      "Pedirle que piense más despacio y se esfuerce más",
+      "Seguir en la misma sesión para que no pierda el contexto"
+    ],
+    "answer": 0,
+    "explanation": "La conversación ya contiene dos intentos fallidos que el agente relee en cada paso. Un encargo nuevo conserva lo que has aprendido y elimina ese ruido."
+  },
+  {
+    "id": "contexto-agente-3",
+    "type": "design-decision",
+    "prompt": "Has terminado el importador y ahora toca cambiar el login. ¿Cómo sigues?",
+    "options": [
+      "En la misma sesión, porque ya conoce el proyecto",
+      "En una sesión nueva, con el encargo del login",
+      "En la misma sesión, pidiéndole que olvide lo anterior"
+    ],
+    "answer": 1,
+    "explanation": "La tarea no tiene relación. Lo que conviene conservar entre sesiones debe estar en las instrucciones del repositorio, no en una conversación larga. Pedirle que olvide no saca nada de la ventana."
+  }
+]

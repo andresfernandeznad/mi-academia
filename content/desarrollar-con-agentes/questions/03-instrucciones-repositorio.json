@@ -1,0 +1,35 @@
+[
+  {
+    "id": "instrucciones-repositorio-1",
+    "type": "find-the-bug",
+    "prompt": "Este AGENTS.md funciona, pero una de sus reglas no se puede comprobar. ¿Qué línea reescribirías?",
+    "code": "# Comandos\n- Tests: `mvn test`\n# Reglas\n- Prueba bien los cambios.\n- Los importes se guardan en céntimos, como `long`.\n- No edites los ficheros de `src/generated/`.",
+    "answer": 4,
+    "explanation": "«Bien» no dice qué hacer ni cuándo está hecho. Mejor: «Ejecuta mvn test antes de terminar y enseña la salida». Las otras reglas se pueden verificar mirando el cambio."
+  },
+  {
+    "id": "instrucciones-repositorio-2",
+    "type": "quiz",
+    "prompt": "Hay un AGENTS.md en la raíz y otro en backend/, y se contradicen. Según el formato, ¿cuál se aplica al editar backend/src/App.java?",
+    "options": [
+      "El de la raíz, porque es el general y manda sobre el resto",
+      "El más largo, porque da más detalles",
+      "El de backend/, por ser el más cercano",
+      "Ninguno: al contradecirse, los dos se anulan"
+    ],
+    "answer": 2,
+    "explanation": "Manda el más cercano al fichero editado, y una petición explícita en el chat está por encima. Aun así, evita las contradicciones: no todas las herramientas las resuelven igual."
+  },
+  {
+    "id": "instrucciones-repositorio-3",
+    "type": "design-decision",
+    "prompt": "El agente no debe leer nunca .env. ¿Dónde pones esa regla?",
+    "options": [
+      "En AGENTS.md, en la primera línea y con «IMPORTANTE» delante",
+      "En cada encargo, para que no se pierda al compactar",
+      "En los permisos de la herramienta, como regla de denegación"
+    ],
+    "answer": 2,
+    "explanation": "Un «nunca» no puede depender de que el modelo lo recuerde. Una regla de denegación la aplica el arnés. Y como un script podría abrir el fichero igualmente, lo más seguro es que el secreto no esté ahí."
+  }
+]
