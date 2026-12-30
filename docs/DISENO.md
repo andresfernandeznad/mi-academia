@@ -102,6 +102,6 @@ Repo HelpDesk IA (tests que fallan) --> GitHub Actions (ejecuta tests) --> PWA e
 
 - **Frontend:** Angular como PWA instalable. Funciona sin conexión.
 - **Contenido:** lecciones en Markdown y preguntas en JSON, en el mismo repositorio que la web.
-- **Progreso:** primero en el navegador (IndexedDB) para funcionar sin conexión; se sincroniza solo con Supabase (Postgres gratuito, login con GitHub) al recuperar conexión. El plan gratuito pausa el proyecto tras 7 días sin uso; un workflow programado de GitHub Actions lo evita.
+- **Progreso:** primero en el navegador (IndexedDB) para funcionar sin conexión; se sincroniza solo con Supabase (Postgres gratuito, login con GitHub) al recuperar conexión. El plan gratuito pausa el proyecto tras 7 días con poca actividad; un workflow programado de GitHub Actions lo evita.
 - **Proyecto HelpDesk IA:** repositorio aparte en Spring Boot + Angular; la PWA consulta el estado de sus tests en la API pública de GitHub.
 - **IA dentro de HelpDesk (fase 4):** con un modelo local gratuito (por ejemplo, Ollama) para no pagar API.
