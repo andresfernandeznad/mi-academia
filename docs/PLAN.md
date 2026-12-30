@@ -1,0 +1,171 @@
+# Plan para completar Mi Academia
+
+Todo lo que falta para que Andrés, u otra persona con un perfil parecido, pueda prepararse por su cuenta usando esta app. El objetivo es ser un **desarrollador full stack del futuro, con IA**, que además pueda pivotar a **product engineer** o a **forward deployed engineer** (FDE).
+
+Versión del 30 de diciembre de 2026. Este documento dice **qué falta y en qué orden**. Lo ya hecho y la deuda técnica están en [ROADMAP.md](ROADMAP.md), el temario, en [DISENO.md](DISENO.md), y los datos del sector que lo justifican, en [SECTOR.md](SECTOR.md).
+
+## Para quién y qué significa «terminado»
+
+**Perfil de entrada:** desarrollador con experiencia (unos 3 años o más) en Java, Angular o un stack parecido, que lee español, tiene cuenta de GitHub y un ordenador donde programar. No es un curso para empezar a programar desde cero.
+
+**La app está completa cuando** una persona con ese perfil, sin ayuda de Andrés:
+
+1. entra, entiende el método y sabe qué hacer ese día;
+2. se salta lo que ya demuestra saber;
+3. estudia, repasa y practica en **su propio** repositorio, con sus proyectos corregidos por tests;
+4. conserva su progreso, puede llevárselo y puede borrarlo;
+5. elige salida (full stack, product engineer o FDE) y ve qué le falta para ella;
+6. termina con HelpDesk IA publicado, usado por personas reales y explicado por ella.
+
+**Cómo se comprueba:** alguien que no sea Andrés completa un módulo entero, con su proyecto, sin preguntarle nada. Cada duda que tenga es una tarea pendiente.
+
+## Qué falla hoy
+
+Comprobado en el código el 30 de diciembre de 2026, incluidos los PR 1, 2 y 3, aún sin fusionar.
+
+| Qué pasa | A quién afecta | Se arregla en |
+| --- | --- | --- |
+| La sincronización no funciona: el proyecto de Supabase ya no existe | A todos | A1 |
+| El progreso del navegador no está separado por cuenta. Si entra otra persona en el mismo dispositivo, se sube a su cuenta el progreso de la anterior | A quien comparta dispositivo | A2 |
+| «Superado» (PR 2) consulta siempre el repositorio de Andrés: otra persona vería como suyo el resultado de él | A cualquier otra persona | A3 |
+| No se puede exportar ni borrar el progreso, ni hay aviso de privacidad | A cualquier otra persona | A4, A5 |
+| El repositorio es público, pero no tiene licencia: nadie más tiene permiso claro para reutilizarlo | A cualquier otra persona | A5 |
+| No hay bienvenida, ni explicación del método, ni prueba de nivel | A quien llega nuevo | B1, B2, B7 |
+| Todas las preguntas se responden eligiendo una opción o una línea | A todos | C1, C2 |
+| Solo hay contenido para 2 módulos y proyecto para 1 | A todos | C3, D |
+
+## El método que la app tiene que apoyar
+
+En cada módulo se sigue el mismo ciclo:
+
+1. **Diagnóstico.** Respondes sin leer. Lo que ya sabes se da por hecho.
+2. **Entender.** Lecciones cortas en el móvil, respondiendo con tus palabras antes de ver opciones.
+3. **Construir a mano.** El núcleo del proyecto lo escribes tú. La IA solo resuelve dudas de concepto.
+4. **Construir con un agente.** Escribes la especificación y los tests, delegas la ampliación, revisas el cambio completo y explicas por qué lo aceptas.
+5. **Repasar.** Repaso espaciado, con un límite diario.
+6. **Demostrar.** Un mes después, un reto corto del módulo sin ayuda.
+
+**En qué se apoya:**
+- Practicar recordando y espaciar el repaso están entre las técnicas con mejor resultado en un [metaanálisis de 242 estudios](https://www.frontiersin.org/articles/10.3389/feduc.2021.581216/full). La mayoría midió conocimientos de superficie y a corto plazo, así que no sustituyen al proyecto.
+- Recordar una respuesta [ayuda más que reconocerla](https://pubmed.ncbi.nlm.nih.gov/25150680/).
+- En un [ensayo con 52 programadores](https://www.anthropic.com/research/AI-assistance-coding-skills), quienes aprendieron una librería con IA sacaron un 50 % en el examen posterior, frente al 67 % del resto. Quienes la usaron para entender conservaron mejor lo aprendido. La muestra es pequeña, no usó agentes y es de Anthropic, que vende estas herramientas.
+- Los desarrolladores con experiencia observados en [otro estudio](https://arxiv.org/html/2512.14012v2) planifican, dividen el trabajo y revisan lo que hace el agente. Es una muestra de 13 observados y 99 encuestados.
+
+El ciclo completo es una decisión de diseño razonada, no un método demostrado. Por eso el paso 6 mide si funciona.
+
+## Hitos
+
+Van en orden de prioridad. El tamaño es relativo: **S** (un cambio acotado), **M** (varias piezas) y **L** (conviene dividirlo).
+
+### Hito A. Base fiable
+
+Sin esto no se debe invitar a nadie más.
+
+| Id | Qué | Tamaño | Hecho cuando |
+| --- | --- | --- | --- |
+| A1 | **Recuperar la sincronización** (PR 1 y su configuración manual) | S | El progreso aparece en un segundo dispositivo |
+| A2 | **Separar el progreso por cuenta** en el dispositivo. El progreso anónimo se une a la primera cuenta que entra, previa confirmación | M | Con dos cuentas en un navegador, ninguna ve ni sube datos de la otra, y nadie pierde progreso al actualizar |
+| A3 | **«Superado» por persona:** consultar el repositorio de prácticas de quien estudia, no uno fijo | M | Dos personas con resultados distintos ven cada una el suyo |
+| A4 | **Exportar, importar y borrar** el progreso desde «Cuenta» | M | Se recupera todo en un navegador limpio desde el fichero; al borrar, desaparecen las filas de Supabase y los datos locales |
+| A5 | **Licencia y aviso de privacidad:** qué se guarda, dónde y cómo borrarlo | S | Hay `LICENSE` y una página enlazada desde «Cuenta» |
+| A6 | **Tests de extremo a extremo** de lección, repaso, sin conexión y cambio de cuenta | M | Se ejecutan antes de publicar y un fallo lo impide |
+
+### Hito B. Saber qué estudiar cada día
+
+| Id | Qué | Tamaño | Hecho cuando |
+| --- | --- | --- | --- |
+| B1 | **Bienvenida y «Cómo estudiar»:** objetivo, ciclo, ritmo y preparación del ordenador (JDK, Node, Docker, Git, agente de código) | S | Una persona nueva llega a su primera lección y tiene el entorno listo solo con la guía |
+| B2 | **Diagnóstico por módulo** con las preguntas de sus lecciones. Solo los aciertos crean tarjeta, así que las lecciones ya sabidas quedan completadas y el resto sigue pendiente | M | Acertar todas las preguntas de una lección la completa; fallar una la deja pendiente |
+| B3 | **Pantalla «Hoy»:** repaso pendiente, siguiente lección y paso del proyecto, según el tiempo disponible | M | Al abrir la app hay una sola acción principal y el plan cabe en los minutos elegidos |
+| B4 | **Repaso sostenible:** intervalos más largos y límite diario | M | Ver «Carga de repaso» |
+| B5 | **Objetivo semanal ajustable** (hoy son 5 días fijos) | S | La racha y la semana usan el objetivo elegido y se sincroniza |
+| B6 | **Recordatorio por calendario:** descargar un `.ics` recurrente, sin servidor ni coste | S | El evento se importa en el calendario del móvil y enlaza al repaso |
+| B7 | **Documentación dentro de la app:** objetivo, salidas, método, temario con lo que se aprende en cada módulo y situación del sector, generada desde estos mismos documentos | M | Se entiende todo sin abrir GitHub, funciona sin conexión y no hay texto duplicado que mantener |
+| B8 | **Elegir salida:** tronco común más product engineer, FDE o ambas. Se puede cambiar sin perder progreso | M | El roadmap y «Hoy» muestran solo lo que toca, y las horas totales se ajustan |
+
+**Carga de repaso (B4).** El intervalo máximo actual es de 16 días. Con 24 módulos de unas 13 lecciones y 3 preguntas serían unas 936 tarjetas y, con todas en la última caja, unas 59 preguntas al día. Añadir cajas de 35 y 90 días lo baja a unas 10, más las que se fallen. La base de datos limita hoy la caja a 5, así que hace falta una migración. Se empieza ampliando Leitner; FSRS queda para cuando haya historial con el que ajustar algo.
+
+### Hito C. Practicar como se trabaja hoy
+
+| Id | Qué | Tamaño | Hecho cuando |
+| --- | --- | --- | --- |
+| C1 | **Respuesta abierta:** escribes, ves la respuesta modelo con sus criterios y te autoevalúas | M | El validador admite el tipo y cada lección nueva incluye al menos una |
+| C2 | **Revisar un cambio completo:** un diff con varios fallos o ninguno, y marcas dónde está cada uno | L | Distingue fallos encontrados, omitidos y falsas alarmas, y es usable a 390 px |
+| C3 | **Repositorio `helpdesk-ia`** (Spring Boot + Angular) con el proyecto de cada módulo, sus tests y su workflow | L | Otra persona lo copia, resuelve un módulo y la app se lo marca como superado |
+| C4 | **Página de proyecto en dos partes:** a mano y con un agente, con enunciado, criterios y lista de revisión | M | El módulo 1.1 tiene sus dos partes y se siguen sin leer el repositorio entero |
+| C5 | **Preguntar a tu propia IA:** botón que copia un prompt con la lección y la orden de guiar sin dar la solución | S | Funciona con cualquier asistente y la app no llama a ninguna API |
+| C6 | **Reto a los 30 días:** ejercicio corto sin ayuda, distinto del original, que propone la pantalla «Hoy» | M | La página del módulo muestra si está superado, demostrado o por reforzar |
+
+**Cómo se copia `helpdesk-ia` (A3 y C3).** Propuesta: cada persona hace un **fork**, porque así puede traerse los módulos nuevos, y Andrés trabaja en ramas del original. La app consultaría `<usuario>/helpdesk-ia`. Hay que probarlo antes de construirlo: en un fork, los workflows se activan a mano. El proyecto del Curso 0 se movería a ese repositorio.
+
+### Hito D. Contenido completo
+
+El temario pasa a **24 módulos y unas 385 horas**, repartidas en un tronco común y dos salidas. El detalle está en [DISENO.md](DISENO.md). Las horas son estimaciones y bajan con lo que se salte en el diagnóstico.
+
+| Camino | Módulos | Horas | A 6–8 h por semana |
+| --- | --- | --- | --- |
+| Tronco común: full stack con IA | Fases 0 a 4 y 5.1 | 305 | 9–12 meses |
+| Tronco + product engineer | + 5.2, 5.3 y 5.4 | 340 | 10–13 meses |
+| Tronco + FDE | + 6.1, 6.2 y 6.3 | 350 | 10–14 meses |
+| Todo | Los 24 | 385 | 11–15 meses |
+
+| Orden | Módulos | Estado |
+| --- | --- | --- |
+| 1 | 0.1 Java esencial | Hecho |
+| 2 | 1.1 HTTP y APIs | Lecciones en el PR 3; falta el proyecto (C3) |
+| 3 | **0.2 Desarrollar con agentes** (nuevo) | Pendiente; el siguiente, porque se usa en todos los demás |
+| 4 | 1.2 Bases de datos, 1.3 Concurrencia, 1.4 Seguridad web | Pendiente |
+| 5 | 2.1 Angular, 2.2 Tests, 2.3 Observabilidad y despliegue, **2.4 Nube e infraestructura** (nuevo) | Pendiente |
+| 6 | **5.1 Descubrir qué construir** (nuevo) | Pendiente; se adelanta para decidir con usuarios qué hace la IA de la fase 4 |
+| 7 | 3.1 Arquitectura, 3.2 Mensajería, 3.3 Más allá de REST | Pendiente |
+| 8 | 4.1 LLMs, 4.2 RAG, 4.3 Evaluación, **4.4 Agentes y seguridad de LLM** (nuevo) | Pendiente |
+| Salida product engineer | **5.2 UX y accesibilidad, 5.3 Métricas y experimentos, 5.4 React para quien viene de Angular** (nuevos) | Pendiente |
+| Salida FDE | **6.1 Python para IA y datos, 6.2 Integrar sistemas de un cliente, 6.3 Llevar un despliegue con un cliente** (nuevos) | Pendiente |
+
+**Un módulo está terminado cuando** tiene:
+- lecciones y preguntas verificadas contra sus fuentes, con al menos una respuesta abierta por lección y una revisión de cambios por módulo;
+- proyecto en dos partes, con una solución de referencia probada fuera del repositorio;
+- reto a los 30 días;
+- revisión de una persona, no solo de la IA que lo escribió.
+
+**Ritmo:** se prepara **un módulo por delante** del que se estudia. Escribir los 24 de golpe los dejaría anticuados y sin aprender de los anteriores.
+
+### Hito E. Mantenerlo vivo
+
+| Id | Qué | Tamaño | Hecho cuando |
+| --- | --- | --- | --- |
+| E1 | **Avisar de un error** desde la lección o la pregunta, con una issue ya rellenada | S | La issue incluye el id del contenido |
+| E2 | **Caducidad del contenido:** fecha de revisión por lección y comprobación mensual de enlaces | M | Un enlace roto o una lección sin revisar en 6 meses aparece en una lista |
+| E3 | **Estadísticas para decidir:** qué fallas más y qué módulo reforzar | M | Cada dato lleva a una acción |
+| E4 | **Búsqueda** en las lecciones, también sin conexión | M | Encuentra por título y contenido |
+| E5 | **Resaltado de sintaxis** en el build | S | No añade JavaScript a la app |
+| E6 | **Revisión trimestral del temario** con ofertas y fuentes actuales | S | [SECTOR.md](SECTOR.md) tiene fecha nueva y queda anotado qué se añade, qué se quita y por qué |
+
+## Cuándo se puede usar
+
+| Momento | Qué hace falta |
+| --- | --- |
+| **Andrés sigue estudiando** | Ya: Curso 0, y HTTP al fusionar el PR 3 |
+| **Andrés estudia con el método nuevo** | A1, B4, C1, C3, C4 y el módulo 0.2 |
+| **Invitar a otra persona** | Hitos A y B, C3, C4 y las fases 0 y 1 con contenido |
+| **Completa** | Hitos A a D, y la comprobación con otra persona |
+
+**Primeros pasos, en orden:** fusionar los PR abiertos (A1), A2, crear `helpdesk-ia` con el proyecto de HTTP (C3) junto con A3, el módulo 0.2 y después B4. El resto sigue el orden de los hitos.
+
+## Decisiones pendientes
+
+| Decisión | Propuesta | Hace falta antes de |
+| --- | --- | --- |
+| Licencia | MIT para el código y CC BY 4.0 para el contenido | A5 |
+| Base de datos compartida con `studyplanner` | Aceptable solo para Andrés. Antes de invitar a alguien, un proyecto propio: hoy las cuentas de las dos apps son las mismas | Invitar a otra persona |
+| Dónde publicar HelpDesk IA a 0 € | Sin decidir: hay que investigar alojamiento para Spring Boot y PostgreSQL. Con un modelo local, la parte de IA solo funciona en el ordenador | 2.3 y 5.1 |
+| Quién prueba HelpDesk IA | Entre 3 y 5 personas que atiendan peticiones en su trabajo | 5.1 |
+| Cliente real para la salida FDE | Un negocio pequeño o una asociación con datos propios, sin coste y con alcance cerrado | 6.3 |
+
+## Lo que no entra
+
+- **Corrección con IA dentro de la app:** requiere pagar una API. Se usa el asistente de cada uno (C5).
+- **Foros, clasificaciones o pagos:** no ayudan al objetivo.
+- **Más salidas** (ciencia de datos, móvil, DevOps): primero hay que demostrar que estas dos funcionan.
+- **Certificados:** la prueba es el proyecto publicado y saber defenderlo.
+- **Garantía de empleo o de estar «preparado para todo»:** el temario cubre una base amplia y se revisa cada trimestre.

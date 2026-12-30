@@ -55,12 +55,9 @@ Ordenadas por prioridad. Cada una tiene un criterio de terminado verificable.
 5. **Repo `helpdesk-ia`** (Spring Boot + Angular) como proyecto vivo a partir de la fase 1.
 6. **Contenido de la fase 1:** bases de datos, concurrencia y seguridad. El módulo de HTTP (`http-apis`, 15 lecciones) ya está escrito; falta su proyecto práctico, que depende del repo `helpdesk-ia`. El módulo 2.1 (Angular moderno) puede ir en paralelo.
 
-### Mejoras a valorar
+### Plan completo
 
-- **Resaltado de sintaxis en el build,** sin JavaScript extra en la app.
-- **Estadísticas del repaso:** tarjetas por caja y preguntas que más fallas.
-- **Búsqueda en las lecciones.**
-- **Recordatorio diario de repaso.** Hay que investigar si se puede hacer gratis (Web Push necesita un servidor que envíe).
+Todo lo que falta, con su orden y su criterio de terminado, está en [PLAN.md](PLAN.md): base fiable, guía diaria, práctica, contenido y mantenimiento. Las features 5 y 6 corresponden ahí a C3 y al hito D. Las antiguas «mejoras a valorar» son B6, E3, E4 y E5.
 
 ## Deuda técnica
 
@@ -73,10 +70,10 @@ Ordenadas por prioridad. Cada una tiene un criterio de terminado verificable.
 
 ## Cómo iterar
 
-1. **Elige** una feature de esta lista y pide un plan antes de programar.
+1. **Elige** una tarea de [PLAN.md](PLAN.md) y pide un plan antes de programar.
 2. **Escribe primero los tests** (TDD estricto) y después la implementación.
 3. **Verifica:** `npm run test:all`, `npm run build` y una revisión en el móvil, en claro y en noche.
 4. **Publica:** commit con conventional commits y push a `main`. El deploy publica solo si pasan los tests.
 5. **Cierra:** actualiza este documento. Marca lo hecho, añade lo que hayas descubierto y ajusta las prioridades.
 
-Para retomar con Claude Code: «Lee `docs/ROADMAP.md` y `docs/ARQUITECTURA.md` y propón el plan para la feature N».
+Para retomar con Claude Code: «Lee `docs/PLAN.md`, `docs/ROADMAP.md` y `docs/ARQUITECTURA.md` y propón cómo implementar la tarea A2».
