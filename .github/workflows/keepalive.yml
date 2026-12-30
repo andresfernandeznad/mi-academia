@@ -2,7 +2,7 @@ name: Keep Supabase awake
 
 # Supabase pauses free projects with low activity over 7 days and asks for "a few" database requests
 # a day, so this sends one cheap read three times a day. One read every three days fell short of that.
-# Needs the repository secrets SUPABASE_URL and SUPABASE_ANON_KEY. See docs/SUPABASE.md.
+# See docs/SUPABASE.md.
 on:
   schedule:
     - cron: '17 6,14,22 * * *'
@@ -17,13 +17,10 @@ jobs:
     steps:
       - name: Query the review_cards table
         env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          # Same public values as app/src/app/sync/supabase.config.ts; RLS protects the data.
+          SUPABASE_URL: https://kxddngticjrdjtqwzvkt.supabase.co
+          SUPABASE_ANON_KEY: sb_publishable_R8yL4_C9GMGSGmCWx1NkDw_tZ4HokIE
         run: |
-          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
-            echo "::error::SUPABASE_URL or SUPABASE_ANON_KEY secret missing."
-            exit 1
-          fi
           # Anonymous request: RLS returns no rows, but the database still serves it.
           if ! curl --fail --silent --show-error --max-time 30 \
             "$SUPABASE_URL/rest/v1/review_cards?select=question_id&limit=1" \

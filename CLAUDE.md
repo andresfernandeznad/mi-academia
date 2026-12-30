@@ -20,9 +20,9 @@ Antes de proponer cambios, lee:
 
 - **App:** Angular 22 (standalone, signals, sin Zone.js, `OnPush`), `@angular/pwa`, Vitest. Mobile first. Fuentes alojadas en la app con `@fontsource-variable`.
 - **Contenido:** compilado en el build por `app/scripts/build-content.ts` (Node 24 con type stripping, `node:test`, `yaml`, `marked`).
-- **Progreso:** IndexedDB local (fuente de verdad offline) + sincronización automática con Supabase (login con GitHub mediante PKCE, tabla `review_cards` con Row Level Security). La clave publicable de Supabase va en el frontend; la seguridad la dan las políticas RLS.
+- **Progreso:** IndexedDB local (fuente de verdad offline) + sincronización automática con Supabase (proyecto compartido con `studyplanner`; login con GitHub mediante PKCE, tabla `review_cards` con Row Level Security). La clave publicable de Supabase va en el frontend; la seguridad la dan las políticas RLS.
 - **Despliegue:** GitHub Actions ejecuta los tests, compila con el `base-href` del repositorio y publica en GitHub Pages en cada push a `main`.
-- **Keep-alive:** `keepalive.yml` consulta Supabase tres veces al día para que el plan gratuito no se pause (secretos `SUPABASE_URL` y `SUPABASE_ANON_KEY`).
+- **Keep-alive:** `keepalive.yml` consulta Supabase tres veces al día para que el plan gratuito no se pause (misma URL y clave publicable que la app, sin secretos).
 - **Proyectos de práctica (Java):** Java 25, Maven, JUnit 6 (Jupiter, mismo API que JUnit 5) + AssertJ. Más adelante, el repo aparte `helpdesk-ia` con Spring Boot + Angular.
 
 ## Estructura del repositorio
