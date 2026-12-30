@@ -1,0 +1,35 @@
+[
+  {
+    "id": "operaciones-largas-1",
+    "type": "quiz",
+    "prompt": "¿Qué garantiza una respuesta 202?",
+    "options": [
+      "Que la petición se ha aceptado, pero puede que no llegue a completarse",
+      "Que el trabajo ha terminado bien",
+      "Que el recurso ya está creado en Location",
+      "Que el trabajo acabará antes de lo que indica Retry-After"
+    ],
+    "answer": 0,
+    "explanation": "202 es deliberadamente poco comprometido: aceptado, sin terminar y sin garantía de éxito. Por eso hace falta un recurso donde consultar el resultado."
+  },
+  {
+    "id": "operaciones-largas-2",
+    "type": "find-the-bug",
+    "prompt": "Al terminar el resumen, el navegador vuelve a pedirlo una y otra vez. ¿Qué línea hay que cambiar?",
+    "code": "const source = new EventSource('/tickets/42/summary-stream');\nsource.addEventListener('chunk', (event) => append(event.data));\nsource.addEventListener('done', () => showFinished());",
+    "answer": 3,
+    "explanation": "Cuando el servidor cierra la conexión, EventSource se reconecta por defecto. Al recibir el evento final hay que llamar también a source.close()."
+  },
+  {
+    "id": "operaciones-largas-3",
+    "type": "design-decision",
+    "prompt": "Un administrador exporta todos los tickets del año. Tarda diez minutos. ¿Qué diseño eliges?",
+    "options": [
+      "Una petición normal con un timeout de quince minutos",
+      "202 con un recurso de trabajo que se consulta",
+      "SSE con el fichero por partes"
+    ],
+    "answer": 1,
+    "explanation": "El trabajo debe sobrevivir a que se cierre la pestaña, y el resultado se recoge más tarde. Una conexión de diez minutos se corta con facilidad, y SSE está pensado para texto que se muestra al momento."
+  }
+]

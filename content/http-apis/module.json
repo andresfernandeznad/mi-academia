@@ -1,0 +1,21 @@
+{
+  "id": "http-apis",
+  "description": "HTTP como contrato entre sistemas: métodos, códigos, caché, concurrencia, errores, reintentos y evolución de una API. La base para construir la API de tickets de HelpDesk IA y para juzgar la que genere una IA.",
+  "lessons": [
+    "01-anatomia-peticion",
+    "02-metodos",
+    "03-codigos-estado",
+    "04-recursos-urls",
+    "05-cache",
+    "06-etag-condicionales",
+    "07-put-o-patch",
+    "08-idempotency-key",
+    "09-problem-details",
+    "10-paginacion",
+    "11-consumir-apis",
+    "12-operaciones-largas",
+    "13-contrato-openapi",
+    "14-evolucionar-api",
+    "15-versiones-http"
+  ]
+}

@@ -1,0 +1,35 @@
+[
+  {
+    "id": "problem-details-1",
+    "type": "quiz",
+    "prompt": "El frontend quiere mostrar una pantalla especial cuando el ticket está archivado. ¿En qué campo se fija?",
+    "options": [
+      "detail",
+      "title",
+      "type",
+      "En el texto completo de la respuesta"
+    ],
+    "answer": 2,
+    "explanation": "type identifica la clase de problema y es estable. title y detail son textos para personas que pueden cambiar o traducirse."
+  },
+  {
+    "id": "problem-details-2",
+    "type": "find-the-bug",
+    "prompt": "¿Qué línea puede mostrar detalles internos al cliente?",
+    "code": "@ExceptionHandler\nProblemDetail handle(Exception exception) {\n    var problem = ProblemDetail.forStatus(500);\n    problem.setTitle(\"Error interno\");\n    problem.setDetail(exception.getMessage());\n    return problem;\n}",
+    "answer": 5,
+    "explanation": "El manejador captura cualquier excepción, y su mensaje puede incluir consultas SQL, rutas o nombres de servidores. Registra la excepción en los logs y devuelve un detalle genérico."
+  },
+  {
+    "id": "problem-details-3",
+    "type": "design-decision",
+    "prompt": "Un formulario falla en tres campos a la vez. ¿Cómo lo devuelves?",
+    "options": [
+      "Un problema con una lista errors, con un elemento por campo",
+      "Solo el primer error, y el resto en el siguiente intento",
+      "Un 200 con la lista de errores"
+    ],
+    "answer": 0,
+    "explanation": "RFC 9457 permite añadir campos propios y su ejemplo de validación usa justo una lista errors. Así la persona corrige todo de una vez. Un 200 diría que la petición ha ido bien."
+  }
+]
