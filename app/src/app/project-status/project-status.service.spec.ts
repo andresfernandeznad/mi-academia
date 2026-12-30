@@ -43,6 +43,43 @@ describe('ProjectStatusService', () => {
     expect(service.of(project)).toBe('passed');
   });
 
+  describe('in the repository of each learner', () => {
+    const own: ProjectRef = { ...project, repo: 'ana/hello', grader: 'octocat/base' };
+    const OWN_URL =
+      'https://api.github.com/repos/ana/hello/actions/workflows/curso-0.yml/runs?status=success&event=push&per_page=20';
+    const runGradedBy = (path: string) => ({ referenced_workflows: [{ path }] });
+
+    it('is passed when the original tests succeeded', () => {
+      const service = start();
+      service.check([own]);
+      http.expectOne(OWN_URL).flush({
+        total_count: 2,
+        workflow_runs: [runGradedBy('ana/hello/.github/workflows/g.yml@main'), runGradedBy('Octocat/base/.github/workflows/g.yml@grader')],
+      });
+
+      expect(service.of(own)).toBe('passed');
+    });
+
+    it('is not passed by a success of any other workflow', () => {
+      const service = start();
+      service.check([own]);
+      http.expectOne(OWN_URL).flush({
+        total_count: 2,
+        workflow_runs: [{ referenced_workflows: [] }, runGradedBy('octocat/base-falsa/.github/workflows/g.yml@main')],
+      });
+
+      expect(service.of(own)).toBe('pending');
+    });
+
+    it('asks nothing while nobody has said whose repository it is', () => {
+      const service = start();
+      const unknown = { ...own, repo: 'hello' };
+      service.check([unknown]);
+
+      expect(service.of(unknown)).toBe('pending');
+    });
+  });
+
   it('is pending while no run has succeeded', () => {
     const service = start();
     service.check([project]);

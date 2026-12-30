@@ -7,6 +7,7 @@ import { routes } from '../../app.routes';
 import { briefFixture, indexFixture, indexWithProjectFixture } from '../../content/content.fixtures';
 import { OBJECTIVES_STORAGE_KEY } from '../../exercises/objectives.service';
 import { PROJECT_FEEDBACK_STORAGE_KEY } from '../../project-status/project-feedback.service';
+import { LEARNER_REPO_STORAGE_KEY } from '../../project-status/learner-repo.service';
 import { PROJECT_STATUS_STORAGE_KEY } from '../../project-status/project-status.service';
 
 const API = 'https://api.github.com/repos/octocat/hello';
@@ -147,5 +148,45 @@ describe('ProjectPage', () => {
 
     expect(harness.routeNativeElement!.textContent).toContain('Este módulo no tiene ejercicio práctico');
     expect(harness.routeNativeElement!.querySelector('a.back')?.getAttribute('href')).toBe('/m/curso-0-java');
+  });
+
+  describe('when each learner has their own repository', () => {
+    const OWN = 'https://api.github.com/repos/ana/hello/actions/workflows/curso-0.yml/runs';
+
+    afterEach(() => localStorage.removeItem(LEARNER_REPO_STORAGE_KEY));
+
+    const openOwn = async () => {
+      const index = structuredClone(indexWithProjectFixture);
+      index.phases[0].modules[0].project!.tests = { repo: 'hello', workflow: 'curso-0.yml', branch: 'curso-0', grader: 'octocat/base' };
+      harness = await RouterTestingHarness.create('/m/curso-0-java/proyecto');
+      http.expectOne('content/index.json').flush(index);
+      http.expectOne('content/curso-0-java/proyecto.json').flush(briefFixture);
+      await harness.fixture.whenStable();
+      return harness.routeNativeElement!;
+    };
+
+    const save = async (page: Element, value: string) => {
+      page.querySelector<HTMLInputElement>('#repo')!.value = value;
+      page.querySelector<HTMLButtonElement>('.repo button')!.click();
+      await harness.fixture.whenStable();
+    };
+
+    it('asks whose it is and then reads the results there', async () => {
+      const page = await openOwn();
+      await save(page, 'ana');
+      await answer(`${OWN}?status=success&event=push&per_page=20`, { total_count: 0, workflow_runs: [] });
+      await answer(`${OWN}?branch=curso-0&event=push&per_page=1`, { workflow_runs: [{ ...run, conclusion: 'success', referenced_workflows: [] }] });
+      await vi.waitFor(() => expect(text(page.querySelector('.summary'))).toContain('no ha usado los tests originales'));
+
+      expect(text(page.querySelector('.summary'))).toContain('Tu repositorio: ana/hello');
+      expect(text(page.querySelector('.summary'))).not.toContain('Superado');
+    });
+
+    it('explains what to write when it is not a repository', async () => {
+      const page = await openOwn();
+      await save(page, 'no es un usuario');
+
+      expect(text(page.querySelector('#repo-help'))).toContain('Escribe solo tu usuario');
+    });
   });
 });

@@ -4,7 +4,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { ProjectRef } from '../content/content.model';
 import { NOW } from '../review/today';
 import { PROJECT_FEEDBACK_STORAGE_KEY, ProjectFeedbackService } from './project-feedback.service';
-import { PROJECT_STATUS_STORAGE_KEY } from './project-status.service';
+import { PROJECT_STATUS_STORAGE_KEY, ProjectStatusService } from './project-status.service';
 
 const project: ProjectRef = { repo: 'octocat/hello', workflow: 'curso-0.yml', branch: 'curso-0' };
 const API = 'https://api.github.com/repos/octocat/hello';
@@ -52,6 +52,17 @@ describe('ProjectFeedbackService', () => {
     await grade(start());
 
     expect(start().of(project)?.kind).toBe('graded');
+  });
+
+  it('does not trust a run that the original tests did not grade', async () => {
+    const service = start();
+    const own: ProjectRef = { ...project, grader: 'octocat/base' };
+    const asked = service.ask({ ...own, repo: 'octocat/hello' });
+    await answer(LATEST, { workflow_runs: [{ ...run, conclusion: 'success', referenced_workflows: [] }] });
+    await asked;
+
+    expect(service.of(own)?.kind).toBe('ungraded');
+    expect(TestBed.inject(ProjectStatusService).of(own)).not.toBe('passed');
   });
 
   it('does not ask for the details of a run that it already knows', async () => {

@@ -3,7 +3,8 @@ import { Injectable, inject, signal } from '@angular/core';
 import { firstValueFrom, timeout } from 'rxjs';
 import { ProjectRef } from '../content/content.model';
 import { NOW } from '../review/today';
-import { Annotation, ProjectFeedback, WorkflowJob, WorkflowRun, toFeedback } from './project-feedback';
+import { Annotation, ProjectFeedback, WorkflowJob, WorkflowRun, isOfficial, toFeedback } from './project-feedback';
+import { LearnerRepoService } from './learner-repo.service';
 import { ProjectStatusService } from './project-status.service';
 
 export const PROJECT_FEEDBACK_STORAGE_KEY = 'mi-academia:project-feedback';
@@ -15,8 +16,6 @@ export type FeedbackProblem = 'offline' | 'refused';
 const RECHECK_MS = 2 * 60 * 1000;
 const TIMEOUT_MS = 10_000;
 
-const keyOf = (project: ProjectRef) => `${project.repo}/${project.workflow}/${project.branch}`;
-
 /**
  * What the latest push to the learner's branch passes and fails, from the public GitHub API.
  * The last answer is kept on this device, so it can be read offline.
@@ -26,6 +25,7 @@ export class ProjectFeedbackService {
   private readonly http = inject(HttpClient);
   private readonly now = inject(NOW);
   private readonly status = inject(ProjectStatusService);
+  private readonly repos = inject(LearnerRepoService);
 
   private readonly stored = signal<Record<string, ProjectFeedback>>(readStored());
   private readonly problems = signal<Record<string, FeedbackProblem | undefined>>({});
@@ -33,25 +33,27 @@ export class ProjectFeedbackService {
   private readonly askedAt = new Map<string, number>();
 
   of(project: ProjectRef): ProjectFeedback | undefined {
-    return this.stored()[keyOf(project)];
+    return this.stored()[this.keyOf(project)];
   }
 
   problem(project: ProjectRef): FeedbackProblem | undefined {
-    return this.problems()[keyOf(project)];
+    return this.problems()[this.keyOf(project)];
   }
 
   isAsking(project: ProjectRef): boolean {
-    return this.asking().has(keyOf(project));
+    return this.asking().has(this.keyOf(project));
   }
 
   /** For page visits: does nothing if GitHub was asked a moment ago. */
   async refresh(project: ProjectRef): Promise<void> {
-    const elapsed = Date.parse(this.now()) - (this.askedAt.get(keyOf(project)) ?? -Infinity);
+    const elapsed = Date.parse(this.now()) - (this.askedAt.get(this.keyOf(project)) ?? -Infinity);
     if (elapsed < 0 || elapsed >= RECHECK_MS) await this.ask(project);
   }
 
-  async ask(project: ProjectRef): Promise<void> {
-    const key = keyOf(project);
+  async ask(entry: ProjectRef): Promise<void> {
+    const project = this.repos.resolve(entry);
+    if (!project) return;
+    const key = this.keyOf(project);
     if (this.asking().has(key)) return;
     this.asking.update((keys) => new Set([...keys, key]));
     this.askedAt.set(key, Date.parse(this.now()));
@@ -78,6 +80,9 @@ export class ProjectFeedbackService {
     const run = runs[0];
     if (!run) return { kind: 'none' };
     if (run.status !== 'completed') return toFeedback(run, undefined, []);
+    if (!isOfficial(run, project)) {
+      return { kind: 'ungraded', runId: run.id, updatedAt: run.updated_at, url: run.html_url, results: {} };
+    }
     if (run.conclusion === 'success') this.status.markPassed(project);
 
     // The same finished run always says the same: save the other two requests.
@@ -92,6 +97,12 @@ export class ProjectFeedbackService {
         ? await this.get<Annotation[]>(`${api}/check-runs/${job.id}/annotations`, { per_page: 50 })
         : [];
     return toFeedback(run, job, annotations);
+  }
+
+  /** By full repository name, so that two learners on this device never see each other's results. */
+  private keyOf(project: ProjectRef): string {
+    const { repo, workflow, branch } = this.repos.resolve(project) ?? project;
+    return `${repo}/${workflow}/${branch}`;
   }
 
   private get<T>(url: string, params: Record<string, string | number> = {}): Promise<T> {

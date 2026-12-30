@@ -1,4 +1,4 @@
-import { ProjectSummary } from '../content/content.model';
+import { ProjectRef, ProjectSummary } from '../content/content.model';
 
 /** What the app needs from the GitHub REST API; everything else is ignored. */
 export interface WorkflowRun {
@@ -7,6 +7,7 @@ export interface WorkflowRun {
   status: string;
   conclusion: string | null;
   updated_at: string;
+  referenced_workflows?: { path: string }[];
 }
 
 export interface WorkflowJob {
@@ -28,7 +29,7 @@ export interface TestFailure {
 export type ProjectFeedback =
   | { kind: 'none' }
   | {
-      kind: 'running' | 'broken' | 'graded';
+      kind: 'running' | 'broken' | 'graded' | 'ungraded';
       runId: number;
       /** Changes when the same run is launched again. */
       updatedAt: string;
@@ -37,10 +38,19 @@ export type ProjectFeedback =
       results: Record<string, { passed: boolean; failures: TestFailure[] }>;
     };
 
+/** Whether the original tests graded the run. Anyone can edit the workflow of their own repository. */
+export function isOfficial(run: WorkflowRun, project: ProjectRef): boolean {
+  const { grader } = project;
+  // GitHub does not distinguish case in names.
+  const prefix = `${grader}/`.toLowerCase();
+  return !grader || !!run.referenced_workflows?.some(({ path }) => path.toLowerCase().startsWith(prefix));
+}
+
 const COMPILE_STEP = 'Compile';
 const OBJECTIVE_PREFIX = 'Objetivo: ';
 
 /**
+ * `ungraded`: the run did not use the original tests (see isOfficial).
  * `broken`: the workflow ended without grading any objective, almost always because the code does
  * not compile. Titles of annotations are "<objective> | <Class.test>" (report-test-failures.py).
  */

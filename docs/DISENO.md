@@ -29,7 +29,7 @@ La decisión clave es **quedarte en Java para la parte de IA** en lugar de cambi
 
 ## Temario del roadmap 1
 
-Son 7 fases (de la 0 a la 6), con 24 módulos y unas 385 horas estimadas. El **tronco común** son las fases 0 a 4 y el módulo 5.1: unas 305 horas, entre 9 y 12 meses a 6–8 horas por semana. El resto de la fase 5 es la salida a product engineer (35 horas) y la fase 6, la salida a FDE (45 horas). El proyecto vivo es **HelpDesk IA**, una aplicación de tickets de soporte para una empresa. Cada módulo le añade una pieza.
+Son 7 fases (de la 0 a la 6), con 24 módulos y unas 385 horas estimadas. El **tronco común** son las fases 0 a 4 y el módulo 5.1: unas 305 horas, entre 9 y 12 meses a 6–8 horas por semana. El resto de la fase 5 es la salida a product engineer (35 horas) y la fase 6, la salida a FDE (45 horas). El proyecto vivo es **HelpDesk IA**, que gestiona averías y reclamaciones de un operador local de internet. Cada módulo le añade una pieza.
 
 | Fase | Módulo | Qué aprendes | Qué añade a HelpDesk IA | Horas aprox. | Fuente principal |
 | --- | --- | --- | --- | --- | --- |
@@ -99,7 +99,7 @@ Cada lección dura entre 5 y 10 minutos, se lee cómoda en el móvil y termina c
 | Repaso espaciado | Móvil | 5 min al día | Autoevaluación (fácil / dudoso / fallado) | Las preguntas de lecciones anteriores vuelven según tus fallos |
 | Proyecto HelpDesk IA | Ordenador | 3–6 h por módulo | Tests automáticos en GitHub Actions | Implementar Idempotency-Key en POST /tickets |
 
-El proyecto de cada módulo se entrega como una rama con tests que fallan. El trabajo es dejarlos en verde. Cuando GitHub Actions pasa, la plataforma marca el módulo como superado.
+El proyecto de cada módulo se entrega con tests que fallan, en una plantilla que cada persona copia. El trabajo es dejarlos en verde. Cuando GitHub Actions pasa, la plataforma marca el módulo como superado.
 
 ## Arquitectura técnica a 0 €
 

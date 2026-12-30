@@ -64,12 +64,14 @@ export interface Lesson extends Omit<LessonSummary, 'questionIds'> {
 
 /** The workflow that grades a practice project in GitHub Actions. */
 export interface ProjectRef {
-  /** "owner/name" of a public repository. */
+  /** "owner/name" of a public repository. With `grader`, only the name: each learner has their own copy. */
   repo: string;
   /** File name of the workflow, e.g. "curso-0-tickets-cli.yml". */
   workflow: string;
   /** Branch where the learner works: the feedback comes from its latest push. */
   branch: string;
+  /** "owner/name" with the original tests. Only the runs graded by its workflows count. */
+  grader?: string;
 }
 
 /** One goal of a project. `tested` ones are checked by the workflow; the learner ticks the rest. */

@@ -116,8 +116,15 @@ export function validateProject(data: unknown): { project?: ProjectEntry; errors
     errors.push('project.time is required');
   }
   if (tests !== undefined) {
-    const { repo, workflow, branch } = isRecord(tests) ? tests : {};
-    if (typeof repo !== 'string' || !/^[\w.-]+\/[\w.-]+$/.test(repo)) {
+    const { repo, workflow, branch, grader } = isRecord(tests) ? tests : {};
+    if (grader !== undefined) {
+      if (typeof grader !== 'string' || !/^[\w.-]+\/[\w.-]+$/.test(grader)) {
+        errors.push('project.tests.grader must look like "owner/name"');
+      }
+      if (typeof repo !== 'string' || !/^[\w.-]+$/.test(repo)) {
+        errors.push('project.tests.repo must be only a name when there is a grader: each learner has their own copy');
+      }
+    } else if (typeof repo !== 'string' || !/^[\w.-]+\/[\w.-]+$/.test(repo)) {
       errors.push('project.tests.repo must look like "owner/name"');
     }
     if (typeof workflow !== 'string' || !/^[\w.-]+\.ya?ml$/.test(workflow)) {
