@@ -1,8 +1,23 @@
 # Importador de tickets por línea de comandos
 
-Proyecto del Curso 0 y primera pieza de **HelpDesk IA**: una CLI que lee un CSV de tickets, los valida y saca estadísticas por estado y prioridad. Usa casi todo el Curso 0: records, enums, colecciones, streams, excepciones, fechas y tests.
+Una CLI que lee un CSV de tickets, los valida y saca estadísticas por estado y prioridad. Es el proyecto del Curso 0 y la primera pieza de **HelpDesk IA**.
 
 **Se hace en el ordenador, no en la app.** El código ya está empezado y los tests de `src/test/java` ya están escritos, pero ahora fallan. Tu trabajo es completar las clases de `src/main/java` hasta que pasen, sin tocar los tests.
+
+## Para qué sirve
+
+Una empresa que atiende incidencias las apunta en una hoja de cálculo y quiere pasarlas a una herramienta de soporte. Antes de hacerlo necesita dos respuestas: **qué filas están mal** y **cuánto trabajo sigue abierto**.
+
+Si la importación se detiene en el primer error, alguien corrige la hoja a ciegas, fila a fila. Si descarta filas en silencio, se pierden incidencias de clientes. Tu CLI importa lo que está bien y dice qué línea corregir y por qué.
+
+La empresa es un supuesto, pero el problema es real: casi todo cambio de sistema empieza importando datos sucios.
+
+## Qué vas a aprender
+
+- Convertir texto que no controlas en objetos que siempre son válidos.
+- Informar de los errores sin detener el proceso.
+- Usar juntos records, enums, colecciones, streams, excepciones y fechas.
+- Trabajar guiándote por tests, con una rama y commits pequeños.
 
 ## Qué necesitas
 
@@ -30,7 +45,7 @@ Si ya tenías el repositorio, entra en él, ejecuta `git switch main` y `git pul
 mvn test
 ```
 
-**3. Programa clase a clase.** Empieza por `Priority.parse` y sigue el orden sugerido más abajo. Para ejecutar solo los tests de una clase:
+**3. Programa objetivo a objetivo.** Empieza por `Priority.parse` y sigue el orden de los objetivos. Para ejecutar solo los tests de una clase:
 
 ```bash
 mvn test -Dtest=PriorityTest
@@ -44,9 +59,25 @@ git commit -m "feat: parse ticket priority"
 git push -u origin curso-0
 ```
 
-Cada push ejecuta los tests en GitHub, en cualquier rama. Cuando pasan todos, la app marca el módulo como «Superado».
+Cada push ejecuta los tests en GitHub. La app lee el resultado de la rama `curso-0` y te dice qué objetivos cumples, qué falla y por dónde seguir. Cuando pasan todos, marca el módulo como «Superado».
 
 Si el repositorio no es tuyo, haz antes un fork y clona el tuyo. La app todavía solo comprueba los tests del repositorio original.
+
+## Objetivos
+
+### Los comprueban los tests
+
+- [ ] **Leer prioridades y estados.** `Priority.parse` y `Status.parse`. Tests: `PriorityTest` y `StatusTest`. Lecciones 2 y 5.
+- [ ] **Tickets siempre válidos.** No se puede crear un `Ticket` incorrecto. Tests: `TicketTest`. Lección 4.
+- [ ] **Importar sin detenerse.** `TicketImporter` separa los tickets válidos de los errores, e `ImportResult` no se puede modificar. Tests: `TicketImporterTest`. Lecciones 4, 7, 10 y 11.
+- [ ] **Contar el trabajo.** `TicketStats` cuenta por estado y por prioridad. Tests: `TicketStatsTest`. Lecciones 7 y 9.
+- [ ] **Informe para la oficina.** `Report` escribe el texto que leerá quien corrija la hoja. Tests: `ReportTest`. Lección 2.
+
+### Los compruebas tú
+
+- [ ] **Prueba con datos tuyos.** Crea un CSV de al menos 10 filas con errores que no estén en `tickets.csv`. El informe tiene que decir qué corregir en cada una.
+- [ ] **Explícalo sin mirar el código.** En dos minutos y en voz alta: por qué una línea inválida no detiene la importación y dónde se valida cada dato.
+- [ ] **Publícalo en tu portfolio.** Sigue la sección «Para tu portfolio».
 
 ## El formato
 
@@ -81,16 +112,6 @@ T-102;media;en_curso;2026-10-27
 - `TicketStats.countOpenByPriority`: tickets **no cerrados** por prioridad, con el mismo criterio.
 - `Report.render`: el texto exacto está en `ReportTest`.
 
-## Orden sugerido
-
-| Paso | Clase | Lecciones |
-| --- | --- | --- |
-| 1 | `Priority.parse`, `Status.parse` | 2, 5 |
-| 2 | Validación en `Ticket` e inmutabilidad de `ImportResult` | 4 |
-| 3 | `TicketImporter` | 7, 10, 11 |
-| 4 | `TicketStats` | 7, 9 |
-| 5 | `Report` | 2 |
-
 ## Probarlo con el CSV de ejemplo
 
 ```bash
@@ -111,3 +132,15 @@ Errores: 4
 ## Antes de pedir ayuda a una IA
 
 Escribe tú la primera versión. Si después le pides a una IA que la revise, comprueba sus cambios contra los tests y contra las lecciones: `default` en un `switch` sobre un enum, `==` entre `String`, `catch` vacíos y `YYYY` en fechas son sus errores habituales.
+
+## Para tu portfolio
+
+Cuando pasen los tests, copia esta carpeta a un repositorio público tuyo y sustituye este README por uno propio con:
+
+1. **El problema** en dos frases: quién lo tiene y qué le cuesta.
+2. **Una demo:** un CSV con errores y el informe que produce.
+3. **Dos decisiones** y la alternativa que descartaste. Por ejemplo, por qué los errores se acumulan en lugar de lanzar una excepción.
+4. **Qué hiciste tú y qué venía dado:** el esqueleto y los tests eran parte del ejercicio, y la empresa es un supuesto.
+5. **Qué harías después** si alguien lo fuera a usar cada semana.
+
+Usa solo datos inventados: nunca incidencias reales de clientes.

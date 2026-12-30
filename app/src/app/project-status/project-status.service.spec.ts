@@ -5,7 +5,7 @@ import { ProjectRef } from '../content/content.model';
 import { NOW } from '../review/today';
 import { PROJECT_STATUS_STORAGE_KEY, ProjectStatusService } from './project-status.service';
 
-const project: ProjectRef = { repo: 'octocat/hello', workflow: 'curso-0.yml' };
+const project: ProjectRef = { repo: 'octocat/hello', workflow: 'curso-0.yml', branch: 'curso-0' };
 const URL =
   'https://api.github.com/repos/octocat/hello/actions/workflows/curso-0.yml/runs?status=success&event=push&per_page=1';
 

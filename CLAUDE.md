@@ -16,6 +16,8 @@ Antes de proponer cambios, lee:
 - **Idioma:** contenido y UI en español; código, nombres de variables y commits en inglés.
 - **Simple antes que completo.** El MVP está terminado. Las nuevas features salen de `docs/PLAN.md`; no amplíes el alcance sin preguntar.
 - **El temario no se limita al proyecto práctico.** Si un tema es interesante o indispensable de aprender, se añade al roadmap aunque HelpDesk IA no lo use.
+- **Todo ejercicio práctico tiene una idea de negocio o una finalidad real** y termina en algo presentable en un portfolio. Sin excepciones, tampoco para los futuros. Lleva una guía con objetivos que se van completando.
+- **Si algo se hace fuera de la app, la app lo dice:** qué abrir, cómo hacerlo y qué se aprende con ello.
 - **Cada lección cita fuentes oficiales y libres** (documentación oficial, RFC, repos open source). Nunca copiar contenido de cursos de pago ni de vídeos.
 - Antes de usar una versión concreta de una librería, compruébala con `npm view` o en Maven Central (`maven-metadata.xml` del repositorio, no el buscador); no la supongas.
 
@@ -45,11 +47,13 @@ docs/                     DISENO, ARQUITECTURA, CONTENIDO, ROADMAP, SUPABASE
 
 Las reglas completas están en `docs/CONTENIDO.md`, y el validador las aplica en el build. En resumen:
 
-- **Lección** `lessons/NN-<id>.md`: frontmatter con `id`, `title`, `minutes` (5–10) y `sources` (1–3 URLs https), y las secciones `## Por qué importa`, `## Idea central`, `## Error típico` y `## Fuentes`.
+- **Lección** `lessons/NN-<id>.md`: frontmatter con `id`, `title`, `minutes` (5–10) y `sources` (1–3 URLs https), `outside` opcional (qué se hace fuera de la app), y las secciones `## Por qué importa`, `## Idea central`, `## Error típico` y `## Fuentes`.
 - **Preguntas** `questions/NN-<id>.json`: 3 o más, cada una con `id` único en todo el contenido, `type` (`quiz` | `find-the-bug` | `design-decision`), `prompt`, `code` (opcional, obligatorio en `find-the-bug`), `options`, `answer` y `explanation`.
   - En `quiz` y `design-decision`, `answer` es el índice de la opción.
   - En `find-the-bug`, `answer` es la línea del fallo, contando desde 1.
   - Las de `design-decision` son de autoevaluación.
+
+- **Ejercicio práctico** `proyectos/<nombre>/README.md`: la única copia de la guía, que también se lee en la app. El validador exige `## Para qué sirve`, `## Qué vas a aprender`, `## Qué necesitas`, `## Cómo empezar`, `## Objetivos` y `## Para tu portfolio`.
 
 ## Estado
 

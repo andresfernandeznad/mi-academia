@@ -1,60 +1,68 @@
-import { ChangeDetectionStrategy, Component, effect, inject, input, untracked } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, effect, inject, input, untracked } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { ProjectRef } from '../../content/content.model';
 import { ContentService } from '../../content/content.service';
-import { ProjectState } from '../../project-status/project-state';
+import { ExerciseProgressService } from '../../exercises/exercise-progress.service';
+import { ObjectivesService } from '../../exercises/objectives.service';
+import { ProjectFeedbackService } from '../../project-status/project-feedback.service';
 import { ProjectStatusService } from '../../project-status/project-status.service';
 
 @Component({
   selector: 'app-project-page',
-  imports: [RouterLink, ProjectState],
+  imports: [RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './project.page.scss',
-  template: `
-    <a class="back" [routerLink]="['/m', moduleId()]">← Índice de {{ module()?.title ?? 'el módulo' }}</a>
-    @if (brief.error()) {
-      <p class="state">
-        @if (module() && !module()?.project) {
-          Este módulo no tiene proyecto.
-        } @else {
-          No se pudo cargar el proyecto. Comprueba la conexión y vuelve a entrar.
-        }
-      </p>
-    } @else if (brief.value(); as brief) {
-      <div class="sheet">
-        <header>
-          <p class="meta">Proyecto práctico</p>
-          <h1 class="page-title">{{ brief.title }}</h1>
-          @if (module()?.project; as project) {
-            <div class="status">
-              <app-project-state [status]="projects.of(project)" />
-              <a class="runs meta" [href]="'https://github.com/' + project.repo + '/actions/workflows/' + project.workflow">
-                Ver los tests en GitHub
-              </a>
-            </div>
-          }
-        </header>
-        <!-- Trusted HTML rendered from the project README at build time; Angular still sanitizes it. -->
-        <article class="prose" [innerHTML]="brief.html"></article>
-      </div>
-    } @else {
-      <p class="state">Cargando el proyecto…</p>
-    }
-  `,
+  templateUrl: './project.page.html',
 })
 export class ProjectPage {
   /** Bound from the :moduleId route param. */
   readonly moduleId = input.required<string>();
 
   private readonly content = inject(ContentService);
-  protected readonly projects = inject(ProjectStatusService);
+  private readonly status = inject(ProjectStatusService);
+  private readonly exercises = inject(ExerciseProgressService);
+  protected readonly objectives = inject(ObjectivesService);
+  protected readonly feedback = inject(ProjectFeedbackService);
+
   protected readonly module = this.content.module(this.moduleId);
   protected readonly brief = this.content.projectBrief(this.moduleId);
+  // hasValue() first: reading the module throws when the content could not be loaded.
+  protected readonly project = computed(() => (this.content.index.hasValue() ? this.module()?.project : undefined));
+
+  protected readonly progress = computed(() => {
+    const project = this.project();
+    return project && this.exercises.of(this.moduleId(), project);
+  });
+  protected readonly passed = computed(() => {
+    const tests = this.project()?.tests;
+    return !!tests && this.status.of(tests) === 'passed';
+  });
+  /** Tested and self-checked objectives, in the order of the brief. */
+  protected readonly groups = computed(() => {
+    const all = this.brief.hasValue() ? this.brief.value().objectives : [];
+    return [
+      { title: 'Los comprueban los tests', objectives: all.filter((o) => o.tested) },
+      { title: 'Los compruebas tú', objectives: all.filter((o) => !o.tested) },
+    ].filter((group) => group.objectives.length > 0);
+  });
 
   constructor() {
     effect(() => {
-      // hasValue() first: reading the module throws when the content could not be loaded.
-      const project = this.content.index.hasValue() ? this.module()?.project : undefined;
-      if (project) untracked(() => this.projects.check([project]));
+      const tests = this.project()?.tests;
+      if (!tests) return;
+      untracked(() => {
+        this.status.check([tests]);
+        void this.feedback.refresh(tests);
+      });
     });
+  }
+
+  protected result(tests: ProjectRef | undefined, title: string) {
+    const feedback = tests && this.feedback.of(tests);
+    return feedback?.kind === 'graded' ? feedback.results[title] : undefined;
+  }
+
+  protected tick(objectiveId: string, event: Event): void {
+    this.objectives.set(this.moduleId(), objectiveId, (event.target as HTMLInputElement).checked);
   }
 }

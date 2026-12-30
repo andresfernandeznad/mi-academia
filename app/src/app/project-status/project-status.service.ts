@@ -68,6 +68,11 @@ export class ProjectStatusService {
     }
   }
 
+  /** For who already knows that a run succeeded, so the module does not wait for the next check. */
+  markPassed(project: ProjectRef): void {
+    if (this.of(project) !== 'passed') this.answered(keyOf(project), 'passed');
+  }
+
   private isDue(last: StoredStatus | undefined): boolean {
     if (!last) return true;
     if (last.status === 'passed') return false;

@@ -12,6 +12,10 @@ export const routes: Routes = [
     path: 'm/:moduleId/:lessonId',
     loadComponent: () => import('./features/lesson/lesson.page').then((m) => m.LessonPage),
   },
+  {
+    path: 'ejercicios',
+    loadComponent: () => import('./features/exercises/exercises.page').then((m) => m.ExercisesPage),
+  },
   { path: 'repaso', loadComponent: () => import('./features/review/review.page').then((m) => m.ReviewPage) },
   { path: 'cuenta', loadComponent: () => import('./features/account/account.page').then((m) => m.AccountPage) },
   { path: '**', redirectTo: '' },

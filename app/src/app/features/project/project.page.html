@@ -1,0 +1,135 @@
+<a class="back" [routerLink]="['/m', moduleId()]">← Índice de {{ project() ? module()?.title : 'el módulo' }}</a>
+@if (brief.error()) {
+  <p class="state">
+    @if (module() && !project()) {
+      Este módulo no tiene ejercicio práctico.
+    } @else {
+      No se pudo cargar el ejercicio. Comprueba la conexión y vuelve a entrar.
+    }
+  </p>
+} @else if (brief.value(); as brief) {
+  <div class="sheet">
+    <header>
+      <p class="meta">Ejercicio práctico</p>
+      <h1 class="page-title">{{ brief.title }}</h1>
+      @if (project(); as project) {
+        <p class="meta facts">En el ordenador, fuera de la app · {{ project.time }}</p>
+        @if (progress(); as progress) {
+          <section class="summary" aria-labelledby="progress-title">
+            <h2 id="progress-title">Cómo vas</h2>
+            <p class="count">
+              {{ progress.done.size }} de {{ progress.total }} objetivos
+              @if (passed()) {
+                · <span class="passed"><span aria-hidden="true">✓</span> Superado</span>
+              }
+            </p>
+            <span class="bar" aria-hidden="true">
+              <span class="bar-fill" [style.width.%]="(progress.done.size / progress.total) * 100"></span>
+            </span>
+            @if (project.tests; as tests) {
+              <div role="status">
+                @if (feedback.problem(tests); as problem) {
+                  <p>
+                    @if (problem === 'offline') {
+                      Sin conexión con GitHub.
+                    } @else {
+                      GitHub no ha respondido. Suele ser su límite de consultas por hora: prueba más tarde.
+                    }
+                    @if (feedback.of(tests)) {
+                      Ves el último resultado guardado.
+                    }
+                  </p>
+                }
+                @switch (feedback.of(tests)?.kind) {
+                  @case ('none') {
+                    @if (!passed()) {
+                      <p>
+                        Todavía no hay ningún push en la rama <code>{{ tests.branch }}</code>. Cuando subas tu código,
+                        aquí verás qué objetivos cumples y qué falla.
+                      </p>
+                    }
+                  }
+                  @case ('running') {
+                    <p>GitHub está ejecutando los tests de tu último push. Compruébalo otra vez en un momento.</p>
+                  }
+                  @case ('broken') {
+                    <p>
+                      Tu último push no ha llegado a los tests: lo más probable es que el código no compile. Ejecuta
+                      <code>mvn test-compile</code> en tu ordenador: el error indica el fichero y la línea.
+                    </p>
+                  }
+                }
+              </div>
+            }
+            @if (progress.next; as next) {
+              <p><strong>Siguiente:</strong> {{ next.title }}.</p>
+            } @else {
+              <p>Has cumplido todos los objetivos.</p>
+            }
+            <div class="actions">
+              <button type="button" class="button" (click)="goals.scrollIntoView()">Ver objetivos</button>
+              @if (project.tests; as tests) {
+                <button type="button" class="button" [disabled]="feedback.isAsking(tests)" (click)="feedback.ask(tests)">
+                  {{ feedback.isAsking(tests) ? 'Comprobando…' : 'Comprobar mi último push' }}
+                </button>
+              }
+            </div>
+          </section>
+        }
+      }
+    </header>
+    <!-- Trusted HTML rendered from the project README at build time; Angular still sanitizes it. -->
+    <article class="prose" [innerHTML]="brief.html"></article>
+
+    <section class="goals prose" #goals>
+      <h2>Objetivos</h2>
+      @for (group of groups(); track group.title) {
+        <h3>{{ group.title }}</h3>
+        <ul>
+          @for (objective of group.objectives; track objective.id) {
+            @let done = !!progress()?.done?.has(objective.id);
+            <li [class.done]="done">
+              @if (objective.tested) {
+                @let result = this.result(project()?.tests, objective.title);
+                <span class="mark" aria-hidden="true">{{ done ? '✓' : result ? '✗' : '·' }}</span>
+                <div>
+                  <strong>{{ objective.title }}</strong>
+                  <span class="meta" [class.passed]="done" [class.failed]="!done && result">
+                    {{ done ? 'Cumplido' : result ? 'No pasa todavía' : 'Sin comprobar' }}
+                  </span>
+                  <span class="detail" [innerHTML]="objective.html"></span>
+                  @if (!done && result && result.failures.length > 0) {
+                    <details [open]="progress()?.next?.id === objective.id">
+                      <summary>
+                        Qué falla: {{ result.failures.length }} {{ result.failures.length === 1 ? 'test' : 'tests' }}
+                      </summary>
+                      @for (failure of result.failures; track failure.test) {
+                        <p class="test">{{ failure.test }}</p>
+                        <pre tabindex="0"><code>{{ failure.message }}</code></pre>
+                      }
+                    </details>
+                  }
+                </div>
+              } @else {
+                <input type="checkbox" [id]="'objective-' + objective.id" [checked]="done" (change)="tick(objective.id, $event)" />
+                <label [for]="'objective-' + objective.id">
+                  <strong>{{ objective.title }}</strong>
+                  <span class="detail" [innerHTML]="objective.html"></span>
+                </label>
+              }
+            </li>
+          }
+        </ul>
+      }
+      @if (project()?.tests; as tests) {
+        <a class="runs" [href]="'https://github.com/' + tests.repo + '/actions/workflows/' + tests.workflow">
+          Ver todas las ejecuciones en GitHub
+        </a>
+      }
+    </section>
+
+    <article class="prose after" [innerHTML]="brief.htmlAfter"></article>
+  </div>
+} @else {
+  <p class="state">Cargando el ejercicio…</p>
+}

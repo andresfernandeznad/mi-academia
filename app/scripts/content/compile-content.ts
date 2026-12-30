@@ -5,8 +5,10 @@ import type {
   ContentIndex,
   Lesson,
   ModuleSummary,
+  ObjectiveSummary,
   Phase,
   ProjectBrief,
+  ProjectRef,
   ProjectSummary,
   ReviewQuestion,
 } from '../../src/app/content/content.model.ts';
@@ -68,7 +70,7 @@ export function compileContent(contentDir: string, repoDir = join(contentDir, '.
     errors.push(...checked.errors.map((e) => `${moduleFile}: ${e}`));
     if (!checked.project) return undefined;
 
-    const { brief: briefFile, ...ref } = checked.project;
+    const { brief: briefFile, time, tests } = checked.project;
     if (!existsSync(join(repoDir, briefFile))) {
       errors.push(`${briefFile}: file not found (project.brief in ${moduleFile})`);
       return undefined;
@@ -77,9 +79,44 @@ export function compileContent(contentDir: string, repoDir = join(contentDir, '.
     errors.push(...parsed.errors.map((e) => `${briefFile}: ${e}`));
     if (!parsed.brief) return undefined;
 
-    const { title, markdown } = parsed.brief;
-    briefs.push({ moduleId, title, html: marked.parse(markdown, { async: false }) });
-    return { ...ref, title };
+    const { title, before, after } = parsed.brief;
+    const objectives = parsed.brief.objectives.map(({ markdown, ...objective }) => ({
+      ...objective,
+      html: marked.parseInline(markdown, { async: false }),
+    }));
+    checkGraded(briefFile, objectives, tests);
+    briefs.push({
+      moduleId,
+      title,
+      html: marked.parse(before, { async: false }),
+      objectives,
+      htmlAfter: marked.parse(after, { async: false }),
+    });
+    return {
+      title,
+      time,
+      ...(tests && { tests }),
+      objectives: objectives.map(({ html: _, ...summary }) => summary),
+    };
+  };
+
+  /** The app matches workflow steps and objectives by title, so a rename on one side must fail here. */
+  const checkGraded = (briefFile: string, objectives: ObjectiveSummary[], tests: ProjectRef | undefined) => {
+    const titles = objectives.filter((o) => o.tested).map((o) => o.title);
+    if (!tests) {
+      if (titles.length > 0) errors.push(`${briefFile}: tested objectives need project.tests in module.json`);
+      return;
+    }
+    // A project in another repository has its workflow there: nothing to compare with.
+    const file = `.github/workflows/${tests.workflow}`;
+    if (!existsSync(join(repoDir, file))) return;
+    const steps = [...readFileSync(join(repoDir, file), 'utf8').matchAll(/^\s*- name: '?Objetivo: (.+?)'?\s*$/gm)].map((m) => m[1]);
+    for (const title of titles.filter((t) => !steps.includes(t))) {
+      errors.push(`${file}: no step "Objetivo: ${title}" (tested objective of ${briefFile})`);
+    }
+    for (const step of steps.filter((s) => !titles.includes(s))) {
+      errors.push(`${file}: step "Objetivo: ${step}" is not a tested objective of ${briefFile}`);
+    }
   };
 
   const compileModule = (entry: RoadmapModule): ModuleSummary => {
@@ -115,6 +152,9 @@ export function compileContent(contentDir: string, repoDir = join(contentDir, '.
       errors.push(...parsed.errors.map((e) => `${lessonFile}: ${e}`));
       if (parsed.lesson?.id === PROJECT_PAGE_ID) {
         errors.push(`${lessonFile}: id "${PROJECT_PAGE_ID}" is reserved for the project page`);
+      }
+      if (parsed.lesson?.outside?.project && meta.project === undefined) {
+        errors.push(`${lessonFile}: outside.project needs a project in ${moduleFile}`);
       }
 
       const rawQuestions = readJson(questionsFile);

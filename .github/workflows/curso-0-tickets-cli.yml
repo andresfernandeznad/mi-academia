@@ -9,6 +9,7 @@ on:
     paths:
       - 'proyectos/curso-0-tickets-cli/**'
       - '.github/workflows/curso-0-tickets-cli.yml'
+      - '.github/scripts/report-test-failures.py'
 
 permissions:
   contents: read
@@ -29,9 +30,33 @@ jobs:
           cache: maven
           cache-dependency-path: proyectos/curso-0-tickets-cli/pom.xml
 
-      # A step of its own: a red "Compile" is a broken project, a red "Test" is the pending exercise.
+      # The app reads these steps by name: "Compile", and "Objetivo: <title>" for each tested objective
+      # of the README (the content build checks that they match). Every objective runs even if
+      # an earlier one fails, so one push says everything that is left.
       - name: Compile
+        id: compile
         run: mvn --batch-mode --no-transfer-progress test-compile
 
-      - name: Test
+      - name: 'Objetivo: Leer prioridades y estados'
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        run: mvn --batch-mode --no-transfer-progress test -Dtest=PriorityTest,StatusTest || { python3 "$GITHUB_WORKSPACE/.github/scripts/report-test-failures.py" 'Leer prioridades y estados' PriorityTest StatusTest; exit 1; }
+
+      - name: 'Objetivo: Tickets siempre válidos'
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        run: mvn --batch-mode --no-transfer-progress test -Dtest=TicketTest || { python3 "$GITHUB_WORKSPACE/.github/scripts/report-test-failures.py" 'Tickets siempre válidos' TicketTest; exit 1; }
+
+      - name: 'Objetivo: Importar sin detenerse'
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        run: mvn --batch-mode --no-transfer-progress test -Dtest=TicketImporterTest || { python3 "$GITHUB_WORKSPACE/.github/scripts/report-test-failures.py" 'Importar sin detenerse' TicketImporterTest; exit 1; }
+
+      - name: 'Objetivo: Contar el trabajo'
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        run: mvn --batch-mode --no-transfer-progress test -Dtest=TicketStatsTest || { python3 "$GITHUB_WORKSPACE/.github/scripts/report-test-failures.py" 'Contar el trabajo' TicketStatsTest; exit 1; }
+
+      - name: 'Objetivo: Informe para la oficina'
+        if: ${{ !cancelled() && steps.compile.outcome == 'success' }}
+        run: mvn --batch-mode --no-transfer-progress test -Dtest=ReportTest || { python3 "$GITHUB_WORKSPACE/.github/scripts/report-test-failures.py" 'Informe para la oficina' ReportTest; exit 1; }
+
+      # Safety net: a test class that no objective covers must still count.
+      - name: All tests
         run: mvn --batch-mode --no-transfer-progress test

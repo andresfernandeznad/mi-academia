@@ -130,29 +130,34 @@ describe('validateQuestions', () => {
   });
 });
 
+describe('outside of a lesson', () => {
+  const withOutside = (yaml: string) => validLesson.replace('---\n## Por', `${yaml}\n---\n## Por`);
+
+  it('keeps what to open, how and what it teaches', () => {
+    const { lesson, errors } = parseLesson(
+      '01-java-hoy',
+      withOutside('outside:\n  open: Una terminal\n  how: Ejecuta java\n  learn: Qué JDK usas\n  project: true'),
+    );
+
+    assert.deepEqual(errors, []);
+    assert.deepEqual(lesson?.outside, { open: 'Una terminal', how: 'Ejecuta java', learn: 'Qué JDK usas', project: true });
+  });
+
+  it('rejects an incomplete one', () => {
+    assert.deepEqual(parseLesson('01-java-hoy', withOutside('outside:\n  open: Una terminal')).errors, [
+      'outside needs open, how and learn texts, and optionally project: true',
+    ]);
+  });
+});
+
 describe('validateProject', () => {
-  const valid = { repo: 'octocat/hello-world', workflow: 'curso-0.yml', brief: 'proyectos/curso-0/README.md' };
+  const tests = { repo: 'octocat/hello-world', workflow: 'curso-0.yml', branch: 'curso-0' };
+  const valid = { brief: 'proyectos/curso-0/README.md', time: '3–6 h', tests };
 
-  it('accepts a GitHub repository and a workflow file', () => {
+  it('accepts a brief with or without automatic tests', () => {
     assert.deepEqual(validateProject(valid), { project: valid, errors: [] });
-  });
-
-  it('rejects a repository that is not owner/name', () => {
-    for (const repo of [undefined, 'hello', 'https://github.com/octocat/hello', 'a/b/c']) {
-      assert.deepEqual(validateProject({ ...valid, repo }).errors, ['project.repo must look like "owner/name"']);
-    }
-  });
-
-  it('rejects a workflow that is not a YAML file name', () => {
-    for (const workflow of [undefined, 'curso-0', '.github/workflows/curso-0.yml']) {
-      assert.deepEqual(validateProject({ ...valid, workflow }).errors, [
-        'project.workflow must be a file name ending in .yml or .yaml',
-      ]);
-    }
-  });
-
-  it('rejects a value that is not an object', () => {
-    assert.deepEqual(validateProject('curso-0.yml').errors, ['project must be an object with repo, workflow and brief']);
+    const { tests: _, ...ungraded } = valid;
+    assert.deepEqual(validateProject(ungraded), { project: ungraded, errors: [] });
   });
 
   it('rejects a brief that is not a Markdown path inside this repository', () => {
@@ -162,17 +167,72 @@ describe('validateProject', () => {
       ]);
     }
   });
+
+  it('rejects a project without estimated time', () => {
+    assert.deepEqual(validateProject({ ...valid, time: '' }).errors, ['project.time is required']);
+  });
+
+  it('rejects tests without a repository, a workflow file and a branch', () => {
+    for (const repo of [undefined, 'hello', 'https://github.com/octocat/hello', 'a/b/c']) {
+      assert.deepEqual(validateProject({ ...valid, tests: { ...tests, repo } }).errors, [
+        'project.tests.repo must look like "owner/name"',
+      ]);
+    }
+    for (const workflow of [undefined, 'curso-0', '.github/workflows/curso-0.yml']) {
+      assert.deepEqual(validateProject({ ...valid, tests: { ...tests, workflow } }).errors, [
+        'project.tests.workflow must be a file name ending in .yml or .yaml',
+      ]);
+    }
+    assert.deepEqual(validateProject({ ...valid, tests: { ...tests, branch: 'a b' } }).errors, [
+      'project.tests.branch must be a branch name',
+    ]);
+  });
+
+  it('rejects a value that is not an object', () => {
+    assert.deepEqual(validateProject('x').errors, ['project must be an object with brief, time and optionally tests']);
+  });
 });
 
 describe('parseBrief', () => {
-  const valid = '# Importador de tickets\n\nUna CLI.\n\n## Cómo empezar\n\n1. Clona el repositorio.\n';
+  const valid = `# Importador de tickets
 
-  it('takes the title from the heading and leaves it out of the body', () => {
+Una CLI.
+
+## Para qué sirve
+## Qué vas a aprender
+## Qué necesitas
+## Cómo empezar
+
+1. Clona el repositorio.
+
+## Objetivos
+
+### Los comprueban los tests
+
+- [ ] **Leer estados.** Con \`parse\`.
+
+### Los compruebas tú
+
+- [ ] **¿Publícalo?** En tu portfolio.
+
+## Reglas
+
+Texto.
+
+## Para tu portfolio
+`;
+
+  it('splits the brief around its objectives', () => {
     const { brief, errors } = parseBrief(valid.replace(/\n/g, '\r\n'));
 
     assert.deepEqual(errors, []);
     assert.equal(brief?.title, 'Importador de tickets');
-    assert.equal(brief?.markdown, 'Una CLI.\n\n## Cómo empezar\n\n1. Clona el repositorio.');
+    assert.match(brief?.before ?? '', /^Una CLI\.[\s\S]+1\. Clona el repositorio\.$/);
+    assert.match(brief?.after ?? '', /^## Reglas\n\nTexto\.\n\n## Para tu portfolio$/);
+    assert.deepEqual(brief?.objectives, [
+      { id: 'leer-estados', title: 'Leer estados', tested: true, markdown: 'Con `parse`.' },
+      { id: 'publicalo', title: '¿Publícalo?', tested: false, markdown: 'En tu portfolio.' },
+    ]);
   });
 
   it('rejects a brief that does not start with a title', () => {
@@ -181,10 +241,16 @@ describe('parseBrief', () => {
     ]);
   });
 
-  it('rejects a brief that does not explain how to start', () => {
-    assert.deepEqual(parseBrief(valid.replace('## Cómo empezar', '## Reglas')).errors, [
-      'missing section "## Cómo empezar"',
-    ]);
+  it('requires a real purpose, what it teaches, how to do it, objectives and a portfolio section', () => {
+    for (const section of ['Para qué sirve', 'Qué vas a aprender', 'Qué necesitas', 'Cómo empezar', 'Objetivos', 'Para tu portfolio']) {
+      assert.ok(parseBrief(valid.replace(`## ${section}`, '## Otra')).errors.includes(`missing section "## ${section}"`));
+    }
+  });
+
+  it('rejects objectives that it cannot read, empty or repeated', () => {
+    assert.match(parseBrief(valid.replace('- [ ] **Leer estados.**', '- Leer estados.')).errors[0], /only takes .* Leer estados/);
+    assert.deepEqual(parseBrief(valid.replace(/^- \[ \].*$/gm, '')).errors, ['the brief needs at least one objective']);
+    assert.deepEqual(parseBrief(valid.replace('¿Publícalo?', 'Leer estados')).errors, ['objective titles must be unique']);
   });
 
   it('rejects relative links, which would be broken inside the app', () => {

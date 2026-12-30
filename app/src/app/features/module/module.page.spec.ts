@@ -67,26 +67,20 @@ describe('ModulePage', () => {
     expect(page.querySelector('.passed')?.textContent).toContain('Superado');
   });
 
-  it('names the project and links to its page', async () => {
+  it('names the project, says that it is done outside the app and links to its page', async () => {
     const page = await open('/m/curso-0-java', [], (request) => request.flush({ total_count: 0 }));
 
-    const link = project(page);
-    expect(link?.textContent).toContain('Importador de tickets');
-    expect(link?.getAttribute('href')).toBe('/m/curso-0-java/proyecto');
-  });
-
-  it('shows the project as pending while its tests fail', async () => {
-    const page = await open('/m/curso-0-java', [], (request) => request.flush({ total_count: 0 }));
-
-    expect(project(page)?.textContent).toContain('Tests pendientes');
+    expect(project(page)?.textContent).toContain('Importador de tickets');
+    expect(project(page)?.textContent).toContain('fuera de la app · 3–6 h');
+    expect(project(page)?.textContent).toContain('0 de 3 objetivos');
+    expect(project(page)?.querySelector('a')?.getAttribute('href')).toBe('/m/curso-0-java/proyecto');
     expect(page.querySelector('.passed')).toBeNull();
   });
 
-  it('says that the project could not be checked when offline', async () => {
-    const page = await open('/m/curso-0-java', [], (request) => request.error(new ProgressEvent('error')));
+  it('counts the tested objectives as done once the project passed', async () => {
+    const page = await open('/m/curso-0-java', [], (request) => request.flush({ total_count: 1 }));
 
-    expect(project(page)?.textContent).toContain('No se pudo comprobar');
-    expect(page.querySelector('.passed')).toBeNull();
+    expect(project(page)?.textContent).toContain('2 de 3 objetivos');
   });
 
   it('shows no project section when the module has none', async () => {

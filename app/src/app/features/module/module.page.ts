@@ -2,12 +2,12 @@ import { ChangeDetectionStrategy, Component, effect, inject, input, untracked } 
 import { RouterLink } from '@angular/router';
 import { ContentService } from '../../content/content.service';
 import { ProgressService } from '../../progress/progress.service';
-import { ProjectState } from '../../project-status/project-state';
+import { ExerciseCard } from '../../exercises/exercise-card';
 import { ProjectStatusService } from '../../project-status/project-status.service';
 
 @Component({
   selector: 'app-module-page',
-  imports: [RouterLink, ProjectState],
+  imports: [RouterLink, ExerciseCard],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './module.page.scss',
   template: `
@@ -28,14 +28,10 @@ import { ProjectStatusService } from '../../project-status/project-status.servic
           </span>
         </div>
         @if (module.project; as project) {
-          <a class="project" [routerLink]="['/m', module.id, 'proyecto']">
-            <span class="project-text">
-              <span class="project-kind meta">Proyecto práctico</span>
-              <span class="project-title">{{ project.title }}</span>
-              <app-project-state [status]="projects.of(project)" />
-            </span>
-            <span aria-hidden="true">→</span>
-          </a>
+          <app-exercise-card class="project" [moduleId]="module.id" [project]="project" />
+          @if (project.tests && projects.of(project.tests) === 'passed') {
+            <p class="meta"><span class="passed"><span aria-hidden="true">✓</span> Superado</span></p>
+          }
         }
         <ol class="rows">
           @for (lesson of module.lessons; track lesson.id; let i = $index) {
@@ -72,8 +68,8 @@ export class ModulePage {
   constructor() {
     effect(() => {
       // hasValue() first: reading the module throws when the content could not be loaded.
-      const project = this.content.index.hasValue() ? this.module()?.project : undefined;
-      if (project) untracked(() => this.projects.check([project]));
+      const tests = this.content.index.hasValue() ? this.module()?.project?.tests : undefined;
+      if (tests) untracked(() => this.projects.check([tests]));
     });
   }
 }

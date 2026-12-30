@@ -4,6 +4,7 @@ import { HttpTestingController, provideHttpClientTesting } from '@angular/common
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { indexFixture, lessonFixture } from '../../content/content.fixtures';
+import { Lesson } from '../../content/content.model';
 import { InMemoryReviewRepository, ReviewRepository } from '../../review/review.repository';
 import { TODAY } from '../../review/today';
 import { StudyDaysService } from '../../study-days/study-days.service';
@@ -14,10 +15,10 @@ describe('LessonPage', () => {
   let http: HttpTestingController;
   let repository: InMemoryReviewRepository;
 
-  const open = async (moduleId: string, lessonId: string) => {
+  const open = async (moduleId: string, lessonId: string, extra: Partial<Lesson> = {}) => {
     harness = await RouterTestingHarness.create(`/m/${moduleId}/${lessonId}`);
     http.expectOne('content/index.json').flush(indexFixture);
-    http.expectOne(`content/${moduleId}/${lessonId}.json`).flush({ ...lessonFixture, id: lessonId });
+    http.expectOne(`content/${moduleId}/${lessonId}.json`).flush({ ...lessonFixture, id: lessonId, ...extra });
     await harness.fixture.whenStable();
     return harness.routeNativeElement!;
   };
@@ -45,6 +46,25 @@ describe('LessonPage', () => {
     expect(page.textContent).toContain('8 min');
     expect(page.querySelector('article h2')?.textContent).toBe('Por qué importa');
     expect(page.querySelector('article pre code')?.textContent).toBe('int a = 1;');
+  });
+
+  it('says what to do outside the app and links to the exercise', async () => {
+    const outside = { open: 'Una terminal', how: 'Ejecuta java', learn: 'Qué JDK usas', project: true };
+    const page = await open('curso-0-java', 'java-hoy', { outside });
+
+    const note = page.querySelector('app-outside-note');
+    expect(Array.from(note!.querySelectorAll('dd')).map((dd) => dd.textContent)).toEqual([
+      'Una terminal',
+      'Ejecuta java',
+      'Qué JDK usas',
+    ]);
+    expect(note!.querySelector('a')?.getAttribute('href')).toBe('/m/curso-0-java/proyecto');
+  });
+
+  it('shows no outside note when the lesson is only read', async () => {
+    const page = await open('curso-0-java', 'java-hoy');
+
+    expect(page.querySelector('app-outside-note')).toBeNull();
   });
 
   it('ends the lesson with its questions', async () => {
