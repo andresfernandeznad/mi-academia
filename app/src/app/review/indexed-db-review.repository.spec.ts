@@ -38,4 +38,11 @@ describe('IndexedDbReviewRepository', () => {
       { questionId: 'q1', box: 3, due: '2026-11-03' },
     ]);
   });
+
+  it('keeps the cards of two accounts apart', async () => {
+    await new IndexedDbReviewRepository(factory, 'a').save({ questionId: 'q1', box: 3, due: '2026-11-03' });
+
+    expect(await new IndexedDbReviewRepository(factory, 'b').load()).toEqual([]);
+    expect(await new IndexedDbReviewRepository(factory, 'a').load()).toHaveLength(1);
+  });
 });

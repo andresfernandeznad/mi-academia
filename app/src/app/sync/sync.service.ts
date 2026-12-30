@@ -1,4 +1,5 @@
 import { DestroyRef, Injectable, InjectionToken, effect, inject, signal, untracked } from '@angular/core';
+import { ActiveAccount } from '../account/active-account';
 import { ReviewService } from '../review/review.service';
 import { NOW } from '../review/today';
 import { mergeDays } from '../study-days/study-days';
@@ -20,6 +21,7 @@ export const SYNC_DELAY_MS = new InjectionToken<number>('SYNC_DELAY_MS', { provi
 @Injectable({ providedIn: 'root' })
 export class SyncService {
   private readonly auth = inject(AuthService);
+  private readonly account = inject(ActiveAccount).current;
   private readonly remote = inject(RemoteReviewStore);
   private readonly reviews = inject(ReviewService);
   private readonly remoteDays = inject(RemoteStudyDaysStore);
@@ -86,7 +88,8 @@ export class SyncService {
 
   private async run(): Promise<void> {
     const user = this.auth.user();
-    if (!user) return;
+    // Local progress belongs to the active account; it never goes to, or mixes with, any other.
+    if (!user || user.key !== this.account?.key) return;
     if (!navigator.onLine) {
       this.status.set('offline');
       return;
@@ -95,12 +98,15 @@ export class SyncService {
     this.status.set('syncing');
     try {
       await this.reviews.ready;
-      const { toUpload, toStore } = mergeCards(this.reviews.allCards(), await this.remote.fetchAll(user.id));
+      // Fetch first: the learner may answer meanwhile, and those answers have to be in the merge.
+      const remoteCards = await this.remote.fetchAll(user.id);
+      const { toUpload, toStore } = mergeCards(this.reviews.allCards(), remoteCards);
       await this.reviews.applyRemote(toStore);
       await this.remote.upsert(user.id, toUpload);
 
       await this.studyDays.ready;
-      const days = mergeDays(new Set(this.studyDays.allDays()), await this.remoteDays.fetchAll(user.id));
+      const remoteDays = await this.remoteDays.fetchAll(user.id);
+      const days = mergeDays(new Set(this.studyDays.allDays()), remoteDays);
       await this.studyDays.applyRemote(days.toStore);
       await this.remoteDays.insert(user.id, days.toUpload);
       this.lastSyncedAt.set(this.now());

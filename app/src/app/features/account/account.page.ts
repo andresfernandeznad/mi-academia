@@ -1,9 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { ActiveAccount } from '../../account/active-account';
+import { UnclaimedProgressService } from '../../account/unclaimed-progress.service';
+import { UnclaimedSummaryPipe } from '../../account/unclaimed-summary.pipe';
 import { AuthService } from '../../sync/auth.service';
 import { SyncService } from '../../sync/sync.service';
 
 @Component({
   selector: 'app-account-page',
+  imports: [UnclaimedSummaryPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './account.page.scss',
   template: `
@@ -33,21 +37,46 @@ import { SyncService } from '../../sync/sync.service';
           </button>
           <button type="button" class="button" (click)="auth.signOut()">Salir</button>
         </div>
+        <p class="note">Al salir, tu progreso deja de verse aquí. Vuelve cuando entres otra vez.</p>
+      } @else if (account; as account) {
+        <p class="lead">
+          Estás viendo el progreso de <span class="login">&#64;{{ account.login }}</span> guardado en este dispositivo, pero su
+          sesión no está abierta. Puedes seguir estudiando; para sincronizar, entra de nuevo.
+        </p>
+        <div class="actions">
+          <button type="button" class="button primary" (click)="auth.signIn()">Entrar con GitHub</button>
+          <button type="button" class="button" (click)="auth.signOut()">Salir</button>
+        </div>
       } @else {
         <p class="lead">
           Entra con GitHub para guardar tu progreso en la nube y seguir en el móvil o en el ordenador donde lo dejaste.
           Sin cuenta, todo funciona igual pero solo en este dispositivo.
         </p>
         <button type="button" class="button primary" (click)="auth.signIn()">Entrar con GitHub</button>
-        @if (auth.error(); as message) {
-          <p class="error" role="alert">{{ message }}</p>
-        }
+      }
+
+      @if (auth.error(); as message) {
+        <p class="error" role="alert">{{ message }}</p>
+      }
+
+      <!-- While the banner is asking, repeating the question here would only add noise. -->
+      @if (!unclaimed.asking() && unclaimed.found(); as found) {
+        <section class="unclaimed">
+          <h2>Progreso sin cuenta</h2>
+          <p>En este dispositivo hay {{ found | unclaimedSummary }} sin cuenta. Únelo a la tuya solo si es tuyo.</p>
+          <button type="button" class="button" [disabled]="unclaimed.busy()" (click)="unclaimed.claim()">Unir a mi cuenta</button>
+          @if (unclaimed.failed()) {
+            <p class="error" role="alert">No se pudo unir. No se ha perdido nada: inténtalo de nuevo.</p>
+          }
+        </section>
       }
     </div>
   `,
 })
 export class AccountPage {
   protected readonly auth = inject(AuthService);
+  protected readonly account = inject(ActiveAccount).current;
+  protected readonly unclaimed = inject(UnclaimedProgressService);
   protected readonly sync = inject(SyncService);
 
   protected readonly statusText = computed(() => {

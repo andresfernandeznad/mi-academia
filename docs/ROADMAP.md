@@ -26,6 +26,7 @@ Además del plan original:
 - **Identidad de la PWA** (feature 3): iconos y favicon propios.
 - **Módulos superados** (feature 4): el Curso 0 se marca como «Superado» cuando los tests de su proyecto pasan en GitHub Actions.
 - **Días de estudio y racha** (feature 1): racha, «X de 5 días esta semana» y los siete días marcados en el roadmap.
+- **Progreso por cuenta** (tarea A2 del [plan](PLAN.md)): cada cuenta ve y sincroniza solo lo suyo en un dispositivo compartido. El progreso guardado sin cuenta se une a la tuya cuando lo confirmas.
 
 **Congelación de features:** terminó el 22 de noviembre de 2026, con el periodo de prueba.
 

@@ -1,5 +1,7 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { UnclaimedProgressService } from './account/unclaimed-progress.service';
+import { UnclaimedSummaryPipe } from './account/unclaimed-summary.pipe';
 import { ReviewService } from './review/review.service';
 import { StudyDaysService } from './study-days/study-days.service';
 import { ThemePreference, ThemeService } from './theme/theme.service';
@@ -10,7 +12,7 @@ const THEME_NAMES: Record<ThemePreference, string> = { system: 'sistema', light:
 const NEXT_THEME: Record<ThemePreference, ThemePreference> = { system: 'light', light: 'dark', dark: 'system' };
 
 @Component({
-  imports: [RouterOutlet, RouterLink, RouterLinkActive],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, UnclaimedSummaryPipe],
   selector: 'app-root',
   styleUrl: './app.scss',
   templateUrl: './app.html',
@@ -25,6 +27,7 @@ export class App {
   protected readonly updates = inject(UpdateService);
   /** Injected here so sync starts with the app, not when the account page is first opened. */
   private readonly sync = inject(SyncService);
+  protected readonly unclaimed = inject(UnclaimedProgressService);
   protected readonly theme = inject(ThemeService);
   protected readonly dueCount = computed(() => this.reviews.due().length);
 
