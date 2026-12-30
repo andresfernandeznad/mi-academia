@@ -4,6 +4,8 @@ Primera pieza de **HelpDesk IA**: una CLI que lee un CSV de tickets, los valida 
 
 **Cómo se corrige:** los tests de `src/test/java` ya están escritos y ahora fallan. El trabajo es ponerlos en verde sin tocarlos.
 
+Cada push que toque este proyecto ejecuta los tests en GitHub Actions, en cualquier rama. Cuando pasan, la app marca el Curso 0 como «Superado».
+
 ## Requisitos
 
 - **JDK 25** y **Maven 3.8.6 o superior** (probado con 3.8.6). Comprueba que Maven usa el JDK 25: `mvn -version` debe decir `Java version: 25`. Si dice otra, apunta `JAVA_HOME` al JDK 25 (es el «error típico» de la lección 1).

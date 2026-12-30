@@ -1,5 +1,5 @@
 import { parse as parseYaml } from 'yaml';
-import type { Lesson, Question, QuestionType } from '../../src/app/content/content.model.ts';
+import type { Lesson, ProjectRef, Question, QuestionType } from '../../src/app/content/content.model.ts';
 
 export type ParsedLesson = Omit<Lesson, 'moduleId' | 'questions' | 'html'> & { markdown: string };
 
@@ -66,6 +66,22 @@ export function parseLesson(slug: string, source: string): { lesson?: ParsedLess
     lesson: { id: id as string, title: title as string, minutes: minutes as number, sources: sources as string[], markdown },
     errors,
   };
+}
+
+/** Validates the optional `project` of `module.json`. */
+export function validateProject(data: unknown): { project?: ProjectRef; errors: string[] } {
+  if (!isRecord(data)) {
+    return { errors: ['project must be an object with repo and workflow'] };
+  }
+  const errors: string[] = [];
+  const { repo, workflow } = data;
+  if (typeof repo !== 'string' || !/^[\w.-]+\/[\w.-]+$/.test(repo)) {
+    errors.push('project.repo must look like "owner/name"');
+  }
+  if (typeof workflow !== 'string' || !/^[\w.-]+\.ya?ml$/.test(workflow)) {
+    errors.push('project.workflow must be a file name ending in .yml or .yaml');
+  }
+  return errors.length > 0 ? { errors } : { project: { repo: repo as string, workflow: workflow as string }, errors };
 }
 
 /** Validates the parsed content of `questions/<slug>.json`. */

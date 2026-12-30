@@ -1,0 +1,40 @@
+[
+  {
+    "id": "versiones-http-1",
+    "type": "quiz",
+    "prompt": "¿Qué problema de HTTP/2 resuelve HTTP/3?",
+    "options": [
+      "Que las cabeceras viajan sin comprimir",
+      "Que un paquete perdido frena todas las peticiones de la conexión",
+      "Que no se pueden hacer varias peticiones a la vez",
+      "Que PATCH no estaba permitido"
+    ],
+    "answer": 1,
+    "explanation": "HTTP/2 ya multiplexa y comprime cabeceras, pero va sobre una única conexión TCP, donde una pérdida lo frena todo. QUIC recupera cada flujo por separado."
+  },
+  {
+    "id": "versiones-http-2",
+    "type": "quiz",
+    "prompt": "Activas HTTP/2 en el proxy que hay delante de tu API en Spring. ¿Qué cambias en los controladores?",
+    "options": [
+      "Los códigos de estado",
+      "Las cabeceras de caché",
+      "Todos los métodos POST",
+      "Nada"
+    ],
+    "answer": 3,
+    "explanation": "La semántica de HTTP es común a todas las versiones. Solo cambia cómo se transportan los mensajes, y de eso se encargan el proxy y el servidor."
+  },
+  {
+    "id": "versiones-http-3",
+    "type": "design-decision",
+    "prompt": "Una pantalla tarda 4 segundos: hace 3 llamadas y una de ellas pasa 3,5 segundos en la base de datos. ¿Por dónde empiezas?",
+    "options": [
+      "Activando HTTP/3",
+      "Juntando las tres llamadas en una",
+      "Revisando la consulta lenta"
+    ],
+    "answer": 2,
+    "explanation": "Casi todo el tiempo está en la consulta, y ningún cambio de protocolo lo reduce. Juntar las llamadas ahorra poco y puede hacer que todo espere a la más lenta."
+  }
+]

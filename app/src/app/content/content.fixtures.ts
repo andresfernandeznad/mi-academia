@@ -1,4 +1,4 @@
-import { ContentIndex, Lesson } from './content.model';
+import { ContentIndex, Lesson, ProjectRef } from './content.model';
 
 export const indexFixture: ContentIndex = {
   title: 'Roadmap de prueba',
@@ -39,4 +39,14 @@ export const lessonFixture: Lesson = {
     { id: 'java-hoy-1', type: 'quiz', prompt: '¿JShell?', options: ['REPL', 'IDE'], answer: 0, explanation: '.' },
     { id: 'java-hoy-2', type: 'find-the-bug', prompt: '¿Línea?', code: 'a\nb', answer: 2, explanation: '.' },
   ],
+};
+
+export const projectFixture: ProjectRef = { repo: 'octocat/hello', workflow: 'curso-0.yml' };
+
+/** The same index with a practice project in its first module. */
+export const indexWithProjectFixture: ContentIndex = {
+  ...indexFixture,
+  phases: indexFixture.phases.map((phase, i) =>
+    i === 0 ? { ...phase, modules: phase.modules.map((module) => ({ ...module, project: projectFixture })) } : phase,
+  ),
 };

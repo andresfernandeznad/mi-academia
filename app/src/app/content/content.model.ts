@@ -49,6 +49,14 @@ export interface Lesson extends Omit<LessonSummary, 'questionIds'> {
   questions: Question[];
 }
 
+/** Practice project of a module: its tests run in a GitHub Actions workflow. */
+export interface ProjectRef {
+  /** "owner/name" of a public repository. */
+  repo: string;
+  /** File name of the workflow, e.g. "curso-0-tickets-cli.yml". */
+  workflow: string;
+}
+
 export interface ModuleSummary {
   id: string;
   title: string;
@@ -56,6 +64,8 @@ export interface ModuleSummary {
   /** False when the module is planned in the roadmap but has no content yet. */
   available: boolean;
   description?: string;
+  /** Absent when the module has no practice project yet. */
+  project?: ProjectRef;
   lessons: LessonSummary[];
 }
 

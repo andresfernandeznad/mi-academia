@@ -12,6 +12,30 @@
   margin: 0 0 8px;
 }
 
+.project {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 16px;
+  margin-bottom: 12px;
+
+  p {
+    margin: 0;
+  }
+}
+
+.project-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-underline-offset: 3px;
+
+  &:hover {
+    color: var(--ink);
+  }
+}
+
 .row.done .index {
   color: var(--correct);
 }

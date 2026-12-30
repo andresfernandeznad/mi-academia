@@ -1,0 +1,35 @@
+[
+  {
+    "id": "idempotency-key-1",
+    "type": "quiz",
+    "prompt": "Llega una clave ya usada, pero con otro contenido. ¿Qué propone el borrador del IETF cuando el servidor guarda una huella?",
+    "options": [
+      "Procesarla como una petición nueva",
+      "Devolver el resultado de la petición original",
+      "Responder 422",
+      "Responder 503"
+    ],
+    "answer": 2,
+    "explanation": "Reutilizar la clave con otro contenido es un error del cliente. Devolver el resultado original ocultaría que la segunda petición no se ha procesado."
+  },
+  {
+    "id": "idempotency-key-2",
+    "type": "find-the-bug",
+    "prompt": "Este cliente crea tickets duplicados cuando reintenta. ¿Qué línea hay que mover?",
+    "code": "for (int attempt = 0; attempt < 3; attempt++) {\n    String key = UUID.randomUUID().toString();\n    try {\n        return client.createTicket(key, request);\n    } catch (ResourceAccessException exception) {\n        log.warn(\"Retrying\", exception);\n    }\n}",
+    "answer": 2,
+    "explanation": "La clave identifica la operación, no el intento. Debe generarse una sola vez, antes del bucle; si cambia en cada vuelta, el servidor ve tres peticiones distintas."
+  },
+  {
+    "id": "idempotency-key-3",
+    "type": "design-decision",
+    "prompt": "¿Dónde guardas las claves de idempotencia de POST /tickets?",
+    "options": [
+      "En la misma base de datos y transacción que el ticket",
+      "En un mapa en memoria de cada instancia",
+      "En los logs, para revisarlas si hay duplicados"
+    ],
+    "answer": 0,
+    "explanation": "La misma transacción garantiza que clave y ticket existen juntos, y la restricción UNIQUE resuelve los reintentos simultáneos. El mapa se pierde al reiniciar y no se comparte entre instancias."
+  }
+]

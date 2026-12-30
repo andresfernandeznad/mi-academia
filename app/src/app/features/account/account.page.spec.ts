@@ -3,6 +3,8 @@ import { signal } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { AccountUser, AuthService } from '../../sync/auth.service';
 import { SyncService, SyncStatus } from '../../sync/sync.service';
+import { ActiveAccount } from '../../account/active-account';
+import { UnclaimedProgressService } from '../../account/unclaimed-progress.service';
 import { AccountPage } from './account.page';
 
 describe('AccountPage', () => {
@@ -13,6 +15,9 @@ describe('AccountPage', () => {
   const error = signal<string | null>(null);
   const status = signal<SyncStatus>('signed-out');
   const lastSyncedAt = signal<string | null>(null);
+  const found = signal<{ cards: number; days: number } | null>(null);
+  const asking = signal(false);
+  const active: { current: { key: string; login: string } | null } = { current: null };
 
   const render = async () => {
     calls = [];
@@ -22,6 +27,11 @@ describe('AccountPage', () => {
         {
           provide: AuthService,
           useValue: { configured, user, error, signIn: async () => calls.push('signIn'), signOut: async () => calls.push('signOut') },
+        },
+        { provide: ActiveAccount, useValue: active },
+        {
+          provide: UnclaimedProgressService,
+          useValue: { found, asking, busy: signal(false), failed: signal(false), claim: async () => calls.push('claim') },
         },
         { provide: SyncService, useValue: { status, lastSyncedAt, syncNow: async () => calls.push('syncNow') } },
       ],
@@ -44,6 +54,9 @@ describe('AccountPage', () => {
     error.set(null);
     status.set('signed-out');
     lastSyncedAt.set(null);
+    found.set(null);
+    asking.set(false);
+    active.current = null;
   });
 
   it('explains that progress stays on this device when sync is not configured', async () => {
@@ -64,7 +77,7 @@ describe('AccountPage', () => {
   });
 
   it('shows who is signed in and when progress was last synced', async () => {
-    user.set({ id: 'u1', login: 'andres', avatarUrl: null });
+    user.set({ id: 'u1', key: 'github:1', login: 'andres', avatarUrl: null });
     status.set('synced');
     lastSyncedAt.set('2026-10-30T10:05:00.000Z');
     const el = await render();
@@ -74,7 +87,7 @@ describe('AccountPage', () => {
   });
 
   it('reassures that progress is safe when sync fails, and lets the learner retry or sign out', async () => {
-    user.set({ id: 'u1', login: 'andres', avatarUrl: null });
+    user.set({ id: 'u1', key: 'github:1', login: 'andres', avatarUrl: null });
     status.set('error');
     const el = await render();
 
@@ -85,10 +98,32 @@ describe('AccountPage', () => {
   });
 
   it('explains the offline wait', async () => {
-    user.set({ id: 'u1', login: 'andres', avatarUrl: null });
+    user.set({ id: 'u1', key: 'github:1', login: 'andres', avatarUrl: null });
     status.set('offline');
     const el = await render();
 
     expect(el.querySelector('[role=status]')?.textContent).toContain('Sin conexión');
+  });
+
+  it('shows whose progress this is when the session has ended, and lets them sign in or leave', async () => {
+    active.current = { key: 'github:1', login: 'andres' };
+    const el = await render();
+
+    expect(el.textContent).toContain('@andres');
+    expect(el.textContent).toContain('no está abierta');
+    await click(el, 'Entrar con GitHub');
+    await click(el, 'Salir');
+    expect(calls).toEqual(['signIn', 'signOut']);
+  });
+
+  it('still offers the progress without account after declining it once', async () => {
+    user.set({ id: 'u1', key: 'github:1', login: 'andres', avatarUrl: null });
+    active.current = { key: 'github:1', login: 'andres' };
+    found.set({ cards: 12, days: 1 });
+    const el = await render();
+
+    expect(el.textContent).toContain('12 preguntas y 1 día');
+    await click(el, 'Unir a mi cuenta');
+    expect(calls).toEqual(['claim']);
   });
 });

@@ -1,6 +1,6 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { parseLesson, validateQuestions } from './validators.ts';
+import { parseLesson, validateProject, validateQuestions } from './validators.ts';
 
 const validLesson = `---
 id: java-hoy
@@ -127,5 +127,31 @@ describe('validateQuestions', () => {
     const { errors } = validateQuestions({ questions: [] });
 
     assert.match(errors[0], /array/);
+  });
+});
+
+describe('validateProject', () => {
+  const valid = { repo: 'octocat/hello-world', workflow: 'curso-0.yml' };
+
+  it('accepts a GitHub repository and a workflow file', () => {
+    assert.deepEqual(validateProject(valid), { project: valid, errors: [] });
+  });
+
+  it('rejects a repository that is not owner/name', () => {
+    for (const repo of [undefined, 'hello', 'https://github.com/octocat/hello', 'a/b/c']) {
+      assert.deepEqual(validateProject({ ...valid, repo }).errors, ['project.repo must look like "owner/name"']);
+    }
+  });
+
+  it('rejects a workflow that is not a YAML file name', () => {
+    for (const workflow of [undefined, 'curso-0', '.github/workflows/curso-0.yml']) {
+      assert.deepEqual(validateProject({ ...valid, workflow }).errors, [
+        'project.workflow must be a file name ending in .yml or .yaml',
+      ]);
+    }
+  });
+
+  it('rejects a value that is not an object', () => {
+    assert.deepEqual(validateProject('curso-0.yml').errors, ['project must be an object with repo and workflow']);
   });
 });

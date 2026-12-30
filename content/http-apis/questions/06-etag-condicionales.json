@@ -1,0 +1,35 @@
+[
+  {
+    "id": "etag-condicionales-1",
+    "type": "quiz",
+    "prompt": "Luis guarda con If-Match: \"7\", pero el ticket ya va por la versión 8. ¿Qué recibe?",
+    "options": [
+      "304 Not Modified",
+      "200 con la versión 8",
+      "412 Precondition Failed",
+      "428 Precondition Required"
+    ],
+    "answer": 2,
+    "explanation": "La condición no se cumple, así que el servidor no aplica el cambio y responde 412. El 428 sería para una petición sin If-Match, y el 304 es para lecturas."
+  },
+  {
+    "id": "etag-condicionales-2",
+    "type": "find-the-bug",
+    "prompt": "Dos personas pueden pisarse los cambios con este código. ¿En qué línea se guarda sin protección?",
+    "code": "Ticket current = repository.find(id);\nif (!ifMatch.equals(etagOf(current))) {\n    return ResponseEntity.status(412).build();\n}\njdbc.update(\"UPDATE ticket SET title = ? WHERE id = ?\", title, id);",
+    "answer": 5,
+    "explanation": "Otra escritura puede entrar entre la comparación y el UPDATE. Añade AND version = ? al WHERE, incrementa la versión y responde 412 si no se actualizó ninguna fila."
+  },
+  {
+    "id": "etag-condicionales-3",
+    "type": "design-decision",
+    "prompt": "Varios agentes editan los mismos tickets y los conflictos son raros. ¿Cómo evitas perder cambios?",
+    "options": [
+      "Bloquear el ticket mientras alguien lo tenga abierto",
+      "ETag con If-Match y avisar del conflicto al guardar",
+      "Que gane siempre la última escritura"
+    ],
+    "answer": 1,
+    "explanation": "Con conflictos raros, el control optimista no estorba a nadie y solo actúa cuando hace falta. El bloqueo deja tickets atrapados si alguien cierra el portátil, y la última escritura pierde datos en silencio."
+  }
+]

@@ -1,12 +1,12 @@
 # Mi Academia
 
-Plataforma personal de aprendizaje: una PWA para estudiar en el móvil y practicar en el ordenador. Sigue un roadmap para pasar de full stack Java + Angular a full stack con criterio de arquitecto que integra IA en productos de negocio.
+Plataforma personal de aprendizaje: una PWA para estudiar en el móvil y practicar en el ordenador. Sigue un roadmap para pasar de full stack Java + Angular a full stack del futuro con IA, con salida a product engineer o a forward deployed engineer.
 
 **En producción:** <https://andresfernandeznad.github.io/mi-academia/>
 
 ## Qué hace
 
-- **Roadmap** con 5 fases y 13 módulos. El Curso 0, *Java esencial*, está completo: 12 lecciones y 36 preguntas.
+- **Roadmap** con 7 fases y 24 módulos. Tienen lecciones *Java esencial* (12) y *HTTP y APIs a fondo* (15).
 - **Lector de lecciones** pensado para el móvil, con modo claro, noche o según el sistema.
 - **Preguntas al final de cada lección**, con corrección inmediata: test, encuentra el fallo y decisión de diseño.
 - **Repaso espaciado diario** con el sistema Leitner: las preguntas vuelven según cómo te fueron.
@@ -62,7 +62,9 @@ docs/                      Diseño, arquitectura, contenido, roadmap y Supabase
 | [docs/DISENO.md](docs/DISENO.md) | El diseño aprobado: objetivo, temario completo y principios |
 | [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md) | Cómo está construida la app y por qué |
 | [docs/CONTENIDO.md](docs/CONTENIDO.md) | Cómo escribir lecciones, preguntas y módulos nuevos |
-| [docs/ROADMAP.md](docs/ROADMAP.md) | Estado, siguientes features y deuda técnica |
+| [docs/PLAN.md](docs/PLAN.md) | Lo que falta para completar la app, en orden |
+| [docs/SECTOR.md](docs/SECTOR.md) | Qué pide el sector, con fuentes, y en qué módulo se aprende |
+| [docs/ROADMAP.md](docs/ROADMAP.md) | Estado y deuda técnica |
 | [docs/SUPABASE.md](docs/SUPABASE.md) | Puesta en marcha de la sincronización |
 | [CLAUDE.md](CLAUDE.md) | Reglas para trabajar en el repo con Claude Code |
 

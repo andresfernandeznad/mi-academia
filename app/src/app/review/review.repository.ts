@@ -1,4 +1,5 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
+import { ActiveAccount, databaseName } from '../account/active-account';
 import { IndexedDbReviewRepository } from './indexed-db-review.repository';
 import { CardState } from './leitner';
 
@@ -10,7 +11,9 @@ import { CardState } from './leitner';
 @Injectable({
   providedIn: 'root',
   useFactory: () =>
-    typeof indexedDB !== 'undefined' ? new IndexedDbReviewRepository() : new InMemoryReviewRepository(),
+    typeof indexedDB !== 'undefined'
+      ? new IndexedDbReviewRepository(indexedDB, databaseName(inject(ActiveAccount).current))
+      : new InMemoryReviewRepository(),
 })
 export abstract class ReviewRepository {
   abstract load(): Promise<CardState[]>;

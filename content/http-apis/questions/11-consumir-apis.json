@@ -1,0 +1,35 @@
+[
+  {
+    "id": "consumir-apis-1",
+    "type": "quiz",
+    "prompt": "Un método con @Retryable(maxRetries = 2) falla siempre. ¿Cuántas veces se ejecuta?",
+    "options": [
+      "2",
+      "3",
+      "1",
+      "4"
+    ],
+    "answer": 1,
+    "explanation": "maxRetries cuenta los reintentos, sin incluir la llamada inicial: una inicial más dos reintentos son tres ejecuciones."
+  },
+  {
+    "id": "consumir-apis-2",
+    "type": "find-the-bug",
+    "prompt": "Cuando el clasificador se satura, este código lo empeora. ¿En qué línea está el problema?",
+    "code": "for (int attempt = 0; attempt < 5; attempt++) {\n    try {\n        return classifier.classify(ticket);\n    } catch (HttpServerErrorException exception) {\n        continue;\n    }\n}",
+    "answer": 5,
+    "explanation": "Reintenta al instante, sin esperar, y multiplica por cinco la carga de un servicio que ya no puede con ella. Falta una espera creciente con algo de azar."
+  },
+  {
+    "id": "consumir-apis-3",
+    "type": "design-decision",
+    "prompt": "La clasificación automática del ticket no responde a tiempo. ¿Qué hace POST /tickets?",
+    "options": [
+      "Devolver 500 y pedir que se intente más tarde",
+      "Esperar sin límite hasta tener la clasificación",
+      "Crear el ticket sin clasificar y clasificarlo después"
+    ],
+    "answer": 2,
+    "explanation": "Registrar el problema es lo esencial para el usuario; clasificarlo es una mejora. Aislar lo opcional evita que la caída de otro servicio se convierta en la tuya."
+  }
+]

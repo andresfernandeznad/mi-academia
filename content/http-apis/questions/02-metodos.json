@@ -1,0 +1,35 @@
+[
+  {
+    "id": "metodos-1",
+    "type": "quiz",
+    "prompt": "El primer DELETE /tickets/42 devuelve 204 y el segundo 404. ¿Es idempotente?",
+    "options": [
+      "No, porque el código de respuesta cambia",
+      "Solo si el servidor devuelve siempre 204",
+      "Sí, porque el efecto en el servidor es el mismo",
+      "Solo si el cliente envía una clave de idempotencia"
+    ],
+    "answer": 2,
+    "explanation": "La idempotencia se define por el efecto previsto en el servidor, no por la respuesta. Tras una o varias llamadas, el ticket no existe."
+  },
+  {
+    "id": "metodos-2",
+    "type": "find-the-bug",
+    "prompt": "¿Qué línea de este controlador es peligrosa si un navegador precarga enlaces?",
+    "code": "@GetMapping(\"/tickets/{id}\")\nTicket find(@PathVariable String id) { return service.find(id); }\n\n@GetMapping(\"/tickets/{id}/close\")\nvoid close(@PathVariable String id) { service.close(id); }",
+    "answer": 4,
+    "explanation": "GET es un método seguro: precargas, rastreadores y reintentos lo usan sin temor a causar cambios. Cerrar un ticket necesita un método no seguro, como PATCH, PUT o POST."
+  },
+  {
+    "id": "metodos-3",
+    "type": "design-decision",
+    "prompt": "El cliente genera el identificador del ticket (un UUID) antes de enviarlo y quiere poder reintentar. ¿Qué endpoint eliges?",
+    "options": [
+      "PUT /tickets/{id}",
+      "POST /tickets",
+      "GET /tickets/create?id={id}"
+    ],
+    "answer": 0,
+    "explanation": "Con la URL conocida de antemano, PUT crea o reemplaza ese recurso y repetirlo no lo duplica. POST a la colección crearía otro ticket en cada intento, y GET nunca debe crear."
+  }
+]

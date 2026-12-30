@@ -1,0 +1,35 @@
+[
+  {
+    "id": "codigos-estado-1",
+    "type": "quiz",
+    "prompt": "Una agente con la sesión iniciada intenta borrar un ticket y su rol no lo permite. ¿Qué devuelves?",
+    "options": [
+      "401",
+      "403",
+      "409",
+      "500"
+    ],
+    "answer": 1,
+    "explanation": "Sus credenciales son válidas, pero no bastan para esta acción: 403. El 401 se reserva para cuando faltan credenciales válidas."
+  },
+  {
+    "id": "codigos-estado-2",
+    "type": "find-the-bug",
+    "prompt": "Este controlador oculta los errores a las métricas. ¿En qué línea?",
+    "code": "try {\n    Ticket ticket = service.create(request);\n    return ResponseEntity.created(uriOf(ticket)).body(ticket);\n} catch (InvalidTicketException exception) {\n    return ResponseEntity.ok(Map.of(\"success\", false));\n}",
+    "answer": 5,
+    "explanation": "Devuelve 200 para una petición que ha fallado. Clientes, cachés y monitorización la contarán como correcta. Debe ser un 4xx, por ejemplo 422 o 400."
+  },
+  {
+    "id": "codigos-estado-3",
+    "type": "design-decision",
+    "prompt": "Intentan reabrir un ticket que ya está archivado, y el dominio lo prohíbe. ¿Qué código usas?",
+    "options": [
+      "500, porque el dominio lanza una excepción",
+      "404, porque el ticket ya no está activo",
+      "409, con el motivo en el cuerpo"
+    ],
+    "answer": 2,
+    "explanation": "La petición es válida, pero choca con el estado actual del recurso: eso describe 409. Un 500 culparía al servidor y un 404 diría que el ticket no existe."
+  }
+]

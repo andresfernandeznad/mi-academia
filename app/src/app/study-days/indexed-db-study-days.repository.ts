@@ -1,3 +1,4 @@
+import { databaseName } from '../account/active-account';
 import { STORES, committed, openDatabase, settle } from '../storage/indexed-db';
 // Type-only import: the StudyDaysRepository default factory imports this file, so a runtime import back would be circular.
 import type { StudyDaysRepository } from './study-days.repository';
@@ -8,8 +9,8 @@ const STORE = STORES.studyDays.name;
 export class IndexedDbStudyDaysRepository implements StudyDaysRepository {
   private readonly db: Promise<IDBDatabase>;
 
-  constructor(factory: IDBFactory = globalThis.indexedDB) {
-    this.db = openDatabase(factory);
+  constructor(factory: IDBFactory = globalThis.indexedDB, name = databaseName(null)) {
+    this.db = openDatabase(factory, name);
   }
 
   async load(): Promise<string[]> {

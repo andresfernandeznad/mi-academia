@@ -1,11 +1,12 @@
 import { TestBed } from '@angular/core/testing';
 import { provideHttpClient } from '@angular/common/http';
-import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
+import { HttpTestingController, TestRequest, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { ContentIndex } from '../../content/content.model';
-import { indexFixture } from '../../content/content.fixtures';
+import { indexFixture, indexWithProjectFixture } from '../../content/content.fixtures';
 import { CardState } from '../../review/leitner';
+import { PROJECT_STATUS_STORAGE_KEY } from '../../project-status/project-status.service';
 import { InMemoryReviewRepository, ReviewRepository } from '../../review/review.repository';
 import { ReviewService } from '../../review/review.service';
 import { TODAY } from '../../review/today';
@@ -19,7 +20,13 @@ describe('RoadmapPage', () => {
   let http: HttpTestingController;
 
   /** Opens the page with these review cards stored and responds index.json with `index`. */
-  const open = async (cards: CardState[] = [], index: ContentIndex | null = indexFixture, days: string[] = []) => {
+  const open = async (
+    cards: CardState[] = [],
+    index: ContentIndex | null = indexFixture,
+    days: string[] = [],
+    github?: (request: TestRequest) => void,
+  ) => {
+    localStorage.removeItem(PROJECT_STATUS_STORAGE_KEY);
     TestBed.configureTestingModule({
       providers: [
         provideRouter([{ path: '', component: RoadmapPage }]),
@@ -38,6 +45,9 @@ describe('RoadmapPage', () => {
     const request = http.expectOne('content/index.json');
     if (index) request.flush(index);
     else request.flush(null, { status: 404, statusText: 'Not Found' });
+    if (github) {
+      await vi.waitFor(() => github(http.expectOne((r) => r.url.startsWith('https://api.github.com/'))));
+    }
     await harness.fixture.whenStable();
     return harness.routeNativeElement!;
   };
@@ -115,6 +125,25 @@ describe('RoadmapPage', () => {
     const page = await open([], indexFixture, ['2026-11-04']);
 
     expect(page.querySelector('.study-summary')?.textContent).toContain('Racha: 1 día ·');
+  });
+
+  it('marks a module as passed when its project tests pass', async () => {
+    const page = await open([], indexWithProjectFixture, [], (request) => request.flush({ total_count: 1 }));
+
+    expect(page.querySelector('a.row .passed')?.textContent).toContain('Superado');
+  });
+
+  it('does not mark the module while the project tests fail', async () => {
+    const page = await open([], indexWithProjectFixture, [], (request) => request.flush({ total_count: 0 }));
+
+    expect(page.querySelector('.passed')).toBeNull();
+  });
+
+  it('does not mark the module when offline', async () => {
+    const page = await open([], indexWithProjectFixture, [], (request) => request.error(new ProgressEvent('error')));
+
+    expect(page.querySelector('.passed')).toBeNull();
+    expect(page.textContent).toContain('Java esencial');
   });
 
   it('shows an error message when the content cannot be loaded', async () => {

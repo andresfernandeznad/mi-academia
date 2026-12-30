@@ -24,15 +24,19 @@ Además del plan original:
 - **Keepalive de Supabase:** desde el 30 de diciembre de 2026, tres lecturas al día. Con una cada 3 días, el proyecto dejó de responder entre el 19 y el 22 de noviembre; ahora la app comparte el de studyplanner.
 - **Progreso por lección** (feature 2): lecciones completadas con ✓, barra por módulo y botón «Continuar» en el roadmap.
 - **Identidad de la PWA** (feature 3): iconos y favicon propios.
+- **Módulos superados** (feature 4): el Curso 0 se marca como «Superado» cuando los tests de su proyecto pasan en GitHub Actions.
 - **Días de estudio y racha** (feature 1): racha, «X de 5 días esta semana» y los siete días marcados en el roadmap.
+- **Progreso por cuenta** (tarea A2 del [plan](PLAN.md)): cada cuenta ve y sincroniza solo lo suyo en un dispositivo compartido. El progreso guardado sin cuenta se une a la tuya cuando lo confirmas.
 
-**Congelación de features:** del 2 al 22 de noviembre no se añaden features. Solo se corrigen errores que impidan estudiar.
+**Congelación de features:** terminó el 22 de noviembre de 2026, con el periodo de prueba.
 
-## Criterio de éxito (en curso)
+## Criterio de éxito (cumplido)
 
 > Usar la plataforma al menos **5 días por semana durante 3 semanas seguidas**. Hasta entonces, no se genera más contenido.
 
 Periodo de prueba: del **lunes 2 de noviembre** al **domingo 22 de noviembre de 2026**.
+
+**Resultado:** cumplido, según confirmó Andrés el 30 de diciembre de 2026. Se retoma la generación de contenido con el módulo 1.1, «HTTP y APIs a fondo».
 
 La app lo mide sola: la tabla `study_days` guarda cada día en que respondiste algo (feature 1), y el roadmap muestra la racha y «X de 5 días esta semana». No uses `review_cards.updated_at` para esto: cada repaso pisa la fecha anterior de la tarjeta.
 
@@ -48,35 +52,29 @@ Ordenadas por prioridad. Cada una tiene un criterio de terminado verificable.
 
 ### Después del criterio de éxito (del diseño)
 
-4. **Proyecto por módulo con tests en GitHub Actions.** El diseño dice que, cuando los tests de una rama pasan en Actions, el módulo se marca como superado.
-   - **Qué:** consultar el estado de los workflows en la API pública de GitHub.
-   - **Hecho cuando:** el Curso 0 aparece como «Superado» al poner en verde los tests de la CLI.
+4. ~~**Proyecto por módulo con tests en GitHub Actions.**~~ Hecho el 30 de diciembre de 2026. Un módulo queda superado cuando los tests de su proyecto pasan una vez, en cualquier rama; no depende de las lecciones.
 5. **Repo `helpdesk-ia`** (Spring Boot + Angular) como proyecto vivo a partir de la fase 1.
-6. **Contenido de la fase 1:** HTTP, bases de datos, concurrencia y seguridad. El módulo 2.1 (Angular moderno) puede ir en paralelo.
+6. **Contenido de la fase 1:** bases de datos, concurrencia y seguridad. El módulo de HTTP (`http-apis`, 15 lecciones) ya está escrito; falta su proyecto práctico, que depende del repo `helpdesk-ia`. El módulo 2.1 (Angular moderno) puede ir en paralelo.
 
-### Mejoras a valorar
+### Plan completo
 
-- **Resaltado de sintaxis en el build,** sin JavaScript extra en la app.
-- **Estadísticas del repaso:** tarjetas por caja y preguntas que más fallas.
-- **Búsqueda en las lecciones.**
-- **Recordatorio diario de repaso.** Hay que investigar si se puede hacer gratis (Web Push necesita un servidor que envíe).
+Todo lo que falta, con su orden y su criterio de terminado, está en [PLAN.md](PLAN.md): base fiable, guía diaria, práctica, contenido y mantenimiento. Las features 5 y 6 corresponden ahí a C3 y al hito D. Las antiguas «mejoras a valorar» son B6, E3, E4 y E5.
 
 ## Deuda técnica
 
 | Tema | Impacto | Propuesta |
 | --- | --- | --- |
 | La sincronización usa los relojes de cada dispositivo («gana la última escritura»); se observaron unos 30 s de desfase | Un conflicto entre dos dispositivos con segundos de diferencia puede resolverse mal | Asignar `updated_at` en el servidor con un trigger y un contador de versión |
-| Los proyectos Java no se compilan en CI | Un cambio en un test o una firma podría romper el enunciado sin que nadie lo note | Workflow que haga `mvn test-compile` del esqueleto |
 | Los fragmentos de código de las lecciones 02 a 11 usan nombres en español; la regla dice código en inglés | Inconsistencia con el proyecto CLI (en inglés) | Decidir la convención y, si toca, pasarlos al inglés |
 | Sin tests end-to-end | Login, offline y aviso de versión solo se han verificado a mano | Playwright con un par de flujos críticos |
 | Maven 3.8.6 en local | Avisos con JDK 25 | Actualizar a Maven 3.9 |
 
 ## Cómo iterar
 
-1. **Elige** una feature de esta lista y pide un plan antes de programar.
+1. **Elige** una tarea de [PLAN.md](PLAN.md) y pide un plan antes de programar.
 2. **Escribe primero los tests** (TDD estricto) y después la implementación.
 3. **Verifica:** `npm run test:all`, `npm run build` y una revisión en el móvil, en claro y en noche.
 4. **Publica:** commit con conventional commits y push a `main`. El deploy publica solo si pasan los tests.
 5. **Cierra:** actualiza este documento. Marca lo hecho, añade lo que hayas descubierto y ajusta las prioridades.
 
-Para retomar con Claude Code: «Lee `docs/ROADMAP.md` y `docs/ARQUITECTURA.md` y propón el plan para la feature N».
+Para retomar con Claude Code: «Lee `docs/PLAN.md`, `docs/ROADMAP.md` y `docs/ARQUITECTURA.md` y propón cómo implementar la tarea A2».
