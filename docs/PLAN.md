@@ -55,7 +55,7 @@ El ciclo completo es una decisión de diseño razonada, no un método demostrado
 
 ## Hitos
 
-Van en orden de prioridad. El tamaño es relativo: **S** (un cambio acotado), **M** (varias piezas) y **L** (conviene dividirlo).
+Los hitos A a E van en orden de prioridad. El F son funciones de la plataforma y empieza cuando estén `helpdesk-ia` (C3) y el repaso nuevo (B4). El tamaño es relativo: **S** (un cambio acotado), **M** (varias piezas) y **L** (conviene dividirlo).
 
 ### Hito A. Base fiable
 
@@ -141,16 +141,30 @@ El temario pasa a **24 módulos y unas 385 horas**, repartidas en un tronco com�
 | E5 | **Resaltado de sintaxis** en el build | S | No añade JavaScript a la app |
 | E6 | **Revisión trimestral del temario** con ofertas y fuentes actuales | S | [SECTOR.md](SECTOR.md) tiene fecha nueva y queda anotado qué se añade, qué se quita y por qué |
 
+### Hito F. Demostrar lo que sabes hacer
+
+Son **funciones de la plataforma, no temario**: no añaden módulos ni horas de estudio. Van en este orden, después de C3 y B4, porque sin proyectos ni repaso no habría nada que demostrar.
+
+| Id | Qué | Se apoya en | Tamaño | Hecho cuando |
+| --- | --- | --- | --- | --- |
+| F1 | **Mapa de competencias con pruebas:** cada habilidad de la tabla de [SECTOR.md](SECTOR.md), enlazada a lo que la demuestra, y lo que falta para full stack, product engineer o FDE | A3, B8, C2, C3, C6 | L | Cada habilidad demostrada enlaza a un proyecto superado, un reto sin ayuda o una revisión acertada. Leer lecciones no cuenta como prueba, y lo que no la tiene aparece como pendiente |
+| F2 | **Tutor en tu propio asistente:** instrucciones para tu agente de código, incluidas en el repositorio de prácticas, que conocen el ejercicio, hacen preguntas y revisan sin dar la solución. Amplía C5, que solo copia un prompt de la lección | C3, C5 | M | Probado en el módulo 1.1 con dos agentes distintos: ante «dame la solución», ambos responden con preguntas o pistas. La app no llama a ninguna API |
+| F3 | **Simulacros de trabajo real:** una caída con sus logs, un cliente que pide algo ambiguo o un cambio de un agente con fallos escondidos. Decides y comparas con una decisión razonada. El tercer tipo reutiliza C2 | C1, C2 | L | Hay un simulacro de cada tipo, se hacen sin ayuda y la comparación usa criterios visibles, revisados por una persona |
+| F4 | **Portfolio generado:** página pública con tus proyectos, el problema que resuelven y las decisiones que tomaste | C3, F1 | M | Se genera con lo que ya hay en la app y en tu repositorio, se publica en tu GitHub a 0 € y solo incluye lo que eliges, tras verlo antes |
+| F5 | **Entrevistas de práctica:** defender tu proyecto y tu diseño ante las preguntas de tu asistente | F2, F4 | M | Hay un guion con criterios para cada salida, las preguntas se basan en tu proyecto y terminas con una lista de puntos débiles enlazados a su módulo |
+
+**Límite de F2 y F5.** La app no puede comprobar lo que pasa en tu asistente. Por eso el tutor y las entrevistas sirven para practicar, pero no cuentan como prueba en el mapa (F1).
+
 ## Cuándo se puede usar
 
 | Momento | Qué hace falta |
 | --- | --- |
-| **Andrés sigue estudiando** | Ya: Curso 0, y HTTP al fusionar el PR 3 |
+| **Andrés sigue estudiando** | Ya: Curso 0, «Desarrollar con agentes» y HTTP |
 | **Andrés estudia con el método nuevo** | A1, B4, C1, C3, C4 y el módulo 0.2 |
 | **Invitar a otra persona** | Hitos A y B, C3, C4 y las fases 0 y 1 con contenido |
-| **Completa** | Hitos A a D, y la comprobación con otra persona |
+| **Completa** | Hitos A a D y F, y la comprobación con otra persona. El hito E no termina: es mantenimiento |
 
-**Primeros pasos, en orden:** fusionar los PR abiertos (A1), A2, crear `helpdesk-ia` con el proyecto de HTTP (C3) junto con A3, el módulo 0.2 y después B4. El resto sigue el orden de los hitos.
+**Siguientes pasos, en orden:** confirmar la sincronización (A1), crear `helpdesk-ia` con el proyecto de HTTP (C3) junto con A3, B4 y después F1 y F2. El resto sigue el orden de los hitos, con F3 a F5 a continuación de las tareas en las que se apoyan.
 
 ## Decisiones pendientes
 
@@ -164,7 +178,7 @@ El temario pasa a **24 módulos y unas 385 horas**, repartidas en un tronco com�
 
 ## Lo que no entra
 
-- **Corrección con IA dentro de la app:** requiere pagar una API. Se usa el asistente de cada uno (C5).
+- **Corrección con IA dentro de la app:** requiere pagar una API. Se usa el asistente de cada uno (C5, F2 y F5).
 - **Foros, clasificaciones o pagos:** no ayudan al objetivo.
 - **Más salidas** (ciencia de datos, móvil, DevOps): primero hay que demostrar que estas dos funcionan.
 - **Certificados:** la prueba es el proyecto publicado y saber defenderlo.

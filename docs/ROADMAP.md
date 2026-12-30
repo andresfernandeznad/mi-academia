@@ -61,7 +61,7 @@ Ordenadas por prioridad. Cada una tiene un criterio de terminado verificable.
 
 ### Plan completo
 
-Todo lo que falta, con su orden y su criterio de terminado, está en [PLAN.md](PLAN.md): base fiable, guía diaria, práctica, contenido y mantenimiento. Las features 5 y 6 corresponden ahí a C3 y al hito D. Las antiguas «mejoras a valorar» son B6, E3, E4 y E5.
+Todo lo que falta, con su orden y su criterio de terminado, está en [PLAN.md](PLAN.md): base fiable, guía diaria, práctica, contenido, mantenimiento y demostrar lo aprendido. Las features 5 y 6 corresponden ahí a C3 y al hito D. Las antiguas «mejoras a valorar» son B6, E3, E4 y E5.
 
 ## Deuda técnica
 
