@@ -52,7 +52,7 @@ Las reglas completas están en `docs/CONTENIDO.md`, y el validador las aplica en
 
 MVP completo y publicado en <https://andresfernandeznad.github.io/mi-academia/>.
 
-Criterio de éxito: Andrés la usa al menos 5 días por semana durante 3 semanas (del 2 al 22 de noviembre de 2026). Hasta entonces, no se genera más contenido.
+Criterio de éxito cumplido: Andrés la usó al menos 5 días por semana durante 3 semanas (del 2 al 22 de noviembre de 2026). Ya se puede generar contenido de la fase 1, empezando por `http-apis`.
 
 ## Comandos (en `app/`)
 

@@ -2,7 +2,7 @@
 
 Estado de la plataforma, qué viene después y la deuda técnica conocida. El temario de estudio está en [DISENO.md](DISENO.md); esto trata de la **app**.
 
-Última actualización: 31 de octubre de 2026.
+Última actualización: 30 de diciembre de 2026.
 
 ## Estado: MVP completo
 
@@ -26,13 +26,15 @@ Además del plan original:
 - **Identidad de la PWA** (feature 3): iconos y favicon propios.
 - **Días de estudio y racha** (feature 1): racha, «X de 5 días esta semana» y los siete días marcados en el roadmap.
 
-**Congelación de features:** del 2 al 22 de noviembre no se añaden features. Solo se corrigen errores que impidan estudiar.
+**Congelación de features:** terminó el 22 de noviembre de 2026, con el periodo de prueba.
 
-## Criterio de éxito (en curso)
+## Criterio de éxito (cumplido)
 
 > Usar la plataforma al menos **5 días por semana durante 3 semanas seguidas**. Hasta entonces, no se genera más contenido.
 
 Periodo de prueba: del **lunes 2 de noviembre** al **domingo 22 de noviembre de 2026**.
+
+**Resultado:** cumplido, según confirmó Andrés el 30 de diciembre de 2026. Se retoma la generación de contenido con el módulo 1.1, «HTTP y APIs a fondo».
 
 La app lo mide sola: la tabla `study_days` guarda cada día en que respondiste algo (feature 1), y el roadmap muestra la racha y «X de 5 días esta semana». No uses `review_cards.updated_at` para esto: cada repaso pisa la fecha anterior de la tarjeta.
 
