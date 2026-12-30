@@ -25,7 +25,8 @@ Los pasos siguientes sirven para montar un proyecto desde cero.
 
 1. <https://github.com/settings/developers> → **New OAuth App**.
    - Homepage URL: `https://andresfernandeznad.github.io/mi-academia/`
-   - Authorization callback URL: `https://<ref-del-proyecto>.supabase.co/auth/v1/callback`
+   - Redirect URI (antes, *Authorization callback URL*): `https://<ref-del-proyecto>.supabase.co/auth/v1/callback`. Es la dirección de Supabase, no la de Mi Academia.
+   - El **Client ID** lo genera GitHub (empieza por `Ov23li`); no es el nombre de la app.
 2. Genera un **client secret**. Guárdalo solo en Supabase, nunca en el repositorio.
 
 ## 3. Autenticación en Supabase
