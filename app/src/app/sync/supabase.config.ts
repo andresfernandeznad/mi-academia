@@ -12,8 +12,9 @@ export interface SupabaseConfig {
 
 export const SUPABASE_CONFIG = new InjectionToken<SupabaseConfig>('SUPABASE_CONFIG', {
   providedIn: 'root',
+  // Shared with the studyplanner app: the free plan allows two active projects. See docs/SUPABASE.md.
   factory: () => ({
-    url: 'https://ffrkjuayuwfpoavhsogn.supabase.co',
-    anonKey: 'sb_publishable_LluGR7TUQOfdbavcc9X3Ow_0FAq7Jji',
+    url: 'https://kxddngticjrdjtqwzvkt.supabase.co',
+    anonKey: 'sb_publishable_R8yL4_C9GMGSGmCWx1NkDw_tZ4HokIE',
   }),
 });

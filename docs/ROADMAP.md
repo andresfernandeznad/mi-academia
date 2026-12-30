@@ -21,7 +21,7 @@ Estado de la plataforma, qué viene después y la deuda técnica conocida. El te
 Además del plan original:
 - **Rediseño visual con modo noche** y una auditoría de contraste, legibilidad y áreas táctiles.
 - **Aviso de versión nueva.**
-- **Keepalive de Supabase.**
+- **Keepalive de Supabase:** desde el 30 de diciembre de 2026, tres lecturas al día. Con una cada 3 días, el proyecto dejó de responder entre el 19 y el 22 de noviembre; ahora la app comparte el de studyplanner.
 - **Progreso por lección** (feature 2): lecciones completadas con ✓, barra por módulo y botón «Continuar» en el roadmap.
 - **Identidad de la PWA** (feature 3): iconos y favicon propios.
 - **Módulos superados** (feature 4): el Curso 0 se marca como «Superado» cuando los tests de su proyecto pasan en GitHub Actions.

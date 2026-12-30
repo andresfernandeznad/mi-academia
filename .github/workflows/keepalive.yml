@@ -1,13 +1,15 @@
 name: Keep Supabase awake
 
-# Free Supabase projects are paused after a week without activity. One cheap read every three days
-# keeps the project active. Needs the repository secrets SUPABASE_URL and SUPABASE_ANON_KEY.
+# Supabase pauses free projects with low activity over 7 days and asks for "a few" database requests
+# a day, so this sends one cheap read three times a day. One read every three days fell short of that.
+# See docs/SUPABASE.md.
 on:
   schedule:
-    - cron: '17 6 */3 * *'
+    - cron: '17 6,14,22 * * *'
   workflow_dispatch:
 
-permissions: {}
+permissions:
+  actions: write # Only to re-enable this workflow (last step).
 
 jobs:
   ping:
@@ -15,17 +17,25 @@ jobs:
     steps:
       - name: Query the review_cards table
         env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+          # Same public values as app/src/app/sync/supabase.config.ts; RLS protects the data.
+          SUPABASE_URL: https://kxddngticjrdjtqwzvkt.supabase.co
+          SUPABASE_ANON_KEY: sb_publishable_R8yL4_C9GMGSGmCWx1NkDw_tZ4HokIE
         run: |
-          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
-            echo "::warning::SUPABASE_URL or SUPABASE_ANON_KEY secret missing; nothing to keep awake."
-            exit 0
-          fi
           # Anonymous request: RLS returns no rows, but the database still serves it.
-          curl --fail --silent --show-error --max-time 30 \
+          if ! curl --fail --silent --show-error --max-time 30 \
             "$SUPABASE_URL/rest/v1/review_cards?select=question_id&limit=1" \
             -H "apikey: $SUPABASE_ANON_KEY" \
-            -H "Authorization: Bearer $SUPABASE_ANON_KEY"
+            -H "Authorization: Bearer $SUPABASE_ANON_KEY"; then
+            echo "::error::Supabase did not answer. The project may be paused: see docs/SUPABASE.md."
+            exit 1
+          fi
           echo
           echo "Supabase answered."
+
+      # GitHub disables scheduled workflows in public repositories after 60 days without activity.
+      # Enabling the workflow again is meant to restart that count; GitHub does not document it.
+      - name: Keep this schedule enabled
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/keepalive.yml/enable"
