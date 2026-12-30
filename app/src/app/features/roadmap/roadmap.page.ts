@@ -57,10 +57,10 @@ import { StudyDaysService } from '../../study-days/study-days.service';
                         <span class="title">{{ module.title }}</span>
                         <span class="sub">
                           {{ done.done }} de {{ done.total }} {{ done.total === 1 ? 'lección' : 'lecciones' }}
-                          @if (module.project && projects.of(module.project) === 'passed') {
-                            · <span class="passed"><span aria-hidden="true">✓</span> Superado</span>
-                          }
                         </span>
+                        @if (module.project && projects.of(module.project) === 'passed') {
+                          <span class="sub"><span class="passed"><span aria-hidden="true">✓</span> Superado</span></span>
+                        }
                         <span class="bar" aria-hidden="true">
                           <span class="bar-fill" [style.width.%]="(done.done / done.total) * 100"></span>
                         </span>
