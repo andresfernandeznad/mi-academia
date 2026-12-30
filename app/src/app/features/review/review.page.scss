@@ -14,6 +14,12 @@
   max-width: var(--measure);
 }
 
+.done {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
 .rating {
   display: flex;
   flex-wrap: wrap;

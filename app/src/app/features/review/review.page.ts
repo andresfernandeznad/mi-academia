@@ -40,7 +40,7 @@ const RATINGS: Record<Grade, RatingOption[]> = {
         <p class="state">Cargando las preguntas…</p>
       } @else if (current(); as question) {
         <p class="meta context">
-          <span class="remaining">Quedan {{ pending().length }}</span>
+          <span class="remaining">Quedan {{ today().length }}</span>
           <span>De «{{ question.lessonTitle }}»</span>
         </p>
         <app-question-card [question]="question" (answered)="grade.set($event.grade)" />
@@ -56,6 +56,15 @@ const RATINGS: Record<Grade, RatingOption[]> = {
             }
           </div>
         }
+      } @else if (pending().length; as rest) {
+        <p class="state">
+          Has completado el repaso de hoy.
+          {{ rest === 1 ? 'Queda 1 pregunta, que te saldrá' : 'Quedan ' + rest + ' preguntas, que te saldrán' }} en los próximos días.
+        </p>
+        <div class="done">
+          <a class="button primary" routerLink="/">Ir al roadmap</a>
+          <button type="button" class="button" (click)="more()">Repasar más</button>
+        </div>
       } @else {
         <p class="state">No tienes preguntas pendientes para hoy. Las que respondas en las lecciones volverán aquí cuando toque repasarlas.</p>
         <a class="button" routerLink="/">Ir al roadmap</a>
@@ -75,8 +84,10 @@ export class ReviewPage {
 
   /** Due cards whose question still exists in the content (an id may disappear after an edit). */
   protected readonly pending = computed(() => this.reviews.due().filter((card) => this.byId().has(card.questionId)));
+  /** What fits in today's limit, weakest cards first. The rest stays due for the next days. */
+  protected readonly today = computed(() => this.pending().slice(0, this.reviews.leftToday()));
   protected readonly current = computed(() => {
-    const [first] = this.pending();
+    const [first] = this.today();
     return first && this.byId().get(first.questionId);
   });
 
@@ -88,6 +99,10 @@ export class ReviewPage {
 
   constructor() {
     this.reviews.refreshToday();
+  }
+
+  protected more(): void {
+    this.reviews.reviewMoreToday();
   }
 
   protected async rate(questionId: string, rating: Rating): Promise<void> {

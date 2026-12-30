@@ -27,7 +27,8 @@ export function supersedes(card: CardState, current: CardState | undefined): boo
   return !current || instant(card) > instant(current);
 }
 
-const INTERVALS = [1, 2, 4, 8, 16];
+/** Changing 35 or 90 also changes how those boxes are read back from the server: see sync/review-card-row.ts. */
+export const INTERVALS: readonly number[] = [1, 2, 4, 8, 16, 35, 90];
 const MAX_BOX = INTERVALS.length;
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -41,6 +42,12 @@ export function addDays(day: string, days: number): string {
   const [year, month, date] = day.split('-').map(Number);
   const result = new Date(Date.UTC(year, month - 1, date + days));
   return `${result.getUTCFullYear()}-${pad(result.getUTCMonth() + 1)}-${pad(result.getUTCDate())}`;
+}
+
+/** Calendar days from one day to another; negative when `to` is earlier. */
+export function daysBetween(from: string, to: string): number {
+  // A date-only ISO string is parsed as UTC midnight, so the difference is a whole number of days.
+  return (Date.parse(to) - Date.parse(from)) / 86_400_000;
 }
 
 /** A question seen for the first time counts as a box 1 card. */

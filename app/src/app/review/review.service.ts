@@ -1,5 +1,6 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { Grade } from '../quiz/grading';
+import { DailyLimit } from './daily-limit';
 import { CardState, Rating, dueCards, review, supersedes } from './leitner';
 import { ReviewRepository } from './review.repository';
 import { NOW, TODAY } from './today';
@@ -16,11 +17,14 @@ export class ReviewService {
   private readonly repository = inject(ReviewRepository);
   private readonly clock = inject(TODAY);
   private readonly now = inject(NOW);
+  private readonly limit = inject(DailyLimit);
 
   private readonly cards = signal<ReadonlyMap<string, CardState>>(new Map());
   private readonly today = signal(this.clock());
 
   readonly due = computed(() => dueCards([...this.cards().values()], this.today()));
+  /** Reviews left before today's limit; there may be more, or fewer, cards due. */
+  readonly leftToday = computed(() => this.limit.leftOn(this.today()));
   readonly allCards = computed(() => [...this.cards().values()]);
 
   /** Bumps on every change made on this device (not on cards applied from the server). */
@@ -45,7 +49,15 @@ export class ReviewService {
 
   async rate(questionId: string, rating: Rating): Promise<void> {
     await this.ready;
+    // Before storing, which waits for the disk: otherwise the question beyond the limit would flash meanwhile.
+    this.limit.spend(this.clock());
     await this.storeLocalChange(review(this.cards().get(questionId), rating, questionId, this.clock()));
+  }
+
+  /** Another round on top of today's limit, when the learner asks for it. */
+  reviewMoreToday(): void {
+    this.refreshToday();
+    this.limit.renew(this.clock());
   }
 
   /** Newer cards from another device. Not a local change, or every download would trigger an upload. */

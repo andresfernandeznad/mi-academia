@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { App } from './app';
+import { DAILY_LIMIT, DailyLimit } from './review/daily-limit';
 import { InMemoryReviewRepository, ReviewRepository } from './review/review.repository';
 import { ReviewService } from './review/review.service';
 import { TODAY } from './review/today';
@@ -10,6 +11,7 @@ import { UpdateService } from './update/update.service';
 
 describe('App', () => {
   beforeEach(async () => {
+    localStorage.clear();
     await TestBed.configureTestingModule({
       imports: [App],
       providers: [
@@ -45,6 +47,14 @@ describe('App', () => {
 
     expect(link?.textContent).toContain('Repaso');
     expect(link?.querySelector('.badge')?.textContent?.trim()).toBe('1');
+  });
+
+  it('hides the number once the daily limit is reached, even if more questions are due', async () => {
+    for (let i = 0; i < DAILY_LIMIT; i++) TestBed.inject(DailyLimit).spend('2026-10-30');
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+
+    expect((fixture.nativeElement as HTMLElement).querySelector('.badge')).toBeNull();
   });
 
   it('switches between system, light and night themes from the header', async () => {

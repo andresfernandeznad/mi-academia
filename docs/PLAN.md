@@ -77,13 +77,13 @@ Sin esto no se debe invitar a nadie más.
 | B1 | **Bienvenida y «Cómo estudiar»:** objetivo, ciclo, ritmo y preparación del ordenador (JDK, Node, Docker, Git, agente de código) | S | Una persona nueva llega a su primera lección y tiene el entorno listo solo con la guía |
 | B2 | **Diagnóstico por módulo** con las preguntas de sus lecciones. Solo los aciertos crean tarjeta, así que las lecciones ya sabidas quedan completadas y el resto sigue pendiente | M | Acertar todas las preguntas de una lección la completa; fallar una la deja pendiente |
 | B3 | **Pantalla «Hoy»:** repaso pendiente, siguiente lección y paso del proyecto, según el tiempo disponible | M | Al abrir la app hay una sola acción principal y el plan cabe en los minutos elegidos |
-| B4 | **Repaso sostenible:** intervalos más largos y límite diario | M | Ver «Carga de repaso» |
+| B4 | **Hecho.** **Repaso sostenible:** intervalos más largos y límite diario | M | Ver «Carga de repaso» |
 | B5 | **Objetivo semanal ajustable** (hoy son 5 días fijos) | S | La racha y la semana usan el objetivo elegido y se sincroniza |
 | B6 | **Recordatorio por calendario:** descargar un `.ics` recurrente, sin servidor ni coste | S | El evento se importa en el calendario del móvil y enlaza al repaso |
 | B7 | **Documentación dentro de la app:** objetivo, salidas, método, temario con lo que se aprende en cada módulo y situación del sector, generada desde estos mismos documentos | M | Se entiende todo sin abrir GitHub, funciona sin conexión y no hay texto duplicado que mantener |
 | B8 | **Elegir salida:** tronco común más product engineer, FDE o ambas. Se puede cambiar sin perder progreso | M | El roadmap y «Hoy» muestran solo lo que toca, y las horas totales se ajustan |
 
-**Carga de repaso (B4).** El intervalo máximo actual es de 16 días. Con 24 módulos de unas 13 lecciones y 3 preguntas serían unas 936 tarjetas y, con todas en la última caja, unas 59 preguntas al día. Añadir cajas de 35 y 90 días lo baja a unas 10, más las que se fallen. La base de datos limita hoy la caja a 5, así que hace falta una migración. Se empieza ampliando Leitner; FSRS queda para cuando haya historial con el que ajustar algo.
+**Carga de repaso (B4).** El intervalo máximo era de 16 días. Con 24 módulos de unas 13 lecciones y 3 preguntas serían unas 936 tarjetas y, con todas en la última caja, unas 59 preguntas al día. Añadir cajas de 35 y 90 días lo baja a unas 10, más las que se fallen. El límite es de 20 repasos al día, con opción de seguir. La base de datos solo admite cajas de 1 a 5, pero no ha hecho falta migrarla: las dos nuevas se deducen del intervalo (ver [ARQUITECTURA.md](ARQUITECTURA.md)). Se empieza ampliando Leitner; FSRS queda para cuando haya historial con el que ajustar algo.
 
 ### Hito C. Practicar como se trabaja hoy
 

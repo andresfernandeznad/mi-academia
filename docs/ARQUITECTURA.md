@@ -61,9 +61,11 @@ Así se cambia el almacenamiento sin tocar la lógica, y los tests no dependen d
 
 ### Repaso espaciado
 
-- 5 cajas que se repasan cada 1, 2, 4, 8 y 16 días. «Fácil» sube una caja, «Dudoso» la mantiene y «Fallado» vuelve a la caja 1.
+- 7 cajas que se repasan cada 1, 2, 4, 8, 16, 35 y 90 días. «Fácil» sube una caja, «Dudoso» la mantiene y «Fallado» vuelve a la caja 1.
 - Solo la **primera** respuesta en una lección crea la tarjeta. Releer una lección no mueve nada.
 - En el repaso, una respuesta autocorregida incorrecta solo se puede marcar como «Fallado».
+- **Límite diario de 20 repasos.** Las tarjetas que no caben siguen pendientes, sin cambios, para los días siguientes; primero salen las de las cajas más bajas. «Repasar más» da otra tanda. La cuenta se guarda en `localStorage`, por cuenta y dispositivo, y no se sincroniza: un segundo dispositivo ofrece su propia tanda, pero sin repetir lo ya repasado.
+- **Las cajas 6 y 7 viajan como caja 5.** La tabla de Supabase solo admite cajas de 1 a 5. Al leer, `review-card-row.ts` distingue la caja real por los días entre `updated_at` y `due`: 16, 35 o 90. No hace falta migrar la base compartida, y una versión antigua de la app en otro dispositivo no recibe cajas que no conoce.
 - Las fechas son días de calendario locales (`"YYYY-MM-DD"`); la aritmética se hace en UTC para que el cambio de hora no afecte.
 
 ### Progreso por lección
@@ -137,7 +139,8 @@ Valores medidos en la auditoría de diseño:
 | Decisión | Por qué | Alternativa descartada |
 | --- | --- | --- |
 | Contenido compilado en el build | Un error de formato rompe el build y no llega al móvil | Parsear Markdown en el navegador |
-| Leitner de 5 cajas | Encaja con fácil, dudoso o fallado; es simple y fácil de razonar | SM-2 (más complejo para pocas preguntas) |
+| Leitner de 7 cajas | Encaja con fácil, dudoso o fallado; es simple y fácil de razonar | SM-2 (más complejo para pocas preguntas) |
+| Cajas 6 y 7 deducidas del intervalo al sincronizar | La sincronización no depende de una migración en una base compartida ni de que todos los dispositivos se actualicen a la vez | Ampliar a 7 el `check` de `review_cards.box` |
 | Opciones barajadas al mostrar | El contenido tendía a poner la respuesta correcta en primer lugar | Confiar en el orden del JSON |
 | Puertos para la persistencia | IndexedDB y Supabase cambian sin tocar la lógica, y los tests son rápidos | Llamar a IndexedDB desde los servicios |
 | Progreso derivado de las tarjetas de repaso | Una sola fuente de verdad: sincroniza gratis y nunca contradice al repaso | Tabla `lesson_progress` con un botón «Marcar como terminada» |
