@@ -23,9 +23,10 @@ interface ReviewCardRow {
 export class SupabaseReviewStore extends RemoteReviewStore {
   private readonly supabase = inject(SupabaseClientProvider);
 
-  async fetchAll(): Promise<CardState[]> {
+  async fetchAll(userId: string): Promise<CardState[]> {
     const client = await this.requireClient();
-    const { data, error } = await client.from('review_cards').select('question_id, box, due, updated_at');
+    // RLS alone would return the rows of whoever is signed in now, which another tab may have changed.
+    const { data, error } = await client.from('review_cards').select('question_id, box, due, updated_at').eq('user_id', userId);
     if (error) throw error;
     return (data as Omit<ReviewCardRow, 'user_id'>[]).map((row) => ({
       questionId: row.question_id,

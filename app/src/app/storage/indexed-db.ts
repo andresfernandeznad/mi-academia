@@ -1,4 +1,3 @@
-const DB_NAME = 'mi-academia';
 // v1: review-cards. v2: study-days.
 const DB_VERSION = 2;
 
@@ -25,11 +24,11 @@ export function committed(tx: IDBTransaction): Promise<void> {
 }
 
 /**
- * One database shared by every repository. onupgradeneeded runs when the database is created or
+ * One database per account (see ActiveAccount), shared by its repositories. onupgradeneeded runs when the database is created or
  * DB_VERSION goes up; it only creates the stores that are missing, so an upgrade keeps existing data.
  */
-export function openDatabase(factory: IDBFactory): Promise<IDBDatabase> {
-  const request = factory.open(DB_NAME, DB_VERSION);
+export function openDatabase(factory: IDBFactory, name: string): Promise<IDBDatabase> {
+  const request = factory.open(name, DB_VERSION);
   request.onupgradeneeded = () => {
     for (const { name, keyPath } of Object.values(STORES)) {
       if (!request.result.objectStoreNames.contains(name)) request.result.createObjectStore(name, { keyPath });

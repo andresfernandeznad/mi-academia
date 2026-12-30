@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { signal } from '@angular/core';
+import { ActiveAccount } from '../account/active-account';
 import { CardState } from '../review/leitner';
 import { InMemoryReviewRepository, ReviewRepository } from '../review/review.repository';
 import { ReviewService } from '../review/review.service';
@@ -42,7 +43,7 @@ class FakeRemoteDays extends RemoteStudyDaysStore {
   }
 }
 
-const me: AccountUser ={ id: 'u1', login: 'andres', avatarUrl: null };
+const me: AccountUser = { id: 'u1', key: 'github:1', login: 'andres', avatarUrl: null };
 const settle = () => new Promise((resolve) => setTimeout(resolve, 20));
 
 describe('SyncService', () => {
@@ -62,6 +63,7 @@ describe('SyncService', () => {
         { provide: StudyDaysRepository, useValue: new InMemoryStudyDaysRepository(localDays) },
         { provide: RemoteReviewStore, useValue: remote },
         { provide: RemoteStudyDaysStore, useValue: remoteDays },
+        { provide: ActiveAccount, useValue: { current: { key: me.key, login: me.login } } },
         { provide: AuthService, useValue: { configured: signal(true), user } },
         { provide: TODAY, useValue: () => '2026-10-30' },
         { provide: NOW, useValue: () => '2026-10-30T12:00:00.000Z' },
@@ -105,6 +107,34 @@ describe('SyncService', () => {
     expect(TestBed.inject(ReviewService).allCards()).toContainEqual(theirs);
     expect(await repository.load()).toContainEqual(theirs);
     expect(sync.lastSyncedAt()).toBe('2026-10-30T12:00:00.000Z');
+  });
+
+  it('never mixes the progress on screen with another account', async () => {
+    const sync = await create([{ questionId: 'mine', box: 2, due: '2026-11-01', updatedAt: '2026-10-30T10:00:00Z' }]);
+    remote.rows.set('theirs', { questionId: 'theirs', box: 3, due: '2026-11-03', updatedAt: '2026-10-29T10:00:00Z' });
+
+    user.set({ id: 'u2', key: 'github:2', login: 'otra', avatarUrl: null });
+    TestBed.tick();
+    await sync.syncNow();
+    await settle();
+
+    expect(remote.uploads).toEqual([]);
+    expect((await repository.load()).map((c) => c.questionId)).toEqual(['mine']);
+  });
+
+  it('keeps an answer given while the server copy was downloading', async () => {
+    await create([{ questionId: 'q1', box: 1, due: '2026-10-30', updatedAt: '2026-10-01T10:00:00Z' }]);
+    const stale = { questionId: 'q1', box: 1, due: '2026-10-30', updatedAt: '2026-10-15T10:00:00Z' };
+    let answered = false;
+    remote.fetchAll = async () => {
+      if (!answered) await TestBed.inject(ReviewService).rate('q1', 'easy');
+      answered = true;
+      return [stale];
+    };
+
+    await signIn();
+
+    expect(await repository.load()).toMatchObject([{ box: 2 }]);
   });
 
   it('uploads an answer given after signing in', async () => {

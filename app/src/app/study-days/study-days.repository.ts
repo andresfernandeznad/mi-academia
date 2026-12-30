@@ -1,4 +1,5 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
+import { ActiveAccount, databaseName } from '../account/active-account';
 import { IndexedDbStudyDaysRepository } from './indexed-db-study-days.repository';
 
 /**
@@ -8,7 +9,9 @@ import { IndexedDbStudyDaysRepository } from './indexed-db-study-days.repository
 @Injectable({
   providedIn: 'root',
   useFactory: () =>
-    typeof indexedDB !== 'undefined' ? new IndexedDbStudyDaysRepository() : new InMemoryStudyDaysRepository(),
+    typeof indexedDB !== 'undefined'
+      ? new IndexedDbStudyDaysRepository(indexedDB, databaseName(inject(ActiveAccount).current))
+      : new InMemoryStudyDaysRepository(),
 })
 export abstract class StudyDaysRepository {
   abstract load(): Promise<string[]>;

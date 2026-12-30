@@ -19,6 +19,14 @@ export interface CardState {
   updatedAt?: string;
 }
 
+/** Milliseconds since epoch; a card without timestamp predates sync and loses every tie-break. */
+const instant = (card: CardState) => (card.updatedAt ? Date.parse(card.updatedAt) : 0);
+
+/** Last write wins: whether `card` replaces `current`. */
+export function supersedes(card: CardState, current: CardState | undefined): boolean {
+  return !current || instant(card) > instant(current);
+}
+
 const INTERVALS = [1, 2, 4, 8, 16];
 const MAX_BOX = INTERVALS.length;
 

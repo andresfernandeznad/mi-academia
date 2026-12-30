@@ -1,3 +1,4 @@
+import { databaseName } from '../account/active-account';
 import { STORES, committed, openDatabase, settle } from '../storage/indexed-db';
 import type { CardState } from './leitner';
 // Type-only import: the ReviewRepository default factory imports this file, so a runtime import back would be circular.
@@ -9,8 +10,8 @@ const STORE = STORES.reviewCards.name;
 export class IndexedDbReviewRepository implements ReviewRepository {
   private readonly db: Promise<IDBDatabase>;
 
-  constructor(factory: IDBFactory = globalThis.indexedDB) {
-    this.db = openDatabase(factory);
+  constructor(factory: IDBFactory = globalThis.indexedDB, name = databaseName(null)) {
+    this.db = openDatabase(factory, name);
   }
 
   async load(): Promise<CardState[]> {

@@ -5,6 +5,7 @@ import { InMemoryReviewRepository, ReviewRepository } from './review/review.repo
 import { ReviewService } from './review/review.service';
 import { TODAY } from './review/today';
 import { SUPABASE_CONFIG } from './sync/supabase.config';
+import { UnclaimedProgressService } from './account/unclaimed-progress.service';
 import { UpdateService } from './update/update.service';
 
 describe('App', () => {
@@ -78,6 +79,23 @@ describe('App', () => {
     (banner()!.querySelector('button') as HTMLButtonElement).click();
 
     expect(reloads).toBe(1);
+  });
+
+  it('asks whose progress it is, wherever the learner lands after signing in', async () => {
+    const unclaimed = TestBed.inject(UnclaimedProgressService);
+    await unclaimed.ready;
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const banner = () => (fixture.nativeElement as HTMLElement).querySelector('.unclaimed-banner');
+    expect(banner()).toBeNull();
+
+    unclaimed.found.set({ cards: 1, days: 2 });
+    await fixture.whenStable();
+    expect(banner()?.textContent).toContain('1 pregunta y 2 días');
+    (banner()!.querySelectorAll('button')[1] as HTMLButtonElement).click();
+    await fixture.whenStable();
+
+    expect(banner()).toBeNull();
   });
 
   it('links to the account page from the header', async () => {
