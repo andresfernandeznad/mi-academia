@@ -50,11 +50,11 @@ Arriba casi siempre estarán `[B` (bytes) y `String`: son la materia prima de to
 jcmd 12345 GC.heap_dump /tmp/agenda.hprof
 ```
 
-Ábrelo con una herramienta como Eclipse Memory Analyzer y pide el camino hasta la raíz: suele terminar en el campo culpable. El volcado **para la aplicación** mientras se escribe y contiene **datos reales**, también contraseñas y datos de clientes. Trátalo como una copia de la base de datos.
+Ábrelo con una herramienta como Eclipse Memory Analyzer y pide el camino hasta la raíz: suele terminar en el campo culpable. Paso a paso, en [Leer un volcado de memoria](https://andresfernandeznad.github.io/mi-academia/m/concurrencia-jvm/volcado-del-heap). El volcado **para la aplicación** mientras se escribe y contiene **datos reales**, también contraseñas y datos de clientes. Trátalo como una copia de la base de datos.
 
 Para tenerlo cuando falle de madrugada: `-XX:+HeapDumpOnOutOfMemoryError`.
 
-Si lo que va mal no es la memoria sino el tiempo, **Java Flight Recorder** graba qué hacía la JVM con muy poco coste: `jcmd 12345 JFR.start duration=60s filename=agenda.jfr`. Se abre con JDK Mission Control.
+Si lo que va mal no es la memoria sino el tiempo, **Java Flight Recorder** graba qué hacía la JVM con muy poco coste: `jcmd 12345 JFR.start duration=60s filename=agenda.jfr`. Se abre con JDK Mission Control, o se lee en la terminal: [El procesador al 100 %](https://andresfernandeznad.github.io/mi-academia/m/concurrencia-jvm/procesador-al-maximo).
 
 **El arreglo** es decidir cuándo sobra cada cosa: un tamaño máximo, una caducidad, o guardar el resumen en lugar de cada elemento. Una caché sin esa regla es una fuga con buen nombre.
 

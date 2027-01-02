@@ -104,14 +104,14 @@ Sin esto no se debe invitar a nadie más.
 
 ### Hito D. Contenido completo
 
-El temario pasa a **25 módulos y unas 574 horas**, repartidas en un tronco común y dos salidas. El detalle está en [DISENO.md](DISENO.md). Las horas son estimaciones y bajan con lo que se salte en el diagnóstico.
+El temario pasa a **25 módulos y unas 599 horas**, repartidas en un tronco común y dos salidas. El detalle está en [DISENO.md](DISENO.md). Las horas son estimaciones y bajan con lo que se salte en el diagnóstico.
 
 | Camino | Módulos | Horas | A 6–8 h por semana |
 | --- | --- | --- | --- |
-| Tronco común: full stack con IA | Fases 0 a 4 y 5.1 | 494 | 14–19 meses |
-| Tronco + product engineer | + 5.2, 5.3 y 5.4 | 529 | 15–20 meses |
-| Tronco + FDE | + 6.1, 6.2 y 6.3 | 539 | 16–21 meses |
-| Todo | Los 25 | 574 | 17–22 meses |
+| Tronco común: full stack con IA | Fases 0 a 4 y 5.1 | 519 | 15–20 meses |
+| Tronco + product engineer | + 5.2, 5.3 y 5.4 | 554 | 16–21 meses |
+| Tronco + FDE | + 6.1, 6.2 y 6.3 | 564 | 16–22 meses |
+| Todo | Los 25 | 599 | 17–23 meses |
 
 | Orden | Módulos | Estado |
 | --- | --- | --- |

@@ -1,0 +1,49 @@
+[
+  {
+    "id": "procesador-al-maximo-1",
+    "type": "quiz",
+    "prompt": "Un hilo enseña `cpu=92000ms elapsed=86400s` y otro, `cpu=58000ms elapsed=60s`. El servidor está al 100 % desde hace un minuto. ¿Cuál miras?",
+    "options": [
+      "El primero: es el que más procesador ha gastado",
+      "El segundo: lleva su minuto de vida trabajando casi sin parar",
+      "Los dos por igual: entre ambos suman más que los demás",
+      "Ninguno: `cpu` cuenta también el tiempo que el hilo espera"
+    ],
+    "answer": 1,
+    "explanation": "El primero ha gastado 92 segundos en un día entero: no es nada. El segundo, 58 de 60. Ante la duda, dos volcados y la diferencia."
+  },
+  {
+    "id": "procesador-al-maximo-2",
+    "type": "find-the-bug",
+    "prompt": "Un importador de nombres de calle deja de responder con algunas líneas. ¿Qué línea hay que cambiar?",
+    "code": "class StreetParser {\n    private static final Pattern SPACES = Pattern.compile(\"\\\\s{2,}\");\n    private static final Pattern STREET =\n            Pattern.compile(\"^(([A-Za-z]+'?)+ ?)+$\");\n\n    boolean valid(String line) {\n        var text = SPACES.matcher(line.trim()).replaceAll(\" \");\n        return text.length() < 200 && STREET.matcher(text).matches();\n    }\n}",
+    "answer": 4,
+    "explanation": "Repetición dentro de repetición, con separadores opcionales: `Avenida` se puede partir de muchas maneras. Si al final hay un carácter que no vale, se prueban todas: con `AvenidaDeLaConstitucionNumeroCuarenta4`, 38 caracteres, ya no termina. El límite de 200 no basta. La de los espacios solo tiene una forma de leerse."
+  },
+  {
+    "id": "procesador-al-maximo-3",
+    "type": "quiz",
+    "prompt": "`jfr view hot-methods` enseña `java.util.HashMap.getNode` con un 70 %. ¿Qué haces?",
+    "options": [
+      "Cambiar los `HashMap` por `ConcurrentHashMap`, que reparte mejor el trabajo",
+      "Buscar en las pilas qué método vuestro lo llama tantas veces",
+      "Aumentar la memoria: un `HashMap` lento suele ser un mapa demasiado lleno",
+      "Nada: el JDK ya está optimizado, así que no es ahí"
+    ],
+    "answer": 1,
+    "explanation": "El método del JDK es rápido, y alguien lo llama millones de veces. La información útil está más abajo en la pila: un bucle dentro de otro, o una búsqueda que se podría hacer una sola vez."
+  },
+  {
+    "id": "procesador-al-maximo-4",
+    "type": "open-answer",
+    "prompt": "Has encontrado la expresión que engancha el servidor y tienes otra que tarda microsegundos. Antes de subirla, ¿qué compruebas y qué haces con el servidor, que sigue al 100 %?",
+    "answer": "Con la vieja, apunto en un test una lista de textos que acepta y otra que rechaza, también los raros: vacío, espacios, signos seguidos. La nueva tiene que contestar lo mismo. Añado el texto que lo enganchó y otros largos que fallan al final, con un plazo. En el servidor, los hilos enganchados no van a acabar ni atienden a una interrupción: guardo el volcado y la grabación, y reinicio. Mientras sale el arreglo, si el texto viene de fuera, limito su longitud a muy pocos caracteres, que se puede desplegar antes. Lo compruebo con el peor texto, porque 200 no bastan.",
+    "criteria": [
+      "Compara la vieja y la nueva con casos buenos y malos",
+      "Prueba con textos largos que no encajan, y con plazo",
+      "Guarda la prueba antes de reiniciar",
+      "Piensa en una medida mientras llega el arreglo"
+    ],
+    "explanation": "Cambiar una validación sin fijar lo que aceptaba arregla una avería y abre otra, esta vez en forma de quejas de clientes."
+  }
+]

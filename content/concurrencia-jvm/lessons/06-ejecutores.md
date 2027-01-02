@@ -34,7 +34,7 @@ new ThreadPoolExecutor(4, 4, 0, TimeUnit.SECONDS,
     new ThreadPoolExecutor.CallerRunsPolicy());
 ```
 
-Con la cola llena, `CallerRunsPolicy` hace que la tarea la ejecute quien la envía. Así, el que produce se frena solo. Otra opción es rechazarla y decirlo.
+Con la cola llena, `CallerRunsPolicy` hace que la tarea la ejecute quien la envía. Así, el que produce se frena solo. Otra opción es rechazarla y decirlo. En Spring esto se configura con propiedades: [Trabajo en segundo plano con Spring](https://andresfernandeznad.github.io/mi-academia/m/concurrencia-jvm/trabajo-en-segundo-plano).
 
 **Cerrar.** Hay tres maneras:
 
