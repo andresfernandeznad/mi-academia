@@ -19,7 +19,7 @@ Nada más. Lo que falta por decidir es parte del trabajo, como con un cliente de
 - Revisar código que no has escrito y detectar lo que falta.
 - Convertir cada corrección en una instrucción para la próxima vez.
 
-Las dependencias inventadas, la inyección de instrucciones, el trabajo en paralelo y las skills, hooks y servidores MCP solo se comprueban aquí con preguntas: este cambio no los necesita. Qué no delegar tampoco lo decides del todo: esta guía ya reparte qué va a mano.
+Las dependencias inventadas, la inyección de instrucciones, el trabajo en paralelo y las skills, hooks y servidores MCP solo se comprueban aquí con preguntas: este cambio no los necesita. Se practican después, en el taller [El programa que dejó otro](https://andresfernandeznad.github.io/mi-academia/m/desarrollar-con-agentes/taller), sobre código que no es tuyo. Qué no delegar tampoco lo decides del todo: esta guía ya reparte qué va a mano.
 
 ## Qué necesitas
 

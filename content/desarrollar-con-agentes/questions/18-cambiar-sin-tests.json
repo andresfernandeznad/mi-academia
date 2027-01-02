@@ -1,0 +1,49 @@
+[
+  {
+    "id": "cambiar-sin-tests-1",
+    "type": "quiz",
+    "prompt": "¿De dónde sale el valor esperado de un test que fija el comportamiento actual?",
+    "options": [
+      "De ejecutar el código antiguo con ese caso",
+      "De lo que debería dar según la lógica",
+      "De lo que calcula el agente al leerlo",
+      "De la media de varios casos parecidos"
+    ],
+    "answer": 0,
+    "explanation": "Se quiere fijar lo que hace, no lo que alguien cree que hace. Ejecutarlo es la única fuente sin interpretación."
+  },
+  {
+    "id": "cambiar-sin-tests-2",
+    "type": "find-the-bug",
+    "prompt": "Un agente ha simplificado «if (dias <= 30 && oferta) return 0;». El resto del método no importa. ¿Qué línea cambia el comportamiento?",
+    "code": "long reembolso(Compra compra) {\n    boolean reciente = compra.dias() < 30;\n    if (compra.oferta() && reciente) {\n        return 0;\n    }\n    return calcular(compra);\n}",
+    "answer": 2,
+    "explanation": "Con 30 días justos antes no se reembolsaba y ahora sí. Solo lo detecta un test con el valor del límite."
+  },
+  {
+    "id": "cambiar-sin-tests-3",
+    "type": "design-decision",
+    "prompt": "Al refactorizar un cálculo encuentras un recargo en domingo que nadie del equipo recuerda. ¿Qué haces?",
+    "options": [
+      "Quitarlo: si nadie lo recuerda, es un resto antiguo",
+      "Conservarlo con un test y preguntar si sigue vigente",
+      "Dejar el método entero como estaba, por si acaso"
+    ],
+    "answer": 1,
+    "explanation": "Que nadie lo recuerde no dice si se está cobrando. Con el test, el refactor sigue adelante y la decisión la toma quien lo sabe, en otro commit."
+  },
+  {
+    "id": "cambiar-sin-tests-4",
+    "type": "open-answer",
+    "prompt": "Tienes que añadir una regla a un cálculo enrevesado y sin tests. Describe qué haces tú y qué encargas al agente, en orden.",
+    "answer": "Le pido la lista de ramas y límites con sus líneas y la compruebo. Yo elijo los casos, incluidos los valores de cada límite, y copio lo que devuelve hoy el programa. Rompo el código para ver que los tests lo detectan. Después le encargo el refactor en pasos pequeños, sin permiso para tocar los tests. Por último, en otro commit, escribo el test de la regla nueva y le encargo la regla.",
+    "criteria": [
+      "Fija el comportamiento actual antes de tocar",
+      "Los valores salen de ejecutar el programa",
+      "Comprueba que los tests detectan cambios",
+      "Separa el refactor de la regla nueva",
+      "El agente no puede cambiar los tests"
+    ],
+    "explanation": "Con la red puesta, el agente puede ir deprisa. Sin ella, también, pero no sabes hacia dónde."
+  }
+]

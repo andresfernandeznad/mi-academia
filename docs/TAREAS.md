@@ -38,6 +38,34 @@ Auditado el 2 de enero de 2027. «Proyecto» es la CLI de tickets y «taller», 
 
 No se practica aquí: los comodines de los genéricos, las expresiones regulares, `git bisect` y Gradle (solo preguntas), los conflictos de Git (0.2), Mockito (2.2), los logs de un servidor (2.3) y varios hilos a la vez (1.4).
 
+## 0.2 Desarrollar con agentes
+
+Auditado el 2 de enero de 2027. «Proyecto» es el de los tickets estancados y «taller», «El programa que dejó otro».
+
+| Tarea en el trabajo | Lección | Práctica |
+| --- | --- | --- |
+| Hacer un encargo claro y una especificación corta | 4 y 5 | Proyecto y taller, «La regla nueva» |
+| Orientarse en código ajeno con un agente y comprobar lo que dice | 2 y 16 | Taller, «Haz el mapa» |
+| Escribir y mantener las instrucciones del repositorio | 3 y 16 | Proyecto y taller, «Poda el AGENTS.md» |
+| Encontrar la causa de un fallo con ayuda de un agente | 17 | Taller, INC-09 |
+| Cambiar código sin tests sin alterar lo que hace | 8 y 18 | Taller, «Cambia lo que nadie probó» |
+| Parar, deshacer y reconducir a un agente | 19 | Taller, «Párale a tiempo» |
+| Seguir una tarea varios días o pasarla a otra persona | 20 | Taller, el estado entre sesiones |
+| Dar una comprobación ejecutable e imponerla | 7, 8 y 21 | Proyecto y taller, «No termina en rojo» |
+| Saber qué código y qué datos se pueden dar a la herramienta | 11 y 17 | Solo una pregunta: depende de cada empresa |
+| Limitar permisos y proteger secretos | 11 | Proyecto y taller, permisos en `data/` |
+| Tratar lo que lee el agente como no fiable | 12 y 23 | Taller, las incidencias |
+| Convertir un procedimiento en una skill | 13 y 22 | Taller, la reclamación |
+| Conectar un servidor MCP y arreglarlo | 13 y 23 | Taller, `.mcp.json` roto |
+| Repartir trabajo en paralelo y juntarlo, con conflictos | 6 y 24 | Taller, «Dos a la vez» |
+| Aceptar o rechazar una dependencia | 10 | Taller, primera revisión |
+| Revisar cambios de otros y comentar | 9 y 26 | Taller, «Revisa lo de otros» |
+| Entregar un pull request y responder a su revisión | 25 y 26 | Taller, «Entrega» |
+| Usar agentes sin supervisión con límites | 27 | Taller, «Para ir más lejos», opcional |
+| Decidir qué no delegar | 14 | Las partes a mano de toda la academia |
+
+No se practica aquí: los agentes en la nube y en CI (opcional, porque gastan cuota o dinero), construir un servidor MCP (4.2) y montar un pipeline de CI (2.3).
+
 ## 2.2 Tests de verdad
 
 El proyecto es `compensations`; «tu HelpDesk IA» son los tres objetivos que se hacen sobre los módulos 1.3, 1.5 y 2.1.

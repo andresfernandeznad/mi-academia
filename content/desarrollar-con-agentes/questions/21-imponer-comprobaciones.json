@@ -1,0 +1,48 @@
+[
+  {
+    "id": "imponer-comprobaciones-1",
+    "type": "quiz",
+    "prompt": "Tu hook termina con «exit 1» cuando fallan los tests. El agente termina igual. ¿Por qué?",
+    "options": [
+      "Falta escribir el motivo en la salida normal",
+      "El hook tiene que estar en PreToolUse",
+      "Solo el código 2 bloquea; otros, en general, no",
+      "El agente no puede leer códigos de salida"
+    ],
+    "answer": 2,
+    "explanation": "El 1 se trata como un error del propio hook y se sigue adelante. Para bloquear hace falta el 2, con el motivo en la salida de errores."
+  },
+  {
+    "id": "imponer-comprobaciones-2",
+    "type": "find-the-bug",
+    "prompt": "Con el lint roto por algo que el agente no puede arreglar, este hook de «Stop» lo devuelve una y otra vez. ¿Qué línea está mal?",
+    "code": "#!/usr/bin/env bash\ninput=$(cat)\nif grep -q '\"stop_hook_active\": *true' <<< \"$input\"; then exit 2; fi\nif ! npm run --silent lint >&2; then\n  echo \"El lint falla\" >&2\n  exit 2\nfi",
+    "answer": 3,
+    "explanation": "stop_hook_active dice que ya se le devolvió una vez. Ahí hay que salir con 0 para dejarlo terminar, no volver a bloquear."
+  },
+  {
+    "id": "imponer-comprobaciones-3",
+    "type": "design-decision",
+    "prompt": "Quieres garantizar que nada entre en main con los tests en rojo, lo escriba quien lo escriba. ¿Dónde lo pones?",
+    "options": [
+      "En un hook del agente, que se ejecuta siempre",
+      "En CI, como comprobación obligatoria para fusionar",
+      "En AGENTS.md, en mayúsculas y al principio"
+    ],
+    "answer": 1,
+    "explanation": "CI no depende del ordenador ni de la herramienta de nadie. El hook ayuda antes, pero quien no use ese agente no lo tiene. La instrucción no impone nada."
+  },
+  {
+    "id": "imponer-comprobaciones-4",
+    "type": "open-answer",
+    "prompt": "Tu equipo quiere que ningún agente edite los ficheros de «migraciones/» ya publicados. ¿Cómo lo impones y cómo compruebas que funciona?",
+    "answer": "Con un permiso que deniegue editar esa carpeta o, si hay que distinguir las publicadas de las nuevas, con un hook antes de editar que mire la ruta y salga con 2 y el motivo. Lo pruebo pidiendo al agente que cambie una antigua, y también con un comando de terminal, porque podría hacerlo por ahí. Además, CI comprueba que ninguna publicada ha cambiado, por si alguien trabaja sin agente.",
+    "criteria": [
+      "Usa un permiso o un hook, no una instrucción",
+      "Sabe que bloquear requiere el código 2, o una regla que deniega",
+      "Lo prueba provocando el caso",
+      "Añade CI como garantía para todos"
+    ],
+    "explanation": "Lo que no admite excepciones se impone, y se comprueba intentando saltárselo."
+  }
+]

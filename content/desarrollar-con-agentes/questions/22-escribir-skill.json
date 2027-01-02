@@ -1,0 +1,53 @@
+[
+  {
+    "id": "escribir-skill-1",
+    "type": "quiz",
+    "prompt": "Has escrito una skill para publicar versiones y el agente nunca la usa. ¿Qué revisas primero?",
+    "options": [
+      "El número de pasos que tiene el cuerpo",
+      "La descripción: si dice cuándo usarla",
+      "El tamaño de la carpeta con sus scripts",
+      "Si AGENTS.md repite los mismos pasos"
+    ],
+    "answer": 1,
+    "explanation": "Hasta que la abre solo ve el nombre y la descripción. Si no reconoce la petición ahí, lo demás da igual."
+  },
+  {
+    "id": "escribir-skill-2",
+    "type": "quiz",
+    "prompt": "¿Cuál de estas descripciones funcionará mejor?",
+    "options": [
+      "Ayuda con la base de datos",
+      "Skill avanzada y completa para todo lo relacionado con migraciones",
+      "Crea una migración nueva. Úsala al añadir o cambiar tablas o columnas",
+      "Sigue las buenas prácticas al cambiar el esquema de datos"
+    ],
+    "answer": 2,
+    "explanation": "Dice qué hace y en qué situación, con palabras que aparecerán en la petición."
+  },
+  {
+    "id": "escribir-skill-3",
+    "type": "design-decision",
+    "prompt": "Una skill despliega en producción. ¿Cómo la configuras?",
+    "options": [
+      "Con una descripción clara, para que se active cuando toque",
+      "Para que solo se lance cuando una persona la invoque",
+      "Con una advertencia en el primer paso del texto"
+    ],
+    "answer": 1,
+    "explanation": "Lo que no se puede deshacer no debe depender de que el modelo interprete bien una frase. La advertencia es una instrucción más, y puede saltársela."
+  },
+  {
+    "id": "escribir-skill-4",
+    "type": "open-answer",
+    "prompt": "Tu equipo repite a mano cada lunes la limpieza de una lista de clientes. ¿Cómo la conviertes en una skill y cómo sabes que sirve?",
+    "answer": "La hago una vez con el agente y corrijo hasta que salga bien. Escribo los pasos que han funcionado, con comandos exactos, qué hacer si un paso falla, qué entrega y qué no toca. Lo que siempre es igual va en un script. En la descripción pongo qué hace y cuándo. La pruebo en sesiones limpias: una petición normal sin nombrarla, otra parecida que no le toca y un fallo provocado. Después la revisa el equipo en un PR.",
+    "criteria": [
+      "Parte de una ejecución real",
+      "Describe cuándo se usa",
+      "Dice qué hacer si falla y qué no hacer",
+      "La prueba en una sesión limpia sin nombrarla"
+    ],
+    "explanation": "Una skill sin probar es un documento más."
+  }
+]

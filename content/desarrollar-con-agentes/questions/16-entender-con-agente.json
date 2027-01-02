@@ -1,0 +1,53 @@
+[
+  {
+    "id": "entender-con-agente-1",
+    "type": "quiz",
+    "prompt": "El agente te dice que los pedidos repetidos se descartan en «OrderService». De eso depende tu cambio. ¿Qué haces?",
+    "options": [
+      "Preguntárselo otra vez, a ver si dice lo mismo",
+      "Abrir esa línea y probarlo con un pedido repetido",
+      "Pedirle que te enseñe un diagrama del recorrido",
+      "Buscar en internet cómo se suele hacer"
+    ],
+    "answer": 1,
+    "explanation": "Leer la línea y ejecutar un caso es lo único que lo confirma. Si se lo preguntas otra vez, puede repetir el mismo error con la misma seguridad."
+  },
+  {
+    "id": "entender-con-agente-2",
+    "type": "quiz",
+    "prompt": "Heredas un AGENTS.md de 150 líneas. ¿Qué haces primero?",
+    "options": [
+      "Comprobar que sus comandos funcionan y sus reglas se cumplen",
+      "Pedir al agente que lo reescriba más completo y ordenado",
+      "Dejarlo igual: lo escribió alguien que conocía el proyecto",
+      "Borrarlo y empezar con uno vacío, para no arrastrar nada"
+    ],
+    "answer": 0,
+    "explanation": "El agente obedecerá lo que ponga, aunque esté caducado. Borrarlo entero tira también las trampas que solo están ahí."
+  },
+  {
+    "id": "entender-con-agente-3",
+    "type": "design-decision",
+    "prompt": "Te piden añadir un tipo de descuento en un programa que no conoces. ¿Cómo empiezas con el agente?",
+    "options": [
+      "Encargarle el descuento y revisar el diff con calma",
+      "Pedirle el recorrido de un pedido, con citas, y predecir un total",
+      "Leer todo el código tú, sin agente, para no fiarte de su resumen"
+    ],
+    "answer": 1,
+    "explanation": "El recorrido te da un mapa que puedes comprobar. Empezar por el encargo te deja revisando un diff de un programa que no entiendes. Leerlo entero es seguro, pero no hace falta para tocar una parte."
+  },
+  {
+    "id": "entender-con-agente-4",
+    "type": "open-answer",
+    "prompt": "Un agente te ha explicado un programa ajeno y vas a cambiar cómo calcula los recargos. ¿Cómo decides de qué parte de la explicación te fías?",
+    "answer": "Separo lo que afecta a mi cambio. De eso, abro las líneas que cita y compruebo que dicen lo mismo. Calculo a mano un recargo según su explicación y ejecuto el programa: si no coincide, algo está mal. Las reglas raras no las doy por errores ni por intencionadas hasta ver un documento, el historial o a alguien que lo sepa. El resto lo dejo como no comprobado.",
+    "criteria": [
+      "Comprueba las citas de las que depende su cambio",
+      "Predice un resultado y lo ejecuta",
+      "Busca el motivo de las reglas fuera del código",
+      "Distingue lo comprobado de lo supuesto"
+    ],
+    "explanation": "No hace falta comprobarlo todo, sino saber qué no has comprobado."
+  }
+]

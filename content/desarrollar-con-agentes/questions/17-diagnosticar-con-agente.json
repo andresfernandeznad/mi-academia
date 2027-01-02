@@ -1,0 +1,68 @@
+[
+  {
+    "id": "diagnosticar-con-agente-1",
+    "type": "quiz",
+    "prompt": "Una lista muestra productos repetidos. El agente propone añadir «distinct()» en la pantalla. ¿Qué le preguntas?",
+    "options": [
+      "Si «distinct()» conserva el orden original",
+      "Si es más rápido hacerlo en la base de datos",
+      "Cuántos productos repetidos ha encontrado",
+      "Por qué llegan repetidos y quién más usa esos datos"
+    ],
+    "answer": 3,
+    "explanation": "El cambio quita lo que se ve. Si los datos ya llegan mal, también lo sufrirán el total, la exportación y quien los use después."
+  },
+  {
+    "id": "diagnosticar-con-agente-2",
+    "type": "quiz",
+    "prompt": "¿Qué le das primero a un agente para investigar un fallo?",
+    "options": [
+      "Un comando que lo reproduce siempre",
+      "El historial completo de la incidencia",
+      "Tu sospecha, para que la confirme",
+      "Acceso al servidor de producción"
+    ],
+    "answer": 0,
+    "explanation": "Con un comando que falla puede comprobar cada idea. Si le das solo tu sospecha, tenderá a confirmarla."
+  },
+  {
+    "id": "diagnosticar-con-agente-3",
+    "type": "design-decision",
+    "prompt": "Van tres intentos. En cada uno el agente cambia algo distinto y el test sigue en rojo. ¿Qué haces?",
+    "options": [
+      "Pedirle un cuarto intento con más detalle",
+      "Parar, deshacer y conseguir el dato que falta",
+      "Aceptar el que más se acerca y terminarlo a mano"
+    ],
+    "answer": 1,
+    "explanation": "Está adivinando. Le falta un dato, y los intentos fallidos ensucian el contexto. Aceptar uno a medias deja en el código cambios que nadie entiende."
+  },
+  {
+    "id": "diagnosticar-con-agente-4",
+    "type": "open-answer",
+    "prompt": "El agente te entrega: «Arreglado: he añadido una comprobación de null en la línea 52 y los tests pasan». ¿Qué le contestas?",
+    "answer": "Que me explique por qué llega un null ahí y de dónde viene, con fichero y línea. Quiero ver el test que fallaba antes del cambio y por qué falla por ese motivo. Le pregunto también si hay otros sitios que reciben el mismo dato. Si la comprobación hace que el caso se salte en silencio, no la acepto hasta decidir qué debe pasar con él.",
+    "criteria": [
+      "Pide la causa, no solo el cambio",
+      "Pide un test que fallara antes",
+      "Pregunta por otros sitios afectados",
+      "Se fija en lo que pasa ahora con ese caso"
+    ],
+    "explanation": "Un arreglo sin causa es una apuesta."
+  },
+  {
+    "id": "diagnosticar-con-agente-5",
+    "type": "review-change",
+    "prompt": "Aviso: «Algunos pedidos salen con portes negativos». Se encargó encontrar la causa y corregirla. Los portes también se usan en la factura. Marca lo que no aprobarías.",
+    "code": " class Portes {\n     static int calcular(int gramos, int descuento) {\n         int base = gramos > 2000 ? 690 : 390;\n         return base - descuento;\n     }\n }\n class PantallaPedido {\n     String portes(Pedido p) {\n-        int portes = Portes.calcular(p.gramos(), p.descuento());\n+        int portes = Math.max(0, Portes.calcular(p.gramos(), p.descuento()));\n         return Euros.texto(portes);\n     }\n }\n class PantallaPedidoTest {\n+    @Test\n+    void nuncaEnsenaPortesNegativos() {\n+        assertEquals(\"0,00\", pantalla.portes(new Pedido(500, 500)));\n+    }\n }",
+    "issues": [
+      {
+        "lines": [
+          10
+        ],
+        "explanation": "Tapa el síntoma en la pantalla. Portes.calcular sigue devolviendo un negativo, y la factura lo usará. El límite va en el cálculo, si se confirma que un descuento no puede superar los portes."
+      }
+    ],
+    "explanation": "El test pasa y el aviso desaparece, pero solo en la pantalla. Cuando un cambio está donde se ve el fallo y no donde se produce, busca quién más usa ese dato."
+  }
+]

@@ -43,5 +43,17 @@
       "Limita lo que el agente puede alcanzar, como credenciales o ramas"
     ],
     "explanation": "Afinar las reglas de comandos ayuda, pero lo que más protege es lo que el agente no tiene."
+  },
+  {
+    "id": "permisos-aislamiento-5",
+    "type": "design-decision",
+    "prompt": "Primera semana en una empresa. Quieres que tu agente, con tu cuenta personal, te explique un programa que trata datos de clientes. Nadie te ha hablado de normas. ¿Qué haces?",
+    "options": [
+      "Usarlo: si no hay norma, es que está permitido",
+      "Preguntar qué herramienta y qué cuenta se pueden usar, y qué no se envía",
+      "Usarlo solo con el código, que no es un dato personal"
+    ],
+    "answer": 1,
+    "explanation": "El código también puede ser confidencial o de un tercero, y una cuenta personal tiene otras condiciones. Que nadie lo haya dicho no es un permiso. Mientras contestan, se puede avanzar con un ejemplo inventado."
   }
 ]

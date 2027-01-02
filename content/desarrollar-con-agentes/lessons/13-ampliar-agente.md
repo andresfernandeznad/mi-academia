@@ -25,7 +25,9 @@ Una **skill** es una carpeta con un `SKILL.md`. El agente ve su nombre y su desc
 
 Un **hook** lo ejecuta el arnés en un momento fijo, por ejemplo antes de usar una herramienta. Por eso sirve para imponer y una instrucción, no.
 
-**MCP** (*Model Context Protocol*) es un protocolo abierto para conectar aplicaciones de IA con sistemas externos. Un servidor ofrece **herramientas**, que decide usar el modelo; **recursos**, que gestiona la aplicación; y **prompts**, que elige la persona. En la fase 4 lo verás a fondo.
+**MCP** (*Model Context Protocol*) es un protocolo abierto para conectar aplicaciones de IA con sistemas externos. Un servidor ofrece **herramientas**, que decide usar el modelo; **recursos**, que gestiona la aplicación; y **prompts**, que elige la persona. En la fase 4 construirás uno.
+
+Aquí decides cuál toca. Cómo se escriben, se prueban y se arreglan está en las lecciones 21, 22 y 23.
 
 Añádelas cuando aparezca el problema, no antes. Si el sistema ya tiene una buena línea de comandos, como `gh`, a menudo basta con eso.
 

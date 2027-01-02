@@ -1,0 +1,61 @@
+[
+  {
+    "id": "conectar-mcp-1",
+    "type": "quiz",
+    "prompt": "Un servidor MCP local no conecta. ¿Cuál es la prueba más directa?",
+    "options": [
+      "Ejecutar tú su comando en esa carpeta",
+      "Borrar la configuración y añadirla otra vez",
+      "Cambiar de modelo y repetir la petición",
+      "Aumentar el tiempo máximo de arranque"
+    ],
+    "answer": 0,
+    "explanation": "Es un proceso normal. Al ejecutarlo ves su error real, que el agente suele resumir como «no conecta»."
+  },
+  {
+    "id": "conectar-mcp-2",
+    "type": "quiz",
+    "prompt": "Ejecutas a mano el servidor y se queda esperando sin escribir nada. ¿Qué significa?",
+    "options": [
+      "Está bloqueado y hay que reinstalarlo",
+      "Ha arrancado y espera mensajes por su entrada",
+      "No encuentra el fichero de configuración",
+      "Le falta una clave y no lo dice"
+    ],
+    "answer": 1,
+    "explanation": "Un servidor stdio espera mensajes del protocolo. Ese silencio es la señal de que arranca bien; el problema está en otra parte."
+  },
+  {
+    "id": "conectar-mcp-3",
+    "type": "find-the-bug",
+    "prompt": "Este servidor MCP por «stdio» conecta unas veces y otras el agente dice que el mensaje no es válido. ¿Qué línea lo causa?",
+    "code": "const incidencias = await leerIncidencias(carpeta);\nconsole.error(`Carpeta: ${carpeta}`);\nconsole.log(`Cargadas ${incidencias.length}`);\nprocess.stdin.on(\"data\", atender);",
+    "answer": 3,
+    "explanation": "console.log escribe por la salida normal, que en stdio está reservada para los mensajes del protocolo. Las trazas van por la de errores, como en la línea 2."
+  },
+  {
+    "id": "conectar-mcp-4",
+    "type": "design-decision",
+    "prompt": "Quieres que el agente consulte pedidos de la tienda. Hay un servidor MCP de terceros que pide una clave de administración. ¿Qué haces?",
+    "options": [
+      "Usarlo con esa clave y pedirle que solo consulte",
+      "Buscar una clave de solo lectura y, si no hay, usar otra vía",
+      "Usarlo solo en tu equipo, sin subir la configuración"
+    ],
+    "answer": 1,
+    "explanation": "«Solo consulta» es una instrucción, no un límite. Una exportación o una consulta con permisos recortados hace lo mismo sin dar a un tercero la capacidad de borrar."
+  },
+  {
+    "id": "conectar-mcp-5",
+    "type": "open-answer",
+    "prompt": "«Las incidencias no aparecen: el servidor MCP conecta, pero dice que no hay ninguna». ¿Cómo lo investigas?",
+    "answer": "Si conecta, el protocolo funciona, así que miro los datos. Pregunto por una incidencia que sé que existe. Reviso la configuración: qué carpeta o dirección usa, con qué variables y si la ruta es relativa a otro directorio. Lo ejecuto yo con esas variables y leo lo que escribe por la salida de errores. Compruebo también con qué cuenta entra, porque sin permisos muchos sistemas devuelven una lista vacía.",
+    "criteria": [
+      "Distingue entre conexión y datos",
+      "Prueba con algo que sabe que existe",
+      "Mira variables, rutas y permisos",
+      "Ejecuta el servidor fuera del agente"
+    ],
+    "explanation": "«Vacío» es una respuesta que hay que comprobar."
+  }
+]

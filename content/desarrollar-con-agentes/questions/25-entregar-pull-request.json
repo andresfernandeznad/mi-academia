@@ -1,0 +1,53 @@
+[
+  {
+    "id": "entregar-pull-request-1",
+    "type": "quiz",
+    "prompt": "¿Cuál es el mejor título para este PR?",
+    "options": [
+      "Arreglos en el módulo de pagos",
+      "Cambia PagoService y añade un campo",
+      "Ignora los avisos de pago repetidos",
+      "Mejora la robustez de los pagos"
+    ],
+    "answer": 2,
+    "explanation": "Dice el efecto, y se entiende en una lista de cambios dentro de un año. Los demás son vagos o cuentan la implementación."
+  },
+  {
+    "id": "entregar-pull-request-2",
+    "type": "quiz",
+    "prompt": "¿Qué debe ir en la descripción porque el diff no lo enseña?",
+    "options": [
+      "Los métodos que se han añadido",
+      "El motivo y cómo se ha comprobado",
+      "El número de líneas que cambian",
+      "Los ficheros, por orden de importancia"
+    ],
+    "answer": 1,
+    "explanation": "Quien revisa puede leer el código. No puede adivinar por qué hacía falta ni qué se ejecutó."
+  },
+  {
+    "id": "entregar-pull-request-3",
+    "type": "design-decision",
+    "prompt": "El agente ha resuelto la tarea y ha arreglado de paso otro fallo que no tiene relación. ¿Cómo lo entregas?",
+    "options": [
+      "En el mismo PR, explicando los dos cambios",
+      "En dos PR, cada uno con su test y su motivo",
+      "Solo la tarea; el otro arreglo se descarta"
+    ],
+    "answer": 1,
+    "explanation": "Separados, se revisan antes y se puede deshacer uno sin el otro. Descartarlo pierde un arreglo que ya está hecho."
+  },
+  {
+    "id": "entregar-pull-request-4",
+    "type": "open-answer",
+    "prompt": "Escribe la descripción de este cambio: la exportación a CSV se cortaba en 1.000 filas porque solo pedía la primera página, y ahora pide todas.",
+    "answer": "Título: «Exporta todas las filas al CSV, no solo las 1.000 primeras». Por qué: la exportación pedía una sola página, así que las listas largas salían incompletas sin avisar. Qué cambia: recorre las páginas hasta la última. Cómo lo he comprobado: un test con 1.001 filas que falla en main y pasa aquí, y una exportación real con el número de filas contado. Qué mirar: el orden entre páginas y el tiempo con listas muy grandes, que no he medido.",
+    "criteria": [
+      "Título con el efecto",
+      "Motivo y consecuencia para quien la usa",
+      "Pruebas concretas que se han ejecutado",
+      "Señala un riesgo o algo no comprobado"
+    ],
+    "explanation": "Si te ha costado el «por qué», quizá falta entender el cambio."
+  }
+]
