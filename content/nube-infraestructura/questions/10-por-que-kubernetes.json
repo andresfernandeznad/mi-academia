@@ -1,0 +1,52 @@
+[
+  {
+    "id": "por-que-kubernetes-1",
+    "type": "quiz",
+    "prompt": "Borras un pod de un Deployment y aparece otro con un nombre parecido. ¿Qué ha pasado?",
+    "options": [
+      "El borrado ha fallado y el pod se ha cambiado de nombre",
+      "Otra persona lo ha vuelto a crear a la vez que tú",
+      "El Deployment ha repuesto la copia que faltaba",
+      "Era una copia de seguridad que estaba en espera"
+    ],
+    "answer": 2,
+    "explanation": "Comparar lo que hay con lo que se pidió, y corregirlo, es lo que hace todo el tiempo. Para que no haya pods se cambia el deseo."
+  },
+  {
+    "id": "por-que-kubernetes-2",
+    "type": "quiz",
+    "prompt": "Un compañero cambió una variable con «kubectl edit» en producción y funcionó. Dos días después el problema ha vuelto. ¿Por qué?",
+    "options": [
+      "Un despliegue ha aplicado los ficheros de Git",
+      "Los cambios hechos con «edit» caducan a las 24 horas",
+      "El pod se ha movido a otro nodo que no tenía el cambio",
+      "Kubernetes guarda solo el último cambio de cada día"
+    ],
+    "answer": 0,
+    "explanation": "El fichero de Git sigue diciendo lo de antes. Lo que no está ahí dura hasta el siguiente despliegue."
+  },
+  {
+    "id": "por-que-kubernetes-3",
+    "type": "quiz",
+    "prompt": "Ejecutas «kubectl get pods» y dice «No resources found in default namespace», pero la web funciona. ¿Qué es lo más probable?",
+    "options": [
+      "El clúster acaba de reiniciarse",
+      "Tu programa está en otro espacio de nombres",
+      "Los pods están apagados y contesta una caché",
+      "Falta permiso para ver los pods"
+    ],
+    "answer": 1,
+    "explanation": "El propio mensaje dice dónde ha mirado: «default». Sin permiso diría «Forbidden»."
+  },
+  {
+    "id": "por-que-kubernetes-4",
+    "type": "open-answer",
+    "prompt": "Explícale a alguien que solo ha usado Docker Compose qué gana con Kubernetes y qué paga por ello.",
+    "answer": "Compose arranca mis contenedores en una máquina y, si esa máquina se muere, se acabó. Kubernetes reparte copias entre varias y, si falta una, las pone en otra sin que nadie se levante. También cambia de versión poco a poco y crece cuando hay más gente. A cambio hay muchas más piezas que aprender, hay que actualizarlo varias veces al año y cuesta un mínimo cada mes, aunque nadie lo use. Con uno o dos programas suele salir a cuenta una plataforma más sencilla.",
+    "criteria": [
+      "Explica la reposición o el reparto entre máquinas",
+      "Nombra un coste real de usarlo"
+    ],
+    "explanation": "Quien solo sabe contar las ventajas todavía no lo ha tenido que mantener."
+  }
+]

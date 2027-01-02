@@ -1,0 +1,52 @@
+[
+  {
+    "id": "elegir-donde-va-1",
+    "type": "design-decision",
+    "prompt": "Dos personas mantienen una API y una base de datos para 3.000 clientes, con carga constante de día. ¿Dónde la pones?",
+    "options": [
+      "Un clúster de Kubernetes gestionado, para estar preparados si crece",
+      "Una plataforma que recibe la imagen y la ejecuta, con una base de datos gestionada",
+      "Una función por cada operación, para pagar solo lo que se usa"
+    ],
+    "answer": 1,
+    "explanation": "Con dos personas, lo que más vale es el tiempo que no se dedica a la infraestructura. Como el programa ya es una imagen, pasar a otro sitio más adelante es asequible."
+  },
+  {
+    "id": "elegir-donde-va-2",
+    "type": "quiz",
+    "prompt": "¿Cuándo encaja mejor una función que un contenedor siempre encendido?",
+    "options": [
+      "Cuando el trabajo dura varias horas seguidas",
+      "Cuando hay tráfico constante todo el día",
+      "Cuando hace falta una conexión abierta con cada persona",
+      "Cuando algo ocurre a ratos, como la llegada de un fichero"
+    ],
+    "answer": 3,
+    "explanation": "Se paga por uso, a cero si no hay. Las horas seguidas chocan con su límite de tiempo, y con tráfico constante suele salir más cara."
+  },
+  {
+    "id": "elegir-donde-va-3",
+    "type": "quiz",
+    "prompt": "¿Qué hace que cambiar de proveedor sean días y no meses?",
+    "options": [
+      "Que sea una imagen configurada desde fuera y sin datos en su disco",
+      "Usar desde el principio dos proveedores a la vez, con todo duplicado",
+      "Firmar contratos de un solo año con cada proveedor",
+      "Escribir el programa en un lenguaje que tengan todos los proveedores"
+    ],
+    "answer": 0,
+    "explanation": "Esa imagen se ejecuta igual en todas partes. Lo que ata es lo propio de cada casa metido por todo el código."
+  },
+  {
+    "id": "elegir-donde-va-4",
+    "type": "open-answer",
+    "prompt": "Te incorporas a un equipo de cuatro personas con Kubernetes y cinco programas. Alguien propone abandonarlo. ¿Qué preguntas antes de opinar?",
+    "answer": "Cuánto tiempo al mes se va en cuidarlo y quién sabe hacerlo; qué nos da que usemos de verdad, como el reparto entre máquinas o las reglas comunes; cuánto cuesta al mes frente a la alternativa; qué programas tienen algo que la otra opción no permita; por qué se eligió, si está escrito; y cuánto costaría la mudanza, con su riesgo.",
+    "criteria": [
+      "Pregunta por el tiempo o las personas que lo mantienen",
+      "Pregunta por el coste de cambiar, no solo por el destino",
+      "Busca el motivo de la decisión original"
+    ],
+    "explanation": "Las dos opciones pueden ser buenas. Lo que no vale es decidir por gusto: hace falta saber qué se paga hoy y qué se pagaría mañana."
+  }
+]

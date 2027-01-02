@@ -1,0 +1,52 @@
+[
+  {
+    "id": "configurar-en-kubernetes-1",
+    "type": "quiz",
+    "prompt": "Un Secret en YAML lleva «PASSWORD: ZnJlc2FzMjAyNg==». El repositorio es privado. ¿Qué es cierto?",
+    "options": [
+      "Está cifrado con la clave del clúster",
+      "Es base64: cualquiera que lo lea tiene la contraseña",
+      "Solo se puede leer desde un pod",
+      "Está a salvo mientras no se publique la clave de cifrado"
+    ],
+    "answer": 1,
+    "explanation": "base64 es otra forma de escribir lo mismo, sin clave. Y en Git queda para siempre, también cuando alguien se va del equipo."
+  },
+  {
+    "id": "configurar-en-kubernetes-2",
+    "type": "quiz",
+    "prompt": "Cambias un valor en un ConfigMap, lo aplicas y el programa sigue con el viejo. ¿Por qué?",
+    "options": [
+      "Las variables se leen al arrancar el pod",
+      "Los ConfigMap tardan una hora en llegar",
+      "Hay que aplicar también el Service",
+      "Un ConfigMap no se puede cambiar una vez creado"
+    ],
+    "answer": 0,
+    "explanation": "Hacen falta pods nuevos. Kustomize y Helm lo resuelven poniendo en el nombre una huella del contenido."
+  },
+  {
+    "id": "configurar-en-kubernetes-3",
+    "type": "quiz",
+    "prompt": "Un pod está en «CreateContainerConfigError». ¿Qué es lo más probable?",
+    "options": [
+      "La imagen no existe en el registro",
+      "El programa ha fallado al leer su fichero de configuración",
+      "Ningún nodo tiene memoria suficiente",
+      "Pide una clave de un Secret o de un ConfigMap que no existe"
+    ],
+    "answer": 3,
+    "explanation": "El contenedor no ha llegado a empezar, así que no hay logs del programa. «describe» dice qué objeto o qué clave falta."
+  },
+  {
+    "id": "configurar-en-kubernetes-4",
+    "type": "open-answer",
+    "prompt": "Un equipo guarda los Secret en Git en base64. ¿Qué propones, y qué hay que hacer con los que ya están?",
+    "answer": "Que en Git solo quede qué secreto hace falta, no su valor. En local, desde un fichero que Git ignora, con un ejemplo sin valores de verdad. En producción, un gestor de secretos del que el clúster los lee. Los que ya están hay que darlos por conocidos: se cambian en el sistema que protegen, uno a uno, y después se quitan del repositorio. Borrarlos del fichero no basta, porque siguen en la historia.",
+    "criteria": [
+      "Separa qué secreto hace falta de su valor",
+      "Cambia los valores ya expuestos, no solo los borra"
+    ],
+    "explanation": "Limpiar el repositorio sin cambiar las contraseñas deja el problema igual y más escondido."
+  }
+]

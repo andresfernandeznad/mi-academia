@@ -1,0 +1,53 @@
+[
+  {
+    "id": "crecer-con-la-gente-1",
+    "type": "quiz",
+    "prompt": "Hay 3 copias a un 120 % de la CPU que piden, y el objetivo es 60 %. ¿Cuántas pedirá el autoescalado?",
+    "options": [
+      "4",
+      "6",
+      "5",
+      "9"
+    ],
+    "answer": 1,
+    "explanation": "3 × 120 / 60 = 6. Siempre que el máximo lo permita."
+  },
+  {
+    "id": "crecer-con-la-gente-2",
+    "type": "quiz",
+    "prompt": "«kubectl get hpa» enseña «<unknown>/60%» y nunca crece. ¿Qué compruebas?",
+    "options": [
+      "Que el Service reparta entre todas las copias",
+      "Que haya un PodDisruptionBudget para ellas",
+      "Que el máximo sea mayor que el mínimo",
+      "Que se pida CPU y que alguien la mida"
+    ],
+    "answer": 3,
+    "explanation": "El porcentaje es sobre «requests», y el dato lo da metrics-server. Sin una de las dos cosas no hay cuenta que hacer."
+  },
+  {
+    "id": "crecer-con-la-gente-3",
+    "type": "quiz",
+    "prompt": "Un programa pasa casi todo el tiempo esperando a otro servicio. Con 20 veces más gente va lentísimo, y el autoescalado por CPU no hace nada. ¿Por qué?",
+    "options": [
+      "Esperar no gasta CPU, y la medida no ve el problema",
+      "El autoescalado necesita 24 horas para aprender",
+      "El objetivo de CPU es demasiado bajo",
+      "El otro servicio tiene que pedir que crezca"
+    ],
+    "answer": 0,
+    "explanation": "Ahí interesa otra medida, como las peticiones en curso. Y quizá el que no puede más es el otro servicio, al que más copias harían más daño."
+  },
+  {
+    "id": "crecer-con-la-gente-4",
+    "type": "open-answer",
+    "prompt": "Cada jueves a las 20:00 llega veinte veces más gente en un minuto. El programa tarda 40 segundos en arrancar. ¿Qué preparas?",
+    "answer": "El autoescalado solo llega tarde, así que subo el mínimo de copias un rato antes, con una tarea programada, y lo bajo después. Dejo margen con un objetivo más bajo de CPU. Compruebo que haya máquinas para esas copias y que la base de datos admita sus conexiones. Intento acortar el arranque. Lo que se repite, como la ficha de la clase, lo sirvo desde caché. Y lo ensayo antes con una carga parecida.",
+    "criteria": [
+      "Se adelanta a la hora en vez de reaccionar",
+      "Comprueba el límite de la base de datos o de las máquinas",
+      "Lo prueba antes"
+    ],
+    "explanation": "Un pico con hora conocida es una suerte: se prepara. El autoescalado queda para lo que no se sabe."
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "tres-preguntas-a-cada-pod-1",
+    "type": "quiz",
+    "prompt": "La sonda «liveness» mira si la base de datos contesta. La base se reinicia y tarda un minuto. ¿Qué pasa?",
+    "options": [
+      "Se dejan de enviar peticiones a las copias hasta que vuelva",
+      "Kubernetes reinicia la base de datos",
+      "Kubernetes mata todas las copias, aunque a ellas no les pasa nada",
+      "Nada, porque las sondas se paran durante un mantenimiento"
+    ],
+    "answer": 2,
+    "explanation": "Un minuto malo se alarga con el arranque de todas a la vez. La base de datos puede ir en «readiness», que no mata a nadie."
+  },
+  {
+    "id": "tres-preguntas-a-cada-pod-2",
+    "type": "quiz",
+    "prompt": "Un programa tarda 50 segundos en arrancar y entra en «CrashLoopBackOff». Sus logs no tienen errores. Solo hay una sonda «liveness», cada 10 segundos. ¿Qué falta?",
+    "options": [
+      "Más memoria en el límite",
+      "Una «startupProbe» que dé tiempo a arrancar",
+      "Un «preStop» con unos segundos de espera",
+      "Una segunda copia del programa"
+    ],
+    "answer": 1,
+    "explanation": "Lo matan por no contestar cuando aún no puede. Mientras «startup» no termina, las otras dos no preguntan."
+  },
+  {
+    "id": "tres-preguntas-a-cada-pod-3",
+    "type": "find-the-bug",
+    "prompt": "La base de datos se fue un minuto y se reiniciaron todas las copias. ¿Qué línea lo provocó?",
+    "code": "startupProbe:\n  httpGet: { path: /health/alive, port: 8080 }\n  failureThreshold: 60\nreadinessProbe:\n  httpGet: { path: /health/full, port: 8080 }\nlivenessProbe:\n  httpGet: { path: /health/full, port: 8080 }\n  timeoutSeconds: 3",
+    "answer": 7,
+    "explanation": "«full» mira también la base de datos. En «readiness» está bien: solo saca del reparto. En «liveness» mata."
+  },
+  {
+    "id": "tres-preguntas-a-cada-pod-4",
+    "type": "open-answer",
+    "prompt": "¿Qué debería comprobar la sonda «readiness» de un programa que usa una base de datos y, solo para recomendar recetas, un servicio externo?",
+    "answer": "Que ha terminado de arrancar y que llega a lo que necesita para casi todo: la base de datos. El servicio de recomendaciones no: si falla, las recetas se pueden ver igual, y sacar las copias del reparto convertiría un fallo pequeño en una caída. Además tiene que ser barata y rápida, porque se pregunta cada pocos segundos a cada copia. Y hay que pensar qué pasa si todas dicen que no a la vez.",
+    "criteria": [
+      "Distingue lo imprescindible de lo prescindible",
+      "Ve el riesgo de que todas las copias digan que no a la vez"
+    ],
+    "explanation": "Hay equipos que dejan fuera incluso la base de datos y contestan un error propio. Es defendible: lo que importa es haberlo pensado."
+  }
+]

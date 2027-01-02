@@ -1,0 +1,52 @@
+[
+  {
+    "id": "leer-un-plan-1",
+    "type": "quiz",
+    "prompt": "El plan dice «-/+ aws_db_instance.recipes must be replaced». ¿Qué pasará al aplicarlo?",
+    "options": [
+      "Se cambiará la base de datos sin parar",
+      "Se borrará la base de datos y se creará otra vacía",
+      "Se hará una copia y se restaurará en la nueva",
+      "Se creará una réplica con los cambios"
+    ],
+    "answer": 1,
+    "explanation": "Destruir y volver a crear, sin pasar los datos. La línea con «forces replacement» dice qué atributo lo provoca."
+  },
+  {
+    "id": "leer-un-plan-2",
+    "type": "quiz",
+    "prompt": "«Plan: 0 to add, 1 to change, 0 to destroy». ¿Se puede aceptar sin leer más?",
+    "options": [
+      "Sí, porque no crea ni destruye nada",
+      "Sí, si los tests del pipeline están en verde",
+      "No: ese cambio puede abrir algo a internet",
+      "No, porque siempre debería haber algo que añadir"
+    ],
+    "answer": 2,
+    "explanation": "El número no dice la importancia. Hay que leer qué atributo cambia y a qué valor."
+  },
+  {
+    "id": "leer-un-plan-3",
+    "type": "quiz",
+    "prompt": "Cambias una etiqueta y el plan enseña también cambios en tres recursos que no has tocado. ¿Qué haces?",
+    "options": [
+      "Averiguar de dónde salen antes de aplicar",
+      "Aplicar: serán ajustes internos",
+      "Borrar el estado y empezar otra vez",
+      "Quitar esos recursos del fichero"
+    ],
+    "answer": 0,
+    "explanation": "Puede ser alguien que tocó algo a mano o una versión nueva del proveedor. Aplicarlo sería firmar cambios que no has leído."
+  },
+  {
+    "id": "leer-un-plan-4",
+    "type": "open-answer",
+    "prompt": "Explica por qué «prevent_destroy» no basta para proteger una base de datos de producción.",
+    "answer": "Porque vive en el mismo fichero que puede equivocarse: si alguien borra el bloque entero del recurso, se va también la protección. Y solo frena a esta herramienta: a clics o con la API se puede borrar igual. Por eso se pone además la protección contra borrado en la propia base de datos, copias que no se vayan con ella, permisos para que casi nadie pueda borrar y una persona que revise el plan.",
+    "criteria": [
+      "Sabe qué caso deja pasar",
+      "Añade una protección fuera de la herramienta"
+    ],
+    "explanation": "Las protecciones valen más cuando no dependen del mismo fallo."
+  }
+]

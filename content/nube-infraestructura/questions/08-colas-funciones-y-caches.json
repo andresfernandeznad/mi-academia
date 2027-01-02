@@ -1,0 +1,52 @@
+[
+  {
+    "id": "colas-funciones-y-caches-1",
+    "type": "quiz",
+    "prompt": "Al apuntarse a una clase, la página tarda cuatro segundos porque espera a que salga el correo. ¿Qué pieza ayuda?",
+    "options": [
+      "Una réplica de lectura",
+      "Una red de distribución",
+      "Una cola, para enviar el correo después",
+      "Un balanceador con más copias"
+    ],
+    "answer": 2,
+    "explanation": "Nadie necesita que el correo haya salido para ver que está apuntado. Se deja el encargo y otro lo hace."
+  },
+  {
+    "id": "colas-funciones-y-caches-2",
+    "type": "quiz",
+    "prompt": "¿Qué tiene que aguantar siempre quien procesa mensajes de una cola?",
+    "options": [
+      "Que el mismo mensaje llegue dos veces",
+      "Que los mensajes lleguen cifrados con otra clave",
+      "Que la cola tenga un solo mensaje",
+      "Que cada mensaje sea de un tipo diferente"
+    ],
+    "answer": 0,
+    "explanation": "La mayoría garantiza «al menos una vez». Si procesarlo dos veces cobra dos veces, el problema es tuyo."
+  },
+  {
+    "id": "colas-funciones-y-caches-3",
+    "type": "quiz",
+    "prompt": "Te enseñan el diagrama de un sistema con veinte piezas. ¿Qué pregunta te enseña más sobre una de ellas?",
+    "options": [
+      "¿Qué versión usa?",
+      "¿Qué deja de funcionar si la quitamos?",
+      "¿Cuánto tiempo lleva instalada?",
+      "¿Hay una alternativa más moderna?"
+    ],
+    "answer": 1,
+    "explanation": "Dice para qué está y de quién es. Si nadie sabe contestar, o sobra o es un riesgo."
+  },
+  {
+    "id": "colas-funciones-y-caches-4",
+    "type": "open-answer",
+    "prompt": "Una función que hace miniaturas abre una conexión a la base de datos en cada ejecución. Un día llegan 3.000 fotos a la vez. ¿Qué pasará y qué cambiarías?",
+    "answer": "Se ejecutarán cientos o miles a la vez y cada una abrirá su conexión: la base se quedará sin conexiones y se caerá también la web, que no tenía nada que ver. Limitaría cuántas se ejecutan a la vez, y pondría una cola delante para que esperen ahí. Si de verdad necesita la base, a través de un repartidor de conexiones. Mejor aún: que no la necesite y deje el resultado en el almacén.",
+    "criteria": [
+      "Ve que el límite son las conexiones y que afecta a otros",
+      "Limita cuántas van a la vez o quita la dependencia"
+    ],
+    "explanation": "Lo que crece sin límite traslada el problema a lo que no puede crecer."
+  }
+]

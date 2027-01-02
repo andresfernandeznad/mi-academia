@@ -1,0 +1,47 @@
+[
+  {
+    "id": "deployment-y-service-1",
+    "type": "find-the-bug",
+    "prompt": "Las copias están en marcha, pero el Service no lleva a ninguna. ¿Qué línea tiene el fallo? (El programa escucha en el 8080 y los pods llevan «app: recipes».)",
+    "code": "apiVersion: v1\nkind: Service\nmetadata:\n  name: recipes\nspec:\n  selector:\n    app: recipe\n  ports:\n    - port: 80\n      targetPort: 8080",
+    "answer": 7,
+    "explanation": "El Service busca por etiqueta, y «recipe» no es «recipes». No da ningún error: simplemente no encuentra a nadie."
+  },
+  {
+    "id": "deployment-y-service-2",
+    "type": "quiz",
+    "prompt": "«kubectl apply» contesta «deployment.apps/recipes configured». ¿Qué sabes?",
+    "options": [
+      "Que la versión nueva ya atiende a la gente",
+      "Que la imagen se ha descargado bien",
+      "Que las copias viejas se han parado",
+      "Que se ha apuntado lo que quieres, y nada más"
+    ],
+    "answer": 3,
+    "explanation": "El trabajo empieza después. «kubectl rollout status» espera y dice si ha llegado a buen fin."
+  },
+  {
+    "id": "deployment-y-service-3",
+    "type": "quiz",
+    "prompt": "¿Por qué no se usa «image: recipes:latest» en producción?",
+    "options": [
+      "Porque Kubernetes rechaza esa etiqueta",
+      "Porque no se sabe qué versión hay, ni a cuál volver",
+      "Porque las imágenes «latest» pesan más",
+      "Porque solo se puede descargar una vez al día"
+    ],
+    "answer": 1,
+    "explanation": "Es un nombre que cambia de contenido. Dos copias pueden estar ejecutando cosas distintas con el mismo nombre."
+  },
+  {
+    "id": "deployment-y-service-4",
+    "type": "open-answer",
+    "prompt": "Un pod se llama «recipes-58bcbf65f5-9q4pm» y, tras un cambio, hay otros «recipes-7c9d4b8f6-…». ¿Qué te dicen esos nombres y qué objeto hay en medio?",
+    "answer": "El primer trozo es el Deployment; el segundo identifica la versión del molde, y el tercero, la copia. En medio hay un ReplicaSet por cada versión del molde: el viejo va bajando y el nuevo subiendo. Si conviven los dos, el cambio está a medias o atascado, y miro «kubectl get rs» y por qué las copias nuevas no están listas.",
+    "criteria": [
+      "Nombra el ReplicaSet",
+      "Sabe que dos identificadores distintos son dos versiones a la vez"
+    ],
+    "explanation": "En una avería, ver de un vistazo que hay dos versiones en marcha ahorra mucho tiempo."
+  }
+]

@@ -1,0 +1,64 @@
+[
+  {
+    "id": "varias-copias-un-programa-1",
+    "type": "quiz",
+    "prompt": "Cada copia guarda los menús en un «ConcurrentHashMap» y lo vacía cuando alguien los cambia. Con tres copias, dos siguen con el menú viejo. ¿Por qué?",
+    "options": [
+      "ConcurrentHashMap tarda en propagar los cambios entre hilos",
+      "La base de datos todavía no ha confirmado el cambio",
+      "El Service manda las escrituras a todas las copias a la vez",
+      "Solo vacía el suyo la copia que recibió el cambio"
+    ],
+    "answer": 3,
+    "explanation": "La memoria de un proceso no la ve otro. O caducidad corta, o una caché compartida."
+  },
+  {
+    "id": "varias-copias-un-programa-2",
+    "type": "quiz",
+    "prompt": "Un límite de «5 intentos de contraseña» se cuenta en memoria. Con cuatro copias, ¿cuántos intentos tiene un atacante?",
+    "options": [
+      "5, porque siempre cae en la misma copia",
+      "Hasta 20, cinco en cada una",
+      "Ninguno más, porque el balanceador los cuenta",
+      "Infinitos, porque el contador se borra con cada petición"
+    ],
+    "answer": 1,
+    "explanation": "Cada copia lleva su cuenta. Y al reiniciarse una, empieza de cero. Lo que protege de verdad tiene que estar en un sitio común."
+  },
+  {
+    "id": "varias-copias-un-programa-3",
+    "type": "quiz",
+    "prompt": "¿Qué es lo malo de las sesiones pegajosas, en las que cada persona va siempre a la misma copia?",
+    "options": [
+      "Si esa copia muere, se pierde lo que guardaba",
+      "Impiden usar HTTPS entre el navegador y la web",
+      "Obligan a tener una base de datos por copia",
+      "Solo funcionan cuando hay exactamente dos copias"
+    ],
+    "answer": 0,
+    "explanation": "Tapan que el programa guarda cosas en su memoria. Cada despliegue echa a parte de la gente."
+  },
+  {
+    "id": "varias-copias-un-programa-4",
+    "type": "design-decision",
+    "prompt": "Una caché en memoria por copia enseña las plazas libres de cada clase, y a veces alguien intenta reservar una plaza que ya no hay. ¿Qué haces?",
+    "options": [
+      "Quitar la caché y consultar siempre la base de datos, también al pintar el listado",
+      "Dejar una caducidad de un par de segundos en el listado y comprobar las plazas en la base al reservar",
+      "Poner una sola copia del programa para que la cuenta sea exacta"
+    ],
+    "answer": 1,
+    "explanation": "El número del listado orienta; la decisión se toma en la base de datos, con su bloqueo o su restricción. Así el pico de visitas no le llega entero."
+  },
+  {
+    "id": "varias-copias-un-programa-5",
+    "type": "open-answer",
+    "prompt": "Un programa que siempre ha tenido una copia va a pasar a tres el lunes. ¿Qué buscas en su código, y cómo compruebas que no se te ha escapado nada?",
+    "answer": "Busco lo que guarda en su memoria o en su disco: mapas y variables que duran entre peticiones, sesiones, ficheros, contadores y límites, bloqueos de Java y tareas programadas. Para cada cosa decido si puede ser distinta en cada copia, si caduca o si se lleva a un sitio común. Para comprobarlo arranco tres en mi ordenador y hablo con cada una por su dirección: escribo en una y leo en las otras, entro en una y sigo en otra, y miro cuántas veces sale cada tarea. Lo dejo como test.",
+    "criteria": [
+      "Busca estado en memoria, en disco y tareas programadas",
+      "Prueba con varias copias, hablando con cada una por separado"
+    ],
+    "explanation": "Leer el código encuentra lo que sabes buscar. Arrancar tres copias encuentra lo demás."
+  }
+]

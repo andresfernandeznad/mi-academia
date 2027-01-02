@@ -1,0 +1,52 @@
+[
+  {
+    "id": "entrar-desde-fuera-1",
+    "type": "quiz",
+    "prompt": "La web contesta «503» y la puerta de entrada funciona para otros programas. ¿Qué miras primero?",
+    "options": [
+      "Si el certificado ha caducado",
+      "Si el nombre del dominio está bien escrito en la ruta",
+      "Si el Service tiene algún pod listo",
+      "Si el navegador guarda una versión antigua"
+    ],
+    "answer": 2,
+    "explanation": "503 suele ser «sé adónde mandarte, y allí no hay nadie que pueda atenderte». Un dominio que no encaja daría 404."
+  },
+  {
+    "id": "entrar-desde-fuera-2",
+    "type": "quiz",
+    "prompt": "Aplicas un Gateway y un HTTPRoute correctos en un clúster nuevo. No da error, y tampoco pasa nada. ¿Por qué?",
+    "options": [
+      "No hay ningún controlador que los lea",
+      "Hace falta reiniciar los pods",
+      "Solo funcionan en el espacio «default»",
+      "Tardan 24 horas en activarse"
+    ],
+    "answer": 0,
+    "explanation": "Son deseos guardados. Hace falta un programa instalado que abra de verdad la puerta. «kubectl get gatewayclass» te dice si lo hay."
+  },
+  {
+    "id": "entrar-desde-fuera-3",
+    "type": "quiz",
+    "prompt": "Un informe tarda 90 segundos. La persona ve un 504 al minuto, y los logs del programa dicen que terminó bien. ¿Qué ha pasado?",
+    "options": [
+      "El programa ha mentido en sus logs",
+      "La base de datos ha cortado la consulta",
+      "El navegador ha perdido la conexión a internet",
+      "La puerta de entrada se ha cansado de esperar antes"
+    ],
+    "answer": 3,
+    "explanation": "Cada salto tiene su tiempo máximo. Subirlo es un parche: mejor hacer el informe aparte y avisar cuando esté."
+  },
+  {
+    "id": "entrar-desde-fuera-4",
+    "type": "open-answer",
+    "prompt": "Un compañero dice: «funciona, lo he probado con port-forward». ¿Qué no ha probado todavía?",
+    "answer": "La puerta de entrada con su dominio y su ruta, el certificado, el reparto entre varias copias, los tiempos máximos de cada salto y las reglas de red. «port-forward» abre un túnel hasta un solo pod y se lo salta todo. Sirve para saber que el programa contesta, no que esté publicado.",
+    "criteria": [
+      "Sabe que va a un solo pod",
+      "Nombra al menos dos cosas que se salta"
+    ],
+    "explanation": "Es una gran herramienta para mirar. Solo hay que saber qué prueba y qué no."
+  }
+]

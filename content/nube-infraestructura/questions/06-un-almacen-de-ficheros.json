@@ -1,0 +1,53 @@
+[
+  {
+    "id": "un-almacen-de-ficheros-1",
+    "type": "quiz",
+    "prompt": "Con dos copias del programa, una foto recién subida aparece y desaparece al recargar. ¿Por qué?",
+    "options": [
+      "El navegador guarda una versión antigua de la página",
+      "El balanceador recorta los ficheros grandes",
+      "Cada copia guarda las fotos en su propio disco",
+      "La base de datos tarda en confirmar la transacción"
+    ],
+    "answer": 2,
+    "explanation": "Cada recarga puede caer en una copia distinta, y solo una tiene el fichero."
+  },
+  {
+    "id": "un-almacen-de-ficheros-2",
+    "type": "quiz",
+    "prompt": "El rol del programa puede leer y guardar ficheros, pero no listar el bucket. Pide una foto que no existe. ¿Qué contesta S3?",
+    "options": [
+      "404, porque el fichero no existe",
+      "403, porque no puede decirte si existe",
+      "200, con el cuerpo vacío",
+      "500, porque la petición es imposible"
+    ],
+    "answer": 1,
+    "explanation": "Decirte «no existe» sería darte información que no tienes permiso para conocer. Con «s3:ListBucket» contesta 404."
+  },
+  {
+    "id": "un-almacen-de-ficheros-3",
+    "type": "quiz",
+    "prompt": "Los alumnos suben vídeos de 500 MB y las copias del programa se quedan sin memoria y sin red. ¿Qué es lo mejor?",
+    "options": [
+      "Dar una dirección firmada para subir al almacén",
+      "Duplicar la memoria y la red de cada copia",
+      "Guardar el vídeo en la base de datos, por trozos",
+      "Limitar las subidas a las horas de menos gente"
+    ],
+    "answer": 0,
+    "explanation": "El programa decide quién puede subir y qué. Los 500 MB van del navegador al almacén sin pasar por él."
+  },
+  {
+    "id": "un-almacen-de-ficheros-4",
+    "type": "open-answer",
+    "prompt": "Un programa lleva dos años guardando documentos en una carpeta del servidor: 40 GB. Hay que pasarlo a un almacén de objetos sin parar. ¿Cómo lo harías?",
+    "answer": "Primero el programa aprende a guardar en el almacén lo nuevo, y al leer busca allí y, si no está, en el disco. Con eso publicado, copio los ficheros viejos poco a poco, comprobando tamaño y huella. Cuando están todos, comparo las listas, quito la lectura del disco en otra versión y dejo la carpeta un tiempo antes de borrarla, con copia. En la base guardo el nombre del objeto y no una ruta del servidor.",
+    "criteria": [
+      "Hay una etapa en que se leen los dos sitios",
+      "Comprueba lo copiado antes de quitar lo viejo",
+      "No borra el original de inmediato"
+    ],
+    "explanation": "Es ampliar y contraer, el mismo método que usaste con las columnas de una tabla, aplicado a ficheros."
+  }
+]

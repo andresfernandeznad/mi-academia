@@ -1,0 +1,52 @@
+[
+  {
+    "id": "un-pod-que-no-arranca-1",
+    "type": "quiz",
+    "prompt": "Un pod lleva cinco minutos en «Pending». ¿Qué orden te dirá por qué?",
+    "options": [
+      "kubectl logs, para leer el error del programa",
+      "kubectl exec, para entrar a mirar",
+      "kubectl describe pod, en la parte de Events",
+      "kubectl rollout undo, para volver a la versión buena"
+    ],
+    "answer": 2,
+    "explanation": "Todavía no está en ningún nodo: ni hay logs ni se puede entrar. El planificador explica en Events por qué no lo quiere cada máquina."
+  },
+  {
+    "id": "un-pod-que-no-arranca-2",
+    "type": "quiz",
+    "prompt": "«Last State: Terminated, Reason: OOMKilled, Exit Code: 137». ¿Qué ha pasado?",
+    "options": [
+      "Ha pasado su límite de memoria y lo han matado",
+      "La sonda de vida ha fallado tres veces seguidas",
+      "Alguien ha ejecutado «kubectl delete» sobre el pod",
+      "El programa ha terminado con un error propio"
+    ],
+    "answer": 0,
+    "explanation": "El motivo lo dice entero. Un 137 sin «OOMKilled» apuntaría a que alguien lo ha parado, a menudo la sonda."
+  },
+  {
+    "id": "un-pod-que-no-arranca-3",
+    "type": "quiz",
+    "prompt": "Arreglas el nombre de la imagen y el pod pasa de «ImagePullBackOff» a «CreateContainerConfigError». ¿Cómo lo lees?",
+    "options": [
+      "El cambio lo ha empeorado: mejor deshacerlo",
+      "Es el mismo fallo de antes con otro nombre",
+      "El clúster está inestable y hay que reiniciarlo",
+      "Ha avanzado hasta el fallo siguiente"
+    ],
+    "answer": 3,
+    "explanation": "Primero descarga, luego prepara la configuración, luego arranca. Cada error nuevo más adelante en ese camino es un paso."
+  },
+  {
+    "id": "un-pod-que-no-arranca-4",
+    "type": "open-answer",
+    "prompt": "Un pod está en «CrashLoopBackOff». «kubectl logs» no enseña nada útil: acaba de arrancar otra vez. ¿Qué haces, en orden?",
+    "answer": "Miro los logs del intento anterior, con «--previous». Después «describe»: el código de salida y el motivo en Last State, y los Events. Si es 137 con OOMKilled, la memoria; si Events dice que falla la sonda de vida, quizá el programa estaba bien y lo matan antes de terminar de arrancar; si es 1, el error está en los logs anteriores. Solo entonces cambio algo, una cosa cada vez.",
+    "criteria": [
+      "Usa los logs del intento anterior",
+      "Mira el código de salida o los Events antes de cambiar nada"
+    ],
+    "explanation": "Borrar el pod no arregla nada y se lleva las pistas."
+  }
+]

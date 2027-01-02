@@ -1,0 +1,53 @@
+[
+  {
+    "id": "un-sistema-varios-sitios-1",
+    "type": "quiz",
+    "prompt": "¿Cuál de estas cosas NO debería cambiar entre la capa de pruebas y la de producción?",
+    "options": [
+      "El número de copias",
+      "La dirección de la base de datos",
+      "La etiqueta de la imagen",
+      "La ruta que mira cada sonda"
+    ],
+    "answer": 3,
+    "explanation": "Si las sondas son otras, el comportamiento que has probado no es el que vas a tener."
+  },
+  {
+    "id": "un-sistema-varios-sitios-2",
+    "type": "quiz",
+    "prompt": "¿Qué es lo más útil para revisar un cambio en una plantilla de Helm?",
+    "options": [
+      "La diferencia del YAML que genera, antes y después",
+      "El número de líneas cambiadas en la plantilla",
+      "Que «helm lint» no dé avisos",
+      "La versión del «chart»"
+    ],
+    "answer": 0,
+    "explanation": "Una condición de una línea puede quitar un objeto entero. Lo que llega al clúster es el resultado."
+  },
+  {
+    "id": "un-sistema-varios-sitios-3",
+    "type": "quiz",
+    "prompt": "Para producción, el equipo vuelve a construir la imagen desde el mismo commit. ¿Qué es mejor?",
+    "options": [
+      "Construirla dos veces y comparar los tamaños",
+      "Llevar a producción la misma imagen que se probó",
+      "Construirla en el propio clúster",
+      "Ponerle a las dos la etiqueta «latest»"
+    ],
+    "answer": 1,
+    "explanation": "Entre una y otra puede haber cambiado la imagen base o una biblioteca. Se construye una vez y se mueve."
+  },
+  {
+    "id": "un-sistema-varios-sitios-4",
+    "type": "open-answer",
+    "prompt": "Heredas dos carpetas copiadas, «k8s-pruebas» y «k8s-produccion», con 900 líneas cada una. ¿Cómo las unes sin romper producción?",
+    "answer": "Comparo las dos y separo las diferencias en tres: las que tienen que existir, los olvidos y las que nadie sabe explicar, que pregunto. Hago una base con lo común y dos capas con las diferencias. La prueba es que lo generado para producción sea igual que lo que hay hoy: «kubectl diff» vacío. Lo aplico así, sin cambiar nada. Después corrijo los olvidos, uno por cambio, empezando por pruebas.",
+    "criteria": [
+      "La primera meta es generar lo mismo que hay",
+      "Separa ordenar de corregir",
+      "Comprueba con diff"
+    ],
+    "explanation": "Es la regla de cualquier reorganización: primero sin cambiar el comportamiento, y demostrándolo."
+  }
+]

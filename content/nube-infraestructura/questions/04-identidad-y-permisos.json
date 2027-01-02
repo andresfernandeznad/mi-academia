@@ -1,0 +1,48 @@
+[
+  {
+    "id": "identidad-y-permisos-1",
+    "type": "quiz",
+    "prompt": "Un rol tiene una política que permite «s3:GetObject» sobre un bucket, y otra con un «Deny» de «s3:*» sobre el mismo. ¿Qué pasa al leer un fichero?",
+    "options": [
+      "Se permite, porque el permiso es más concreto",
+      "Se permite, porque gana la última política añadida",
+      "Se deniega, porque un Deny explícito gana siempre",
+      "Depende de si el fichero es público"
+    ],
+    "answer": 2,
+    "explanation": "Da igual el orden y lo concreto que sea. Un Deny explícito no lo abre ningún Allow."
+  },
+  {
+    "id": "identidad-y-permisos-2",
+    "type": "find-the-bug",
+    "prompt": "Este permiso tiene que dejar que el programa guarde y lea fotos. Contesta «AccessDenied» en las dos cosas. ¿Qué línea lo causa?",
+    "code": "{\n  \"Effect\": \"Allow\",\n  \"Action\": [\"s3:GetObject\", \"s3:PutObject\"],\n  \"Resource\": \"arn:aws:s3:::recetas-fotos\"\n}",
+    "answer": 4,
+    "explanation": "Ese es el bucket. Los ficheros son «arn:aws:s3:::recetas-fotos/*». Las acciones sobre ficheros necesitan el segundo."
+  },
+  {
+    "id": "identidad-y-permisos-3",
+    "type": "quiz",
+    "prompt": "El error dice: «arn:…:user/marta is not authorized to perform: s3:PutObject». El programa debería usar el rol «recetas-app». ¿Qué haces?",
+    "options": [
+      "Averiguar por qué el programa se identifica como Marta",
+      "Dar a Marta el permiso que falta sobre ese bucket",
+      "Añadir «s3:PutObject» al rol «recetas-app» y volver a probar",
+      "Hacer público el bucket mientras se investiga"
+    ],
+    "answer": 0,
+    "explanation": "El «quién» no es el esperado. Dar permisos a cualquiera de los dos no arregla que se esté usando la identidad equivocada, y además hay claves de una persona en un programa."
+  },
+  {
+    "id": "identidad-y-permisos-4",
+    "type": "open-answer",
+    "prompt": "Tienes que reducir los permisos de un programa que hoy tiene «s3:*» y «rds:*», sin romperlo. ¿Cómo lo haces?",
+    "answer": "Saco la lista de llamadas que hace de verdad: leyendo el código y mirando el registro de llamadas de la cuenta durante un tiempo que incluya lo que pasa una vez al mes. Escribo una política con esas acciones y sobre esos recursos. La pruebo en un entorno igual, ejecutando también lo raro: borrar, los informes, la tarea nocturna. Luego la pongo en producción en un cambio pequeño que se pueda deshacer, y vigilo los «AccessDenied». «rds:*» seguramente sobra: hablar con PostgreSQL no usa esa API.",
+    "criteria": [
+      "Parte de lo que usa de verdad, no de una suposición",
+      "Prueba también lo que ocurre pocas veces",
+      "Se puede volver atrás y se vigilan los rechazos"
+    ],
+    "explanation": "El miedo a romper es lo que mantiene los permisos anchos. Medir antes y poder volver atrás quita ese miedo."
+  }
+]

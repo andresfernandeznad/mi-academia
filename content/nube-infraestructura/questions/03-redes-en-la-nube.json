@@ -1,0 +1,53 @@
+[
+  {
+    "id": "redes-en-la-nube-1",
+    "type": "quiz",
+    "prompt": "Desde la máquina del programa, conectar con la base de datos se queda 30 segundos esperando y acaba en «timed out». ¿Qué es lo más probable?",
+    "options": [
+      "La contraseña está mal escrita",
+      "La base de datos está apagada en una máquina que sí responde",
+      "El nombre de la base de datos no existe",
+      "Un grupo de seguridad no permite ese origen"
+    ],
+    "answer": 3,
+    "explanation": "Un cortafuegos tira los paquetes sin contestar. Una contraseña mala da un error claro, y una máquina sin nadie escuchando contesta «refused» al momento."
+  },
+  {
+    "id": "redes-en-la-nube-2",
+    "type": "quiz",
+    "prompt": "¿Por qué es mejor que la regla de la base de datos nombre al grupo del programa, y no las direcciones IP de sus copias?",
+    "options": [
+      "Porque así el tráfico entre las dos piezas va cifrado",
+      "Porque las copias cambian de dirección y de número",
+      "Porque las direcciones privadas no se pueden usar en las reglas",
+      "Porque es más rápida de comprobar en cada conexión"
+    ],
+    "answer": 1,
+    "explanation": "Las copias nacen y mueren. «Quien pertenezca a este grupo» no hay que tocarlo nunca."
+  },
+  {
+    "id": "redes-en-la-nube-3",
+    "type": "quiz",
+    "prompt": "¿Qué pieza necesita de verdad una regla que deje entrar a 0.0.0.0/0?",
+    "options": [
+      "La base de datos, si el equipo trabaja desde casa",
+      "Las copias del programa, en el puerto 8080",
+      "El balanceador, en el puerto 443",
+      "El servidor de caché, para que el navegador lo use"
+    ],
+    "answer": 2,
+    "explanation": "Solo lo que atiende a cualquiera en internet. Todo lo demás recibe a alguien concreto, y el equipo entra por un túnel con permisos."
+  },
+  {
+    "id": "redes-en-la-nube-4",
+    "type": "open-answer",
+    "prompt": "«La API no conecta con la base de datos» es todo lo que te dicen. ¿Cómo lo miras, paso a paso?",
+    "answer": "Leo el error exacto, porque cada uno señala un sitio. Después pruebo desde donde falla, no desde mi portátil: si el nombre da una dirección, si se abre el puerto 5432, si se queda esperando o contesta que no. Si se queda esperando, miro el grupo de seguridad del destino y el camino entre subredes. Si contesta pero rechaza la contraseña, la red está bien y miro el secreto. Cambio una cosa cada vez, y no abro nada a todo el mundo para probar.",
+    "criteria": [
+      "Prueba desde la máquina que falla",
+      "Distingue esperar, rechazar y contraseña",
+      "No abre a 0.0.0.0/0 para probar"
+    ],
+    "explanation": "La mitad del trabajo la hace el mensaje de error. La otra mitad, probar desde el sitio correcto."
+  }
+]

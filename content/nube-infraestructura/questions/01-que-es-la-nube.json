@@ -1,0 +1,52 @@
+[
+  {
+    "id": "que-es-la-nube-1",
+    "type": "quiz",
+    "prompt": "Un equipo usa una base de datos gestionada. Alguien entra con la contraseña «admin123» y se lleva los datos. ¿De quién es la responsabilidad?",
+    "options": [
+      "Del proveedor, porque la base de datos es un servicio suyo",
+      "De nadie, porque la contraseña era correcta",
+      "Del equipo, porque decide quién puede entrar",
+      "De los dos a partes iguales, según el contrato"
+    ],
+    "answer": 2,
+    "explanation": "El proveedor cuida el servicio: disco, parches, edificio. Quién entra, qué está abierto y los datos son siempre cosa tuya."
+  },
+  {
+    "id": "que-es-la-nube-2",
+    "type": "quiz",
+    "prompt": "¿De qué protege tener dos copias en dos zonas de disponibilidad de la misma región?",
+    "options": [
+      "De que falle un edificio entero",
+      "De que alguien borre datos por error",
+      "De que se caiga toda la región",
+      "De que una versión nueva tenga un fallo"
+    ],
+    "answer": 0,
+    "explanation": "Son edificios separados y cercanos. Un borrado o una versión mala llegan a las dos, y una región puede fallar entera, aunque es raro."
+  },
+  {
+    "id": "que-es-la-nube-3",
+    "type": "quiz",
+    "prompt": "La web es para personas de España y va lenta. Está en una región de Estados Unidos. ¿Qué es cierto?",
+    "options": [
+      "La región solo cambia el precio, no la velocidad",
+      "Cada viaje de ida y vuelta añade unos 100 ms, y una página hace varios",
+      "Una máquina más grande compensa la distancia",
+      "Con dos zonas de disponibilidad se reparte y desaparece el retraso"
+    ],
+    "answer": 1,
+    "explanation": "La distancia no se arregla con potencia. Y además hay que mirar dónde pueden estar los datos de esas personas."
+  },
+  {
+    "id": "que-es-la-nube-4",
+    "type": "open-answer",
+    "prompt": "Quien dirige la empresa dice: «pasamos a la nube y ya escala solo». ¿Qué le contestas, sin palabras técnicas?",
+    "answer": "Que la nube permite tener más máquinas en minutos, pero no cambia nuestro programa. Si hoy se atasca porque una parte lo hace todo de una en una, con diez máquinas se atascará igual y pagaremos diez. Primero hay que ver qué se llena cuando llega mucha gente, y preparar el programa para trabajar con varias copias. Entonces la nube sí nos deja crecer el jueves y encoger el viernes.",
+    "criteria": [
+      "Separa tener más máquinas de que el programa sepa usarlas",
+      "Menciona el coste o el siguiente paso concreto"
+    ],
+    "explanation": "La respuesta útil no es «no»: es qué tiene que ser cierto para que la frase lo sea."
+  }
+]

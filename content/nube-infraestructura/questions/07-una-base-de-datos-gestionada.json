@@ -1,0 +1,52 @@
+[
+  {
+    "id": "una-base-de-datos-gestionada-1",
+    "type": "quiz",
+    "prompt": "Alguien ejecuta un DELETE sin WHERE en una base de datos con dos zonas y copias automáticas de siete días. ¿Qué te salva?",
+    "options": [
+      "La segunda zona, que todavía tiene los datos",
+      "Las copias, recuperando una base nueva al minuto anterior",
+      "La réplica de lectura, que va con unos segundos de retraso",
+      "Nada, porque el borrado ya está confirmado"
+    ],
+    "answer": 1,
+    "explanation": "La segunda zona copia el borrado en el acto, y la réplica, segundos después. Recuperar crea otra base, de la que se sacan los datos perdidos."
+  },
+  {
+    "id": "una-base-de-datos-gestionada-2",
+    "type": "quiz",
+    "prompt": "Cada copia del programa tiene un pool de 10 conexiones y la base admite 100. El autoescalado puede llegar a 12 copias. ¿Qué pasará?",
+    "options": [
+      "Nada, porque nunca se usan todas las conexiones a la vez",
+      "La base de datos creará más conexiones sola",
+      "Las copias compartirán las conexiones entre ellas",
+      "Al llegar a la décima u once, algunas no podrán conectar"
+    ],
+    "answer": 3,
+    "explanation": "12 × 10 = 120, y además hay conexiones reservadas y las de un despliegue en marcha. O pool más pequeño, o un repartidor de conexiones, o menos copias."
+  },
+  {
+    "id": "una-base-de-datos-gestionada-3",
+    "type": "quiz",
+    "prompt": "Un alumno se apunta a una clase y la página siguiente, que lee de una réplica, dice que no está apuntado. ¿Qué ocurre?",
+    "options": [
+      "La réplica va un poco por detrás de la principal",
+      "La transacción se ha deshecho sin avisar",
+      "El alumno tiene una sesión caducada",
+      "La réplica no copia las tablas pequeñas"
+    ],
+    "answer": 0,
+    "explanation": "Lo que alguien acaba de escribir se lee de la principal. La réplica sirve para lo que admite unos segundos de retraso, como informes."
+  },
+  {
+    "id": "una-base-de-datos-gestionada-4",
+    "type": "open-answer",
+    "prompt": "La base de datos está al 90 % de CPU y proponen doblar la máquina. ¿Qué miras antes, y cuándo sí la doblarías?",
+    "answer": "Miro qué consultas se llevan el tiempo, con las estadísticas de la base o el panel del proveedor, y si a la primera le falta un índice o se repite miles de veces. Miro también si hay una tarea nueva y cuándo empezó. Casi siempre una o dos consultas explican casi todo. La doblaría si el trabajo es legítimo y ya está afinado, o ahora mismo si la gente está sufriendo, como medida temporal con fecha para revisarla, porque el cambio es un corte corto y el precio se dobla todos los meses.",
+    "criteria": [
+      "Busca las consultas que más cuestan antes de pagar",
+      "Admite crecer como medida temporal o cuando ya está afinado"
+    ],
+    "explanation": "Pagar más es una herramienta válida. El error es usarla sin saber qué estás tapando."
+  }
+]
