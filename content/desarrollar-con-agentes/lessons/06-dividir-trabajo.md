@@ -28,7 +28,7 @@ Prefiere el corte vertical cuando puedas: cada trozo se puede probar de verdad. 
 
 `git worktree add ../helpdesk-filtros -b filtros`
 
-Un worktree separa **ficheros**, no lo demás: la base de datos local y los puertos siguen siendo compartidos. Tampoco trae lo que ignora Git, como `.env` o las dependencias instaladas.
+Un worktree separa **ficheros**, no lo demás: la base de datos local y los puertos siguen siendo compartidos. Tampoco trae lo que ignora Git, como `.env` o las dependencias instaladas. Al acabar, se juntan las ramas, se ejecutan **todos** los tests y se quita con `git worktree remove`. Cómo se juntan, en la lección 24.
 
 ## Error típico
 

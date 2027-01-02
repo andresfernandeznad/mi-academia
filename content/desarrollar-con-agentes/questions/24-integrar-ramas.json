@@ -1,0 +1,53 @@
+[
+  {
+    "id": "integrar-ramas-1",
+    "type": "quiz",
+    "prompt": "Las dos ramas se fusionan sin conflictos. ¿Qué sabes?",
+    "options": [
+      "Que el resultado funciona como cada una por separado",
+      "Que no han tocado las mismas líneas, y nada más",
+      "Que los tests de las dos siguen pasando juntos",
+      "Que ninguna cambió un método que usa la otra"
+    ],
+    "answer": 1,
+    "explanation": "Git compara texto. Que el resultado tenga sentido lo dicen el compilador y los tests, ejecutados después de juntar."
+  },
+  {
+    "id": "integrar-ramas-2",
+    "type": "quiz",
+    "prompt": "En un conflicto, tu lado añade un filtro y el otro cambia el orden de la lista. ¿Qué haces?",
+    "options": [
+      "Quedarte con el tuyo, que es el más reciente",
+      "Quedarte con el que llega, que ya está en main",
+      "Dejar los dos bloques seguidos, uno tras otro",
+      "Mirar qué buscaba cada uno y escribir ambos"
+    ],
+    "answer": 3,
+    "explanation": "Los dos cambios se hicieron por algo. Elegir uno borra el trabajo del otro, y pegarlos seguidos rara vez da el resultado correcto."
+  },
+  {
+    "id": "integrar-ramas-3",
+    "type": "design-decision",
+    "prompt": "Tu rama es de hace dos semanas y «main» ha cambiado mucho. Otra persona también trabaja en ella. ¿Cómo la actualizas?",
+    "options": [
+      "Con rebase, para que la historia quede limpia",
+      "Con merge de main, y resolviendo una vez",
+      "Creando otra rama y copiando tus ficheros encima"
+    ],
+    "answer": 1,
+    "explanation": "El rebase reescribe commits que otra persona ya tiene, y la obliga a rehacer su copia. Copiar los ficheros encima borra lo que otros cambiaron en ellos."
+  },
+  {
+    "id": "integrar-ramas-4",
+    "type": "open-answer",
+    "prompt": "Has juntado dos ramas hechas por agentes. No hubo conflictos, pero el importe sale mal. ¿Cómo encuentras el motivo?",
+    "answer": "Compruebo que cada rama por separado da el resultado correcto: si es así, el fallo está en la combinación. Miro qué métodos cambió una y usa la otra, por ejemplo un total que ahora ya incluye el IVA. Lo fijo con un test del caso completo en la rama unida, decido dónde debe hacerse el cálculo y lo arreglo ahí. Para la próxima, acuerdo el contrato antes de repartir el trabajo.",
+    "criteria": [
+      "Comprueba las dos ramas por separado",
+      "Busca un cambio de significado que usa la otra rama",
+      "Escribe un test sobre el resultado unido",
+      "Piensa cómo evitarlo al repartir"
+    ],
+    "explanation": "Lo que se reparte en paralelo se paga al juntarlo."
+  }
+]

@@ -1,9 +1,10 @@
 {
   "id": "desarrollar-con-agentes",
-  "description": "Trabajar con agentes de código sin perder el control del resultado: dar contexto, especificar, dividir, verificar, revisar, limitar permisos y decidir qué no delegar. Se usa en todos los módulos siguientes.",
+  "description": "Trabajar con agentes de código sin perder el control del resultado: dar contexto, especificar, verificar, revisar y limitar permisos. Y hacerlo como en un empleo: en código ajeno, con herramientas propias y entregando a un equipo. Se usa en todos los módulos siguientes.",
   "project": {
     "brief": "proyectos/agentes-tickets-estancados/README.md",
-    "time": "2–3 h"
+    "time": "2–3 h",
+    "after": "15-practica-ampliar-cli"
   },
   "challenge": {
     "brief": "proyectos/agentes-tickets-estancados/RETO.md",
@@ -24,6 +25,28 @@
     "12-inyeccion-instrucciones",
     "13-ampliar-agente",
     "14-cuando-no-delegar",
-    "15-practica-ampliar-cli"
-  ]
+    "15-practica-ampliar-cli",
+    "16-entender-con-agente",
+    "17-diagnosticar-con-agente",
+    "18-cambiar-sin-tests",
+    "19-reconducir-agente",
+    "20-tareas-de-varias-sesiones",
+    "21-imponer-comprobaciones",
+    "22-escribir-skill",
+    "23-conectar-mcp",
+    "24-integrar-ramas",
+    "25-entregar-pull-request",
+    "26-conversar-en-revision",
+    "27-agentes-sin-supervision"
+  ],
+  "workshop": {
+    "brief": "proyectos/agentes-tickets-estancados/TALLER.md",
+    "time": "7–9 h",
+    "tests": {
+      "repo": "helpdesk-ia",
+      "workflow": "taller-agentes.yml",
+      "branch": "taller-agentes",
+      "grader": "andresfernandeznad/helpdesk-ia-base"
+    }
+  }
 }

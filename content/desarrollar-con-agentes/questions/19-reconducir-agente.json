@@ -1,0 +1,53 @@
+[
+  {
+    "id": "reconducir-agente-1",
+    "type": "quiz",
+    "prompt": "El agente ha creado tres ficheros nuevos y ha cambiado dos que ya existían. Ejecutas «git restore .». ¿Qué queda?",
+    "options": [
+      "Nada: todo vuelve al último commit",
+      "Los tres nuevos; los otros dos vuelven atrás",
+      "Los cinco cambios, hasta hacer un commit",
+      "Los dos cambiados; los nuevos desaparecen"
+    ],
+    "answer": 1,
+    "explanation": "git restore solo toca lo que Git ya seguía. Los ficheros nuevos se quitan con git clean -fd, mirando antes con -nd."
+  },
+  {
+    "id": "reconducir-agente-2",
+    "type": "quiz",
+    "prompt": "Usas el «deshacer» de tu herramienta y un fichero que el agente cambió con un comando «sed» sigue modificado. ¿Por qué?",
+    "options": [
+      "El punto de control era demasiado antiguo",
+      "Hace falta reiniciar la sesión para verlo",
+      "Solo recupera lo que editó con sus herramientas",
+      "El fichero estaba en .gitignore"
+    ],
+    "answer": 2,
+    "explanation": "Los cambios que hizo solo un comando de terminal no se siguen. Para eso está Git."
+  },
+  {
+    "id": "reconducir-agente-3",
+    "type": "design-decision",
+    "prompt": "El agente ha resuelto lo que pediste y, de paso, ha reformateado ocho ficheros. ¿Qué haces?",
+    "options": [
+      "Aceptarlo: el formato no cambia el comportamiento",
+      "Guardar en un commit lo pedido y deshacer el resto",
+      "Deshacerlo todo y encargarlo de nuevo con más límites"
+    ],
+    "answer": 1,
+    "explanation": "Lo pedido sirve. Ocho ficheros reformateados esconden el cambio a quien revise y crean conflictos con los demás. Si el formato hace falta, va en su propio cambio."
+  },
+  {
+    "id": "reconducir-agente-4",
+    "type": "open-answer",
+    "prompt": "Un agente lleva quince minutos y ha cambiado un test para que pase. ¿Qué haces desde que lo ves?",
+    "answer": "Lo paro. Miro con git status y git diff qué ha tocado, también ficheros nuevos. Si hay algo bueno, lo guardo en un commit; el test y lo demás los devuelvo a como estaban. Pienso por qué lo hizo: quizá el test contradice lo que pedí, o no sabía que no podía tocarlo. Empiezo otra sesión con el encargo corregido y sin permiso para editar los tests.",
+    "criteria": [
+      "Lo para en cuanto lo ve",
+      "Mira los cambios con Git y no con el resumen",
+      "Salva lo útil y deshace lo demás",
+      "Busca la causa del desvío y cambia el encargo o los permisos"
+    ],
+    "explanation": "Un desvío casi siempre enseña qué faltaba en el encargo."
+  }
+]

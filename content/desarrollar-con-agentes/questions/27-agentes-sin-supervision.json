@@ -1,0 +1,48 @@
+[
+  {
+    "id": "agentes-sin-supervision-1",
+    "type": "quiz",
+    "prompt": "¿Qué tarea encaja mejor en un agente en la nube?",
+    "options": [
+      "Decidir cómo se cobran las devoluciones",
+      "Averiguar por qué producción va lenta hoy",
+      "Pasar 40 tests a la sintaxis nueva",
+      "Migrar los datos reales de los clientes"
+    ],
+    "answer": 2,
+    "explanation": "El final lo decide un comando y equivocarse cuesta cerrar un PR. Las demás piden decisiones, acceso a producción o datos que no se recuperan."
+  },
+  {
+    "id": "agentes-sin-supervision-2",
+    "type": "find-the-bug",
+    "prompt": "Este trabajo de CI resume cada PR con un agente, también los que llegan de fuera. Necesita «pull_request_target» para tener la clave del modelo, y no ejecuta código del PR. ¿Qué permiso le sobra?",
+    "code": "on: pull_request_target\njobs:\n  resumen:\n    runs-on: ubuntu-latest\n    permissions:\n      contents: write\n      pull-requests: read\n    steps:\n      - run: ./resumir-pr.sh",
+    "answer": 6,
+    "explanation": "El agente lee un texto que escribe cualquiera y el trabajo puede escribir en el repositorio. Para resumir basta con «read», y publicar va en otro paso."
+  },
+  {
+    "id": "agentes-sin-supervision-3",
+    "type": "design-decision",
+    "prompt": "Tu equipo quiere una revisión automática en cada PR. ¿Cómo empezáis?",
+    "options": [
+      "Como requisito obligatorio, para que nadie se la salte",
+      "Comentando, sin bloquear, dos semanas; después se mide",
+      "Solo en los PR grandes, donde más se nota la ayuda"
+    ],
+    "answer": 1,
+    "explanation": "Primero hay que saber cuántos avisos son ciertos y quién los lee. Si bloquea desde el primer día, la gente aprende a ignorarla o a esquivarla."
+  },
+  {
+    "id": "agentes-sin-supervision-4",
+    "type": "open-answer",
+    "prompt": "Quieres que un agente prepare solo la actualización semanal de dependencias. ¿Qué le das, qué le impides y qué sigue siendo tuyo?",
+    "answer": "Le doy un entorno que se instala con un script, el comando de los tests y un alcance: versiones menores, un PR por semana. Le impido usar secretos, escribir fuera de su rama, tocar los tests y pasar de un límite de vueltas y de gasto. Las notas de cada versión son texto ajeno, así que no tiene permisos que valga la pena robar. Yo reviso el PR, leo los cambios que rompen algo y decido si se fusiona. Si hay algo que solo actualiza números, quizá baste una herramienta sin IA.",
+    "criteria": [
+      "Entorno reproducible y criterio ejecutable",
+      "Sin secretos y con permisos mínimos",
+      "Límite de gasto o de vueltas",
+      "Una persona revisa y fusiona"
+    ],
+    "explanation": "Automatizar es decidir antes lo que normalmente decidirías mirando."
+  }
+]

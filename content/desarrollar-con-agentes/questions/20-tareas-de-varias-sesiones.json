@@ -1,0 +1,53 @@
+[
+  {
+    "id": "tareas-de-varias-sesiones-1",
+    "type": "quiz",
+    "prompt": "¿Qué información no puede recuperar una sesión nueva leyendo el código?",
+    "options": [
+      "Qué clases ha tocado la rama",
+      "Por qué se descartó una alternativa",
+      "Qué tests hay y si pasan",
+      "Cómo se llama el método principal"
+    ],
+    "answer": 1,
+    "explanation": "El código solo enseña lo que se eligió. Las alternativas descartadas y su motivo hay que escribirlos."
+  },
+  {
+    "id": "tareas-de-varias-sesiones-2",
+    "type": "quiz",
+    "prompt": "Vuelves a una tarea después de una semana. La sesión anterior tiene tres intentos fallidos. ¿Cómo sigues?",
+    "options": [
+      "Continuando la sesión, que ya lo sabe todo",
+      "Con una sesión nueva y el fichero de estado",
+      "Pidiendo que resuma la conversación entera",
+      "Empezando la tarea desde el principio"
+    ],
+    "answer": 1,
+    "explanation": "El estado lleva lo útil sin arrastrar los intentos. Continuar mantiene el ruido y empezar de cero tira lo ya hecho."
+  },
+  {
+    "id": "tareas-de-varias-sesiones-3",
+    "type": "design-decision",
+    "prompt": "Terminas la tarea y abres el PR. ¿Qué haces con el fichero de estado?",
+    "options": [
+      "Pasar a su sitio lo permanente y borrarlo",
+      "Dejarlo en la raíz, por si alguien lo necesita",
+      "Ponerlo entero en la descripción del PR"
+    ],
+    "answer": 0,
+    "explanation": "Las reglas y decisiones que siguen valiendo van a donde se buscan. El resto caduca en cuanto se fusiona. En el PR interesa el resultado, no el diario."
+  },
+  {
+    "id": "tareas-de-varias-sesiones-4",
+    "type": "open-answer",
+    "prompt": "Mañana empiezas vacaciones y dejas una tarea a medias a una compañera que usa otro agente. ¿Qué le dejas y cómo sabes que es suficiente?",
+    "answer": "Una rama con los tests en verde y un fichero de una página: qué está hecho, con su commit; cuál es el siguiente paso y por qué fichero empieza; qué se decidió y qué se descartó, con el motivo; el comando para comprobarlo y las dudas abiertas, con a quién se preguntó. Lo pruebo abriendo una sesión limpia solo con ese fichero: si sabe seguir sin preguntarme, está bien.",
+    "criteria": [
+      "Deja la rama en un punto que funciona",
+      "Incluye decisiones y descartes con motivo",
+      "Dice el siguiente paso concreto",
+      "Lo prueba con alguien o con una sesión que no sabe nada"
+    ],
+    "explanation": "Escribir para otra persona y para otra sesión es el mismo trabajo."
+  }
+]

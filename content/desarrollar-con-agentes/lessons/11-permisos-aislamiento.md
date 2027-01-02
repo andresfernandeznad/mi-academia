@@ -30,6 +30,8 @@ Por eso la mejor protección es **no darle lo que no necesita**:
 - `main` protegida en el servidor;
 - lo irreversible (desplegar, borrar, enviar correos) siempre con tu aprobación.
 
+**Lo que lee sale de tu ordenador.** El código y los datos que abre el agente llegan a quien da el servicio. En un trabajo, pregunta antes qué herramientas están permitidas, con qué cuenta y qué no se puede enviar: datos de clientes, claves o código de terceros. Una cuenta personal no tiene las mismas condiciones que la de la empresa. Si nadie lo ha decidido, pregúntalo por escrito y trabaja mientras con datos inventados.
+
 ## Error típico
 
 Aprobar cada comando a mano y creer que eso es control. A la décima pregunta ya no lees. Es mejor permitir lo rutinario y seguro, como los tests, y que solo pregunte por lo que importa.

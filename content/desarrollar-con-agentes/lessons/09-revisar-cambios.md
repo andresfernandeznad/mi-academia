@@ -26,6 +26,8 @@ Al terminar, explica el cambio **con tus palabras**. Si no puedes, no está revi
 
 Un **segundo agente** ayuda si empieza en una sesión limpia, sin haber visto cómo se escribió. Dale la especificación y pídele solo fallos que afecten al resultado. Quien busca problemas siempre encuentra alguno, así que no apliques todas sus sugerencias sin pensar. Es un filtro previo, no quien aprueba.
 
+Si el cambio es de otra persona, empieza por **leer el encargo** y pregunta antes de suponer.
+
 El esfuerzo va con el riesgo: un texto de la interfaz se mira por encima; un cambio en los permisos se lee línea a línea.
 
 ## Error típico

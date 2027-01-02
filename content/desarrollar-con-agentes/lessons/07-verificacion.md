@@ -27,7 +27,7 @@ Cuanto más rápida, más veces la usará. Dile cómo ejecutar **un solo test** 
 Hay varios niveles de exigencia:
 
 1. **Pedirlo** en el encargo: «ejecuta los tests y no pares hasta que pasen». El modelo decide si cumple.
-2. **Imponerlo** con un hook que se ejecuta cuando intenta terminar y le devuelve los errores.
+2. **Imponerlo** con un hook que se ejecuta cuando intenta terminar y le devuelve los errores. Se aprende en la lección 21.
 3. **Exigirlo en CI** antes de fusionar, con la rama protegida. No depende de la sesión ni de la herramienta.
 
 Pide siempre **evidencia**: el comando y su salida, o la captura. Leerla es más rápido que repetir la prueba, y a veces descubrirás que los tests ni se han ejecutado.

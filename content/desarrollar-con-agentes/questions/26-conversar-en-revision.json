@@ -1,0 +1,48 @@
+[
+  {
+    "id": "conversar-en-revision-1",
+    "type": "quiz",
+    "prompt": "¿Cuál es el mejor comentario para este fallo?",
+    "options": [
+      "«Esto no funciona con algunos pedidos, hay que repensarlo entero»",
+      "«¿Por qué no has usado un Optional aquí?»",
+      "«Nit: revisa los nulos de este método»",
+      "«Sin dirección, la línea 12 falla y no se envía el pedido. ¿Avisamos?»"
+    ],
+    "answer": 3,
+    "explanation": "Dice el caso, la consecuencia y una salida. «Nit» quitaría importancia a algo que impide enviar pedidos."
+  },
+  {
+    "id": "conversar-en-revision-2",
+    "type": "quiz",
+    "prompt": "Te piden que expliques una línea que no se entiende. ¿Qué haces?",
+    "options": [
+      "Contestar en el PR con una explicación detallada",
+      "Hacer más claro el código y avisar de que está hecho",
+      "Pedir a quien revisa que lea antes la especificación",
+      "Añadir el enlace a la conversación con el agente"
+    ],
+    "answer": 1,
+    "explanation": "Si alguien no lo ha entendido hoy, tampoco lo entenderá quien lo lea dentro de un año, y esa persona no abrirá el PR."
+  },
+  {
+    "id": "conversar-en-revision-3",
+    "type": "design-decision",
+    "prompt": "Recibes un PR de 1.200 líneas hecho con un agente. ¿Qué haces?",
+    "options": [
+      "Revisarlo por encima y aprobar si CI está en verde",
+      "Pedir que se divida, y decir por dónde cortarías",
+      "Pasarlo por otro agente y aprobar si no ve fallos"
+    ],
+    "answer": 1,
+    "explanation": "Aprobar algo que no has podido leer reparte la culpa, no la comprobación. Proponer un corte concreto ayuda más que un «es muy grande»."
+  },
+  {
+    "id": "conversar-en-revision-4",
+    "type": "review-change",
+    "prompt": "Se encargó que la búsqueda de socios ignore mayúsculas y espacios alrededor, con su test y sin cambiar nada más. Marca los fallos que harían que no lo aprobases. Si está bien, no marques nada.",
+    "code": " public class Socios {\n     private final List<Socio> todos;\n \n     public List<Socio> buscar(String texto) {\n-        return todos.stream()\n-                .filter(s -> s.nombre().contains(texto))\n-                .toList();\n+        String buscado = texto.strip().toLowerCase(Locale.ROOT);\n+        return todos.stream()\n+                .filter(s -> s.nombre().toLowerCase(Locale.ROOT).contains(buscado))\n+                .toList();\n     }\n }\n class SociosTest {\n+    @Test\n+    void ignoraMayusculasYEspacios() {\n+        assertThat(socios(\"Marta Gil\", \"Iván Cano\").buscar(\" marta \"))\n+                .extracting(Socio::nombre).containsExactly(\"Marta Gil\");\n+    }",
+    "issues": [],
+    "explanation": "El cambio hace lo pedido, no toca otra cosa y el test fallaría sin él. Se aprueba. Que la búsqueda tampoco ignore las tildes es una buena idea para otro cambio: como mucho, un comentario opcional."
+  }
+]
