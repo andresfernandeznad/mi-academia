@@ -26,6 +26,11 @@
     "12-operaciones-largas",
     "13-contrato-openapi",
     "14-evolucionar-api",
-    "15-versiones-http"
+    "15-versiones-http",
+    "16-spring-primera-ruta",
+    "17-spring-servicio",
+    "18-spring-validar-errores",
+    "19-spring-cambios",
+    "20-spring-probar"
   ]
 }

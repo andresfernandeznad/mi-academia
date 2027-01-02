@@ -1,0 +1,47 @@
+[
+  {
+    "id": "spring-probar-1",
+    "type": "quiz",
+    "prompt": "¿Qué comprueba un test con MockMvcTester que no comprueba llamar directamente a controller.schedule(...)?",
+    "options": [
+      "Que el código compila",
+      "Que el puerto 8080 está libre",
+      "Las rutas, la validación y la traducción de errores",
+      "El rendimiento con muchos usuarios"
+    ],
+    "answer": 2,
+    "explanation": "La petición simulada recorre Spring MVC entero. La llamada directa es Java normal: se salta @Valid, las rutas y el @RestControllerAdvice."
+  },
+  {
+    "id": "spring-probar-2",
+    "type": "find-the-bug",
+    "prompt": "El test quiere comprobar que se crea el corte, pero pasa aunque la API responda con un error. ¿Qué línea hay que corregir?",
+    "code": "var result = mvc.post().uri(\"/outages\")\n        .contentType(MediaType.APPLICATION_JSON)\n        .content(validOutage)\n        .exchange();\nassertThat(result).isNotNull();",
+    "answer": 5,
+    "explanation": "Siempre hay un resultado, también con un 400 o un 500. Hay que comprobar lo que ve el cliente: el 201, la cabecera Location y el cuerpo."
+  },
+  {
+    "id": "spring-probar-3",
+    "type": "design-decision",
+    "prompt": "En el proyecto necesitas leer la cabecera If-Match y no sabes cómo. ¿Qué haces primero?",
+    "options": [
+      "Pedir a una IA el método completo",
+      "Buscar @RequestHeader en la documentación de Spring y escribirlo tú",
+      "Copiar un controlador de otro proyecto"
+    ],
+    "answer": 1,
+    "explanation": "La parte 1 es a mano: la documentación te da la pieza y tú decides cómo encajarla. Preguntar un concepto a una IA vale; pedirle la solución te quita la práctica."
+  },
+  {
+    "id": "spring-probar-4",
+    "type": "open-answer",
+    "prompt": "Todos los tests de una API llaman directamente a los métodos del controlador y pasan. Nombra dos fallos que un cliente sí vería y estos tests no, di por qué y cómo los detectarías.",
+    "answer": "Por ejemplo, que falte @Valid y se acepten datos vacíos, o que la ruta o el método HTTP estén mal y responda 404 o 405. Tampoco verían un error con el formato equivocado. Al llamar al método a mano no interviene Spring: no hay rutas, ni conversión de JSON, ni validación, ni traducción de errores. Un test que envía una petición pasa por todo eso.",
+    "criteria": [
+      "Nombra dos fallos que ocurren fuera del método, como rutas, validación, JSON o formato de los errores",
+      "Explica que la llamada directa se salta lo que hace Spring",
+      "Propone enviar peticiones a la API, por ejemplo con MockMvcTester"
+    ],
+    "explanation": "No sobran los tests directos: sirven para la lógica. El error es creer que comprueban la API."
+  }
+]
