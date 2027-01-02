@@ -49,5 +49,26 @@
       "Pide tests para esos casos"
     ],
     "explanation": "Que los tests pasen solo dice que no comprueban lo que ha cambiado."
+  },
+  {
+    "id": "java-antiguo-5",
+    "type": "review-change",
+    "prompt": "Se encargó pasar la clase Abono a java.time y a un record «sin cambiar lo que hace». Un abono sirve hasta el final de su último día en España. Las líneas con «-» son el código antiguo. Marca lo que cambia el comportamiento.",
+    "code": "-public class Abono {\n-    private static final ZoneId MADRID = ZoneId.of(\"Europe/Madrid\");\n-    private final String socio;\n-    private final Date fin;\n-    public boolean vigente(Date ahora) {\n-        return !dia(ahora).isAfter(dia(fin));\n-    }\n-    private static LocalDate dia(Date fecha) {\n-        return fecha.toInstant().atZone(MADRID).toLocalDate();\n-    }\n-    public String getSocio() { return socio; }\n-}\n+public record Abono(String socio, LocalDate fin) {\n+    public boolean vigente(Instant ahora) {\n+        LocalDate hoy = ahora.atZone(ZoneId.systemDefault()).toLocalDate();\n+        return hoy.isBefore(fin);\n+    }\n+}",
+    "issues": [
+      {
+        "lines": [
+          15
+        ],
+        "explanation": "Antes el día se contaba en Madrid y ahora, en la zona del servidor. En uno en UTC, la primera hora del día en España, o las dos primeras en verano, todavía es el día anterior."
+      },
+      {
+        "lines": [
+          16
+        ],
+        "explanation": "«No posterior» incluía el último día y «anterior» lo excluye: el abono caduca un día antes. Lo correcto es !hoy.isAfter(fin)."
+      }
+    ],
+    "explanation": "Guardar el fin como LocalDate está bien: es una fecha del calendario. Los dos fallos se ven con un test del último día y otro poco después de medianoche."
   }
 ]

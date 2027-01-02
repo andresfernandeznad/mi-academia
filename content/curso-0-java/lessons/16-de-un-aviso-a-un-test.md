@@ -56,7 +56,7 @@ git bisect run mvn -q test -Dtest=CartTest
 git bisect reset
 ```
 
-Va probando la mitad de los commits que quedan: entre 1.000 encuentra el culpable en unos 10 pasos. Ojo: el test nuevo no existe en los commits antiguos, así que déjalo sin añadir a Git mientras buscas.
+Va probando la mitad de los commits que quedan: entre 1.000 encuentra el culpable en unos 10 pasos. Ojo: el test nuevo no existe en los commits antiguos, así que déjalo sin añadir a Git mientras buscas. Si un commit no compila, Maven falla y Git lo daría por malo: busca a mano y sáltalo con `git bisect skip`.
 
 ## Error típico
 

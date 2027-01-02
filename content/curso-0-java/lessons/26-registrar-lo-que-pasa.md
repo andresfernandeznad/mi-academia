@@ -1,7 +1,7 @@
 ---
 id: registrar-lo-que-pasa
 title: "Logs con SLF4J"
-minutes: 7
+minutes: 8
 sources:
   - https://www.slf4j.org/manual.html
   - https://www.slf4j.org/faq.html
@@ -50,6 +50,21 @@ log.error("No se pudo importar " + e.getMessage()); // sin traza: has perdido la
 **Nunca** contraseñas, tokens ni datos personales. Los logs se copian a muchos sitios y los lee más gente que la base de datos. Un identificador interno basta.
 
 El log no es la salida del programa. Lo que lee un usuario o lee otro programa va por `System.out` o por un fichero; los logs, aparte.
+
+Logback escribe por defecto en `System.out` y desde `DEBUG`. El destino y el nivel se cambian sin tocar el código, en `src/main/resources/logback.xml`:
+
+```xml
+<configuration>
+  <appender name="STDERR" class="ch.qos.logback.core.ConsoleAppender">
+    <target>System.err</target>
+    <encoder><pattern>%d{HH:mm:ss} %-5level %logger{0} - %msg%n</pattern></encoder>
+  </appender>
+  <logger name="club.importar" level="DEBUG"/>
+  <root level="INFO"><appender-ref ref="STDERR"/></root>
+</configuration>
+```
+
+Así subes a `DEBUG` solo el paquete que investigas.
 
 ## Error típico
 

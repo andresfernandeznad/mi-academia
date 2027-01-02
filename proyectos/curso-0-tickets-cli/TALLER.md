@@ -19,7 +19,7 @@ La empresa es un supuesto y los datos son inventados. Los fallos son de los que 
 - Demostrar cada fallo con un test antes de arreglarlo.
 - Calcular dinero con exactitud y redondear donde toca.
 - Modernizar código antiguo sin cambiar lo que hace.
-- Arreglar un proyecto de Maven que no compila, no prueba o no arranca.
+- Arreglar un proyecto de Maven que no compila, no prueba o no arranca, y moverte por uno de varios módulos.
 - Contar un diagnóstico de forma que otra persona lo pueda aprobar.
 
 ## Qué necesitas
@@ -27,7 +27,7 @@ La empresa es un supuesto y los datos son inventados. Los fallos son de los que 
 - Tu repositorio `helpdesk-ia`. Si aún no lo tienes, créalo desde [helpdesk-ia-base](https://github.com/andresfernandeznad/helpdesk-ia-base) con «Use this template».
 - [JDK 25](https://adoptium.net/temurin/releases/?version=25) y [Maven](https://maven.apache.org/download.cgi) 3.8.6 o superior. `mvn -version` debe decir `Java version: 25`.
 - Un editor con depurador: [IntelliJ IDEA](https://www.jetbrains.com/idea/download/) o [VS Code](https://code.visualstudio.com/docs/languages/java) con la extensión de Java. Los dos se pueden usar gratis.
-- Entre 14 y 20 horas, en varios días. Cada aviso se puede cerrar en una tarde.
+- Entre 15 y 21 horas, en varios días. Cada aviso se puede cerrar en una tarde.
 
 ## Cómo empezar
 
@@ -46,7 +46,7 @@ git add -A
 git commit -m "chore: add Java workshop starting point"
 ```
 
-Si Git dice que `base` ya existe, sigue con la línea siguiente.
+Si Git dice que `base` ya existe, sigue con la línea siguiente. Si al final dice que no hay nada que guardar, tu repositorio ya traía el taller: sigue.
 
 **2. Ejecuta el cierre de febrero:**
 
@@ -68,7 +68,9 @@ git clone historia.bundle ~/historia-facturas
 git -C ~/historia-facturas log
 ```
 
-**5. Sube tu trabajo** cuando quieras, con `git push -u origin taller-java`. GitHub ejecuta tests que no están en tu copia: cada aviso arreglado pone su objetivo en verde. No los busques, porque contienen la pista de cada fallo.
+**5. Prepara el depurador.** Abre la carpeta `taller-java` en tu editor. En la configuración de ejecución de `Main`, pon los cinco argumentos del paso 2, `-Duser.timezone=UTC` como opción de la JVM y `taller-java` como carpeta de trabajo. También puedes depurar un test tuyo.
+
+**6. Sube tu trabajo** cuando quieras, con `git push -u origin taller-java`. GitHub ejecuta tests que no están en tu copia: cada aviso arreglado pone su objetivo en verde. No los busques, porque contienen la pista de cada fallo.
 
 **Qué haces a mano.** Todo. Cada objetivo dice con qué apoyo:
 
@@ -89,13 +91,16 @@ Si usas un agente como tutor, no le pegues un aviso para que encuentre la causa:
 - [ ] **Un test por fallo.** Los avisos 5 y 6. Primero un test en rojo que reproduzca el aviso y después el arreglo mínimo, en dos commits: `test:` y `fix:`. Lo comprueban `MonthOfTheWorkTest` y `YearClosingTest`.
   - **A mano, con la guía de la academia:** la lección [Del aviso al test que falla](https://andresfernandeznad.github.io/mi-academia/m/curso-0-java/de-un-aviso-a-un-test).
   - **A mano, con la documentación oficial:** [`ZonedDateTime`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/ZonedDateTime.html) y [`YearMonth`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/YearMonth.html).
-- [ ] **Dinero exacto.** El aviso 7. Ningún importe usa `double`, del fichero a la pantalla. Lo comprueba `ExactMoneyTest`.
+- [ ] **Dinero exacto.** El aviso 7. Ningún importe usa `double`, del fichero a la pantalla. Los tests que trae el programa también usan `double`: aquí sí los cambias, en el mismo commit y sin cambiar los importes que esperan. Lo comprueba `ExactMoneyTest`.
   - **A mano, con la guía de la academia:** la lección [Dinero](https://andresfernandeznad.github.io/mi-academia/m/curso-0-java/dinero-y-redondeo) y la sección «Lo que dice el contrato» de esta guía.
 - [ ] **Una función nueva.** El contrato `ANUAL`, como dice «La función nueva», dentro del programa que ya existe y sin cambiar las demás facturas. Lo comprueba `AnnualContractTest`.
   - **A mano, con la guía de la academia:** la sección «La función nueva» de esta guía. Escribe antes tus tests.
 - [ ] **El build roto.** El proyecto de `build-roto/` compila, ejecuta su test y termina con un `.jar` que arranca. Lo comprueba el propio build en GitHub.
   - **A mano, con la guía de la academia:** las lecciones [Dependencias](https://andresfernandeznad.github.io/mi-academia/m/curso-0-java/dependencias-maven) y [El build falla](https://andresfernandeznad.github.io/mi-academia/m/curso-0-java/build-roto), y la sección «El build roto» de esta guía.
   - **A mano, con la documentación oficial:** [cómo hacer un `.jar` ejecutable](https://maven.apache.org/shared/maven-archiver/examples/classpath.html).
+- [ ] **Varios módulos.** El proyecto de `varios-modulos/` compila desde la raíz, tiene un módulo nuevo que hereda del padre y lleva el wrapper. Lo comprueba el propio build en GitHub.
+  - **A mano, con la guía de la academia:** la lección [Un build de varios módulos](https://andresfernandeznad.github.io/mi-academia/m/curso-0-java/varios-modulos) y la sección «Varios módulos» de esta guía.
+  - **A mano, con la documentación oficial:** [trabajar con varios módulos en Maven](https://maven.apache.org/guides/mini/guide-multiple-modules.html).
 
 ### Los compruebas tú
 
@@ -107,14 +112,13 @@ Si usas un agente como tutor, no le pegues un aviso para que encuentre la causa:
 - [ ] **Refactoriza con red.** La lista de «El refactor» está hecha en pasos pequeños, con los tests en verde en cada commit, y la salida de los tres ficheros de partes es idéntica antes y después.
   - **A mano, con la guía de la academia:** las lecciones [Cambiar código antiguo sin romperlo](https://andresfernandeznad.github.io/mi-academia/m/curso-0-java/refactorizar-con-red), [Colaboradores](https://andresfernandeznad.github.io/mi-academia/m/curso-0-java/colaboradores-y-dobles), [Genéricos propios](https://andresfernandeznad.github.io/mi-academia/m/curso-0-java/escribir-genericos) y [Java antiguo](https://andresfernandeznad.github.io/mi-academia/m/curso-0-java/java-antiguo).
 - [ ] **Deja rastro para la próxima vez.** Con SLF4J, el programa registra qué ficheros lee, con qué codificación, cuántos partes descarta y por qué. La factura que lee Contabilidad no cambia ni una línea.
-  - **A mano, con la guía de la academia:** la lección [Logs con SLF4J](https://andresfernandeznad.github.io/mi-academia/m/curso-0-java/registrar-lo-que-pasa).
-  - **A mano, con la documentación oficial:** el [manual de SLF4J](https://www.slf4j.org/manual.html), para saber qué dependencias añadir.
+  - **A mano, con la guía de la academia:** la lección [Logs con SLF4J](https://andresfernandeznad.github.io/mi-academia/m/curso-0-java/registrar-lo-que-pasa) y la sección «Los logs» de esta guía.
 - [ ] **Explica el cambio.** La descripción de un pull request con lo que pide «Para tu portfolio», que entienda alguien que no ha visto el programa.
   - **A mano, con la guía de la academia:** la sección «Para tu portfolio» de esta guía.
 
 ## El orden
 
-El mapa va primero. Después, los avisos en su orden, cada uno con su test. Luego el refactor, los logs y la función nueva, que se añade mejor sobre código ordenado. El build roto es independiente: hazlo cuando quieras cambiar de tema.
+El mapa va primero. Después, los avisos en su orden, cada uno con su test. Luego el refactor, los logs y la función nueva, que se añade mejor sobre código ordenado. «El build roto» y «Varios módulos» son independientes: hazlos cuando quieras cambiar de tema.
 
 ## El mapa
 
@@ -146,7 +150,7 @@ Llegan como los escribe la oficina. No dicen la causa, y a veces se equivocan al
 3. **«Panadería Sol ha recibido dos facturas de febrero.** Será que la han dado de alta dos veces.»
 4. **«A los clientes nuevos no les aplica el descuento.** A los de siempre, sí.» Academia Lumen tiene un 10 % y en febrero paga 80,00.
 5. **«En la factura de marzo de Clínica Mirador hay una visita del 1 de abril.** El técnico entró a las 00:30. En mi ordenador sale bien; en el servidor, no.» La oficina y todos los clientes están en la España peninsular. Para verlo, arregla antes el aviso 1.
-6. **«El cierre anual tarda media hora.** Cada año más.» Crea un fichero grande con `java datos/GenerarAnual.java 20000 > target/partes-anual.csv` y mide con 20 000 y con 40 000 partes. Un año real trae unos 150 000 y tiene que tardar segundos.
+6. **«El cierre anual tarda minutos.** Cada año más.» Crea un fichero grande con `java datos/GenerarAnual.java 20000 > target/partes-anual.csv`. Ejecútalo como el de febrero, con ese fichero y `time` delante, y repite con 40 000 partes. Un año real trae unos 150 000 y tiene que tardar segundos.
 7. **«A Norte Climatización le falta un céntimo.** Tres visitas de 20 minutos a 40 euros la hora son 40,00, no 39,99.» Se ve en febrero, cuando el aviso 3 esté arreglado.
 
 ## Lo que dice el contrato
@@ -160,11 +164,11 @@ El total del cierre es la suma de las facturas ya redondeadas, que es lo que se 
 Antes de empezar, guarda la salida de febrero, marzo y abril. Después de cada paso, compárala con `diff`; solo puede cambiar la línea «Emitidas el». Un commit por paso:
 
 - `createInvoices` se divide en métodos que se leen como frases. Ninguno pasa de unas 25 líneas.
-- Los contratos y los tipos de trabajo son un `enum` o una jerarquía sellada, no textos sueltos. Un tipo desconocido sigue saliendo en «SIN FACTURAR».
+- Los contratos y los tipos de trabajo son un `enum` o una jerarquía sellada, no textos sueltos. Un tipo desconocido sale en «SIN FACTURAR» como `P-0999;tipo desconocido: X`, tenga tarifa o no. Ningún fichero trae ese caso: escribe antes su test y, si hoy sale otro texto, cámbialo en un commit `fix:` aparte.
 - `InvoiceService` recibe sus tarifas, sus descuentos y un `Clock` por el constructor. Un test fija la fecha de emisión.
 - `Date` y `SimpleDateFormat` desaparecen. Se usa `java.time`.
 - Las clases que solo llevan datos son `record`. Pregúntate cuál **no** debería serlo.
-- No queda ningún tipo crudo: añade `-Xlint:all` al [compilador en el `pom.xml`](https://maven.apache.org/plugins/maven-compiler-plugin/examples/pass-compiler-arguments.html) y `mvn clean compile` termina sin avisos. Los cuatro lectores comparten un método genérico en lugar de repetir el bucle.
+- No queda ningún tipo crudo: añade `-Xlint:all` al [compilador en el `pom.xml`](https://maven.apache.org/plugins/maven-compiler-plugin/examples/pass-compiler-arguments.html) y `mvn clean compile` termina sin avisos sobre tus ficheros. Uno es de `BillingException` y no es un tipo crudo: las excepciones se pueden serializar y Java pide un número de versión, `private static final long serialVersionUID = 1L;`. Los avisos de `sun.misc.Unsafe` son del propio Maven. Los cuatro lectores comparten un método genérico en lugar de repetir el bucle.
 
 Si tu salida cambia en un céntimo, no sigas: has mezclado un arreglo con un refactor.
 
@@ -174,8 +178,23 @@ Si tu salida cambia en un céntimo, no sigas: has mezclado un arreglo con un ref
 
 - «Primeras» es por fecha y hora de inicio, no por orden en el fichero.
 - Si un parte cruza el límite, se cobra solo lo que pasa de las dos horas, a su precio.
-- Un cliente que no llega a dos horas recibe una factura de 0,00.
+- Un cliente que no llega a dos horas recibe una factura de 0,00. Los partes gratis también cuentan en el número de partes de la factura.
+- Un parte que acaba en «SIN FACTURAR» no gasta horas.
 - Ejemplo: Gestoría Roble tiene en febrero un parte de 90 minutos y otro de 75, a 36,00 la hora. Paga 45 minutos: 27,00.
+
+## Los logs
+
+Añade al `pom.xml` `ch.qos.logback:logback-classic`, que trae SLF4J. Busca la última versión estable en [Maven Central](https://central.sonatype.com/artifact/ch.qos.logback/logback-classic/versions). Desde ese momento el programa necesita librerías para arrancar, y `-cp target/classes` ya no basta:
+
+```bash
+mvn compile dependency:copy-dependencies -DincludeScope=runtime
+java -Duser.timezone=UTC -cp "target/classes:target/dependency/*" dev.miacademia.billing.Main \
+  datos/clientes.csv datos/partes-febrero.csv datos/tarifas.csv datos/descuentos.csv 2026-02
+```
+
+En Windows, el separador es `;` en lugar de `:`.
+
+Logback escribe por defecto en la salida normal, la misma que lee Contabilidad. Mándalo a la de errores, como en la lección, y compruébalo añadiendo `2> /dev/null`: la factura tiene que salir igual que antes.
 
 ## El build roto
 
@@ -187,9 +206,19 @@ Si tu salida cambia en un céntimo, no sigas: has mezclado un arreglo con un ref
 
 Antes de tocar una versión, guarda la salida de `mvn dependency:tree -Dverbose` y señala en ella el problema. No cambies el código de `Labels.java`: no es suya la culpa.
 
+## Varios módulos
+
+`varios-modulos/` es de una biblioteca: `rules` calcula cuándo se devuelve un libro y `reports` lo usa en un informe. Al subir la versión, alguien se dejó algo y ya no compila.
+
+1. Haz que `mvn clean test` termine bien desde la raíz. No vale `install`, ni volver a la versión anterior.
+2. Ejecuta `mvn -pl reports test` y después `mvn -pl reports -am test`. Escribe en tu cuaderno por qué no hacen lo mismo.
+3. Añade un módulo `notices`, con su test. Su clase `dev.miacademia.loans.Notice` tiene `static String text(String book, LocalDate loanedOn)` y devuelve `Devuelve «Nada» antes del 2026-03-17` para un libro prestado el 2 de marzo de 2026. La fecha la calcula `rules`.
+4. Ningún módulo hijo escribe la versión de una dependencia: la decide el padre.
+5. Añade Maven Wrapper en la raíz de `varios-modulos` y súbelo.
+
 ## Qué no practicas aquí
 
-Los comodines de los genéricos solo se comprueban con preguntas. Mockito llega en «Tests de verdad», los logs de un servidor en «Observabilidad y despliegue», y varios hilos a la vez en «Concurrencia y JVM».
+Los comodines de los genéricos, `git bisect` y Gradle solo se comprueban con preguntas. Mockito llega en «Tests de verdad», los logs de un servidor en «Observabilidad y despliegue», y varios hilos a la vez en «Concurrencia y JVM».
 
 ## Para tu portfolio
 

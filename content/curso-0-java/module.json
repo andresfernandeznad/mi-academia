@@ -14,7 +14,7 @@
   },
   "workshop": {
     "brief": "proyectos/curso-0-tickets-cli/TALLER.md",
-    "time": "14–20 h",
+    "time": "15–21 h",
     "tests": {
       "repo": "helpdesk-ia",
       "workflow": "taller-java.yml",
@@ -54,6 +54,7 @@
     "25-tests-a-fondo",
     "26-registrar-lo-que-pasa",
     "27-ficheros-y-texto",
-    "28-java-antiguo"
+    "28-java-antiguo",
+    "29-varios-modulos"
   ]
 }

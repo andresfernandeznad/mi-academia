@@ -30,11 +30,11 @@ La decisión clave es **quedarte en Java para la parte de IA** en lugar de cambi
 
 ## Temario del roadmap 1
 
-Son 7 fases (de la 0 a la 6), con 25 módulos y unas 422 horas estimadas. El **tronco común** son las fases 0 a 4 y el módulo 5.1: unas 342 horas, entre 10 y 13 meses a 6–8 horas por semana. El resto de la fase 5 es la salida a product engineer (35 horas) y la fase 6, la salida a FDE (45 horas). El proyecto vivo es **HelpDesk IA**, que gestiona averías y reclamaciones de un operador local de internet. Cada módulo le añade una pieza.
+Son 7 fases (de la 0 a la 6), con 25 módulos y unas 424 horas estimadas. El **tronco común** son las fases 0 a 4 y el módulo 5.1: unas 344 horas, entre 10 y 13 meses a 6–8 horas por semana. El resto de la fase 5 es la salida a product engineer (35 horas) y la fase 6, la salida a FDE (45 horas). El proyecto vivo es **HelpDesk IA**, que gestiona averías y reclamaciones de un operador local de internet. Cada módulo le añade una pieza.
 
 | Fase | Módulo | Qué aprendes | Qué añade a HelpDesk IA | Horas aprox. | Fuente principal |
 | --- | --- | --- | --- | --- | --- |
-| 0. Arranque | 0.1 Java esencial | Java moderno y el trabajo diario con él: leer trazas, depurar, probar, refactorizar, Maven y código antiguo. Ver sección siguiente | CLI que importa tickets desde CSV. Aparte, el taller «La factura que no cuadra», sobre un programa antiguo | 32 | [dev.java](https://dev.java/learn/) |
+| 0. Arranque | 0.1 Java esencial | Java moderno y el trabajo diario con él: leer trazas, depurar, probar, refactorizar, Maven y código antiguo. Ver sección siguiente | CLI que importa tickets desde CSV. Aparte, el taller «La factura que no cuadra», sobre un programa antiguo | 34 | [dev.java](https://dev.java/learn/) |
 | 0. Arranque | 0.2 Desarrollar con agentes | Dar contexto, especificar, dividir el trabajo, verificar, revisar cambios y saber cuándo no delegar | Instrucciones del repositorio y primera ampliación hecha con un agente | 15 | [Claude Code: buenas prácticas](https://code.claude.com/docs/en/best-practices) |
 | 1. Fundamentos | 1.1 HTTP y APIs a fondo | Métodos, códigos, caché, idempotencia, REST bien hecho, consumo de APIs, operaciones largas, versiones de HTTP | API de tickets en Spring Boot con contrato OpenAPI | 15 | [MDN HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP) |
 | 1. Fundamentos | 1.2 Bases de datos | Arrancar PostgreSQL con Docker, solo lo necesario; modelado y restricciones, migraciones, escribir SQL (joins, agregación, ventanas), índices y leer `EXPLAIN`, transacciones, niveles de aislamiento y bloqueos | Esquema PostgreSQL y migraciones, consultas e índices | 20 | [PostgreSQL docs](https://www.postgresql.org/docs/current/) |
@@ -64,7 +64,7 @@ Las horas son una estimación sin calibrar: las lecciones y el ejercicio de los 
 
 ## Curso 0: Java esencial
 
-Son 28 lecciones y unas 32 horas, con Java 25 (LTS) como referencia. Las 12 primeras van de lo que ya usas a lo que Java añadió en las últimas versiones, y se cierran con el proyecto. Las 16 siguientes enseñan a trabajar sobre código que ya existe y acompañan al taller.
+Son 29 lecciones y unas 34 horas, con Java 25 (LTS) como referencia. Las 12 primeras van de lo que ya usas a lo que Java añadió en las últimas versiones, y se cierran con el proyecto. Las 17 siguientes enseñan a trabajar sobre código que ya existe y acompañan al taller.
 
 1. **Java hoy:** JDK, JShell, Maven y estructura de un proyecto
 2. **Tipos y texto:** primitivos vs objetos, var, String, text blocks
@@ -94,8 +94,9 @@ Son 28 lecciones y unas 32 horas, con Java 25 (LTS) como referencia. Las 12 prim
 26. **Logs con SLF4J:** niveles, causa y datos personales
 27. **Ficheros y texto:** codificación, ficheros grandes y expresiones regulares
 28. **Java antiguo:** leerlo, convertir `Date` y subir de versión
+29. **Varios módulos:** padre, `-pl` y `-am`, wrapper y equivalencias con Gradle
 
-Proyecto de cierre: una CLI que lee un CSV de tickets, los valida y saca estadísticas por estado y prioridad. Se corrige con tests. Después va el **taller**, «La factura que no cuadra»: siete avisos de usuarios, un refactor, una función nueva y un build roto, sobre un programa que escribió otro.
+Proyecto de cierre: una CLI que lee un CSV de tickets, los valida y saca estadísticas por estado y prioridad. Se corrige con tests. Después va el **taller**, «La factura que no cuadra»: siete avisos de usuarios, un refactor, una función nueva, un build roto y un proyecto de varios módulos, sobre un programa que escribió otro.
 
 ## Formato de una lección
 

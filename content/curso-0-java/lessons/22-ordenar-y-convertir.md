@@ -8,7 +8,7 @@ sources:
 ---
 ## Por qué importa
 
-«Los socios por antigüedad y, a igualdad, por nombre. Los que no tienen ciudad, al final. Y el total pagado por cada uno.» Es media tarea de cualquier aplicación de gestión. Con las piezas correctas son seis líneas.
+«Los socios, del más nuevo al más antiguo y, a igualdad, por nombre. Los que no tienen ciudad, al final. Y el total pagado por cada uno.» Es media tarea de cualquier aplicación de gestión. Con las piezas correctas son seis líneas.
 
 ## Idea central
 
@@ -54,7 +54,7 @@ Map<String, BigDecimal> porSocio = pagos.stream().collect(Collectors.groupingBy(
 
 **¿Stream o bucle?** Si al leerlo en voz alta se entiende, stream. Si tiene varias condiciones, cambia dos cosas a la vez o puede fallar a mitad, un bucle es más claro y se depura mejor.
 
-**Quitar mientras recorres** lanza `ConcurrentModificationException`, aunque haya un solo hilo. Usa `lista.removeIf(Pago::devuelto)`.
+**Quitar mientras recorres** suele lanzar `ConcurrentModificationException`, aunque haya un solo hilo. Usa `lista.removeIf(Pago::devuelto)`.
 
 ## Error típico
 

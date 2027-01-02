@@ -15,7 +15,7 @@
   {
     "id": "colaboradores-y-dobles-2",
     "type": "find-the-bug",
-    "prompt": "Este test pasa por la mañana y falla algunas noches en el servidor. ¿Qué línea lo causa?",
+    "prompt": "El test de esta clase pasa por la mañana y falla algunas noches en el servidor. ¿Qué línea lo causa?",
     "code": "class Descuentos {\n    private final Clock reloj;\n    Descuentos(Clock reloj) { this.reloj = reloj; }\n    boolean esLunes() {\n        var hoy = LocalDate.now();\n        return hoy.getDayOfWeek() == DayOfWeek.MONDAY;\n    }\n}",
     "answer": 5,
     "explanation": "Recibe un reloj y no lo usa: LocalDate.now() toma la hora y la zona del servidor. Tiene que ser LocalDate.now(reloj)."

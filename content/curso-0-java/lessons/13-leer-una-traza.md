@@ -43,7 +43,7 @@ Desde Java 14, `NullPointerException` dice qué era `null`:
 Cannot invoke "Medico.sala()" because the return value of "java.util.Map.get(Object)" is null
 ```
 
-Traducido: el mapa no tiene esa clave. El mensaje ya ha descartado el resto de la línea.
+Traducido: el mapa no tiene esa clave, o la tiene con valor `null`. El mensaje ya ha descartado el resto de la línea.
 
 Hay errores que **no apuntan a tu código, sino al build**. `NoSuchMethodError`, `ClassNotFoundException` y `NoClassDefFoundError` suelen decir que se compiló con una versión de una librería y se ejecuta con otra, o sin ella. Se investigan con lo que verás en la lección «Dependencias».
 
