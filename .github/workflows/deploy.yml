@@ -39,10 +39,11 @@ jobs:
       - name: Build
         run: npm run build -- --base-href "/${{ github.event.repository.name }}/"
 
-      # Lesson, review, offline and accounts, in a real browser and with the service worker.
+      # In a real browser and with the service worker. The runner already has the libraries of Chrome:
+      # installing them again (--with-deps) took four minutes.
       - name: End-to-end tests
         run: |
-          npx playwright install --with-deps --only-shell chromium
+          npx playwright install --only-shell chromium
           npm run e2e -- --trace off
 
       # Pages has no SPA fallback: serving index.html as 404.html lets deep links like /m/x/y boot the app.

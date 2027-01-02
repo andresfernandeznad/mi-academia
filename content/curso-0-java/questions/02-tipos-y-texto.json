@@ -38,5 +38,18 @@
       "Explica que el texto leído es otro objeto"
     ],
     "explanation": "Decir «hay que usar equals» no basta: si no sabes por qué el test pasaba, escribirás otro test que tampoco lo detecte."
+  },
+  {
+    "id": "tipos-y-texto-5",
+    "type": "quiz",
+    "prompt": "¿Qué contiene este text block?",
+    "code": "String aviso = \"\"\"\n    Hola:\n      tu ticket está cerrado\n    \"\"\";",
+    "options": [
+      "Las dos líneas con sus espacios iniciales y sin salto final",
+      "Las dos líneas sin la sangría común y con un salto de línea al final",
+      "Las dos líneas sin ningún espacio inicial y sin salto final"
+    ],
+    "answer": 1,
+    "explanation": "Java quita solo la sangría común a todas las líneas, contando la del cierre: la segunda conserva sus dos espacios. Como el cierre va en su propia línea, el texto acaba en salto de línea."
   }
 ]

@@ -140,7 +140,7 @@ Tampoco hay usuarios ni pantallas todavía.
 | --- | --- |
 | `town` | Municipio exacto. Opcional |
 | `status` | Estado. Se puede repetir: `?status=OPEN&status=IN_PROGRESS`. Opcional |
-| `limit` | Avisos por página. El servidor nunca devuelve más de 100, pidan lo que pidan |
+| `limit` | Avisos por página. El servidor nunca devuelve más de 100: si piden más, no es un error, responde con 100 como máximo |
 | `cursor` | El valor de `nextCursor` de la página anterior |
 | Respuesta | `items`, con los avisos, y `nextCursor`, que es `null` o no está en la última página |
 | Petición incorrecta | Un error 4xx con el mismo formato que los demás. `limit=0` lo es. En el contrato, escribe cada código que devuelvas (`"422"`, no `"4XX"`) |

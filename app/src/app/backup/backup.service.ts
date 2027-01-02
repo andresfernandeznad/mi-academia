@@ -11,6 +11,7 @@ import { NOW } from '../review/today';
 import { STUDY_PATH_STORAGE_KEY, StudyPathService } from '../skills/study-path.service';
 import { StudyDaysRepository } from '../study-days/study-days.repository';
 import { StudyDaysService } from '../study-days/study-days.service';
+import { STUDY_PLAN_STORAGE_KEY, StudyPlanService } from '../today/study-plan.service';
 import { AuthService } from '../sync/auth.service';
 import { RemoteReviewStore } from '../sync/remote-review-store';
 import { RemoteStudyDaysStore } from '../sync/remote-study-days-store';
@@ -27,6 +28,7 @@ export class BackupService {
   private readonly objectives = inject(ObjectivesService);
   private readonly repos = inject(LearnerRepoService);
   private readonly path = inject(StudyPathService);
+  private readonly plan = inject(StudyPlanService);
   private readonly limit = inject(DailyLimit);
   private readonly cardStore = inject(ReviewRepository);
   private readonly dayStore = inject(StudyDaysRepository);
@@ -47,6 +49,7 @@ export class BackupService {
       objectives: this.objectives.all(),
       repos: this.repos.all(),
       path: this.path.current(),
+      plan: this.plan.current(),
     };
   }
 
@@ -59,6 +62,7 @@ export class BackupService {
     this.objectives.merge(backup.objectives);
     this.repos.merge(backup.repos);
     this.path.choose(backup.path);
+    if (backup.plan) this.plan.change(backup.plan);
     return { cards: backup.cards.length, days: backup.days.length };
   }
 
@@ -82,7 +86,7 @@ export class BackupService {
       this.sync.resume();
       throw error;
     }
-    const own = [OBJECTIVES_STORAGE_KEY, LEARNER_REPO_STORAGE_KEY, STUDY_PATH_STORAGE_KEY].map((key) =>
+    const own = [OBJECTIVES_STORAGE_KEY, LEARNER_REPO_STORAGE_KEY, STUDY_PATH_STORAGE_KEY, STUDY_PLAN_STORAGE_KEY].map((key) =>
       [key, this.account?.key].filter(Boolean).join(':'),
     );
     // Results of tests are kept by repository, not by account. They are only a copy of what GitHub says.

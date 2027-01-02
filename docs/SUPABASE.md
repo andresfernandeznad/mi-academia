@@ -20,6 +20,7 @@ Los pasos siguientes sirven para montar un proyecto desde cero.
 2. **SQL Editor** → pega y ejecuta [`supabase/migrations/20261030000000_review_cards.sql`](../supabase/migrations/20261030000000_review_cards.sql).
    Crea la tabla `review_cards` con Row Level Security: cada usuario solo ve sus filas.
 3. Ejecuta también [`supabase/migrations/20261031000000_study_days.sql`](../supabase/migrations/20261031000000_study_days.sql): la tabla `study_days`, con las mismas reglas.
+4. Y [`supabase/migrations/20270102000000_delete_own_progress.sql`](../supabase/migrations/20270102000000_delete_own_progress.sql): deja que cada cuenta borre sus filas, y solo las suyas. Sin ella, «Borrar mi progreso» avisa de que no se pudo.
 
 ## 2. App OAuth de GitHub
 

@@ -58,20 +58,20 @@ En lo que va a mano, una IA puede aclararte un concepto, pero no darte el códig
 - [ ] **Especificación.** Decide el plazo de cada prioridad, si cuentan los cerrados, qué pasa el día exacto del límite, el orden y qué queda fuera. Listo cuando cada decisión tiene un ejemplo con fecha y resultado.
   - **Con un agente:** pídele que te entreviste para encontrar lo que falta por decidir.
   - **A mano, con la guía de la academia:** las decisiones y sus ejemplos los escribes tú, con la [lección 5](https://andresfernandeznad.github.io/mi-academia/m/desarrollar-con-agentes/especificar). Su ejemplo es de otra función: copia la forma, no las decisiones.
-- [ ] **Tests.** Los casos, incluido el del límite de cada prioridad. Crea antes el método con un resultado vacío y la fecha de referencia como parámetro: si no compila, no es un rojo válido. Listo cuando los que esperan tickets fallan en la aserción. Los que esperan una lista vacía ya pasan: los comprobarás al final, rompiendo el código.
+- [ ] **Tests.** Los casos, incluido el del límite de cada prioridad, y al menos uno del texto del informe con el aviso. Crea antes los métodos con un resultado vacío y la fecha de referencia como parámetro: si no compila, no es un rojo válido. Listo cuando los que esperan tickets fallan en la aserción. Los que esperan una lista vacía ya pasan: los comprobarás al final, rompiendo el código.
   - **A mano, con la documentación oficial:** [tests parametrizados de JUnit](https://docs.junit.org/current/writing-tests/parameterized-classes-and-tests.html), útiles para probar los días alrededor del límite.
-- [ ] **Plan.** Un plan sin tocar código. Listo cuando sabes qué ficheros van a cambiar.
+- [ ] **Plan.** Un plan sin tocar código, dividido en al menos dos pasos pequeños. Listo cuando sabes qué ficheros cambia cada paso y qué tests tienen que pasar al terminarlo.
   - **Con un agente:** pídele el plan y que no escriba nada todavía.
   - **A mano, con la guía de la academia:** lo corriges tú, con la [lección 6](https://andresfernandeznad.github.io/mi-academia/m/desarrollar-con-agentes/dividir-trabajo).
 - [ ] **Construcción.** En una sesión limpia, con permiso para ejecutar `mvn test` y sin permiso para cambiar los tests: mira «Cómo limitar los permisos». Listo cuando pasan los nuevos y los antiguos, sin modificar.
-  - **Con un agente:** escribe él todo el código. Antes de encargarlo, repasa la [lección 8](https://andresfernandeznad.github.io/mi-academia/m/desarrollar-con-agentes/tests-y-trampas) y la [lección 11](https://andresfernandeznad.github.io/mi-academia/m/desarrollar-con-agentes/permisos-aislamiento).
+  - **Con un agente:** escribe él todo el código, un paso del plan cada vez. Revisa y guarda un commit antes de pedir el siguiente. Antes de encargarlo, repasa la [lección 8](https://andresfernandeznad.github.io/mi-academia/m/desarrollar-con-agentes/tests-y-trampas) y la [lección 11](https://andresfernandeznad.github.io/mi-academia/m/desarrollar-con-agentes/permisos-aislamiento).
 - [ ] **Revisión.** El cambio completo, leído dos veces. Listo cuando has comparado qué encontró cada revisión.
   - **A mano, con la guía de la academia:** la primera es tuya: lee el diff en el orden de la [lección 9](https://andresfernandeznad.github.io/mi-academia/m/desarrollar-con-agentes/revisar-cambios).
   - **Con un agente:** después, pide la segunda a una sesión nueva.
 - [ ] **Tus tests detectan fallos.** Con todo en verde, rompe el código de las cuatro formas de «Comprueba tu resultado». Listo cuando cada una pone en rojo al menos un test.
   - **A mano, con la guía de la academia:** la sección «Comprueba tu resultado».
 - [ ] **Prueba real.** Ejecuta la CLI con `tickets.csv` y con un caso que el agente no haya visto. Listo cuando el aviso es el que esperaría la responsable de soporte.
-  - **A mano, con la guía de la academia:** el comando está en «Probarlo con el CSV de ejemplo», en la guía del Curso 0. El caso nuevo lo inventas tú.
+  - **A mano, con la guía de la academia:** el comando está en «Probarlo con el CSV de ejemplo», en la [guía del Curso 0](https://andresfernandeznad.github.io/mi-academia/m/curso-0-java/proyecto). El caso nuevo lo inventas tú.
 - [ ] **Publícalo en tu portfolio.** La petición, tus decisiones y una demo.
   - **A mano, con la guía de la academia:** sigue la sección «Para tu portfolio». El texto lo escribes tú: es lo que tendrás que defender.
 
@@ -120,7 +120,7 @@ Si tus tests siguen en verde, falta un caso.
 
 **La especificación está completa** si otra persona, leyéndola sin preguntarte, rellena tu misma tabla.
 
-**La revisión sirve.** Pide a una sesión nueva que introduzca un fallo en una rama aparte, sin decirte cuál. Pégale este párrafo: la rama nueva no está en la tabla de `AGENTS.md` y, si no, actuará como tutor. Encuentra el fallo leyendo el diff, antes de ejecutar los tests.
+**La revisión sirve.** Pide a una sesión nueva que introduzca un fallo en una rama aparte, sin decirte cuál. Pégale este párrafo: la rama nueva no está en la tabla de `AGENTS.md` y, si no, actuará como tutor. Encuentra el fallo leyendo el diff, antes de ejecutar los tests. Al terminar, guarda o descarta lo que quede en esa rama y vuelve con `git switch tickets-estancados`.
 
 ## Para tu portfolio
 

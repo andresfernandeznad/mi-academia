@@ -3,11 +3,15 @@ import { RouterLink } from '@angular/router';
 import { ContentService } from '../../content/content.service';
 import { ProgressService } from '../../progress/progress.service';
 import { ProjectStatusService } from '../../project-status/project-status.service';
+import { ReviewService } from '../../review/review.service';
+import { STUDY_PATHS, StudyPathService } from '../../skills/study-path.service';
 import { StudyDaysService } from '../../study-days/study-days.service';
+import { StudyPlanService } from '../../today/study-plan.service';
+import { TodayCard } from '../../today/today-card';
 
 @Component({
   selector: 'app-roadmap-page',
-  imports: [RouterLink],
+  imports: [RouterLink, TodayCard],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './roadmap.page.scss',
   template: `
@@ -18,17 +22,29 @@ import { StudyDaysService } from '../../study-days/study-days.service';
         <h1 class="page-title">{{ index.title }}</h1>
         <p class="summary meta">{{ totals().modules }} módulos, {{ totals().hours }} horas estimadas</p>
 
-        @if (progress.next(); as next) {
-          <a class="button primary continue" [routerLink]="['/m', next.module.id, next.lesson.id]">
-            <span class="continue-label">Continuar</span>
-            <span class="continue-title">{{ next.lesson.title }}</span>
-          </a>
+        @if (isNew()) {
+          @if (progress.next(); as next) {
+            <section class="welcome" aria-labelledby="welcome-title">
+              <h2 id="welcome-title">Empieza aquí</h2>
+              <p>
+                Aprende en lecciones cortas, construye un proyecto en cada módulo y demuéstralo con sus tests. Para las
+                lecciones basta el móvil; para los proyectos, el ordenador.
+              </p>
+              <a class="button primary" [routerLink]="['/m', next.module.id, next.lesson.id]">Empezar la primera lección</a>
+              <p class="links">
+                <a routerLink="/guia/como-estudiar">Cómo estudiar y preparar el ordenador</a>
+                <a routerLink="/plan">Elegir salida y ritmo</a>
+              </p>
+            </section>
+          }
+        } @else {
+          <app-today-card />
         }
 
         <div class="study">
           <p class="study-summary meta">
             Racha: {{ studyDays.streak() }} {{ studyDays.streak() === 1 ? 'día' : 'días' }} ·
-            {{ studyDays.studiedThisWeek() }} de {{ weeklyGoal }} días esta semana
+            {{ studyDays.studiedThisWeek() }} de {{ plan.current().weeklyGoal }} días esta semana
           </p>
           <ol class="week">
             @for (day of studyDays.week(); track day.day; let i = $index) {
@@ -60,16 +76,31 @@ import { StudyDaysService } from '../../study-days/study-days.service';
           <span aria-hidden="true">→</span>
         </a>
 
-        @for (phase of index.phases; track phase.id; let p = $index) {
+        <a class="exercises" routerLink="/plan">
+          <span>
+            Tu plan
+            <span class="sub meta">{{ pathTitle() }}</span>
+          </span>
+          <span aria-hidden="true">→</span>
+        </a>
+        <a class="exercises" routerLink="/guia">
+          <span>
+            Guía de Mi Academia
+            <span class="sub meta">Cómo estudiar, temario y método</span>
+          </span>
+          <span aria-hidden="true">→</span>
+        </a>
+
+        @for (phase of progress.phases(); track phase.id) {
           <section>
             <h2>{{ phase.title }}</h2>
             <ol class="rows">
-              @for (module of phase.modules; track module.id; let m = $index) {
+              @for (module of phase.modules; track module.id) {
                 <li>
                   @if (module.available) {
                     @let done = progress.ofModule(module);
                     <a class="row" [routerLink]="['/m', module.id]">
-                      <span class="index">{{ p }}.{{ m + 1 }}</span>
+                      <span class="index">{{ codes().get(module.id) }}</span>
                       <span>
                         <span class="title">{{ module.title }}</span>
                         <span class="sub">
@@ -86,7 +117,7 @@ import { StudyDaysService } from '../../study-days/study-days.service';
                     </a>
                   } @else {
                     <div class="row unavailable">
-                      <span class="index">{{ p }}.{{ m + 1 }}</span>
+                      <span class="index">{{ codes().get(module.id) }}</span>
                       <span>
                         <span class="title">{{ module.title }}</span>
                         <span class="sub">Próximamente</span>
@@ -110,15 +141,25 @@ export class RoadmapPage {
   protected readonly progress = inject(ProgressService);
   protected readonly studyDays = inject(StudyDaysService);
   protected readonly projects = inject(ProjectStatusService);
+  protected readonly plan = inject(StudyPlanService);
+  private readonly reviews = inject(ReviewService);
+  private readonly path = inject(StudyPathService);
 
-  /** The success criterion: study at least 5 days a week. */
-  protected readonly weeklyGoal = 5;
+  protected readonly pathTitle = computed(() => STUDY_PATHS.find((path) => path.id === this.path.current())?.title);
+  /** Without any answer there is no progress to plan with: they need to know how this works. */
+  protected readonly isNew = computed(() => this.reviews.allCards().length === 0);
+  /** From the whole roadmap, so that a module keeps its number in every path. */
+  protected readonly codes = computed(() => {
+    const phases = this.content.index.value()?.phases ?? [];
+    return new Map(phases.flatMap((phase, p) => phase.modules.map((module, m) => [module.id, `${p}.${m + 1}`])));
+  });
+
   protected readonly weekDayNames = ['Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado', 'Domingo'];
   // "X" is the usual abbreviation for miércoles in Spanish calendars, so it is not confused with martes.
   protected readonly weekDayLetters = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
 
   protected readonly totals = computed(() => {
-    const modules = this.content.index.value()?.phases.flatMap((phase) => phase.modules) ?? [];
+    const modules = this.progress.modules();
     return { modules: modules.length, hours: modules.reduce((sum, module) => sum + module.hours, 0) };
   });
 

@@ -20,7 +20,9 @@ export class ReviewService {
   private readonly limit = inject(DailyLimit);
 
   private readonly cards = signal<ReadonlyMap<string, CardState>>(new Map());
-  private readonly today = signal(this.clock());
+  private readonly day = signal(this.clock());
+  /** The day of the last look at the clock, so that what depends on it changes with it. */
+  readonly today = this.day.asReadonly();
 
   readonly due = computed(() => dueCards([...this.cards().values()], this.today()));
   /** Reviews left before today's limit; there may be more, or fewer, cards due. */
@@ -37,7 +39,7 @@ export class ReviewService {
 
   /** Call when the app comes back to the foreground: the day may have changed. */
   refreshToday(): void {
-    this.today.set(this.clock());
+    this.day.set(this.clock());
   }
 
   /** Only the first answer creates a card; re-reading a lesson never moves an existing one. */

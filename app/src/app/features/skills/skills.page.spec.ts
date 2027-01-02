@@ -25,6 +25,7 @@ describe('SkillsPage', () => {
   const text = (element: Element | null | undefined) => element?.textContent?.replace(/\s+/g, ' ').trim();
 
   const open = async (successes: number) => {
+    localStorage.setItem(STUDY_PATH_STORAGE_KEY, 'full-stack');
     TestBed.configureTestingModule({
       providers: [provideRouter(routes, withComponentInputBinding()), provideHttpClient(), provideHttpClientTesting()],
     });

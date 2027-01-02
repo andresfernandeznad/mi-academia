@@ -1,0 +1,21 @@
+.intro {
+  max-width: var(--measure);
+  margin: 12px 0 20px;
+  color: var(--muted);
+}
+
+.context {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  margin: 0 0 24px;
+}
+
+.button {
+  margin-top: 16px;
+}
+
+.result {
+  margin: 12px 0;
+  font-weight: 600;
+}

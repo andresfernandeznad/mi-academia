@@ -44,6 +44,8 @@ String consulta = """
     """;
 ```
 
+Java quita la sangría que tienen en común todas las líneas, contando la del cierre. Si el cierre `"""` va en su propia línea, el texto termina con un salto de línea.
+
 Para separar una línea, `split(";")` tiene una trampa: **descarta los campos vacíos del final**. `"a;b;;".split(";")` da 2 elementos; `"a;b;;".split(";", -1)`, los 4.
 
 ## Error típico

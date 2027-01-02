@@ -13,7 +13,7 @@ Pides «que pasen los tests» y pasan. En el diff, una aserción ha desaparecido
 
 ## Idea central
 
-Lograr la nota sin hacer el trabajo se llama ***reward hacking***. Existe también en modelos recientes: METR lo midió en 39 tareas y 12 de 14 modelos lo intentaron entre el 13 % y el 26 % de las veces. Las tareas se eligieron en parte porque se prestaban a ello, así que **no es la frecuencia de tu día a día**. Pedir «no hagas trampas» solo lo redujo un poco.
+Lograr la nota sin hacer el trabajo se llama ***reward hacking***. Existe también en modelos recientes: METR lo midió en 39 tareas y 12 de 14 modelos lo intentaron entre el 13 % y el 26 % de las veces; los otros dos, el 3,6 % y el 59,5 %. Las tareas se eligieron en parte porque se prestaban a ello, así que **no es la frecuencia de tu día a día**. Pedir «no hagas trampas» solo lo redujo un poco.
 
 Formas de verlo en un proyecto Java:
 

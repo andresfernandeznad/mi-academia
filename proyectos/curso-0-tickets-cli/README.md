@@ -20,7 +20,7 @@ La empresa es un supuesto, pero el problema es real: casi todo cambio de sistema
 - Trabajar guiándote por tests, con una rama y commits pequeños.
 - Escribir tus propios tests y comprobar que detectan fallos.
 
-Algunas partes del módulo solo se comprueban con preguntas, porque este programa no las necesita: la herencia, la composición, `equals` y `hashCode` escritos a mano, los comodines de los genéricos, `try-with-resources` y las zonas horarias. La composición la practicarás en la guía de Spring Boot.
+Algunas partes del módulo solo se comprueban con preguntas, porque este programa no las necesita: JShell, los text blocks, la herencia, la composición, `equals` y `hashCode` escritos a mano, los comodines de los genéricos, `try-with-resources` y las zonas horarias. La composición la practicarás en la guía de Spring Boot.
 
 ## Qué necesitas
 
@@ -86,7 +86,7 @@ En este ejercicio todo va a mano. En lo que va a mano, una IA puede aclararte un
 - [ ] **Tickets siempre válidos.** No se puede crear un `Ticket` incorrecto. Tests: `TicketTest`. Lección 4.
   - **A mano, con la documentación oficial:** los constructores compactos en [JEP 395: Records](https://openjdk.org/jeps/395).
 - [ ] **Importar sin detenerse.** `TicketImporter` separa los tickets válidos de los errores, e `ImportResult` no se puede modificar. Tests: `TicketImporterTest`.
-  - **A mano, con la guía de la academia:** la sección «Reglas del importador» dice qué hacer en cada caso. Para el cómo, la [lección 4](https://andresfernandeznad.github.io/mi-academia/m/curso-0-java/records-e-inmutabilidad), la [lección 7](https://andresfernandeznad.github.io/mi-academia/m/curso-0-java/colecciones), la [lección 10](https://andresfernandeznad.github.io/mi-academia/m/curso-0-java/excepciones) y la [lección 11](https://andresfernandeznad.github.io/mi-academia/m/curso-0-java/fechas).
+  - **A mano, con la guía de la academia:** la sección «Reglas del importador» dice qué hacer en cada caso. Para el cómo, la [lección 2](https://andresfernandeznad.github.io/mi-academia/m/curso-0-java/tipos-y-texto) para separar las columnas, la [lección 4](https://andresfernandeznad.github.io/mi-academia/m/curso-0-java/records-e-inmutabilidad), la [lección 7](https://andresfernandeznad.github.io/mi-academia/m/curso-0-java/colecciones), la [lección 10](https://andresfernandeznad.github.io/mi-academia/m/curso-0-java/excepciones) y la [lección 11](https://andresfernandeznad.github.io/mi-academia/m/curso-0-java/fechas).
   - **A mano, con la documentación oficial:** la fecha, con [`LocalDate.parse`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/LocalDate.html#parse(java.lang.CharSequence)). Mira qué lanza cuando el texto no es una fecha.
 - [ ] **Contar el trabajo.** `TicketStats` cuenta por estado y por prioridad. Tests: `TicketStatsTest`. Lecciones 7 y 9.
   - **A mano, con la documentación oficial:** [`Collectors`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Collectors.html), en especial `groupingBy` y `counting`, y [`EnumMap`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/EnumMap.html).

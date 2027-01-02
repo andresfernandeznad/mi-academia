@@ -147,15 +147,16 @@ export interface ProjectBrief {
   htmlAfter: string;
 }
 
-/** What the learner wants to become. Both exits include the whole full stack trunk. */
-export type StudyPath = 'full-stack' | 'product' | 'fde';
+/** What the learner wants to become. Every exit includes the whole full stack trunk. */
+export type Track = 'product' | 'fde';
+export type StudyPath = 'full-stack' | Track | 'both';
 
 export interface ModuleSummary {
   id: string;
   title: string;
   hours: number;
   /** Only for the modules of an exit; the rest are for everybody. */
-  track?: Exclude<StudyPath, 'full-stack'>;
+  track?: Track;
   /** False when the module is planned in the roadmap but has no content yet. */
   available: boolean;
   description?: string;
@@ -190,7 +191,15 @@ export type SkillLevel = 'core' | 'helpful' | 'none';
 export interface Skill {
   id: string;
   title: string;
-  levels: Record<StudyPath, SkillLevel>;
+  levels: Record<'full-stack' | Track, SkillLevel>;
   /** Ids of the modules where it is learnt and proved. */
   modules: string[];
+}
+
+/** A document of docs/ that is also read in the app. Compiled to /content/guias.json. */
+export interface Guide {
+  id: string;
+  title: string;
+  summary: string;
+  html: string;
 }

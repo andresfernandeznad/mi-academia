@@ -33,7 +33,6 @@ Comprobado en el código el 30 de diciembre de 2026 y actualizado el 2 de enero 
 | La sincronización se ha movido al proyecto de Supabase de `studyplanner`; falta confirmarla con un segundo dispositivo | A todos | A1 |
 | ~~El progreso del navegador no está separado por cuenta. Si entra otra persona en el mismo dispositivo, se sube a su cuenta el progreso de la anterior~~ | A quien comparta dispositivo | A2, hecho |
 | ~~«Superado» del Curso 0 consulta siempre el repositorio de Andrés~~ | A cualquier otra persona | A3, hecho |
-| Con cuenta, no se puede borrar la copia de la nube | A cualquier otra persona | A4, A5 |
 | El repositorio es público, pero no tiene licencia: nadie más tiene permiso claro para reutilizarlo | A cualquier otra persona | A5 |
 | No hay bienvenida, ni explicación del método, ni prueba de nivel | A quien llega nuevo | B1, B2, B7 |
 | Solo hay contenido y ejercicio para 3 módulos; el de 0.2 no tiene corrección automática | A todos | C3, D |
@@ -70,7 +69,7 @@ Sin esto no se debe invitar a nadie más.
 | A1 | **Recuperar la sincronización** (PR 1 y su configuración manual) | S | El progreso aparece en un segundo dispositivo |
 | A2 | **Hecho.** **Separar el progreso por cuenta** en el dispositivo. El progreso anónimo se une a la primera cuenta que entra, previa confirmación | M | Con dos cuentas en un navegador, ninguna ve ni sube datos de la otra, y nadie pierde progreso al actualizar |
 | A3 | **Hecho.** **«Superado» por persona:** consultar el repositorio de prácticas de quien estudia, no uno fijo | M | Dos personas con resultados distintos ven cada una el suyo |
-| A4 | **Casi hecho:** falta el permiso de borrado en la base de datos (`20270102000000_delete_own_progress.sql`) y activar `canDelete`. **Exportar, importar y borrar** el progreso desde «Cuenta» | M | Se recupera todo en un navegador limpio desde el fichero; al borrar, desaparecen las filas de Supabase y los datos locales |
+| A4 | **Hecho.** **Exportar, importar y borrar** el progreso desde «Cuenta» | M | Se recupera todo en un navegador limpio desde el fichero; al borrar, desaparecen las filas de Supabase y los datos locales |
 | A5 | **Aviso hecho** (`/privacidad`); falta elegir la licencia. **Licencia y aviso de privacidad:** qué se guarda, dónde y cómo borrarlo | S | Hay `LICENSE` y una página enlazada desde «Cuenta» |
 | A6 | **Hecho.** **Tests de extremo a extremo** de lección, repaso, sin conexión y cambio de cuenta | M | Se ejecutan antes de publicar y un fallo lo impide |
 
@@ -78,14 +77,14 @@ Sin esto no se debe invitar a nadie más.
 
 | Id | Qué | Tamaño | Hecho cuando |
 | --- | --- | --- | --- |
-| B1 | **Bienvenida y «Cómo estudiar»:** objetivo, ciclo, ritmo y preparación del ordenador (JDK, Node, Docker, Git, agente de código), con una comprobación de que puede ejecutar el modelo local de la fase 4 | S | Una persona nueva llega a su primera lección y tiene el entorno listo solo con la guía |
-| B2 | **Diagnóstico por módulo** con las preguntas de sus lecciones. Solo los aciertos crean tarjeta, así que las lecciones ya sabidas quedan completadas y el resto sigue pendiente | M | Acertar todas las preguntas de una lección la completa; fallar una la deja pendiente |
-| B3 | **Pantalla «Hoy»:** repaso pendiente, siguiente lección y paso del proyecto, según el tiempo disponible | M | Al abrir la app hay una sola acción principal y el plan cabe en los minutos elegidos |
+| B1 | **Hecho.** **Bienvenida y «Cómo estudiar»:** objetivo, ciclo, ritmo y preparación del ordenador (JDK, Node, Docker, Git, agente de código) | S | Una persona nueva llega a su primera lección y tiene el entorno listo solo con la guía |
+| B2 | **Hecho.** **Diagnóstico por módulo** con las preguntas de sus lecciones. Solo los aciertos crean tarjeta, así que las lecciones ya sabidas quedan completadas y el resto sigue pendiente | M | Acertar todas las preguntas de una lección la completa; fallar una la deja pendiente |
+| B3 | **Hecho.** **Pantalla «Hoy»:** repaso pendiente, siguiente lección y paso del proyecto, según el tiempo disponible | M | Al abrir la app hay una sola acción principal y el plan cabe en los minutos elegidos |
 | B4 | **Hecho.** **Repaso sostenible:** intervalos más largos y límite diario | M | Ver «Carga de repaso» |
-| B5 | **Objetivo semanal ajustable** (hoy son 5 días fijos) | S | La racha y la semana usan el objetivo elegido y se sincroniza |
-| B6 | **Recordatorio por calendario:** descargar un `.ics` recurrente, sin servidor ni coste | S | El evento se importa en el calendario del móvil y enlaza al repaso |
-| B7 | **Documentación dentro de la app:** objetivo, salidas, método, temario con lo que se aprende en cada módulo y situación del sector, generada desde estos mismos documentos | M | Se entiende todo sin abrir GitHub, funciona sin conexión y no hay texto duplicado que mantener |
-| B8 | **Elegir salida:** tronco común más product engineer, FDE o ambas. Se puede cambiar sin perder progreso | M | El roadmap y «Hoy» muestran solo lo que toca, y las horas totales se ajustan |
+| B5 | **Hecho, sin sincronizar:** se guarda en cada dispositivo y va en la exportación. **Objetivo semanal ajustable** (hoy son 5 días fijos) | S | La racha y la semana usan el objetivo elegido y se sincroniza |
+| B6 | **Hecho;** falta importarlo en un móvil real. **Recordatorio por calendario:** descargar un `.ics` recurrente, sin servidor ni coste | S | El evento se importa en el calendario del móvil y enlaza al repaso |
+| B7 | **Hecho.** **Documentación dentro de la app:** objetivo, salidas, método, temario con lo que se aprende en cada módulo y situación del sector, generada desde estos mismos documentos | M | Se entiende todo sin abrir GitHub, funciona sin conexión y no hay texto duplicado que mantener |
+| B8 | **Hecho.** **Elegir salida:** tronco común más product engineer, FDE o ambas. Se puede cambiar sin perder progreso | M | El roadmap y «Hoy» muestran solo lo que toca, y las horas totales se ajustan |
 
 **Carga de repaso (B4).** El intervalo máximo era de 16 días. Con 25 módulos de unas 13 lecciones y 3 preguntas serían unas 975 tarjetas y, con todas en la última caja, unas 61 preguntas al día. Añadir cajas de 35 y 90 días lo baja a unas 11, más las que se fallen. El límite es de 20 repasos al día, con opción de seguir. La base de datos solo admite cajas de 1 a 5, pero no ha hecho falta migrarla: las dos nuevas se deducen del intervalo (ver [ARQUITECTURA.md](ARQUITECTURA.md)). Se empieza ampliando Leitner; FSRS queda para cuando haya historial con el que ajustar algo.
 

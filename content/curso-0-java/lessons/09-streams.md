@@ -33,13 +33,7 @@ Map<Estado, Long> porEstado = tickets.stream()
         .collect(Collectors.groupingBy(Ticket::estado, Collectors.counting()));
 ```
 
-Para que el informe salga en el orden del enum (lección 7), indica el mapa de destino:
-
-```java
-Map<Estado, Long> porEstado = tickets.stream()
-        .collect(Collectors.groupingBy(Ticket::estado,
-                () -> new EnumMap<>(Estado.class), Collectors.counting()));
-```
+`groupingBy` devuelve un mapa sin orden garantizado. Tiene otra versión, con tres argumentos, que recibe también cómo crear el mapa de destino: búscala en el Javadoc de `Collectors` cuando necesites el orden del enum (lección 7).
 
 `groupingBy` solo crea claves para los valores que **aparecen**: un estado sin tickets no sale, ni siquiera con `EnumMap`. Si el informe necesita los ceros, tienes que ponerlos tú, recorriendo todos los `Estado.values()`.
 

@@ -80,7 +80,7 @@ curl -i -X PATCH -H "Content-Type: application/merge-patch+json" \
 
 Hacer `get`, comprobar y después `put`. Probando solo, nunca falla. Cambiar `HashMap` por `ConcurrentHashMap` no lo arregla, aunque una IA lo dé por resuelto: cada paso es seguro, pero el conjunto no.
 
-Tampoco metas dentro de `compute` nada lento, como un envío de correo, ni toques ahí el mismo mapa: haces esperar a otras peticiones.
+Tampoco metas dentro de `compute` nada lento, como un envío de correo: haces esperar a otras peticiones. Ni toques ahí el mismo mapa: el cambio puede perderse o fallar con `Recursive update`.
 
 Recuerda el límite: esto protege a **una** instancia de la aplicación. Con varias decide la base de datos, con `UNIQUE` o comprobando la versión, como en las lecciones 6 y 8.
 

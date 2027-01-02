@@ -18,7 +18,7 @@ Todos los proyectos del roadmap se corrigen con tests: te entregan tests en rojo
 
 ## Idea central
 
-**JUnit** (versión 6, sucesor directo de JUnit 5 con el mismo modelo de programación, *Jupiter*) ejecuta los tests. **AssertJ** expresa lo que esperas de forma legible. Un buen test sigue el patrón *preparar, actuar, comprobar*:
+**JUnit** (versión 6, sucesor directo de JUnit 5 con el mismo modelo de programación, *Jupiter*) ejecuta los tests. **AssertJ** expresa lo que esperas de forma legible. Un buen test sigue el patrón *preparar, actuar, comprobar*.
 
 Así son los tests del proyecto de este curso (en inglés, como el código):
 
@@ -57,6 +57,8 @@ Maven Surefire solo ejecuta por defecto las clases cuyo nombre empieza por `Test
 `assertThat(lista.isEmpty());` **no comprueba nada**: crea la aserción pero nunca la evalúa, así que el test pasa siempre. Lo correcto es `assertThat(lista).isEmpty();`. Un test que no puede fallar es peor que no tener test, porque da falsa confianza.
 
 Las IA generan a menudo tests que repiten la implementación: calculan el resultado esperado con la misma fórmula que el código, así que si la fórmula está mal, el test también. Escribe los valores esperados a mano, a partir de ejemplos concretos.
+
+Para saber si un test sirve, **rompe el código a propósito**: cambia una condición o devuelve otro valor y ejecútalo. Si sigue en verde, no comprueba esa regla. Después deshaz el cambio.
 
 ## Fuentes
 

@@ -48,7 +48,7 @@ describe('LessonQuiz', () => {
 
     await click('No');
 
-    expect(answers).toEqual([{ questionId: 'q1', grade: 'incorrect' }]);
+    expect(answers).toEqual([{ questionId: 'q1', grade: 'incorrect', full: false }]);
   });
 
   it('renders nothing when the lesson has no questions', async () => {
