@@ -64,7 +64,7 @@ Las reglas completas están en `docs/CONTENIDO.md`, y el validador las aplica en
 
 MVP completo y publicado en <https://andresfernandeznad.github.io/mi-academia/>.
 
-Criterio de éxito cumplido: Andrés la usó al menos 5 días por semana durante 3 semanas (del 2 al 22 de noviembre de 2026). Publicados: 0.1, 0.2, 1.1, 1.2, 1.3 y 1.4. El orden de lo que falta está en `docs/PLAN.md`.
+Criterio de éxito cumplido: Andrés la usó al menos 5 días por semana durante 3 semanas (del 2 al 22 de noviembre de 2026). Publicados: 0.1, 0.2, 1.1, 1.2, 1.3, 1.4 y 1.5. El orden de lo que falta está en `docs/PLAN.md`.
 
 ## Comandos (en `app/`)
 

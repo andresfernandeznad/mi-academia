@@ -1,0 +1,54 @@
+[
+  {
+    "id": "sesiones-y-cookies-1",
+    "type": "quiz",
+    "prompt": "¿Qué hace «HttpOnly» en la cookie de la sesión?",
+    "options": [
+      "Impide que el JavaScript de la página la lea",
+      "Hace que solo viaje por conexiones cifradas",
+      "Evita que se envíe desde otra web",
+      "La borra al cerrar el navegador"
+    ],
+    "answer": 0,
+    "explanation": "Si se cuela código en la página, no puede llevársela. Lo de viajar cifrada es Secure, y lo de otras webs, SameSite."
+  },
+  {
+    "id": "sesiones-y-cookies-2",
+    "type": "quiz",
+    "prompt": "Esta salida parece funcionar: la pantalla vuelve al principio. Pero quien había copiado la cookie sigue dentro. ¿Qué falta?",
+    "code": "@PostMapping(\"/leave\")\nvoid leave(HttpServletRequest request, HttpServletResponse response) {\n    var cookie = new Cookie(\"SESSION\", \"\");\n    cookie.setMaxAge(0);\n    response.addCookie(cookie);\n}",
+    "options": [
+      "Poner también HttpOnly en la cookie vacía",
+      "Cambiar la contraseña de la persona",
+      "Responder 401 en lugar de 200",
+      "Invalidar la sesión guardada en el servidor"
+    ],
+    "answer": 3,
+    "explanation": "Borra la cookie del navegador que ha pedido salir y nada más. La ficha sigue en el servidor y vale para cualquiera que tenga el número: falta request.getSession().invalidate()."
+  },
+  {
+    "id": "sesiones-y-cookies-3",
+    "type": "quiz",
+    "prompt": "Pasáis de un servidor a dos. Algunas personas vuelven a la pantalla de entrada sin motivo, otras no. ¿Qué es lo más probable?",
+    "options": [
+      "La cookie ha superado el tamaño máximo",
+      "El segundo servidor tiene otra hora y las caduca",
+      "Cada servidor guarda las sesiones en su propia memoria",
+      "El navegador solo admite una sesión por dominio"
+    ],
+    "answer": 2,
+    "explanation": "Depende de en qué servidor caiga cada petición. Guardarlas en un sitio común lo arregla, y de paso sobreviven a un reinicio."
+  },
+  {
+    "id": "sesiones-y-cookies-4",
+    "type": "open-answer",
+    "prompt": "Despides a una persona a las 10:00 y la das de baja en la agenda. A las 15:00 sigue consultando visitas desde su móvil. ¿Por qué, y qué dos maneras tienes de evitarlo?",
+    "answer": "La baja impide entrar de nuevo, pero ya tenía una sesión abierta y nadie la ha mirado. Puedo buscar sus sesiones y borrarlas al darla de baja, o comprobar en cada petición que sigue activa. Lo segundo cuesta una consulta más y vale para cualquier cambio; lo primero es más barato, pero hay que acordarse en cada sitio que quite un acceso.",
+    "criteria": [
+      "Explica que la sesión abierta es independiente de la baja",
+      "Propone borrar sus sesiones",
+      "Propone comprobar en cada petición que sigue activa"
+    ],
+    "explanation": "Acortar la duración reduce el problema, pero no lo quita: durante ese rato sigue dentro."
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "jwt-1",
+    "type": "quiz",
+    "prompt": "¿Qué garantiza la firma de un JWT?",
+    "options": [
+      "Que nadie más puede leer lo que lleva dentro",
+      "Que la persona sigue trabajando en la empresa",
+      "Que solo se puede usar una vez",
+      "Que nadie lo ha cambiado desde que se emitió"
+    ],
+    "answer": 3,
+    "explanation": "El contenido va en Base64 y lo lee cualquiera. La firma dice quién lo emitió y que no se ha tocado; no dice que siga siendo verdad."
+  },
+  {
+    "id": "jwt-2",
+    "type": "find-the-bug",
+    "prompt": "Cualquiera consigue entrar como encargado. ¿Qué línea se fía de algo que no ha comprobado?",
+    "code": "String roleOf(String header) {\n    var token = header.substring(\"Bearer \".length());\n    var parts = token.split(\"\\\\.\");\n    var payload = new String(Base64.getUrlDecoder().decode(parts[1]), UTF_8);\n    return mapper.readTree(payload).get(\"role\").asString();\n}",
+    "answer": 5,
+    "explanation": "Lee el contenido y usa el rol sin mirar la firma: basta con escribir uno a mano. Decodificar no es comprobar. Eso se deja al resource server de Spring Security."
+  },
+  {
+    "id": "jwt-3",
+    "type": "design-decision",
+    "prompt": "Una web en Angular con su propia API y una base de datos, usada por 30 personas. ¿Cómo mantienes la sesión?",
+    "options": [
+      "Un JWT de 24 horas guardado en localStorage",
+      "Un JWT de 10 minutos y otro más largo para renovarlo",
+      "Una sesión en el servidor con una cookie HttpOnly"
+    ],
+    "answer": 2,
+    "explanation": "Quien emite y quien comprueba son el mismo, así que el JWT no aporta nada. La sesión se anula al momento. El de 10 minutos funciona, con más piezas que mantener."
+  },
+  {
+    "id": "jwt-4",
+    "type": "open-answer",
+    "prompt": "Tu API acepta tokens de un proveedor que también usan otras aplicaciones de la empresa. Comprueba la firma y la caducidad. ¿Qué falta y qué podría pasar?",
+    "answer": "Falta comprobar para quién es, el campo «aud», y quién lo emite, «iss». Un token válido que otra aplicación ha conseguido para otra cosa, como la del comedor, serviría también en la mía: la firma es correcta y no ha caducado. Así, quien controle esa otra aplicación puede entrar aquí como cualquiera que la use.",
+    "criteria": [
+      "Nombra el destinatario (aud)",
+      "Explica que un token de otra aplicación sería aceptado",
+      "Menciona también el emisor (iss) o cómo se configura"
+    ],
+    "explanation": "Una firma correcta significa «esto lo emitió el proveedor». Falta la otra mitad: «y me lo ha dado para entrar aquí»."
+  }
+]

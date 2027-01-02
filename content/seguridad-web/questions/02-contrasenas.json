@@ -1,0 +1,47 @@
+[
+  {
+    "id": "contrasenas-1",
+    "type": "quiz",
+    "prompt": "¿Por qué SHA-256 no sirve para guardar contraseñas?",
+    "options": [
+      "Porque es muy rápido y permite probar muchísimas",
+      "Porque se puede deshacer con la clave adecuada",
+      "Porque dos textos distintos dan el mismo resultado",
+      "Porque solo admite 72 bytes de entrada"
+    ],
+    "answer": 0,
+    "explanation": "Está pensado para comprobar ficheros deprisa. Con contraseñas hace falta lo contrario: que cada intento cueste."
+  },
+  {
+    "id": "contrasenas-2",
+    "type": "find-the-bug",
+    "prompt": "Nadie puede entrar, aunque escriba bien su contraseña. ¿En qué línea está el fallo?",
+    "code": "boolean check(String email, String typed) {\n    var person = people.findByEmail(email).orElse(null);\n    if (person == null) return false;\n    var hash = encoder.encode(typed);\n    return hash.equals(person.passwordHash());\n}",
+    "answer": 5,
+    "explanation": "encode usa una sal nueva cada vez, así que el resultado nunca coincide. Se compara con encoder.matches(typed, hashGuardado), que lee la sal del texto guardado."
+  },
+  {
+    "id": "contrasenas-3",
+    "type": "design-decision",
+    "prompt": "Vas a decidir las normas de contraseña de una herramienta de trabajo sin segundo factor. ¿Cuál eliges?",
+    "options": [
+      "8 caracteres con mayúscula, número y símbolo, y obligar a cambiarla cada 90 días",
+      "12 caracteres, sin pegar desde un gestor, para que la memoricen",
+      "15 caracteres o más, cualquier texto, y rechazar las que ya se han filtrado"
+    ],
+    "answer": 2,
+    "explanation": "Las mezclas obligadas acaban en «Verano2027!», y cambiarla a menudo, en «Verano2028!». La longitud y que no esté en una lista importan más. Un gestor ayuda: no lo impidas."
+  },
+  {
+    "id": "contrasenas-4",
+    "type": "open-answer",
+    "prompt": "Al equipo le preocupa haber guardado las contraseñas «cifradas con AES, que es muy seguro». Explica el problema y qué harías con las que ya hay.",
+    "answer": "Lo que se cifra se descifra: la aplicación tiene la clave, así que quien entre en el servidor se lleva la base de datos y la clave, y las ve todas. No hace falta recuperarlas nunca, solo comprobarlas, así que tienen que ir con un hash lento, como bcrypt. Como ahora se pueden descifrar, las convertiría todas a la vez a bcrypt y borraría las cifradas, también de las copias, y la clave.",
+    "criteria": [
+      "Explica que se puede descifrar si se tiene la clave",
+      "Propone un hash lento, como bcrypt o Argon2",
+      "Da un plan para las que ya están guardadas"
+    ],
+    "explanation": "AES está bien; lo que está mal es usarlo para algo que nadie necesita volver a leer."
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "csrf-1",
+    "type": "quiz",
+    "prompt": "¿Por qué el token en una cabecera para a la otra web, si el navegador le añade las cookies igualmente?",
+    "options": [
+      "Porque la otra web no puede leer el token para copiarlo",
+      "Porque la cabecera viaja cifrada y la cookie no",
+      "Porque el token cambia de nombre en cada petición",
+      "Porque el navegador no deja enviar POST a otra web"
+    ],
+    "answer": 0,
+    "explanation": "Provocar que viajen las cookies es fácil; leerlas desde otro origen, no. Sin leer el token no puede rellenar la cabecera."
+  },
+  {
+    "id": "csrf-2",
+    "type": "find-the-bug",
+    "prompt": "La aplicación tiene bien puesta la protección CSRF. Aun así, un correo con una imagen invisible cancela visitas. ¿Qué línea lo permite?",
+    "code": "@RestController\nclass VisitController {\n    @GetMapping(\"/visits/{id}\")\n    Visit find(@PathVariable UUID id, Authentication who) { return service.find(id, who); }\n    @GetMapping(\"/visits/{id}/cancel\")\n    void cancel(@PathVariable UUID id, Authentication who) { service.cancel(id, who); }\n}",
+    "answer": 5,
+    "explanation": "Un GET no lleva token porque se supone que solo lee. Una imagen con esa dirección basta para lanzarlo. Lo que cambia datos va con POST, PATCH o DELETE."
+  },
+  {
+    "id": "csrf-3",
+    "type": "design-decision",
+    "prompt": "Un formulario público de «pedir cita» no necesita entrar ni usa la sesión. Da 403 por CSRF a quien lo usa desde la web del ayuntamiento. ¿Qué haces?",
+    "options": [
+      "Dejar sin CSRF solo esa ruta, y anotar por qué",
+      "Desactivar CSRF en toda la aplicación, que es una API",
+      "Pedir que la gente cree una cuenta antes de enviar"
+    ],
+    "answer": 0,
+    "explanation": "Si la petición no usa la sesión, no hay nada que falsificar. Las demás rutas sí la usan y siguen protegidas."
+  },
+  {
+    "id": "csrf-4",
+    "type": "open-answer",
+    "prompt": "Un compañero dice: «Tenemos CORS cerrado, así que CSRF no nos afecta». ¿Le das la razón?",
+    "answer": "No. CORS impide que la otra web lea la respuesta, pero una petición sencilla, como el envío de un formulario, sale y se ejecuta igual, con las cookies de la persona. El daño está hecho aunque nadie lea lo que contesta el servidor. Hace falta el token, y SameSite en la cookie como segunda capa.",
+    "criteria": [
+      "Dice que CORS controla la lectura de la respuesta",
+      "Explica que la petición se ejecuta igualmente",
+      "Propone el token CSRF"
+    ],
+    "explanation": "CORS y CSRF se confunden porque los dos hablan de otra web. Uno decide quién lee; el otro evita que alguien actúe por ti."
+  }
+]

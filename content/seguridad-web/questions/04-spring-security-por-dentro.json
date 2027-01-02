@@ -1,0 +1,48 @@
+[
+  {
+    "id": "spring-security-por-dentro-1",
+    "type": "quiz",
+    "prompt": "Tu @RestControllerAdvice da formato a todos los errores, pero el 401 de Spring Security sale distinto. ¿Por qué?",
+    "options": [
+      "Porque el 401 no puede llevar cuerpo",
+      "Porque se responde en un filtro, antes de llegar a los controladores",
+      "Porque hay que anotar cada controlador con @PreAuthorize",
+      "Porque Spring lo envía dos veces y la primera gana a la tuya"
+    ],
+    "answer": 1,
+    "explanation": "Quien corta es la cadena de filtros, y tu advice solo ve lo que pasa dentro de los controladores. Se configura en el AuthenticationEntryPoint."
+  },
+  {
+    "id": "spring-security-por-dentro-2",
+    "type": "find-the-bug",
+    "prompt": "Los informes deberían ser solo para encargados, pero los abre cualquiera que haya entrado. ¿Qué línea lo provoca?",
+    "code": "http.authorizeHttpRequests(rules -> rules\n    .requestMatchers(\"/health\").permitAll()\n    .requestMatchers(\"/**\").authenticated()\n    .requestMatchers(\"/reports/**\").hasRole(\"MANAGER\")\n    .anyRequest().denyAll());",
+    "answer": 3,
+    "explanation": "Gana la primera regla que encaja, y «/**» encaja con todo. La de los informes no se llega a mirar nunca: lo concreto va antes que lo general."
+  },
+  {
+    "id": "spring-security-por-dentro-3",
+    "type": "quiz",
+    "prompt": "Tu controlador comprueba la contraseña con el AuthenticationManager y responde 200. La petición siguiente da 401. ¿Qué has olvidado?",
+    "options": [
+      "Devolver el hash al navegador",
+      "Llamar otra vez al PasswordEncoder con el hash",
+      "Añadir @Transactional al método",
+      "Guardar el contexto de seguridad en la sesión"
+    ],
+    "answer": 3,
+    "explanation": "Autenticar solo te dice quién es ahora. Para la siguiente petición hay que guardarlo con el SecurityContextRepository. El formulario incluido lo hace por ti."
+  },
+  {
+    "id": "spring-security-por-dentro-4",
+    "type": "open-answer",
+    "prompt": "Un agente ha resuelto un 403 al crear visitas poniendo «csrf.disable()» y «anyRequest().permitAll()». «Ya funciona», dice. ¿Cómo lo revisas?",
+    "answer": "Funciona porque ya no hay seguridad: cualquiera, sin entrar, puede usar todas las rutas. Deshago las dos cosas y busco la causa, con el log de Spring Security en DEBUG. Si cortó el filtro CSRF, faltaba la cabecera con el token; si cortó la autorización, falta una regla para esa ruta y ese rol. Arreglo solo eso y añado una prueba de que sin entrar sigue dando 401.",
+    "criteria": [
+      "Explica que ha quitado la protección de todas las rutas",
+      "Busca qué filtro dio el 403, por ejemplo con el log",
+      "Propone un cambio limitado a la causa o una prueba que lo vigile"
+    ],
+    "explanation": "Un 403 es una respuesta correcta a una pregunta que aún no has leído. Apagar quien responde no la contesta."
+  }
+]

@@ -1,0 +1,52 @@
+[
+  {
+    "id": "cors-1",
+    "type": "quiz",
+    "prompt": "La llamada desde Angular falla con «blocked by CORS policy» y la misma con curl funciona. ¿Por qué?",
+    "options": [
+      "Porque curl envía la cookie de sesión y Angular no",
+      "Porque el servidor rechaza los navegadores",
+      "Porque Angular necesita una cabecera Access-Control en la petición",
+      "Porque la regla la aplica el navegador, no el servidor"
+    ],
+    "answer": 3,
+    "explanation": "El navegador protege a quien lo usa. curl no es un navegador y no pregunta. También por eso CORS no sirve para proteger tu API."
+  },
+  {
+    "id": "cors-2",
+    "type": "quiz",
+    "prompt": "¿Qué origen es el mismo que https://agenda.example/visitas?",
+    "options": [
+      "http://agenda.example/visitas",
+      "https://api.agenda.example/visitas",
+      "https://agenda.example:8443/visitas",
+      "https://agenda.example/api/visits"
+    ],
+    "answer": 3,
+    "explanation": "El origen es protocolo, dominio y puerto. La ruta no cuenta. Por eso servir la web y la API en el mismo dominio evita CORS."
+  },
+  {
+    "id": "cors-3",
+    "type": "design-decision",
+    "prompt": "Trabajas con Angular en el puerto 4200 y la API en el 8080. En producción irán en el mismo dominio. ¿Cómo evitas el error de CORS en tu ordenador?",
+    "options": [
+      "Permitir cualquier origen con credenciales, solo mientras desarrollas",
+      "Con el proxy del servidor de desarrollo de Angular",
+      "Desactivar la seguridad del navegador al arrancarlo"
+    ],
+    "answer": 1,
+    "explanation": "Con el proxy, el navegador ve un solo origen, igual que en producción, y no hay una configuración peligrosa que alguien pueda desplegar por error."
+  },
+  {
+    "id": "cors-4",
+    "type": "open-answer",
+    "prompt": "Ves en un cambio: «configuration.setAllowedOriginPatterns(List.of(\"*\")); configuration.setAllowCredentials(true);». El autor dice que con «*» a secas el navegador se quejaba. ¿Qué le explicas?",
+    "answer": "El navegador se quejaba con razón: no deja combinar cualquier origen con credenciales. El patrón esquiva la queja porque el servidor repite el origen que llega, sea cual sea. Así, cualquier web que visite alguien del equipo puede pedir datos con su sesión y leerlos. Hay que escribir la lista exacta de orígenes que lo necesitan o, mejor, servir la web y la API en el mismo.",
+    "criteria": [
+      "Explica que acepta cualquier origen, aunque no lo parezca",
+      "Dice que otra web podría leer datos con la sesión de la persona",
+      "Propone una lista concreta o un mismo origen"
+    ],
+    "explanation": "El mensaje de error era la protección. Cuando algo deja de quejarse, conviene preguntar qué se ha apagado."
+  }
+]
