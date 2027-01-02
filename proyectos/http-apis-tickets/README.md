@@ -150,3 +150,13 @@ Sustituye el README de tu repositorio por uno propio con:
 5. **Qué venía dado:** el contrato de la parte 1 y los tests de corrección. El operador es un supuesto.
 
 Usa solo datos inventados: nunca nombres, teléfonos ni averías reales.
+
+Desde la raíz del repositorio, guárdalo todo y une tu rama a `main`:
+
+```bash
+git add -A
+git commit -m "docs: explain the project"
+git switch main
+git merge modulo-1-1
+git push
+```

@@ -299,3 +299,33 @@ Texto.
     ]);
   });
 });
+
+describe('open answers and changes', () => {
+  const base = { prompt: '¿?', explanation: 'Porque sí.' };
+  const check = (question: object) =>
+    validateQuestions([1, 2, 3].map((n) => ({ id: `q-${n}`, ...base, ...question }))).errors.filter((e) => e.includes('q-1'));
+  const open = { type: 'open-answer', answer: 'Modelo', criteria: ['a', 'b'] };
+  const change = { type: 'review-change', code: '+a\n b', issues: [{ lines: [1], explanation: 'x' }] };
+
+  it('accepts both, also a change without issues', () => {
+    assert.deepEqual(check(open), []);
+    assert.deepEqual(check(change), []);
+    assert.deepEqual(check({ ...change, issues: [] }), []);
+  });
+
+  it('requires a model answer and criteria that can be checked', () => {
+    assert.deepEqual(check({ ...open, answer: 0, criteria: ['a'] }), [
+      'question q-1: answer must be the model answer',
+      'question q-1: criteria must have between 2 and 5 non-empty strings',
+    ]);
+  });
+
+  it('requires a diff and issues inside it', () => {
+    assert.deepEqual(check({ ...change, code: '+a\nb' }), ['question q-1: line 2 of the change must start with "+", "-" or a space']);
+    assert.deepEqual(check({ ...change, issues: undefined }), ['question q-1: issues must be an array, empty when the change is right']);
+    assert.deepEqual(check({ ...change, issues: [{ lines: [3], explanation: 'x' }, { lines: [] }] }), [
+      'question q-1: issue line must be between 1 and 2',
+      'question q-1: each issue needs lines and an explanation',
+    ]);
+  });
+});

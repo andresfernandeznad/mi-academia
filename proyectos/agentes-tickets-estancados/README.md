@@ -80,9 +80,11 @@ Añade al README de `tickets-cli`:
 3. **Cómo trabajaste con el agente:** qué hizo él, qué decidiste tú y qué tuviste que corregir.
 4. **Qué habría evitado cada corrección** y la línea que añadiste por ello a `AGENTS.md`.
 
-Súbelo y une tu rama a `main`:
+Desde la raíz del repositorio, guárdalo todo y une tu rama a `main`:
 
 ```bash
+git add -A
+git commit -m "docs: explain the project"
 git switch main
 git merge tickets-estancados
 git push

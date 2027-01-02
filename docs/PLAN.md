@@ -36,7 +36,7 @@ Comprobado en el código el 30 de diciembre de 2026, incluidos los PR 1, 2 y 3, 
 | No se puede exportar ni borrar el progreso, ni hay aviso de privacidad | A cualquier otra persona | A4, A5 |
 | El repositorio es público, pero no tiene licencia: nadie más tiene permiso claro para reutilizarlo | A cualquier otra persona | A5 |
 | No hay bienvenida, ni explicación del método, ni prueba de nivel | A quien llega nuevo | B1, B2, B7 |
-| Todas las preguntas se responden eligiendo una opción o una línea | A todos | C1, C2 |
+| Las lecciones ya escritas solo tienen preguntas de elegir: la app ya admite respuestas abiertas y revisar un cambio | A todos | C1, C2 |
 | Solo hay contenido para 3 módulos y proyecto para 2 | A todos | C3, D |
 
 ## El método que la app tiene que apoyar
@@ -94,8 +94,8 @@ Sin esto no se debe invitar a nadie más.
 
 | Id | Qué | Tamaño | Hecho cuando |
 | --- | --- | --- | --- |
-| C1 | **Respuesta abierta:** escribes, ves la respuesta modelo con sus criterios y te autoevalúas | M | El validador admite el tipo y cada lección nueva incluye al menos una |
-| C2 | **Revisar un cambio completo:** un diff con varios fallos o ninguno, y marcas dónde está cada uno | L | Distingue fallos encontrados, omitidos y falsas alarmas, y es usable a 390 px |
+| C1 | **Hecho en la app;** falta añadirlas a las lecciones ya escritas. **Respuesta abierta:** escribes, ves la respuesta modelo con sus criterios y te autoevalúas | M | El validador admite el tipo y cada lección nueva incluye al menos una |
+| C2 | **Hecho en la app;** falta una por módulo ya escrito. **Revisar un cambio completo:** un diff con varios fallos o ninguno, y marcas dónde está cada uno | L | Distingue fallos encontrados, omitidos y falsas alarmas, y es usable a 390 px |
 | C3 | **Empezado: módulo 1.1.** **Repositorio `helpdesk-ia`** (Spring Boot + Angular) con el proyecto de cada módulo, sus tests y su workflow | L | Otra persona lo copia, resuelve un módulo y la app se lo marca como superado |
 | C4 | **Guía de ejercicio en dos partes:** a mano y con un agente. **Hecho:** la guía con finalidad, objetivos, resultado del último push y portfolio, en todos los módulos con ejercicio. **Falta:** las dos partes en un mismo módulo | M | El módulo 1.1 tiene sus dos partes y se siguen sin leer el repositorio entero |
 | C5 | **Preguntar a tu propia IA:** botón que copia un prompt con la lección y la orden de guiar sin dar la solución | S | Funciona con cualquier asistente y la app no llama a ninguna API |

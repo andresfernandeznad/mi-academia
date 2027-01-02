@@ -20,7 +20,7 @@ pre {
   font-size: 0.8125rem;
 }
 
-button {
+button:not(.button) {
   width: 100%;
   min-height: 44px;
   border: 1px solid var(--border);
@@ -144,4 +144,87 @@ button {
 .explanation {
   max-width: var(--measure);
   margin: 4px 0 0;
+}
+
+.hint {
+  margin: 8px 0;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+// Diff: the sign carries the meaning; the tint only helps to scan.
+.change {
+  margin-bottom: 12px;
+
+  .added {
+    background: color-mix(in srgb, var(--correct) 7%, transparent);
+  }
+
+  .removed {
+    color: var(--muted);
+  }
+
+  .is-missed {
+    border-left: 3px dashed var(--accent-ink);
+    padding-left: 9px;
+  }
+
+  .is-marked {
+    border-left: 3px solid var(--accent-ink);
+    padding-left: 9px;
+    font-weight: 600;
+  }
+}
+
+.field {
+  display: grid;
+  gap: 4px;
+  max-width: var(--measure);
+  font-weight: 600;
+}
+
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 400;
+  resize: vertical;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+fieldset {
+  margin: 16px 0 12px;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  padding: 0;
+  font-weight: 600;
+}
+
+.criterion {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  cursor: pointer;
+
+  input {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    margin: 0;
+    accent-color: var(--accent-ink);
+  }
 }

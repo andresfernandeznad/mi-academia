@@ -51,10 +51,11 @@ docs/                     DISENO, ARQUITECTURA, CONTENIDO, ROADMAP, SUPABASE
 Las reglas completas están en `docs/CONTENIDO.md`, y el validador las aplica en el build. En resumen:
 
 - **Lección** `lessons/NN-<id>.md`: frontmatter con `id`, `title`, `minutes` (5–10) y `sources` (1–3 URLs https), `outside` opcional (qué se hace fuera de la app), y las secciones `## Por qué importa`, `## Idea central`, `## Error típico` y `## Fuentes`.
-- **Preguntas** `questions/NN-<id>.json`: 3 o más, cada una con `id` único en todo el contenido, `type` (`quiz` | `find-the-bug` | `design-decision`), `prompt`, `code` (opcional, obligatorio en `find-the-bug`), `options`, `answer` y `explanation`.
+- **Preguntas** `questions/NN-<id>.json`: 3 o más, cada una con `id` único en todo el contenido, `type` (`quiz` | `find-the-bug` | `design-decision` | `open-answer` | `review-change`), `prompt`, `code` (opcional, obligatorio en `find-the-bug`), `options`, `answer` y `explanation`.
   - En `quiz` y `design-decision`, `answer` es el índice de la opción.
   - En `find-the-bug`, `answer` es la línea del fallo, contando desde 1.
   - Las de `design-decision` son de autoevaluación.
+  - En `open-answer`, `answer` es la respuesta modelo y `criteria`, lo que se comprueba. En `review-change` no hay `answer`: los fallos del diff van en `issues`.
 
 - **Ejercicio práctico** `proyectos/<nombre>/README.md`: la única copia de la guía, que también se lee en la app. El validador exige `## Para qué sirve`, `## Qué vas a aprender`, `## Qué necesitas`, `## Cómo empezar`, `## Objetivos` y `## Para tu portfolio`.
 

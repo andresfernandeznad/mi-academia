@@ -1,7 +1,7 @@
 // Shape of the compiled content that the app reads from /content/*.json.
 // Produced by scripts/build-content.ts from the repo-level content/ folder.
 
-export type QuestionType = 'quiz' | 'find-the-bug' | 'design-decision';
+export type QuestionType = 'quiz' | 'find-the-bug' | 'design-decision' | 'open-answer' | 'review-change';
 
 interface QuestionBase {
   id: string;
@@ -31,7 +31,33 @@ export interface DesignDecisionQuestion extends QuestionBase {
   answer: number;
 }
 
-export type Question = QuizQuestion | FindTheBugQuestion | DesignDecisionQuestion;
+/** The learner writes, then compares with the model answer and ticks the criteria that they met. */
+export interface OpenAnswerQuestion extends QuestionBase {
+  type: 'open-answer';
+  /** Model answer. */
+  answer: string;
+  /** 2 to 5 statements that can be checked with yes or no. */
+  criteria: string[];
+}
+
+export interface ChangeIssue {
+  /** 1-based lines of `code`. Marking any of them finds the issue. */
+  lines: number[];
+  explanation: string;
+}
+
+/** The learner marks every faulty line of a diff, or none: `issues` may be empty. */
+export interface ReviewChangeQuestion extends QuestionBase {
+  type: 'review-change';
+  /** Every line starts with "+", "-" or a space. */
+  code: string;
+  issues: ChangeIssue[];
+}
+
+/** Answered by picking one thing. */
+export type ChoiceQuestion = QuizQuestion | FindTheBugQuestion | DesignDecisionQuestion;
+
+export type Question = ChoiceQuestion | OpenAnswerQuestion | ReviewChangeQuestion;
 
 export interface LessonSummary {
   id: string;

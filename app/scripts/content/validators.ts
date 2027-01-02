@@ -5,7 +5,7 @@ import type { Lesson, Objective, OutsideTask, ProjectRef, Question, QuestionType
 export type ParsedLesson = Omit<Lesson, 'moduleId' | 'questions' | 'html'> & { markdown: string };
 
 const REQUIRED_SECTIONS = ['## Por qué importa', '## Idea central', '## Error típico', '## Fuentes'];
-const QUESTION_TYPES: QuestionType[] = ['quiz', 'find-the-bug', 'design-decision'];
+const QUESTION_TYPES: QuestionType[] = ['quiz', 'find-the-bug', 'design-decision', 'open-answer', 'review-change'];
 const MIN_QUESTIONS = 3;
 const BRIEF_SECTIONS = [
   '## Para qué sirve',
@@ -256,6 +256,20 @@ export function validateQuestions(data: unknown): { questions: Question[]; error
       return;
     }
 
+    if (type === 'open-answer') {
+      const { criteria } = item;
+      if (!isNonEmptyString(answer)) fail('answer must be the model answer');
+      if (!Array.isArray(criteria) || criteria.length < 2 || criteria.length > 5 || !criteria.every(isNonEmptyString)) {
+        fail('criteria must have between 2 and 5 non-empty strings');
+      }
+      return;
+    }
+
+    if (type === 'review-change') {
+      validateChange(code, item['issues'], fail);
+      return;
+    }
+
     if (type === 'find-the-bug') {
       const lines = isNonEmptyString(code) ? code.split('\n').length : 0;
       if (lines === 0) fail('find-the-bug needs code');
@@ -275,4 +289,28 @@ export function validateQuestions(data: unknown): { questions: Question[]; error
   });
 
   return { questions: errors.length === 0 ? (data as Question[]) : [], errors };
+}
+
+function validateChange(code: unknown, issues: unknown, fail: (message: string) => void): void {
+  const lines = isNonEmptyString(code) ? code.split('\n') : [];
+  if (lines.length === 0) fail('review-change needs code');
+  const odd = lines.findIndex((line) => !/^[+\- ]/.test(line));
+  if (odd >= 0) fail(`line ${odd + 1} of the change must start with "+", "-" or a space`);
+  if (!Array.isArray(issues)) {
+    fail('issues must be an array, empty when the change is right');
+    return;
+  }
+  const taken = new Set<number>();
+  for (const issue of issues) {
+    const marked: unknown = isRecord(issue) && issue['lines'];
+    if (!isRecord(issue) || !isNonEmptyString(issue['explanation']) || !Array.isArray(marked) || marked.length === 0) {
+      fail('each issue needs lines and an explanation');
+      continue;
+    }
+    for (const line of marked) {
+      if (!Number.isInteger(line) || line < 1 || line > lines.length) fail(`issue line must be between 1 and ${lines.length}`);
+      else if (taken.has(line)) fail(`line ${line} belongs to two issues`);
+      taken.add(line);
+    }
+  }
 }
