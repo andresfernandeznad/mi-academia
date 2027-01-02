@@ -3,6 +3,7 @@ import { LessonSummary, ModuleSummary } from '../content/content.model';
 export type Step =
   | { kind: 'review'; count: number; minutes: number }
   | { kind: 'lesson'; module: ModuleSummary; lesson: LessonSummary; minutes: number }
+  | { kind: 'challenge'; module: ModuleSummary; minutes: number }
   | { kind: 'project'; module: ModuleSummary; objective: string; minutes: number };
 
 const REVIEW_MINUTES = 0.5;
@@ -24,9 +25,11 @@ export interface PlanInput {
   isLessonDone: (lesson: LessonSummary) => boolean;
   /** Title of the next objective of its project; undefined without project or once it is finished. */
   pendingProject: (module: ModuleSummary) => string | undefined;
+  /** Whether its 30-day challenge is waiting to be done. */
+  challengeDue: (module: ModuleSummary) => boolean;
 }
 
-/** Reviews first, because they expire. Then the project that is ready to build, or the next lessons. */
+/** Reviews first, because they expire. Then a challenge whose day has come, the project that is ready to build, or the next lessons. */
 export function planToday(input: PlanInput): Step[] {
   let left = input.minutes - input.spent;
   const steps: Step[] = [];
@@ -39,6 +42,11 @@ export function planToday(input: PlanInput): Step[] {
   if (count > 0) add({ kind: 'review', count, minutes: count * REVIEW_MINUTES });
 
   const available = input.modules.filter((module) => module.available);
+  const challenge = available.find(input.challengeDue);
+  if (challenge && left >= MIN_PROJECT_MINUTES) {
+    add({ kind: 'challenge', module: challenge, minutes: left });
+    return steps;
+  }
   const ready = available.find((module) => module.lessons.every(input.isLessonDone) && input.pendingProject(module));
   if (ready && left >= MIN_PROJECT_MINUTES) {
     add({ kind: 'project', module: ready, objective: input.pendingProject(ready)!, minutes: left });

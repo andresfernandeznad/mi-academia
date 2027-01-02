@@ -3,7 +3,8 @@ import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, TestRequest, provideHttpClientTesting } from '@angular/common/http/testing';
 import { provideRouter, withComponentInputBinding } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
-import { indexFixture, indexWithProjectFixture } from '../../content/content.fixtures';
+import { indexFixture, indexWithProjectFixture, projectFixture } from '../../content/content.fixtures';
+import { DELIVERIES_STORAGE_KEY } from '../../evidence/deliveries.service';
 import { CardState } from '../../review/leitner';
 import { InMemoryReviewRepository, ReviewRepository } from '../../review/review.repository';
 import { ReviewService } from '../../review/review.service';
@@ -17,7 +18,7 @@ describe('ModulePage', () => {
   let http: HttpTestingController;
 
   /** `github` answers the project check; without it, the index has no project. */
-  const open = async (url: string, cards: CardState[] = [], github?: (request: TestRequest) => void) => {
+  const open = async (url: string, cards: CardState[] = [], github?: (request: TestRequest) => void, index = indexFixture) => {
     localStorage.removeItem(PROJECT_STATUS_STORAGE_KEY);
     TestBed.configureTestingModule({
       providers: [
@@ -30,7 +31,7 @@ describe('ModulePage', () => {
     http = TestBed.inject(HttpTestingController);
     await TestBed.inject(ReviewService).ready;
     harness = await RouterTestingHarness.create(url);
-    http.expectOne('content/index.json').flush(github ? indexWithProjectFixture : indexFixture);
+    http.expectOne('content/index.json').flush(github ? indexWithProjectFixture : index);
     if (github) {
       await vi.waitFor(() => github(http.expectOne((request) => request.url.startsWith('https://api.github.com/'))));
     }
@@ -85,6 +86,20 @@ describe('ModulePage', () => {
 
   it('shows no project section when the module has none', async () => {
     expect(project(await open('/m/curso-0-java'))).toBeNull();
+  });
+
+  it('shows the challenge a month after delivering a project without tests', async () => {
+    const { tests: _, ...project } = projectFixture;
+    const [first, ...rest] = indexFixture.phases;
+    const challenge = { title: 'Cuotas', time: '1 h', objectives: [] };
+    const index = { ...indexFixture, phases: [{ ...first, modules: [{ ...first.modules[0], project, challenge }] }, ...rest] };
+    const url = 'https://github.com/ana/x';
+    localStorage.setItem(DELIVERIES_STORAGE_KEY, JSON.stringify({ 'curso-0-java': { url, on: '2026-10-01', missing: 0 } }));
+    const page = await open('/m/curso-0-java', [], undefined, index);
+    localStorage.removeItem(DELIVERIES_STORAGE_KEY);
+
+    expect(page.textContent).toContain('valorado por ti');
+    expect(page.querySelector('.challenge a')?.getAttribute('href')).toBe('/m/curso-0-java/reto');
   });
 
   it('tells the user when the module does not exist', async () => {

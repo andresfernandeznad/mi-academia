@@ -1,5 +1,6 @@
 import { Injectable, inject } from '@angular/core';
 import { ActiveAccount, RELOAD } from '../account/active-account';
+import { DELIVERIES_STORAGE_KEY, DeliveriesService } from '../evidence/deliveries.service';
 import { OBJECTIVES_STORAGE_KEY, ObjectivesService } from '../exercises/objectives.service';
 import { LEARNER_REPO_STORAGE_KEY, LearnerRepoService } from '../project-status/learner-repo.service';
 import { PROJECT_FEEDBACK_STORAGE_KEY } from '../project-status/project-feedback.service';
@@ -29,6 +30,7 @@ export class BackupService {
   private readonly repos = inject(LearnerRepoService);
   private readonly path = inject(StudyPathService);
   private readonly plan = inject(StudyPlanService);
+  private readonly deliveries = inject(DeliveriesService);
   private readonly limit = inject(DailyLimit);
   private readonly cardStore = inject(ReviewRepository);
   private readonly dayStore = inject(StudyDaysRepository);
@@ -50,6 +52,7 @@ export class BackupService {
       repos: this.repos.all(),
       path: this.path.current(),
       plan: this.plan.current(),
+      deliveries: this.deliveries.all(),
     };
   }
 
@@ -63,6 +66,7 @@ export class BackupService {
     this.repos.merge(backup.repos);
     this.path.choose(backup.path);
     if (backup.plan) this.plan.change(backup.plan);
+    this.deliveries.merge(backup.deliveries ?? {});
     return { cards: backup.cards.length, days: backup.days.length };
   }
 
@@ -86,9 +90,13 @@ export class BackupService {
       this.sync.resume();
       throw error;
     }
-    const own = [OBJECTIVES_STORAGE_KEY, LEARNER_REPO_STORAGE_KEY, STUDY_PATH_STORAGE_KEY, STUDY_PLAN_STORAGE_KEY].map((key) =>
-      [key, this.account?.key].filter(Boolean).join(':'),
-    );
+    const own = [
+      OBJECTIVES_STORAGE_KEY,
+      DELIVERIES_STORAGE_KEY,
+      LEARNER_REPO_STORAGE_KEY,
+      STUDY_PATH_STORAGE_KEY,
+      STUDY_PLAN_STORAGE_KEY,
+    ].map((key) => [key, this.account?.key].filter(Boolean).join(':'));
     // Results of tests are kept by repository, not by account. They are only a copy of what GitHub says.
     for (const key of [...own, this.limit.key, PROJECT_STATUS_STORAGE_KEY, PROJECT_FEEDBACK_STORAGE_KEY]) {
       localStorage.removeItem(key);

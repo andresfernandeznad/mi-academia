@@ -2,7 +2,7 @@
 @if (brief.error()) {
   <p class="state">
     @if (module() && !project()) {
-      Este módulo no tiene ejercicio práctico.
+      Este módulo no tiene {{ kind() === 'reto' ? 'reto' : 'ejercicio práctico' }}.
     } @else {
       No se pudo cargar el ejercicio. Comprueba la conexión y vuelve a entrar.
     }
@@ -10,7 +10,7 @@
 } @else if (brief.value(); as brief) {
   <div class="sheet">
     <header>
-      <p class="meta">Ejercicio práctico</p>
+      <p class="meta">{{ kind() === 'reto' ? 'Reto sin ayuda' : 'Ejercicio práctico' }}</p>
       <h1 class="page-title">{{ brief.title }}</h1>
       @if (project(); as project) {
         <p class="meta facts">En el ordenador, fuera de la app · {{ project.time }}</p>
@@ -121,6 +121,10 @@
     <!-- Trusted HTML rendered from the project README at build time; Angular still sanitizes it. -->
     <article class="prose" [innerHTML]="brief.html"></article>
 
+    @if (kind() === 'proyecto') {
+      <app-ask-ai kind="exercise" [title]="brief.title" [html]="fullHtml()" />
+    }
+
     <section class="goals prose" #goals>
       <h2>Objetivos</h2>
       @for (group of groups(); track group.title) {
@@ -172,6 +176,10 @@
         </a>
       }
     </section>
+
+    @if (project() && !project()!.tests && progress(); as progress) {
+      <app-delivery-form [moduleId]="moduleId()" [kind]="kind()" [missing]="progress.total - progress.done.size" />
+    }
 
     <article class="prose after" [innerHTML]="brief.htmlAfter"></article>
   </div>

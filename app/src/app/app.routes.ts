@@ -6,6 +6,12 @@ export const routes: Routes = [
   // Before the lesson route: these are reserved lesson ids (compile-content.ts).
   {
     path: 'm/:moduleId/proyecto',
+    data: { kind: 'proyecto' },
+    loadComponent: () => import('./features/project/project.page').then((m) => m.ProjectPage),
+  },
+  {
+    path: 'm/:moduleId/reto',
+    data: { kind: 'reto' },
     loadComponent: () => import('./features/project/project.page').then((m) => m.ProjectPage),
   },
   {

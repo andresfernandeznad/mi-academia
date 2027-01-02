@@ -3,6 +3,7 @@ import { join } from 'node:path';
 import { marked } from 'marked';
 import type {
   ContentIndex,
+  ExerciseKind,
   Lesson,
   ModuleSummary,
   ObjectiveSummary,
@@ -65,15 +66,16 @@ export function compileContent(contentDir: string, repoDir = join(contentDir, '.
     return { index: { title: '', phases: [] }, lessons, questions: [], briefs, errors };
   }
 
-  const compileProject = (moduleId: string, data: unknown): ProjectSummary | undefined => {
+  const compileProject = (moduleId: string, kind: ExerciseKind, data: unknown): ProjectSummary | undefined => {
     const moduleFile = `${moduleId}/module.json`;
-    const checked = validateProject(data);
+    const field = kind === 'reto' ? 'challenge' : 'project';
+    const checked = validateProject(data, field);
     errors.push(...checked.errors.map((e) => `${moduleFile}: ${e}`));
     if (!checked.project) return undefined;
 
     const { brief: briefFile, time, tests } = checked.project;
     if (!existsSync(join(repoDir, briefFile))) {
-      errors.push(`${briefFile}: file not found (project.brief in ${moduleFile})`);
+      errors.push(`${briefFile}: file not found (${field}.brief in ${moduleFile})`);
       return undefined;
     }
     const parsed = parseBrief(readFileSync(join(repoDir, briefFile), 'utf8'));
@@ -87,8 +89,10 @@ export function compileContent(contentDir: string, repoDir = join(contentDir, '.
       ways: ways.map((way) => ({ kind: way.kind, html: marked.parseInline(way.markdown, { async: false }) })),
     }));
     checkGraded(briefFile, objectives, tests);
+    if (kind === 'reto' && tests) errors.push(`${moduleFile}: a challenge has no tests, the learner grades it`);
     briefs.push({
       moduleId,
+      kind,
       title,
       html: marked.parse(before, { async: false }),
       objectives,
@@ -133,13 +137,14 @@ export function compileContent(contentDir: string, repoDir = join(contentDir, '.
     }
 
     const meta = readJson(moduleFile) as
-      | { id?: string; description?: string; lessons?: unknown; project?: unknown }
+      | { id?: string; description?: string; lessons?: unknown; project?: unknown; challenge?: unknown }
       | undefined;
     if (!meta) return summary;
     if (meta.id !== entry.id) {
       errors.push(`${moduleFile}: id "${String(meta.id)}" must match its folder "${entry.id}"`);
     }
-    const project = meta.project === undefined ? undefined : compileProject(entry.id, meta.project);
+    const project = meta.project === undefined ? undefined : compileProject(entry.id, 'proyecto', meta.project);
+    const challenge = meta.challenge === undefined ? undefined : compileProject(entry.id, 'reto', meta.challenge);
 
     if (!Array.isArray(meta.lessons) || meta.lessons.length === 0) {
       errors.push(`${moduleFile}: lessons must be a non-empty array of file slugs`);
@@ -193,6 +198,7 @@ export function compileContent(contentDir: string, repoDir = join(contentDir, '.
       available: true,
       description: meta.description,
       ...(project && { project }),
+      ...(challenge && { challenge }),
     };
   };
 

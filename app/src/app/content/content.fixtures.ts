@@ -54,6 +54,7 @@ export const projectFixture: ProjectSummary = {
 
 export const briefFixture: ProjectBrief = {
   moduleId: 'curso-0-java',
+  kind: 'proyecto',
   title: 'Importador de tickets',
   html: '<p>Una CLI.</p><h2>Cómo empezar</h2><pre><code>mvn test</code></pre>',
   objectives: projectFixture.objectives.map((objective) => ({

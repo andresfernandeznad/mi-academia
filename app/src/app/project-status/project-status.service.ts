@@ -3,6 +3,7 @@ import { DOCUMENT, DestroyRef, Injectable, inject, signal } from '@angular/core'
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { timeout } from 'rxjs';
 import { ProjectRef } from '../content/content.model';
+import { localDate } from '../review/leitner';
 import { NOW } from '../review/today';
 import { LearnerRepoService } from './learner-repo.service';
 import { WorkflowRun, isOfficial } from './project-feedback';
@@ -12,7 +13,7 @@ export type ProjectStatus = 'checking' | 'passed' | 'pending' | 'unknown';
 
 interface StoredStatus {
   status: Exclude<ProjectStatus, 'checking'>;
-  /** Instant (ISO 8601) of the last answer from GitHub, including refusals. */
+  /** Instant (ISO 8601) of the last answer from GitHub, including refusals. Once passed, of the run that passed. */
   checkedAt: string;
 }
 
@@ -65,6 +66,13 @@ export class ProjectStatusService {
     return this.unreachable().has(key) ? 'unknown' : (this.stored()[key]?.status ?? 'checking');
   }
 
+  /** Local day on which the tests passed, as far as this device knows. */
+  passedOn(entry: ProjectRef): string | undefined {
+    const project = this.repos.resolve(entry);
+    const last = project && this.stored()[keyOf(project)];
+    return last?.status === 'passed' ? localDate(new Date(last.checkedAt)) : undefined;
+  }
+
   /** Asks GitHub about the projects that need it; cheap to call on every visit. */
   check(projects: readonly ProjectRef[]): void {
     for (const entry of projects) {
@@ -101,9 +109,11 @@ export class ProjectStatusService {
       .subscribe({
         next: (body) => {
           // With a grader, a success only counts if it comes from the original tests.
-          const official = body?.workflow_runs?.filter((run) => isOfficial(run, project)).length;
-          const count = project.grader ? official : body?.total_count;
-          this.answered(key, typeof count !== 'number' ? 'unknown' : count > 0 ? 'passed' : 'pending');
+          const runs = body?.workflow_runs?.filter((run) => !project.grader || isOfficial(run, project));
+          const count = project.grader ? runs?.length : body?.total_count;
+          // GitHub lists the newest first. The day of the oldest is the same on every device.
+          const passedAt = runs?.at(-1)?.updated_at;
+          this.answered(key, typeof count !== 'number' ? 'unknown' : count > 0 ? 'passed' : 'pending', passedAt);
         },
         error: (error: unknown) => {
           if (isUnreachable(error)) {
@@ -117,10 +127,10 @@ export class ProjectStatusService {
       });
   }
 
-  private answered(key: string, status: StoredStatus['status']): void {
+  private answered(key: string, status: StoredStatus['status'], passedAt?: string): void {
     this.running.delete(key);
     this.unreachable.update((keys) => new Set([...keys].filter((other) => other !== key)));
-    this.stored.update((all) => ({ ...all, [key]: { status, checkedAt: this.now() } }));
+    this.stored.update((all) => ({ ...all, [key]: { status, checkedAt: (status === 'passed' && passedAt) || this.now() } }));
     try {
       localStorage.setItem(PROJECT_STATUS_STORAGE_KEY, JSON.stringify(this.stored()));
     } catch {

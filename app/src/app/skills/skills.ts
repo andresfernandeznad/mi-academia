@@ -1,17 +1,19 @@
 import { ModuleSummary, Skill, SkillLevel, StudyPath } from '../content/content.model';
 
 /**
- * What proves a module. `proven`: its project has passed the original tests. `pending`: it can be
- * proved and it is not yet. `unproven`: nothing in it is graded automatically. `soon`: no content.
- * Reading lessons and ticking objectives by hand never count.
+ * What proves a module. `proven`: its project has passed the original tests. `delivered`: its project
+ * has no tests, and the learner published it and graded it. `pending`: none of that yet. `soon`: no
+ * content, or without project yet. Reading lessons and ticking objectives by hand never count.
  */
-export type Evidence = 'proven' | 'pending' | 'unproven' | 'soon';
+export type Evidence = 'proven' | 'delivered' | 'pending' | 'soon';
 
 export interface SkillProgress {
   id: string;
   title: string;
   state: 'proven' | 'partial' | 'pending';
+  /** Modules with a proof, and how many of those the learner graded. */
   proven: number;
+  delivered: number;
   modules: { module: ModuleSummary; evidence: Evidence }[];
 }
 
@@ -37,9 +39,10 @@ export function pathSkills(
     const all = modules.filter((module) => skill.modules.includes(module.id));
     const inPath = all.filter((module) => isInPath(module, path));
     const rows = (inPath.length > 0 ? inPath : all).map((module) => ({ module, evidence: evidenceOf(module) }));
-    const proven = rows.filter((row) => row.evidence === 'proven').length;
+    const delivered = rows.filter((row) => row.evidence === 'delivered').length;
+    const proven = rows.filter((row) => row.evidence === 'proven').length + delivered;
     const state = proven === 0 ? 'pending' : proven < rows.length ? 'partial' : 'proven';
-    return { id: skill.id, title: skill.title, state, proven, modules: rows };
+    return { id: skill.id, title: skill.title, state, proven, delivered, modules: rows };
   };
   const at = (level: 'core' | 'helpful') => skills.filter((skill) => levelOf(skill, path) === level).map(progress);
   return { core: at('core'), helpful: at('helpful') };
