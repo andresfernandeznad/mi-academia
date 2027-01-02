@@ -121,6 +121,13 @@ Así se cambia el almacenamiento sin tocar la lógica, y los tests no dependen d
 - El progreso sin cuenta **se une solo si lo confirmas**. Primero se copia (gana la tarjeta más reciente) y al final se borra el original: si algo falla, no se pierde nada.
 - Al salir, el progreso de la cuenta deja de verse, pero sigue en el dispositivo sin cifrar. Borrarlo es la tarea A4 del [plan](PLAN.md).
 
+### Copia de seguridad y borrado
+
+- La copia exportada es un JSON con versión: tarjetas, días, objetivos, repositorios y salida. Al recuperarla **se suma** a lo que haya con las mismas reglas que la sincronización. Un fichero con algo no válido se rechaza entero.
+- Al borrar, primero se vacía la nube y después el dispositivo: si falla la nube, aquí no se ha perdido nada. Antes se para la sincronización, y al final la app se recarga, para que nada vuelva a subir.
+- Sin política de borrado, RLS no da error: borra cero filas. Por eso se comprueba que no queda ninguna.
+- **Límite conocido:** otro dispositivo con la misma cuenta conserva su copia y la vuelve a subir. La app lo avisa.
+
 ### Sincronización
 
 - IndexedDB es la fuente de verdad offline; Supabase es la copia compartida.
@@ -174,6 +181,7 @@ Valores medidos en la auditoría de diseño:
 
 ## Tests
 
+- **Extremo a extremo:** Playwright (`app/e2e/`) sobre el build de producción, con su service worker y bajo `/mi-academia/`. No sale a la red: GitHub y Supabase se simulan. Se ejecuta con `npm run build -- --base-href /mi-academia/` y `npm run e2e`.
 - **Contenido:** `node:test` sobre el validador y el compilador, con ficheros temporales.
 - **App:** Vitest con jsdom. Las páginas se prueban con `RouterTestingHarness` y `HttpTestingController`. Ojo: si `ContentService` deja una petición pendiente, `whenStable()` no resuelve, así que hay que responder también `index.json`.
 - **Proyectos Java:** JUnit 6 + AssertJ; se entregan con los tests en rojo.

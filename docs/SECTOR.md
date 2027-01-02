@@ -46,7 +46,9 @@ Lleva un producto, casi siempre de IA o datos, a funcionar **dentro de un client
 | --- | --- | --- | --- | --- |
 | Backend, datos y APIs | Sí | Sí | Sí | 0.1, 1.1–1.5 |
 | Frontend | Sí | Sí, a menudo React | A veces | 2.1, 5.4 |
-| Tests, observabilidad, nube | Sí | Sí | Sí | 2.2–2.4 |
+| Tests | Sí | Sí | Sí | 2.2 |
+| Observabilidad y despliegue | Sí | Sí | Sí | 2.3 |
+| Nube e infraestructura | Sí | Sí | Sí | 2.4 |
 | Diseño de sistemas | Sí | Sí | Sí | 3.1–3.3 |
 | Programar con agentes y verificar | Sí | Sí | Sí | 0.2 |
 | LLM, RAG, evaluación y agentes | Sí | Sí | Central | 4.1–4.4 |
