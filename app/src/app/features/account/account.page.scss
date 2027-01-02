@@ -58,7 +58,8 @@
   font-size: 0.875rem;
 }
 
-.unclaimed {
+.unclaimed,
+.data {
   max-width: var(--measure);
   margin-top: 32px;
   padding-top: 20px;
@@ -72,4 +73,13 @@
   p {
     margin: 0 0 12px;
   }
+}
+
+.data h2:not(:first-child) {
+  margin-top: 28px;
+}
+
+.button.danger {
+  border-color: var(--incorrect);
+  color: var(--incorrect);
 }

@@ -30,6 +30,15 @@ export class ObjectivesService {
     }
   }
 
+  /** Everything that is ticked, by module, for the backup. */
+  all(): Ticks {
+    return this.ticks();
+  }
+
+  merge(other: Ticks): void {
+    for (const [moduleId, ids] of Object.entries(other)) for (const id of ids) this.set(moduleId, id, true);
+  }
+
   private read(fallback: Ticks = {}): Ticks {
     try {
       const all: unknown = JSON.parse(localStorage.getItem(this.key) ?? 'null');

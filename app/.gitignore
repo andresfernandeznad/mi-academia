@@ -45,3 +45,7 @@ Thumbs.db
 
 # Compiled content (scripts/build-content.ts)
 /generated
+
+# Playwright
+/test-results
+/playwright-report

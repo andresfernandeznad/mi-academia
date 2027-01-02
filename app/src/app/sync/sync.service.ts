@@ -34,6 +34,7 @@ export class SyncService {
 
   private running: Promise<void> | null = null;
   private pending = false;
+  private paused = false;
   private timer?: ReturnType<typeof setTimeout>;
 
   constructor() {
@@ -64,6 +65,19 @@ export class SyncService {
     });
   }
 
+  /** Stops every sync and waits for the running one, so that nothing uploads what is being deleted. */
+  async pause(): Promise<void> {
+    this.paused = true;
+    this.pending = false;
+    clearTimeout(this.timer);
+    await this.running;
+  }
+
+  resume(): void {
+    this.paused = false;
+    void this.syncNow();
+  }
+
   /** Debounced sync, for frequent triggers. */
   syncSoon(): void {
     clearTimeout(this.timer);
@@ -72,6 +86,7 @@ export class SyncService {
 
   /** Runs one sync now; a call during a running sync queues exactly one more pass. */
   async syncNow(): Promise<void> {
+    if (this.paused) return;
     if (this.running) {
       this.pending = true;
       return this.running;

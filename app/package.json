@@ -11,8 +11,9 @@
     "prestart": "npm run content",
     "prebuild": "npm run content",
     "test:content": "node --test \"scripts/**/*.test.ts\"",
-    "typecheck:scripts": "tsc -p scripts",
-    "test:all": "npm run test:content && ng test --watch=false"
+    "typecheck:scripts": "tsc -p scripts && tsc -p e2e",
+    "test:all": "npm run test:content && ng test --watch=false",
+    "e2e": "playwright test"
   },
   "private": true,
   "packageManager": "npm@11.19.1",
@@ -35,6 +36,7 @@
     "@angular/build": "^22.2.5",
     "@angular/cli": "^22.2.5",
     "@angular/compiler-cli": "^22.2.0",
+    "@playwright/test": "1.63.0",
     "@types/node": "^24.19.2",
     "fake-indexeddb": "6.2.6",
     "jsdom": "^30.0.0",

@@ -5,6 +5,8 @@ import { SupabaseClientProvider } from './supabase-client';
 // The factory runs at injection time, after this module (and SupabaseStudyDaysStore below) is evaluated.
 @Injectable({ providedIn: 'root', useFactory: () => inject(SupabaseStudyDaysStore) })
 export abstract class RemoteStudyDaysStore {
+  /** Fails if anything is left. */
+  abstract deleteAll(userId: string): Promise<void>;
   abstract fetchAll(userId: string): Promise<string[]>;
   abstract insert(userId: string, days: string[]): Promise<void>;
 }
@@ -29,6 +31,14 @@ export class SupabaseStudyDaysStore extends RemoteStudyDaysStore {
     const rows = days.map((day) => ({ user_id: userId, day }));
     const { error } = await client.from('study_days').upsert(rows, { onConflict: 'user_id,day', ignoreDuplicates: true });
     if (error) throw error;
+  }
+
+  async deleteAll(userId: string): Promise<void> {
+    const client = await this.requireClient();
+    const { error } = await client.from('study_days').delete().eq('user_id', userId);
+    if (error) throw error;
+    // Without a delete policy, RLS hides the rows from the delete and it "succeeds" on none of them.
+    if ((await this.fetchAll(userId)).length > 0) throw new Error('study_days still has rows');
   }
 
   private async requireClient() {

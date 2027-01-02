@@ -22,5 +22,6 @@ export const routes: Routes = [
   },
   { path: 'repaso', loadComponent: () => import('./features/review/review.page').then((m) => m.ReviewPage) },
   { path: 'cuenta', loadComponent: () => import('./features/account/account.page').then((m) => m.AccountPage) },
+  { path: 'privacidad', loadComponent: () => import('./features/privacy/privacy.page').then((m) => m.PrivacyPage) },
   { path: '**', redirectTo: '' },
 ];

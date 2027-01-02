@@ -34,6 +34,8 @@ Además del plan original:
 - **Mapa de competencias** (F1), en `/competencias`: qué pide el sector, qué has demostrado con un proyecto superado y qué falta para full stack, product engineer o FDE.
 - **Tutor en tu agente de código** (F2): el `AGENTS.md` de `helpdesk-ia-base` pregunta y da pistas en lo que va a mano, sin dar la solución.
 - **Respuestas abiertas y revisión de cambios** (C1 y C2): escribes y comparas con una respuesta modelo, o revisas un diff y la app separa fallos encontrados, omitidos y falsas alarmas. Lo que escribes no se guarda.
+- **Tus datos** (A4 y A5): exportar el progreso, recuperarlo en otro navegador y borrarlo, desde «Cuenta», y una página que explica qué se guarda y dónde.
+- **Tests de extremo a extremo** (A6): lección, repaso, sin conexión, copia de seguridad y cambio de cuenta. Si fallan, no se publica.
 
 **Congelación de features:** terminó el 22 de noviembre de 2026, con el periodo de prueba.
 
@@ -76,7 +78,7 @@ Todo lo que falta, con su orden y su criterio de terminado, está en [PLAN.md](P
 | Los fragmentos de código de las lecciones 02 a 11 usan nombres en español; la regla dice código en inglés | Inconsistencia con el proyecto CLI (en inglés) | Decidir la convención y, si toca, pasarlos al inglés |
 | Los objetivos marcados a mano solo se guardan en el dispositivo | En otro dispositivo aparecen sin marcar | Sincronizarlos con Supabase (tabla nueva) e incluirlos en la exportación (A4) |
 | La descarga de `review_cards` no pagina y la API de Supabase devuelve [1.000 filas como máximo](https://supabase.com/docs/reference/javascript/select) por defecto; con los 25 módulos habrá unas 975 tarjetas | Por encima de 1.000, un dispositivo nuevo no recibiría todo el progreso | Paginar la lectura antes de acercarse a esa cifra |
-| Sin tests end-to-end | Login, offline y aviso de versión solo se han verificado a mano | Playwright con un par de flujos críticos |
+| Sin test del login real ni del aviso de versión | Un cambio de GitHub o de Supabase en el login no se detectaría hasta usarlo | Revisarlos a mano al tocarlos |
 | Maven 3.8.6 en local | Avisos con JDK 25 | Actualizar a Maven 3.9 |
 
 ## Cómo iterar

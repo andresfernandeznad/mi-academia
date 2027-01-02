@@ -5,11 +5,13 @@ import { AccountUser, AuthService } from '../../sync/auth.service';
 import { SyncService, SyncStatus } from '../../sync/sync.service';
 import { ActiveAccount } from '../../account/active-account';
 import { UnclaimedProgressService } from '../../account/unclaimed-progress.service';
+import { BackupService } from '../../backup/backup.service';
 import { AccountPage } from './account.page';
 
 describe('AccountPage', () => {
   let fixture: ComponentFixture<AccountPage>;
   let calls: string[];
+  let deleteFails = false;
   const configured = signal(true);
   const user = signal<AccountUser | null>(null);
   const error = signal<string | null>(null);
@@ -32,6 +34,15 @@ describe('AccountPage', () => {
         {
           provide: UnclaimedProgressService,
           useValue: { found, asking, busy: signal(false), failed: signal(false), claim: async () => calls.push('claim') },
+        },
+        {
+          provide: BackupService,
+          useValue: {
+            deleteEverything: async () => {
+              calls.push('delete');
+              if (deleteFails) throw new Error('denied');
+            },
+          },
         },
         { provide: SyncService, useValue: { status, lastSyncedAt, syncNow: async () => calls.push('syncNow') } },
       ],
@@ -65,7 +76,7 @@ describe('AccountPage', () => {
     const el = await render();
 
     expect(el.textContent).toContain('solo en este dispositivo');
-    expect(el.querySelector('button')).toBeNull();
+    expect(el.textContent).not.toContain('Entrar con GitHub');
   });
 
   it('offers to sign in with GitHub when signed out', async () => {
@@ -125,5 +136,24 @@ describe('AccountPage', () => {
     expect(el.textContent).toContain('12 preguntas y 1 día');
     await click(el, 'Unir a mi cuenta');
     expect(calls).toEqual(['claim']);
+  });
+
+  it('deletes only after confirming, and says so when it fails', async () => {
+    const el = await render();
+    await click(el, 'Borrar mi progreso');
+    expect(calls).toEqual([]);
+    expect(el.textContent).toContain('No se puede deshacer');
+
+    deleteFails = true;
+    await click(el, 'Sí, borrar todo');
+    deleteFails = false;
+    expect(calls).toEqual(['delete']);
+    expect(el.querySelector('[role=alert]')?.textContent).toContain('No se pudo borrar todo');
+  });
+
+  it('asks to sign in before deleting when the cloud copy cannot be reached', async () => {
+    active.current = { key: 'github:1', login: 'andres' };
+    const el = await render();
+    expect(el.textContent).toContain('Entra con GitHub antes de borrar');
   });
 });

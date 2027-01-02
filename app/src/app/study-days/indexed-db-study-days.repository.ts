@@ -26,4 +26,10 @@ export class IndexedDbStudyDaysRepository implements StudyDaysRepository {
     for (const day of days) tx.objectStore(STORE).put({ day });
     await committed(tx);
   }
+
+  async clear(): Promise<void> {
+    const tx = (await this.db).transaction(STORE, 'readwrite');
+    tx.objectStore(STORE).clear();
+    await committed(tx);
+  }
 }

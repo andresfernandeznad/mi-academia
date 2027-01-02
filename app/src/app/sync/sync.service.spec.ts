@@ -25,6 +25,10 @@ class FakeRemote extends RemoteReviewStore {
     return [...this.rows.values()];
   }
 
+  async deleteAll(): Promise<void> {
+    this.rows.clear();
+  }
+
   async upsert(_userId: string, cards: CardState[]): Promise<void> {
     this.uploads.push(cards);
     for (const card of cards) this.rows.set(card.questionId, card);
@@ -36,6 +40,10 @@ class FakeRemoteDays extends RemoteStudyDaysStore {
 
   async fetchAll(): Promise<string[]> {
     return [...this.days];
+  }
+
+  async deleteAll(): Promise<void> {
+    this.days.clear();
   }
 
   async insert(_userId: string, days: string[]): Promise<void> {

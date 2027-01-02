@@ -4,10 +4,11 @@ import { UnclaimedProgressService } from '../../account/unclaimed-progress.servi
 import { UnclaimedSummaryPipe } from '../../account/unclaimed-summary.pipe';
 import { AuthService } from '../../sync/auth.service';
 import { SyncService } from '../../sync/sync.service';
+import { AccountData } from './account-data';
 
 @Component({
   selector: 'app-account-page',
-  imports: [UnclaimedSummaryPipe],
+  imports: [AccountData, UnclaimedSummaryPipe],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './account.page.scss',
   template: `
@@ -70,6 +71,8 @@ import { SyncService } from '../../sync/sync.service';
           }
         </section>
       }
+
+      <app-account-data />
     </div>
   `,
 })
