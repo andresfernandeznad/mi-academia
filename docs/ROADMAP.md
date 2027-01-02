@@ -35,6 +35,7 @@ Además del plan original:
 - **Tutor en tu agente de código** (F2): el `AGENTS.md` de `helpdesk-ia-base` pregunta y da pistas en lo que va a mano, sin dar la solución.
 - **Respuestas abiertas y revisión de cambios** (C1 y C2): escribes y comparas con una respuesta modelo, o revisas un diff y la app separa fallos encontrados, omitidos y falsas alarmas. Lo que escribes no se guarda.
 - **Tus datos** (A4 y A5): exportar el progreso, recuperarlo en otro navegador y borrarlo, desde «Cuenta», y una página que explica qué se guarda y dónde.
+- **Licencia abierta** (A5), elegida por Andrés el 2 de enero de 2027: MIT para el código y CC BY 4.0 para el contenido.
 - **Tests de extremo a extremo** (A6): lección, repaso, sin conexión, copia de seguridad y cambio de cuenta. Si fallan, no se publica.
 - **Saber qué estudiar cada día** (hito B): «Hoy» propone repaso, lecciones o proyecto según tus minutos. Hay diagnóstico por módulo, bienvenida, guía dentro de la app (`/guia`) y «Tu plan» (`/plan`), con salida, días por semana y recordatorio para el calendario.
 

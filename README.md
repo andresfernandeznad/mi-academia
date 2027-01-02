@@ -72,3 +72,8 @@ docs/                      Diseño, arquitectura, contenido, roadmap y Supabase
 ## Despliegue
 
 Cada push a `main` ejecuta [`deploy.yml`](.github/workflows/deploy.yml): instala dependencias, pasa todos los tests, compila con el `base-href` del repositorio y publica en GitHub Pages. Si falla un test, no se publica.
+
+## Licencia
+
+- **Código:** [MIT](LICENSE).
+- **Lecciones, preguntas, guías y documentos** (`content/`, `proyectos/` y `docs/`): [CC BY 4.0](LICENSE-CONTENT). Puedes reutilizarlos si citas Mi Academia y enlazas este repositorio.

@@ -33,7 +33,6 @@ Comprobado en el código el 30 de diciembre de 2026, incluidos los PR 1, 2 y 3, 
 | La sincronización no funciona: el proyecto de Supabase ya no existe | A todos | A1 |
 | ~~El progreso del navegador no está separado por cuenta. Si entra otra persona en el mismo dispositivo, se sube a su cuenta el progreso de la anterior~~ | A quien comparta dispositivo | A2, hecho |
 | ~~«Superado» del Curso 0 consulta siempre el repositorio de Andrés~~ | A cualquier otra persona | A3, hecho |
-| El repositorio es público, pero no tiene licencia: nadie más tiene permiso claro para reutilizarlo | A cualquier otra persona | A5 |
 | No hay bienvenida, ni explicación del método, ni prueba de nivel | A quien llega nuevo | B1, B2, B7 |
 | Las lecciones ya escritas solo tienen preguntas de elegir: la app ya admite respuestas abiertas y revisar un cambio | A todos | C1, C2 |
 | Solo hay contenido para 3 módulos y proyecto para 2 | A todos | C3, D |
@@ -71,7 +70,7 @@ Sin esto no se debe invitar a nadie más.
 | A2 | **Hecho.** **Separar el progreso por cuenta** en el dispositivo. El progreso anónimo se une a la primera cuenta que entra, previa confirmación | M | Con dos cuentas en un navegador, ninguna ve ni sube datos de la otra, y nadie pierde progreso al actualizar |
 | A3 | **Hecho.** **«Superado» por persona:** consultar el repositorio de prácticas de quien estudia, no uno fijo | M | Dos personas con resultados distintos ven cada una el suyo |
 | A4 | **Hecho.** **Exportar, importar y borrar** el progreso desde «Cuenta» | M | Se recupera todo en un navegador limpio desde el fichero; al borrar, desaparecen las filas de Supabase y los datos locales |
-| A5 | **Aviso hecho** (`/privacidad`); falta elegir la licencia. **Licencia y aviso de privacidad:** qué se guarda, dónde y cómo borrarlo | S | Hay `LICENSE` y una página enlazada desde «Cuenta» |
+| A5 | **Hecho.** **Licencia y aviso de privacidad:** qué se guarda, dónde y cómo borrarlo | S | Hay `LICENSE` y una página enlazada desde «Cuenta» |
 | A6 | **Hecho.** **Tests de extremo a extremo** de lección, repaso, sin conexión y cambio de cuenta | M | Se ejecutan antes de publicar y un fallo lo impide |
 
 ### Hito B. Saber qué estudiar cada día
