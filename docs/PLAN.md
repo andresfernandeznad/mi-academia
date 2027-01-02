@@ -107,19 +107,19 @@ Sin esto no se debe invitar a nadie más.
 
 ### Hito D. Contenido completo
 
-El temario pasa a **25 módulos y unas 400 horas**, repartidas en un tronco común y dos salidas. El detalle está en [DISENO.md](DISENO.md). Las horas son estimaciones y bajan con lo que se salte en el diagnóstico.
+El temario pasa a **25 módulos y unas 405 horas**, repartidas en un tronco común y dos salidas. El detalle está en [DISENO.md](DISENO.md). Las horas son estimaciones y bajan con lo que se salte en el diagnóstico.
 
 | Camino | Módulos | Horas | A 6–8 h por semana |
 | --- | --- | --- | --- |
-| Tronco común: full stack con IA | Fases 0 a 4 y 5.1 | 320 | 9–12 meses |
-| Tronco + product engineer | + 5.2, 5.3 y 5.4 | 355 | 10–14 meses |
-| Tronco + FDE | + 6.1, 6.2 y 6.3 | 365 | 11–14 meses |
-| Todo | Los 25 | 400 | 12–15 meses |
+| Tronco común: full stack con IA | Fases 0 a 4 y 5.1 | 325 | 9–12 meses |
+| Tronco + product engineer | + 5.2, 5.3 y 5.4 | 360 | 10–14 meses |
+| Tronco + FDE | + 6.1, 6.2 y 6.3 | 370 | 11–14 meses |
+| Todo | Los 25 | 405 | 12–15 meses |
 
 | Orden | Módulos | Estado |
 | --- | --- | --- |
 | 1 | 0.1 Java esencial | Hecho |
-| 2 | 1.1 HTTP y APIs | Lecciones y proyecto publicados; faltan las respuestas abiertas (C1), la revisión de cambios (C2) y el reto (C6) |
+| 2 | 1.1 HTTP y APIs | Lecciones y proyecto publicados, con una guía de Spring Boot de 5 lecciones antes del proyecto; faltan las respuestas abiertas (C1) de las 15 primeras lecciones, la revisión de cambios (C2) y el reto (C6) |
 | 3 | **0.2 Desarrollar con agentes** (nuevo) | 15 lecciones escritas, con una práctica guiada sobre la CLI del Curso 0; faltan las respuestas abiertas (C1), la revisión de cambios (C2) y el reto a los 30 días (C6). Caduca antes que el resto: revisarlo en marzo de 2027 |
 | 4 | 1.2 Bases de datos, **1.3 Spring Boot y persistencia** (nuevo), 1.4 Concurrencia, 1.5 Seguridad web | Pendiente; el siguiente es 1.2 |
 | 5 | 2.1 Angular, 2.2 Tests, 2.3 Observabilidad y despliegue, **2.4 Nube e infraestructura** (nuevo) | Pendiente |

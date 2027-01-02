@@ -1,0 +1,48 @@
+[
+  {
+    "id": "spring-servicio-1",
+    "type": "quiz",
+    "prompt": "Llegan 50 peticiones a la vez. ¿Cuántos objetos OutageService hay, si la clase solo lleva @Service?",
+    "options": [
+      "Uno por petición",
+      "Uno por hilo",
+      "Uno por cliente",
+      "Uno para todas"
+    ],
+    "answer": 3,
+    "explanation": "Por defecto un bean es único en la aplicación. Lo comparten todas las peticiones, así que su estado tiene que soportar varios hilos a la vez."
+  },
+  {
+    "id": "spring-servicio-2",
+    "type": "find-the-bug",
+    "prompt": "Con dos personas a la vez, una recibe a veces el municipio de la otra. ¿Qué línea declara el dato que comparten sin querer?",
+    "code": "@Service\nclass OutageService {\n    private final Map<String, Outage> outages = new ConcurrentHashMap<>();\n    private String town;\n\n    Outage schedule(NewOutage request) {\n        town = request.town();\n        var id = UUID.randomUUID().toString();\n        return new Outage(id, town, request.date());\n    }\n}",
+    "answer": 4,
+    "explanation": "town es un campo compartido por todas las peticiones: otra puede cambiarlo antes de que lo leas. Los datos de una petición van en variables locales o parámetros."
+  },
+  {
+    "id": "spring-servicio-3",
+    "type": "design-decision",
+    "prompt": "Una regla dice que no se programan cortes en domingo. ¿Dónde la pones?",
+    "options": [
+      "En el servicio",
+      "En el controlador",
+      "En el frontend, antes de enviar"
+    ],
+    "answer": 0,
+    "explanation": "Es una regla de negocio: vale igual si el corte llega por HTTP o desde un fichero. El controlador solo traduce HTTP. El frontend puede avisar antes, pero no protege la API."
+  },
+  {
+    "id": "spring-servicio-4",
+    "type": "open-answer",
+    "prompt": "Un compañero guarda en un campo del servicio el usuario de la petición actual «porque así no hay que pasarlo por cinco métodos». En sus pruebas funciona. ¿Qué le dirías?",
+    "answer": "El servicio es un único objeto para todas las peticiones, y el servidor atiende varias a la vez. Si entran dos, la segunda cambia el campo mientras la primera aún lo usa, y una persona actúa con los datos de otra. Sus pruebas no lo ven porque envía las peticiones de una en una. El dato va en parámetros o en variables locales.",
+    "criteria": [
+      "Dice que hay un solo objeto compartido por todas las peticiones",
+      "Describe cómo una petición ve los datos de otra",
+      "Explica por qué probando solo no aparece",
+      "Propone parámetros o variables locales"
+    ],
+    "explanation": "Se suele olvidar por qué no lo detectaron las pruebas: hacen falta dos peticiones a la vez."
+  }
+]
