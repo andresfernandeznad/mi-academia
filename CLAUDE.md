@@ -18,6 +18,7 @@ Antes de proponer cambios, lee:
 - **El temario no se limita al proyecto práctico.** Si un tema es interesante o indispensable de aprender, se añade al roadmap aunque HelpDesk IA no lo use.
 - **Todo ejercicio práctico tiene una idea de negocio o una finalidad real** y termina en algo presentable en un portfolio. Sin excepciones, tampoco para los futuros. Lleva una guía con objetivos que se van completando.
 - **Si algo se hace fuera de la app, la app lo dice:** qué abrir, cómo hacerlo y qué se aprende con ello.
+- **El backend no se da por sabido.** Las lecciones parten de los fundamentos y explican el porqué. En los proyectos, la parte a mano va siempre antes que la parte con agente.
 - **Cada lección cita fuentes oficiales y libres** (documentación oficial, RFC, repos open source). Nunca copiar contenido de cursos de pago ni de vídeos.
 - Antes de usar una versión concreta de una librería, compruébala con `npm view` o en Maven Central (`maven-metadata.xml` del repositorio, no el buscador); no la supongas.
 

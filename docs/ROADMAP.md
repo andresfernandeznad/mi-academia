@@ -56,7 +56,7 @@ Ordenadas por prioridad. Cada una tiene un criterio de terminado verificable.
 
 4. ~~**Proyecto por módulo con tests en GitHub Actions.**~~ Hecho el 30 de diciembre de 2026. Un módulo queda superado cuando los tests de su proyecto pasan una vez, en cualquier rama; no depende de las lecciones.
 5. **Repo `helpdesk-ia`** (Spring Boot + Angular) como proyecto vivo a partir de la fase 1. Empezado el 30 de diciembre de 2026: averías y reclamaciones de un operador local de internet, con el ejercicio del módulo de HTTP. Cada persona trabaja en su copia de `helpdesk-ia-base`.
-6. **Contenido de la fase 1:** bases de datos, concurrencia y seguridad. El módulo de HTTP (`http-apis`, 15 lecciones) y su proyecto práctico ya están escritos. El módulo 2.1 (Angular moderno) puede ir en paralelo.
+6. **Contenido de la fase 1:** bases de datos, Spring Boot y persistencia, concurrencia y seguridad. El módulo de HTTP (`http-apis`, 15 lecciones) y su proyecto práctico ya están escritos. El módulo 2.1 (Angular moderno) puede ir en paralelo.
 7. ~~**Módulo 0.2, «Desarrollar con agentes»**~~ (`desarrollar-con-agentes`, 15 lecciones). Escrito el 30 de diciembre de 2026. La última lección es una práctica guiada sobre la CLI del Curso 0, sin corrección automática.
 
 ### Plan completo
@@ -70,7 +70,7 @@ Todo lo que falta, con su orden y su criterio de terminado, está en [PLAN.md](P
 | La sincronización usa los relojes de cada dispositivo («gana la última escritura»); se observaron unos 30 s de desfase | Un conflicto entre dos dispositivos con segundos de diferencia puede resolverse mal | Asignar `updated_at` en el servidor con un trigger y un contador de versión |
 | Los fragmentos de código de las lecciones 02 a 11 usan nombres en español; la regla dice código en inglés | Inconsistencia con el proyecto CLI (en inglés) | Decidir la convención y, si toca, pasarlos al inglés |
 | Los objetivos marcados a mano solo se guardan en el dispositivo | En otro dispositivo aparecen sin marcar | Sincronizarlos con Supabase (tabla nueva) e incluirlos en la exportación (A4) |
-| La descarga de `review_cards` no pagina y la API de Supabase devuelve [1.000 filas como máximo](https://supabase.com/docs/reference/javascript/select) por defecto; con los 24 módulos habrá unas 936 tarjetas | Por encima de 1.000, un dispositivo nuevo no recibiría todo el progreso | Paginar la lectura antes de acercarse a esa cifra |
+| La descarga de `review_cards` no pagina y la API de Supabase devuelve [1.000 filas como máximo](https://supabase.com/docs/reference/javascript/select) por defecto; con los 25 módulos habrá unas 975 tarjetas | Por encima de 1.000, un dispositivo nuevo no recibiría todo el progreso | Paginar la lectura antes de acercarse a esa cifra |
 | Sin tests end-to-end | Login, offline y aviso de versión solo se han verificado a mano | Playwright con un par de flujos críticos |
 | Maven 3.8.6 en local | Avisos con JDK 25 | Actualizar a Maven 3.9 |
 

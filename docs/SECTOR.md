@@ -44,7 +44,7 @@ Lleva un producto, casi siempre de IA o datos, a funcionar **dentro de un client
 
 | Se pide | Full stack | Product engineer | FDE | Módulos |
 | --- | --- | --- | --- | --- |
-| Backend, datos y APIs | Sí | Sí | Sí | 0.1, 1.1–1.4 |
+| Backend, datos y APIs | Sí | Sí | Sí | 0.1, 1.1–1.5 |
 | Frontend | Sí | Sí, a menudo React | A veces | 2.1, 5.4 |
 | Tests, observabilidad, nube | Sí | Sí | Sí | 2.2–2.4 |
 | Diseño de sistemas | Sí | Sí | Sí | 3.1–3.3 |
