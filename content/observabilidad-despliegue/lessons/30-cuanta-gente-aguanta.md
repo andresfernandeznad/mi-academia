@@ -8,7 +8,7 @@ sources:
   - https://sre.google/sre-book/addressing-cascading-failures/
 outside:
   open: "Una terminal con Docker en marcha y un programa tuyo arrancado en el puerto 8080."
-  how: "Guarda el ejemplo como «cartelera.js», cambia la dirección por una tuya que empiece por «http://host.docker.internal:8080» y ejecuta «docker run --rm -i --add-host=host.docker.internal:host-gateway grafana/k6 run - < cartelera.js». Solo contra lo tuyo."
+  how: "Guarda el ejemplo como «cartelera.js», cambia la dirección por una tuya que empiece por «http://host.docker.internal:8080» y ejecuta «docker run --rm -i --add-host=host.docker.internal:host-gateway grafana/k6 run - < cartelera.js». Si tu programa va con Compose y solo escucha en 127.0.0.1, usa su red con «--network» y el nombre del servicio. Solo contra lo tuyo."
   learn: "A leer el resultado: umbrales, p95, errores y peticiones que no se llegaron a mandar."
 ---
 ## Por qué importa
