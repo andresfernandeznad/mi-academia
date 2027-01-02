@@ -38,8 +38,8 @@ import { RouterLink } from '@angular/router';
         </p>
         <h2>Llevártelo o borrarlo</h2>
         <p>
-          En <a routerLink="/cuenta">Cuenta</a> puedes exportar tu progreso y, si no usas cuenta, borrarlo. Para
-          eliminar la cuenta y su copia en la nube, pídelo en
+          En <a routerLink="/cuenta">Cuenta</a> puedes exportar tu progreso y borrarlo, también el de la
+          nube. Para eliminar la cuenta misma, pídelo en
           <a href="https://github.com/andresfernandeznad/mi-academia/issues">una issue del repositorio</a>, sin poner datos
           personales. «Salir» no borra nada: tu progreso sigue en el dispositivo, sin cifrar.
         </p>

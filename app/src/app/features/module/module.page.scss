@@ -20,3 +20,11 @@
 .row.done .index {
   color: var(--correct);
 }
+
+.diagnosis {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-bottom: 12px;
+  color: var(--accent-ink);
+}

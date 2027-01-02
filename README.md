@@ -59,6 +59,7 @@ docs/                      Diseño, arquitectura, contenido, roadmap y Supabase
 
 | Documento | Para qué |
 | --- | --- |
+| [docs/COMO-ESTUDIAR.md](docs/COMO-ESTUDIAR.md) | Cómo estudiar y preparar el ordenador |
 | [docs/DISENO.md](docs/DISENO.md) | El diseño aprobado: objetivo, temario completo y principios |
 | [docs/ARQUITECTURA.md](docs/ARQUITECTURA.md) | Cómo está construida la app y por qué |
 | [docs/CONTENIDO.md](docs/CONTENIDO.md) | Cómo escribir lecciones, preguntas y módulos nuevos |

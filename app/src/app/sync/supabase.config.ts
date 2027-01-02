@@ -8,8 +8,6 @@ export interface SupabaseConfig {
    * the data is Row Level Security (supabase/migrations). Never put the service_role key here.
    */
   anonKey: string;
-  /** Whether the database lets each account delete its rows (20270102000000_delete_own_progress.sql). */
-  canDelete: boolean;
 }
 
 export const SUPABASE_CONFIG = new InjectionToken<SupabaseConfig>('SUPABASE_CONFIG', {
@@ -18,6 +16,5 @@ export const SUPABASE_CONFIG = new InjectionToken<SupabaseConfig>('SUPABASE_CONF
   factory: () => ({
     url: 'https://kxddngticjrdjtqwzvkt.supabase.co',
     anonKey: 'sb_publishable_R8yL4_C9GMGSGmCWx1NkDw_tZ4HokIE',
-    canDelete: false,
   }),
 });

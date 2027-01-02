@@ -3,6 +3,7 @@
 Plataforma personal de aprendizaje (PWA) para Andrés, desarrollador full stack Java + Angular (~7 años) que quiere ser un full stack del futuro con IA y poder pivotar a product engineer o a forward deployed engineer. También debe poder usarla por su cuenta otra persona con un perfil similar.
 
 Antes de proponer cambios, lee:
+- `docs/COMO-ESTUDIAR.md`: lo que lee quien estudia, también dentro de la app;
 - `docs/DISENO.md`: el diseño aprobado y el temario;
 - `docs/PLAN.md`: lo que falta para completar la app, en orden y con criterios de terminado;
 - `docs/SECTOR.md`: qué pide el sector y en qué módulo se aprende;

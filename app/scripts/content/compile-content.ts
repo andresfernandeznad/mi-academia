@@ -22,8 +22,8 @@ export interface CompiledContent {
   errors: string[];
 }
 
-/** The project page lives at /m/<module>/proyecto, next to the lessons. */
-const PROJECT_PAGE_ID = 'proyecto';
+/** Pages that live at /m/<module>/<id>, next to the lessons. */
+const RESERVED_IDS = ['proyecto', 'diagnostico', 'reto'];
 
 interface RoadmapModule {
   id: string;
@@ -156,8 +156,8 @@ export function compileContent(contentDir: string, repoDir = join(contentDir, '.
       }
       const parsed = parseLesson(slug, readFileSync(join(contentDir, lessonFile), 'utf8'));
       errors.push(...parsed.errors.map((e) => `${lessonFile}: ${e}`));
-      if (parsed.lesson?.id === PROJECT_PAGE_ID) {
-        errors.push(`${lessonFile}: id "${PROJECT_PAGE_ID}" is reserved for the project page`);
+      if (parsed.lesson && RESERVED_IDS.includes(parsed.lesson.id)) {
+        errors.push(`${lessonFile}: id "${parsed.lesson.id}" is reserved for a page of the module`);
       }
       if (parsed.lesson?.outside?.project && meta.project === undefined) {
         errors.push(`${lessonFile}: outside.project needs a project in ${moduleFile}`);

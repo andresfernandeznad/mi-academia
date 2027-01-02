@@ -1,9 +1,9 @@
-import type { Phase, Skill, SkillLevel, StudyPath } from '../../src/app/content/content.model.ts';
+import type { Phase, Skill, SkillLevel } from '../../src/app/content/content.model.ts';
 import { slugify } from './validators.ts';
 
 const HEADING = '## Qué pide el sector y dónde se aprende';
 /** Columns of the table, between the skill and its modules. */
-const PATHS: StudyPath[] = ['full-stack', 'product', 'fde'];
+const PATHS: (keyof Skill['levels'])[] = ['full-stack', 'product', 'fde'];
 const LEVELS: Record<string, SkillLevel> = { Sí: 'core', Central: 'core', Ayuda: 'helpful', 'A veces': 'helpful', No: 'none' };
 
 /**

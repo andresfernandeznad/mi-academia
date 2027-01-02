@@ -68,7 +68,7 @@ describe('QuestionCard', () => {
 
     expect(el.querySelector('[role=status]')?.textContent).toContain('Correcto');
     expect(el.textContent).toContain('Es el REPL del JDK.');
-    expect(answers).toEqual([{ questionId: 'java-hoy-1', grade: 'correct' }]);
+    expect(answers).toEqual([{ questionId: 'java-hoy-1', grade: 'correct', full: true }]);
   });
 
   it('marks a wrong answer, highlights the right one and locks the options', async () => {
@@ -80,7 +80,7 @@ describe('QuestionCard', () => {
     expect(button(el, 'Un REPL').classList).toContain('is-answer');
     expect(button(el, 'Un IDE').classList).toContain('is-wrong');
     expect(Array.from(el.querySelectorAll('button')).every((b) => b.disabled)).toBe(true);
-    expect(answers).toEqual([{ questionId: 'java-hoy-1', grade: 'incorrect' }]);
+    expect(answers).toEqual([{ questionId: 'java-hoy-1', grade: 'incorrect', full: false }]);
   });
 
   it('lets the learner pick a code line in find-the-bug', async () => {
@@ -90,7 +90,7 @@ describe('QuestionCard', () => {
     await choose(el, 'Línea 3');
 
     expect(el.querySelector('[role=status]')?.textContent).toContain('Correcto');
-    expect(answers).toEqual([{ questionId: 'java-hoy-2', grade: 'correct' }]);
+    expect(answers).toEqual([{ questionId: 'java-hoy-2', grade: 'correct', full: true }]);
   });
 
   it('reveals the recommended option of a design decision without grading it', async () => {
@@ -103,7 +103,7 @@ describe('QuestionCard', () => {
     expect(status).not.toContain('Incorrecto');
     expect(button(el, 'JShell').classList).toContain('is-answer');
     expect(el.textContent).toContain('Para explorar, JShell.');
-    expect(answers).toEqual([{ questionId: 'java-hoy-3', grade: 'self-assessed' }]);
+    expect(answers).toEqual([{ questionId: 'java-hoy-3', grade: 'self-assessed', full: false }]);
   });
 
   const open: Question = {
@@ -139,14 +139,14 @@ describe('QuestionCard', () => {
     el.querySelector<HTMLInputElement>('input[type=checkbox]')!.click();
     await choose(el, 'Terminar');
     expect(el.textContent).toContain('1 de 2 criterios');
-    expect(answers).toEqual([{ questionId: 'o-1', grade: 'self-assessed' }]);
+    expect(answers).toEqual([{ questionId: 'o-1', grade: 'self-assessed', full: false }]);
   });
 
   it('counts an open answer that meets no criterion as wrong', async () => {
     const el = await render(open);
     await choose(el, 'No lo sé');
     await choose(el, 'Terminar');
-    expect(answers).toEqual([{ questionId: 'o-1', grade: 'incorrect' }]);
+    expect(answers).toEqual([{ questionId: 'o-1', grade: 'incorrect', full: false }]);
   });
 
   it('tells found, missed and false alarms apart in a change', async () => {
@@ -157,7 +157,7 @@ describe('QuestionCard', () => {
     const text = el.querySelector('[role=status]')!.textContent!;
     expect(text).toContain('Encontrados: 0 de 1 · Falsas alarmas: 1');
     expect(text).toContain('Se te ha pasado, línea 2: Dos falla.');
-    expect(answers).toEqual([{ questionId: 'c-1', grade: 'incorrect' }]);
+    expect(answers).toEqual([{ questionId: 'c-1', grade: 'incorrect', full: false }]);
   });
 
   it('lets the learner change their mind before finishing the review', async () => {
@@ -166,7 +166,7 @@ describe('QuestionCard', () => {
     await choose(el, 'Línea 1: +uno');
     await choose(el, 'Línea 2: +dos');
     await choose(el, 'Terminar con 1 línea marcada');
-    expect(answers).toEqual([{ questionId: 'c-1', grade: 'correct' }]);
+    expect(answers).toEqual([{ questionId: 'c-1', grade: 'correct', full: true }]);
   });
 
   it('starts again with the next question of the same type', async () => {

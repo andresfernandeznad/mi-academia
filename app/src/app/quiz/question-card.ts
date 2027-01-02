@@ -1,12 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, input, linkedSignal, output } from '@angular/core';
 import { ChoiceQuestion, Question } from '../content/content.model';
 import { ChangeReviewCard } from './change-review-card';
-import { Grade, grade, shuffle } from './grading';
+import { Result, grade, shuffle } from './grading';
 import { OpenAnswerCard } from './open-answer-card';
 
-export interface QuestionAnswer {
+export interface QuestionAnswer extends Result {
   questionId: string;
-  grade: Grade;
 }
 
 interface Choice {
@@ -27,7 +26,7 @@ interface Choice {
     @if (q.type === 'open-answer') {
       <app-open-answer-card [question]="q" (graded)="emit($event)" />
     } @else if (q.type === 'review-change') {
-      <app-change-review-card [question]="q" (graded)="emit($event)" />
+      <app-change-review-card [question]="q" (graded)="emit({ grade: $event, full: $event === 'correct' })" />
     } @else {
       @if (q.type === 'find-the-bug') {
         <div class="code-lines">
@@ -117,15 +116,15 @@ export class QuestionCard {
     return !q || q.type === 'find-the-bug' ? undefined : q.options[q.answer];
   });
 
-  protected emit(result: Grade): void {
-    this.answered.emit({ questionId: this.question().id, grade: result });
+  protected emit(result: Result): void {
+    this.answered.emit({ questionId: this.question().id, ...result });
   }
 
   protected choose(value: number): void {
     const q = this.choiceQuestion();
     if (!q || this.isAnswered()) return;
     this.chosen.set(value);
-    this.emit(grade(q, value));
+    this.emit({ grade: grade(q, value), full: value === q.answer });
   }
 
   protected stateOf(value: number): string {

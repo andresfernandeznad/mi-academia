@@ -4,7 +4,6 @@ import { RouterLink } from '@angular/router';
 import { ActiveAccount } from '../../account/active-account';
 import { BackupService } from '../../backup/backup.service';
 import { AuthService } from '../../sync/auth.service';
-import { SUPABASE_CONFIG } from '../../sync/supabase.config';
 
 /** Export, import and delete the progress of the active account. */
 @Component({
@@ -29,8 +28,6 @@ import { SUPABASE_CONFIG } from '../../sync/supabase.config';
       <h2>Borrar mi progreso</h2>
       @if (needsSession()) {
         <p>Entra con GitHub antes de borrar: si no, la copia de la nube se quedaría.</p>
-      } @else if (auth.user() && !canDeleteCloud) {
-        <p>Con cuenta todavía no se puede: falta un permiso en la base de datos. Mientras tanto, puedes exportarlo.</p>
       } @else if (confirming()) {
         <p>
           Se borran tus respuestas, tus repasos, tus días de estudio y los objetivos marcados, en este
@@ -58,7 +55,6 @@ export class AccountData {
   private readonly account = inject(ActiveAccount).current;
   protected readonly auth = inject(AuthService);
 
-  protected readonly canDeleteCloud = inject(SUPABASE_CONFIG).canDelete;
 
   protected readonly message = signal('');
   protected readonly confirming = signal(false);
