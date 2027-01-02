@@ -1,0 +1,50 @@
+[
+  {
+    "id": "conexiones-agotadas-1",
+    "type": "quiz",
+    "prompt": "La aplicación está colgada. `pg_stat_activity` enseña diez sesiones `idle in transaction` desde hace 25 segundos, y su última consulta es un `SELECT` por clave primaria. ¿Qué buscas?",
+    "options": [
+      "El índice que le falta a ese `SELECT`, que aparece en las diez sesiones",
+      "La transacción que las bloquea, con `pg_blocking_pids`",
+      "Qué hace el código Java entre ese `SELECT` y el final de la transacción",
+      "Un número de conexiones mayor, porque las diez están ocupadas"
+    ],
+    "answer": 2,
+    "explanation": "`idle in transaction` quiere decir que PostgreSQL ya respondió y espera la siguiente orden. La consulta no es lenta: terminó hace 25 segundos. Lo que tarda está en Java, con la transacción abierta."
+  },
+  {
+    "id": "conexiones-agotadas-2",
+    "type": "find-the-bug",
+    "prompt": "Cada tarde, al cerrar las visitas del día, la agenda deja de responder unos minutos. ¿Qué línea retiene las conexiones?",
+    "code": "@Transactional\npublic VisitResponse close(UUID id) {\n    Visit visit = visits.findById(id).orElseThrow();\n    visit.close(clock.instant());\n    byte[] pdf = reports.render(visit);\n    visit.setReportSize(pdf.length);\n    return VisitResponse.of(visit);\n}",
+    "answer": 5,
+    "explanation": "Generar el informe tarda segundos y no usa la base de datos, pero ocurre con la transacción abierta y la conexión reservada. Se cierra la visita, se confirma, y el informe se genera fuera. Guardar su tamaño puede ser otra transacción corta."
+  },
+  {
+    "id": "conexiones-agotadas-3",
+    "type": "quiz",
+    "prompt": "Con open-in-view activo, un controlador llama a `service.save()`, que es `@Transactional`, y **después** a un sistema externo que tarda 8 segundos. ¿Qué pasa con la conexión durante esos 8 segundos?",
+    "options": [
+      "Puede seguir retenida hasta que acabe la respuesta, aunque la transacción haya terminado",
+      "Vuelve siempre al grupo al confirmar la transacción, así que no hay problema",
+      "Queda en `idle in transaction`, porque el controlador abre su propia transacción",
+      "Se cierra y se abre otra cuando llega la respuesta del sistema externo"
+    ],
+    "answer": 0,
+    "explanation": "El contexto de persistencia sigue abierto durante toda la petición, y puede conservar la conexión. En PostgreSQL se ve `idle`, no `idle in transaction`. Con `spring.jpa.open-in-view=false`, la conexión vuelve al terminar la transacción."
+  },
+  {
+    "id": "conexiones-agotadas-4",
+    "type": "open-answer",
+    "prompt": "A las 12:05 te llaman: «la aplicación está congelada». Tienes acceso al servidor y a la base de datos. ¿Qué miras y en qué orden, antes de reiniciar?",
+    "answer": "Primero el log: si sale «Connection is not available», el grupo está agotado. Antes de reiniciar guardo las pruebas, que se pierden: un volcado de hilos con `jcmd` y la salida de `pg_stat_activity`. En la segunda veo si las sesiones trabajan, esperan un bloqueo o están paradas con la transacción abierta. En la primera, en qué línea están los hilos. Con las dos sé qué las retiene. Si hay que recuperar el servicio ya, reinicio entonces, y digo que volverá a pasar mientras no se arregle la causa.",
+    "criteria": [
+      "Guarda el volcado y `pg_stat_activity` antes de reiniciar",
+      "Distingue trabajar, esperar un bloqueo y estar parada",
+      "Cruza la base de datos con los hilos de Java",
+      "No propone subir el grupo como solución",
+      "Avisa de que reiniciar no lo arregla"
+    ],
+    "explanation": "Reiniciar devuelve el servicio y borra las pruebas. Treinta segundos para guardarlas ahorran esperar a la próxima caída para empezar a investigar."
+  }
+]
