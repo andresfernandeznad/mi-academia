@@ -1,0 +1,53 @@
+[
+  {
+    "id": "de-un-aviso-a-un-test-1",
+    "type": "quiz",
+    "prompt": "Escribes un test para un aviso y falla con «NullPointerException» porque no has creado el cliente. ¿Has reproducido el fallo?",
+    "options": [
+      "Sí: el test está en rojo, que es lo que hace falta",
+      "No: falla por otro motivo, no por el del aviso",
+      "Sí, si el aviso también mencionaba una excepción",
+      "No, porque un test nunca debe lanzar excepciones"
+    ],
+    "answer": 1,
+    "explanation": "Un rojo solo sirve si el mensaje es el del aviso. Este desaparecerá al crear el cliente, y entonces sabrás si el fallo está reproducido."
+  },
+  {
+    "id": "de-un-aviso-a-un-test-2",
+    "type": "quiz",
+    "prompt": "El aviso ocurre en el servidor y en tu ordenador no. ¿Qué haces primero?",
+    "options": [
+      "Cerrar el aviso como no reproducible",
+      "Añadir un reintento en el servidor",
+      "Comparar los dos entornos y buscar qué cambia",
+      "Pedir que lo prueben otra vez mañana"
+    ],
+    "answer": 2,
+    "explanation": "La diferencia entre los entornos es la mejor pista: versión, zona horaria, idioma, datos u orden de los ficheros."
+  },
+  {
+    "id": "de-un-aviso-a-un-test-3",
+    "type": "design-decision",
+    "prompt": "Un cálculo funcionaba en la versión de hace dos meses y ahora no. Hay 300 commits por medio y un test que lo detecta en segundos. ¿Qué haces?",
+    "options": [
+      "Leer los 300 commits buscando palabras relacionadas",
+      "Volver a la versión de hace dos meses y repetir el trabajo",
+      "Usar git bisect con ese test para llegar al commit"
+    ],
+    "answer": 2,
+    "explanation": "Con un test rápido, bisect encuentra el commit en unos nueve pasos. Leerlos todos es lento y volver atrás tira dos meses de trabajo de todos."
+  },
+  {
+    "id": "de-un-aviso-a-un-test-4",
+    "type": "open-answer",
+    "prompt": "Te llega: «El informe de ventas está mal, creo que es por los descuentos nuevos». ¿Qué haces hasta tener un test que falle?",
+    "answer": "Pido un informe concreto, qué total sale y cuál esperaban, y de dónde sacan ese número. Lo ejecuto con esos datos y compruebo que me sale lo mismo que a ellos. Quito ventas mientras siga mal, hasta quedarme con dos o tres. Con esas escribo el test y compruebo que falla con el número del aviso. Lo de los descuentos lo trato como una sospecha, no como la causa.",
+    "criteria": [
+      "Pide un caso concreto con lo esperado y lo obtenido",
+      "Reproduce el fallo antes de tocar código",
+      "Reduce los datos",
+      "Separa la sospecha de quien avisa de lo que se ha comprobado"
+    ],
+    "explanation": "Un aviso mezcla hechos y teorías. Los hechos van al test."
+  }
+]

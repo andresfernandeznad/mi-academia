@@ -1,0 +1,54 @@
+[
+  {
+    "id": "depurar-con-el-ide-1",
+    "type": "quiz",
+    "prompt": "Un bucle procesa 8.000 reservas y solo la R-4410 sale mal. ¿Cómo llegas a ella con el depurador?",
+    "options": [
+      "Un punto de ruptura y pulsar Resume hasta que salga",
+      "Un punto de ruptura con condición sobre el identificador",
+      "Un punto de ruptura al final del bucle, para ver la lista",
+      "Step into en cada vuelta hasta ver un valor raro"
+    ],
+    "answer": 1,
+    "explanation": "La condición hace que el programa pare solo en esa vuelta. Al final del bucle ya solo ves el resultado, no cómo se llegó a él."
+  },
+  {
+    "id": "depurar-con-el-ide-2",
+    "type": "quiz",
+    "prompt": "Estás parado en esta línea y sospechas de «calcularNoches». ¿Qué pulsas para ver qué hace por dentro?",
+    "code": "int noches = calcularNoches(reserva.entrada(), reserva.salida());",
+    "options": [
+      "Step over, para ejecutar la línea entera",
+      "Step out, para volver a quien llamó",
+      "Resume, para seguir hasta la próxima parada",
+      "Step into, para entrar en la llamada"
+    ],
+    "answer": 3,
+    "explanation": "Step into entra en el método. Step over lo ejecuta de una vez y solo te enseña el resultado."
+  },
+  {
+    "id": "depurar-con-el-ide-3",
+    "type": "design-decision",
+    "prompt": "Un fallo aparece una vez de cada cincuenta, cuando dos personas reservan a la vez. ¿Cómo lo investigas?",
+    "options": [
+      "Con logs que digan hora, hilo y reserva, sin parar el programa",
+      "Con un punto de ruptura en cada hilo, para verlos avanzar",
+      "Ejecutando con el depurador hasta que salga por casualidad"
+    ],
+    "answer": 0,
+    "explanation": "Parar un hilo cambia el orden y suele hacer desaparecer el fallo. Los logs no detienen nada y dejan la secuencia escrita. Los puntos de ruptura sirven cuando el fallo se repite siempre."
+  },
+  {
+    "id": "depurar-con-el-ide-4",
+    "type": "open-answer",
+    "prompt": "Un presupuesto de 12 líneas sale 30 euros más caro. No hay ninguna excepción. Cuenta cómo lo buscas con el depurador, paso a paso.",
+    "answer": "Primero lo reproduzco con un test que tenga ese presupuesto y el total esperado. Calculo a mano el subtotal que debería haber a mitad, por ejemplo tras la línea 6. Paro ahí con una condición y comparo. Si cuadra, el fallo está en las seis últimas; si no, en las primeras. Repito con la mitad que queda hasta dar con la línea y entro en ella con step into.",
+    "criteria": [
+      "Reproduce el caso en algo pequeño, a ser posible un test",
+      "Dice qué valor espera antes de mirar",
+      "Descarta mitades en lugar de avanzar línea a línea",
+      "Usa una condición o entra en el método sospechoso"
+    ],
+    "explanation": "El depurador responde preguntas. Si no llevas ninguna, solo enseña valores."
+  }
+]

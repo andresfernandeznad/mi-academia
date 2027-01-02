@@ -17,7 +17,7 @@ content/
 - `track` en un módulo de `roadmap.json` es opcional: `"product"` o `"fde"` si solo es de esa salida.
 - Todo módulo tiene que aparecer en la tabla «Qué pide el sector y dónde se aprende» de [SECTOR.md](SECTOR.md): de ahí sale el mapa de competencias.
 - El `id` de `module.json` tiene que coincidir con el nombre de la carpeta.
-- `project` en `module.json` es opcional: el ejercicio práctico del módulo. Está explicado en «Ejercicio práctico».
+- `project`, `workshop` y `challenge` en `module.json` son opcionales: el ejercicio práctico del módulo, su taller y su reto. Están explicados en «Ejercicio práctico».
 - `lessons` en `module.json` lista los nombres de fichero sin extensión, en orden: `"01-java-hoy"`.
 
 ## Lección
@@ -129,6 +129,12 @@ El build exige un título `# …` en la primera línea, enlaces `https` (los rel
 - «Cómo empezar» termina con el párrafo «Qué haces a mano», que explica las etiquetas. Cópialo de otro ejercicio.
 
 **Sin corrección automática.** Si el proyecto no lleva `tests`, el módulo se cierra con una entrega: un enlace público y todos los objetivos marcados. Cuenta en el mapa como «Entregado, valorado por ti», así que los objetivos hacen de rúbrica: cada uno se tiene que poder contestar con sí o no.
+
+**Taller.** Una segunda práctica sobre **código que ya existe**: entenderlo, encontrar fallos contados como los cuenta un usuario, cambiarlo y dejarlo mejor. Se declara como `workshop`, con los mismos campos que `project`, y la app lo enseña en `/m/<módulo>/taller`. Su guía es `proyectos/<nombre>/TALLER.md`, con las mismas secciones que cualquier ejercicio. No cuenta para «Superado», para no quitárselo a quien ya lo tenía cuando se añade a un módulo publicado.
+
+- `after`, opcional en `project` y `workshop`, es la lección tras la que toca hacerlo (`"after": "12-tests"`). Sin él, va después de la última.
+- Una lección manda al taller con `workshop: true` en su `outside`. Ninguna lección puede llamarse `taller`, `proyecto` ni `reto`: son páginas del módulo.
+- Ni la guía ni las lecciones dicen la causa de un fallo puesto a propósito.
 
 **Reto a los 30 días.** Cada módulo con proyecto lleva un reto corto, de 1 a 3 horas, en `proyectos/<nombre>/RETO.md`. Se declara junto a `project` y la app lo abre un mes después de superar el módulo, en `/m/<módulo>/reto`:
 

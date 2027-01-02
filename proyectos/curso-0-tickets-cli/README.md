@@ -20,7 +20,7 @@ La empresa es un supuesto, pero el problema es real: casi todo cambio de sistema
 - Trabajar guiándote por tests, con una rama y commits pequeños.
 - Escribir tus propios tests y comprobar que detectan fallos.
 
-Algunas partes del módulo solo se comprueban con preguntas, porque este programa no las necesita: JShell, los text blocks, la herencia, la composición, `equals` y `hashCode` escritos a mano, los comodines de los genéricos, `try-with-resources` y las zonas horarias. La composición la practicarás en la guía de Spring Boot.
+Este programa no lo necesita todo. Las zonas horarias, el dinero, `hashCode`, los genéricos propios y trabajar sobre código de otros se practican después, en el taller «La factura que no cuadra». JShell, los text blocks, la herencia y los comodines de los genéricos solo se comprueban con preguntas.
 
 ## Qué necesitas
 

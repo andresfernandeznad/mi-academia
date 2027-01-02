@@ -1,0 +1,54 @@
+[
+  {
+    "id": "dependencias-maven-1",
+    "type": "quiz",
+    "prompt": "Tu proyecto depende de A y de B. A trae «json 2.9» a través de otra librería; B trae «json 2.5» directamente. Nadie fija la versión. ¿Cuál se usa?",
+    "options": [
+      "La 2.9, porque Maven prefiere la más nueva",
+      "Las dos: cada librería usa la suya",
+      "La 2.5, porque está más cerca del proyecto",
+      "Ninguna: Maven detiene el build por conflicto"
+    ],
+    "answer": 2,
+    "explanation": "Maven escoge la más cercana en el árbol. La 2.5 está a dos saltos y la 2.9 a tres. No avisa: hay que mirarlo con dependency:tree."
+  },
+  {
+    "id": "dependencias-maven-2",
+    "type": "quiz",
+    "prompt": "Añades una versión en <dependencyManagement> y nada más. ¿Qué consigues?",
+    "options": [
+      "Que se use esa versión si la librería aparece",
+      "Que la librería se añada a tu proyecto",
+      "Que se descargue, pero solo para los tests",
+      "Que se excluyan las demás versiones del build"
+    ],
+    "answer": 0,
+    "explanation": "dependencyManagement no añade dependencias. Decide la versión de las que se declaran sin ella y de las transitivas."
+  },
+  {
+    "id": "dependencias-maven-3",
+    "type": "quiz",
+    "prompt": "Tu código no llama nunca al driver de PostgreSQL: lo usa JDBC por debajo al ejecutar. ¿Qué ámbito le corresponde?",
+    "options": [
+      "test",
+      "provided",
+      "compile",
+      "runtime"
+    ],
+    "answer": 3,
+    "explanation": "runtime lo deja fuera al compilar y lo incluye al ejecutar. Con provided faltaría en producción, porque esperaría que lo pusiera otro."
+  },
+  {
+    "id": "dependencias-maven-4",
+    "type": "open-answer",
+    "prompt": "Tras subir una librería de informes, la aplicación falla al arrancar con NoSuchMethodError en una clase de «commons-compress», que tú no has declarado. ¿Cómo lo investigas y cómo lo arreglas?",
+    "answer": "Ejecuto mvn dependency:tree -Dverbose filtrando por commons-compress y miro qué versiones piden y cuál ha ganado. Seguramente la librería nueva necesita una más reciente y otra dependencia, más cercana, trae la antigua. Si ya no necesito esa dependencia, la quito; si no, fijo la versión en dependencyManagement tras comprobar que la otra funciona con ella. Después ejecuto la aplicación, no solo la compilo.",
+    "criteria": [
+      "Mira el árbol de dependencias con las versiones omitidas",
+      "Explica por qué ha ganado la versión antigua",
+      "Arregla la versión en un sitio, sin ir a ciegas",
+      "Comprueba el resultado ejecutando"
+    ],
+    "explanation": "NoSuchMethodError casi nunca se arregla en el código: el método está en otra versión."
+  }
+]

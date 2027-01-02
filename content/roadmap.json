@@ -5,7 +5,7 @@
       "id": "arranque",
       "title": "0. Arranque",
       "modules": [
-        { "id": "curso-0-java", "title": "Java esencial", "hours": 15 },
+        { "id": "curso-0-java", "title": "Java esencial", "hours": 32 },
         { "id": "desarrollar-con-agentes", "title": "Desarrollar con agentes", "hours": 15 }
       ]
     },

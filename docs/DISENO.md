@@ -30,11 +30,11 @@ La decisión clave es **quedarte en Java para la parte de IA** en lugar de cambi
 
 ## Temario del roadmap 1
 
-Son 7 fases (de la 0 a la 6), con 25 módulos y unas 405 horas estimadas. El **tronco común** son las fases 0 a 4 y el módulo 5.1: unas 325 horas, entre 9 y 12 meses a 6–8 horas por semana. El resto de la fase 5 es la salida a product engineer (35 horas) y la fase 6, la salida a FDE (45 horas). El proyecto vivo es **HelpDesk IA**, que gestiona averías y reclamaciones de un operador local de internet. Cada módulo le añade una pieza.
+Son 7 fases (de la 0 a la 6), con 25 módulos y unas 422 horas estimadas. El **tronco común** son las fases 0 a 4 y el módulo 5.1: unas 342 horas, entre 10 y 13 meses a 6–8 horas por semana. El resto de la fase 5 es la salida a product engineer (35 horas) y la fase 6, la salida a FDE (45 horas). El proyecto vivo es **HelpDesk IA**, que gestiona averías y reclamaciones de un operador local de internet. Cada módulo le añade una pieza.
 
 | Fase | Módulo | Qué aprendes | Qué añade a HelpDesk IA | Horas aprox. | Fuente principal |
 | --- | --- | --- | --- | --- | --- |
-| 0. Arranque | 0.1 Java esencial (curso rápido) | Java moderno de base a extendido: ver sección siguiente | CLI que importa tickets desde CSV | 15 | [dev.java](https://dev.java/learn/) |
+| 0. Arranque | 0.1 Java esencial | Java moderno y el trabajo diario con él: leer trazas, depurar, probar, refactorizar, Maven y código antiguo. Ver sección siguiente | CLI que importa tickets desde CSV. Aparte, el taller «La factura que no cuadra», sobre un programa antiguo | 32 | [dev.java](https://dev.java/learn/) |
 | 0. Arranque | 0.2 Desarrollar con agentes | Dar contexto, especificar, dividir el trabajo, verificar, revisar cambios y saber cuándo no delegar | Instrucciones del repositorio y primera ampliación hecha con un agente | 15 | [Claude Code: buenas prácticas](https://code.claude.com/docs/en/best-practices) |
 | 1. Fundamentos | 1.1 HTTP y APIs a fondo | Métodos, códigos, caché, idempotencia, REST bien hecho, consumo de APIs, operaciones largas, versiones de HTTP | API de tickets en Spring Boot con contrato OpenAPI | 15 | [MDN HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP) |
 | 1. Fundamentos | 1.2 Bases de datos | Arrancar PostgreSQL con Docker, solo lo necesario; modelado y restricciones, migraciones, escribir SQL (joins, agregación, ventanas), índices y leer `EXPLAIN`, transacciones, niveles de aislamiento y bloqueos | Esquema PostgreSQL y migraciones, consultas e índices | 20 | [PostgreSQL docs](https://www.postgresql.org/docs/current/) |
@@ -64,7 +64,7 @@ Las horas son una estimación sin calibrar: las lecciones y el ejercicio de los 
 
 ## Curso 0: Java esencial
 
-Repaso rápido de 12 lecciones y unas 15 horas que va de lo que ya usas a lo que Java añadió en las últimas versiones, tomando como referencia Java 25 (LTS). Es el primer módulo que se construye y sirve de prueba para la plataforma.
+Son 28 lecciones y unas 32 horas, con Java 25 (LTS) como referencia. Las 12 primeras van de lo que ya usas a lo que Java añadió en las últimas versiones, y se cierran con el proyecto. Las 16 siguientes enseñan a trabajar sobre código que ya existe y acompañan al taller.
 
 1. **Java hoy:** JDK, JShell, Maven y estructura de un proyecto
 2. **Tipos y texto:** primitivos vs objetos, var, String, text blocks
@@ -77,9 +77,25 @@ Repaso rápido de 12 lecciones y unas 15 horas que va de lo que ya usas a lo que
 9. **Streams:** map, filter, collect y groupingBy en casos reales
 10. **Excepciones:** checked frente a unchecked, try-with-resources
 11. **Fechas:** java.time y zonas horarias sin sustos
-12. **Tests:** JUnit 5 y AssertJ, base para todo el roadmap
+12. **Tests:** JUnit y AssertJ, base para todo el roadmap
+13. **Leer una traza:** de la excepción a la causa
+14. **El depurador:** condiciones, evaluar y avanzar con una hipótesis
+15. **Entender código ajeno:** seguir un dato, usos, tests e historial
+16. **Del aviso al test que falla:** reproducir, reducir y `git bisect`
+17. **Refactorizar con red:** tests de lo que hace hoy y pasos pequeños
+18. **Dependencias de Maven:** transitivas, ámbitos y conflictos
+19. **El build falla:** fases, primer error y un `.jar` que arranca
+20. **Dinero:** `BigDecimal` y cuándo redondear
+21. **Clases con estado:** encapsular, compartir referencias, `equals` a mano
+22. **Ordenar e indexar:** `Comparator`, `toMap`, `flatMap`, sumar por grupo
+23. **Genéricos propios:** declarar `<T>` y leer firmas largas
+24. **Colaboradores y dobles:** constructor, `Clock` y separar cálculo de entrada y salida
+25. **Tests que aguantan:** límites, `@TempDir` y tests intermitentes
+26. **Logs con SLF4J:** niveles, causa y datos personales
+27. **Ficheros y texto:** codificación, ficheros grandes y expresiones regulares
+28. **Java antiguo:** leerlo, convertir `Date` y subir de versión
 
-Proyecto de cierre: una CLI que lee un CSV de tickets, los valida y saca estadísticas por estado y prioridad. Se corrige con tests.
+Proyecto de cierre: una CLI que lee un CSV de tickets, los valida y saca estadísticas por estado y prioridad. Se corrige con tests. Después va el **taller**, «La factura que no cuadra»: siete avisos de usuarios, un refactor, una función nueva y un build roto, sobre un programa que escribió otro.
 
 ## Formato de una lección
 

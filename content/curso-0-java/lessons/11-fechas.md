@@ -46,7 +46,7 @@ DateTimeFormatter.ofPattern("dd/MM/YYYY").format(LocalDate.of(2025, 12, 29));
 
 Usar `LocalDateTime.now()` para registrar cuándo ocurrió algo: en un servidor en UTC y un usuario en Madrid, las horas no cuadran y los cambios de hora generan duplicados o huecos.
 
-Las IA siguen generando `java.util.Date` y `SimpleDateFormat`, que son mutables, no son seguros entre hilos y no tienen zona explícita. Son de las primeras versiones de Java; en código nuevo, siempre `java.time`.
+Las IA siguen generando `java.util.Date` y `SimpleDateFormat`, que son mutables, no son seguros entre hilos y no tienen zona explícita. Son de las primeras versiones de Java; en código nuevo, siempre `java.time`. Si te llega un `Date` de código antiguo, conviértelo nada más recibirlo: `fecha.toInstant()` (lección 28).
 
 ## Fuentes
 

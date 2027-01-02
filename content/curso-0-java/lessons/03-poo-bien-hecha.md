@@ -39,7 +39,7 @@ La herencia acopla la subclase a los detalles internos de su padre. Resérvala p
 
 ## Error típico
 
-Redefinir `equals` sin `hashCode`: dos etiquetas «iguales» acaban en cajones distintos y `set.contains(new Etiqueta("bug"))` devuelve `false`. Si es un objeto de datos, un `record` (lección 4) genera los dos correctamente.
+Redefinir `equals` sin `hashCode`: dos etiquetas «iguales» acaban en cajones distintos y `set.contains(new Etiqueta("bug"))` devuelve `false`. Si es un objeto de datos, un `record` (lección 4) genera los dos correctamente. En la lección 21 los escribirás a mano.
 
 Otro clásico, que las IA generan cuando les pides «un conjunto que cuente lo que se añade», es heredar de una colección y redefinir `add` y `addAll`. `HashSet.addAll` llama internamente a `add`, así que cada elemento se cuenta dos veces. Con composición (una clase que *tiene* un `Set`) ese acoplamiento oculto desaparece.
 

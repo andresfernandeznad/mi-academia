@@ -1,0 +1,48 @@
+[
+  {
+    "id": "ordenar-y-convertir-1",
+    "type": "quiz",
+    "prompt": "¿Cómo ordenas por puntos de mayor a menor y, a igualdad, por nombre de la A a la Z?",
+    "options": [
+      "comparing(J::nombre).thenComparing(J::puntos).reversed()",
+      "comparing(J::puntos).thenComparing(J::nombre).reversed()",
+      "comparing(J::puntos).reversed().thenComparing(J::nombre)",
+      "comparing(J::nombre).reversed().thenComparing(J::puntos)"
+    ],
+    "answer": 2,
+    "explanation": "reversed() afecta a todo lo que lleva antes. Si se pone al final, el nombre también sale de la Z a la A."
+  },
+  {
+    "id": "ordenar-y-convertir-2",
+    "type": "find-the-bug",
+    "prompt": "Este método lanza una excepción con algunas listas. ¿En qué línea está el problema?",
+    "code": "void quitarCaducados(List<Cupon> cupones, LocalDate hoy) {\n    for (Cupon cupon : cupones) {\n        if (cupon.caduca().isBefore(hoy)) {\n            cupones.remove(cupon);\n        }\n    }\n}",
+    "answer": 4,
+    "explanation": "Se modifica la lista mientras se recorre: ConcurrentModificationException. Lo correcto es cupones.removeIf(c -> c.caduca().isBefore(hoy))."
+  },
+  {
+    "id": "ordenar-y-convertir-3",
+    "type": "quiz",
+    "prompt": "toMap(Cliente::email, c -> c) falla con «Duplicate key ana@example.com». ¿Qué haces primero?",
+    "options": [
+      "Añadir (a, b) -> a, para que se quede el primero",
+      "Cambiar a groupingBy, que admite repetidos",
+      "Usar un TreeMap, que ordena los repetidos",
+      "Averiguar por qué hay dos clientes con ese correo"
+    ],
+    "answer": 3,
+    "explanation": "El fallo enseña un dato que no esperabas. Cuando sepas si es un error o algo permitido, eliges qué hacer con los repetidos."
+  },
+  {
+    "id": "ordenar-y-convertir-4",
+    "type": "open-answer",
+    "prompt": "Tienes una lista de 5.000 pedidos y otra de 3.000 clientes. Para cada pedido hay que escribir el nombre de su cliente, y el código busca al cliente en la lista con un bucle. ¿Qué cambias y por qué?",
+    "answer": "Creo una vez un mapa de identificador a cliente con toMap y busco ahí con get. Ahora se recorren hasta 3.000 clientes por pedido, unos 15 millones de comparaciones; con el mapa son 3.000 pasos para crearlo y una búsqueda por pedido. Además decido qué pasa si un pedido apunta a un cliente que no existe, porque get devolverá null.",
+    "criteria": [
+      "Propone indexar los clientes en un mapa una sola vez",
+      "Explica el coste de buscar en la lista dentro del bucle",
+      "Trata el cliente que no existe"
+    ],
+    "explanation": "Una búsqueda dentro de un bucle no se nota con diez datos. Crece con las dos listas a la vez."
+  }
+]

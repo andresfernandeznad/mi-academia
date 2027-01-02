@@ -84,6 +84,16 @@ describe('ModulePage', () => {
     expect(project(page)?.textContent).toContain('2 de 3 objetivos');
   });
 
+  it('links to the workshop of the module', async () => {
+    const [first, ...rest] = indexFixture.phases;
+    const { tests: _, ...workshop } = projectFixture;
+    const index = { ...indexFixture, phases: [{ ...first, modules: [{ ...first.modules[0], project: workshop, workshop }] }, ...rest] };
+    const page = await open('/m/curso-0-java', [], undefined, index);
+
+    expect(page.querySelector('.workshop a')?.getAttribute('href')).toBe('/m/curso-0-java/taller');
+    expect(page.querySelector('.workshop')?.textContent).toContain('Taller');
+  });
+
   it('shows no project section when the module has none', async () => {
     expect(project(await open('/m/curso-0-java'))).toBeNull();
   });

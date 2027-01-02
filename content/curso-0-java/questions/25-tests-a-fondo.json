@@ -1,0 +1,49 @@
+[
+  {
+    "id": "tests-a-fondo-1",
+    "type": "quiz",
+    "prompt": "La regla es «menores de 14 años no pueden inscribirse». ¿Qué edades pruebas primero?",
+    "options": [
+      "8 y 30, una de cada lado",
+      "0 y 120, los dos extremos",
+      "13 y 14, a cada lado del límite",
+      "14 y 15, los primeros que entran"
+    ],
+    "answer": 2,
+    "explanation": "El error habitual es escribir < donde iba <=. Solo lo detectan los valores pegados al límite."
+  },
+  {
+    "id": "tests-a-fondo-2",
+    "type": "quiz",
+    "prompt": "Dos tests pasan por separado y uno falla cuando se ejecutan juntos. ¿Qué sospechas?",
+    "options": [
+      "Que comparten algo: un campo static o un fichero",
+      "Que JUnit ejecuta los dos a la vez por defecto",
+      "Que falta @BeforeEach en la clase de test",
+      "Que los dos tienen el mismo nombre de método"
+    ],
+    "answer": 0,
+    "explanation": "Uno deja algo que el otro encuentra. Cada test debe crear lo que necesita y no dejar rastro. Por defecto, JUnit los ejecuta de uno en uno."
+  },
+  {
+    "id": "tests-a-fondo-3",
+    "type": "find-the-bug",
+    "prompt": "Este test falla solo en algunos ordenadores. ¿Qué línea depende de la máquina?",
+    "code": "@Test\nvoid formatsThePrice() {\n    var price = new BigDecimal(\"1234.5\");\n    String text = String.format(\"%,.2f\", price);\n    assertThat(text).isEqualTo(\"1.234,50\");\n}",
+    "answer": 4,
+    "explanation": "String.format usa el idioma del ordenador. En uno en inglés sale 1,234.50. Hay que indicarlo: String.format(Locale.of(\"es\", \"ES\"), ...)."
+  },
+  {
+    "id": "tests-a-fondo-4",
+    "type": "open-answer",
+    "prompt": "Tu equipo tiene una cobertura del 95 % y cada semana llega un fallo a producción. ¿Cómo averiguas qué les pasa a los tests?",
+    "answer": "Cojo los últimos fallos y miro si había un test que pasara por esas líneas. Si lo había, veo qué comprobaba y qué dato le faltaba: suelen ser límites, vacíos o combinaciones. Cambio condiciones del código a propósito y cuento cuántos tests se enteran. Con eso escribo los casos que faltan, empezando por los fallos reales.",
+    "criteria": [
+      "Distingue líneas ejecutadas de comportamiento comprobado",
+      "Parte de los fallos reales",
+      "Rompe el código a propósito para medir los tests",
+      "Busca límites y casos raros"
+    ],
+    "explanation": "La cobertura sirve para encontrar lo que nadie ejecuta. No dice si lo demás está bien probado."
+  }
+]

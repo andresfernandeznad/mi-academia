@@ -145,7 +145,7 @@ describe('outside of a lesson', () => {
 
   it('rejects an incomplete one', () => {
     assert.deepEqual(parseLesson('01-java-hoy', withOutside('outside:\n  open: Una terminal')).errors, [
-      'outside needs open, how and learn texts, and optionally project: true',
+      'outside needs open, how and learn texts, and optionally project: true or workshop: true',
     ]);
   });
 });

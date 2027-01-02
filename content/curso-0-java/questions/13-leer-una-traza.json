@@ -1,0 +1,56 @@
+[
+  {
+    "id": "leer-una-traza-1",
+    "type": "quiz",
+    "prompt": "Te pasan esta traza. ¿Dónde empiezas a mirar?",
+    "code": "IllegalStateException: No se pudo calcular el envío\n    at tienda.Envios.calcular(Envios.java:88)\n    at tienda.Main.main(Main.java:9)\nCaused by: java.lang.IllegalArgumentException: invalid URI scheme null\n    at java.net.http/jdk.internal.net.http.HttpClient.check(HttpClient.java:310)\n    at tienda.Tarifas.pedir(Tarifas.java:19)\n    at tienda.Envios.calcular(Envios.java:81)\n    ... 1 more",
+    "options": [
+      "En Envios.java:88, la primera línea de la traza",
+      "En HttpClient.java:310, donde se lanzó la causa",
+      "En Tarifas.java:19, tu código más cercano a la causa",
+      "En Main.java:9, que es donde empezó el programa"
+    ],
+    "answer": 2,
+    "explanation": "La causa es el último «Caused by». Dentro de ella, la primera línea propia es Tarifas.java:19. HttpClient es de la JDK: dice por dónde pasó, pero el dato malo se lo dio tu código."
+  },
+  {
+    "id": "leer-una-traza-2",
+    "type": "quiz",
+    "prompt": "Una aplicación que ayer funcionaba lanza NoSuchMethodError al llamar a una librería. En tu código no ha cambiado nada. ¿Qué es lo más probable?",
+    "options": [
+      "Falta un permiso para leer el fichero .jar",
+      "Un objeto es null en la línea que indica la traza",
+      "Se ejecuta con otra versión de la librería",
+      "El método lanza una excepción que no se captura"
+    ],
+    "answer": 2,
+    "explanation": "El método existía al compilar y no existe al ejecutar: hay dos versiones distintas de la misma librería. Se mira en el árbol de dependencias, no en el código."
+  },
+  {
+    "id": "leer-una-traza-3",
+    "type": "quiz",
+    "prompt": "Dentro de una traza aparece «Suppressed: IOException: Stream closed». ¿Qué significa?",
+    "options": [
+      "Que es la causa original y hay que empezar por ella",
+      "Que además falló el cierre de un recurso",
+      "Que alguien la capturó y la ignoró en un catch",
+      "Que la JVM recortó la traza porque era larga"
+    ],
+    "answer": 1,
+    "explanation": "try-with-resources guarda como suprimida la excepción del cierre para no perder la del cuerpo, que es la principal."
+  },
+  {
+    "id": "leer-una-traza-4",
+    "type": "open-answer",
+    "prompt": "Esta línea falla en producción con «Cannot invoke \"Medico.sala()\" because the return value of \"Map.get(Object)\" is null». Alguien propone envolverla en un «if» que compruebe el null. ¿Qué le dices?",
+    "code": "String sala = medicos.get(cita.medicoId()).sala();",
+    "answer": "El mensaje dice que el mapa no tiene a ese médico. El if evita la traza, pero la cita seguiría sin sala y nadie se enteraría. Primero hay que saber por qué falta: si los médicos se cargaron antes, si la clave viene mal escrita o si el médico es nuevo. Después se decide qué debe pasar, por ejemplo apartar la cita y avisar con su identificador.",
+    "criteria": [
+      "Interpreta el mensaje: falta la clave en el mapa",
+      "Explica que el if esconde el problema en lugar de resolverlo",
+      "Propone averiguar de dónde viene el dato que falta",
+      "Decide qué hace el programa con ese caso"
+    ],
+    "explanation": "La línea de la traza dice dónde se notó el fallo. La causa suele estar antes, en quien trajo el dato."
+  }
+]

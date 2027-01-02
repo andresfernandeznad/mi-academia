@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { ProjectSummary } from '../content/content.model';
+import { ExerciseKind, ProjectSummary } from '../content/content.model';
+import { exerciseKey } from './exercise-key';
 import { ExerciseProgressService } from './exercise-progress.service';
 
 /** Entry to a practical exercise: what it is, where it is done and how far the learner is. */
@@ -10,7 +11,7 @@ import { ExerciseProgressService } from './exercise-progress.service';
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './exercise-card.scss',
   template: `
-    <a class="card" [routerLink]="['/m', moduleId(), 'proyecto']">
+    <a class="card" [routerLink]="['/m', moduleId(), kind()]">
       <span class="text">
         <span class="meta">{{ label() }}</span>
         <span class="title">{{ project().title }}</span>
@@ -30,8 +31,9 @@ import { ExerciseProgressService } from './exercise-progress.service';
 export class ExerciseCard {
   readonly moduleId = input.required<string>();
   readonly project = input.required<ProjectSummary>();
+  readonly kind = input<ExerciseKind>('proyecto');
   readonly label = input('Ejercicio práctico');
 
   private readonly exercises = inject(ExerciseProgressService);
-  protected readonly progress = computed(() => this.exercises.of(this.moduleId(), this.project()));
+  protected readonly progress = computed(() => this.exercises.of(exerciseKey(this.moduleId(), this.kind()), this.project()));
 }

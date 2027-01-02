@@ -39,6 +39,8 @@ Además del plan original:
 - **Módulo 1.4, Concurrencia y JVM:** 15 lecciones, proyecto que reparte una avería general con un servicio de rutas lento, dos programas para diagnosticar y reto a los 30 días. No depende de los proyectos anteriores.
 - **Módulo 1.5, Seguridad web:** 15 lecciones, proyecto que pone entrada, roles y limpieza de datos personales a la API de 1.3, corregido con dos servidores a la vez, y un reto que consiste en auditar un portal con fallos puestos a propósito.
 - **Módulo 2.1, Angular moderno:** 15 lecciones, proyecto que hace la aplicación web de los avisos contra una API de mentira que tarda y falla cuando el test quiere, corregido en un navegador de verdad, y un reto con los horarios de un autobús.
+- **Nivel profesional en 0.1 Java** (2 de enero de 2027): 16 lecciones más (trazas, depurador, refactor, Maven, dinero, logs, código antiguo) y el taller «La factura que no cuadra», sobre un programa heredado con siete fallos y un corrector propio. Las tareas que cubre están en [TAREAS.md](TAREAS.md).
+- **Talleres:** un módulo puede tener, además del proyecto, una práctica sobre código que ya existe (`workshop` en `module.json`), y un proyecto puede ir a mitad de módulo (`after`).
 - **Tus datos** (A4 y A5): exportar el progreso, recuperarlo en otro navegador y borrarlo, desde «Cuenta», y una página que explica qué se guarda y dónde.
 - **Licencia abierta** (A5), elegida por Andrés el 2 de enero de 2027: MIT para el código y CC BY 4.0 para el contenido.
 - **Tests de extremo a extremo** (A6): lección, repaso, sin conexión, copia de seguridad y cambio de cuenta. Si fallan, no se publica.
@@ -88,7 +90,6 @@ Todo lo que falta, con su orden y su criterio de terminado, está en [PLAN.md](P
 | La sincronización usa los relojes de cada dispositivo («gana la última escritura»); se observaron unos 30 s de desfase | Un conflicto entre dos dispositivos con segundos de diferencia puede resolverse mal | Asignar `updated_at` en el servidor con un trigger y un contador de versión |
 | Los fragmentos de código de las lecciones 02 a 11 usan nombres en español; la regla dice código en inglés | Inconsistencia con el proyecto CLI (en inglés) | Decidir la convención y, si toca, pasarlos al inglés |
 | Los objetivos marcados a mano, las entregas, la salida y el ritmo solo se guardan en el dispositivo | En otro dispositivo hay que elegirlos otra vez, o importar la copia | Sincronizarlos con Supabase (tabla nueva) |
-| La descarga de `review_cards` no pagina y la API de Supabase devuelve [1.000 filas como máximo](https://supabase.com/docs/reference/javascript/select) por defecto; con los 25 módulos habrá unas 975 tarjetas | Por encima de 1.000, un dispositivo nuevo no recibiría todo el progreso | Paginar la lectura antes de acercarse a esa cifra |
 | Sin test del login real ni del aviso de versión | Un cambio de GitHub o de Supabase en el login no se detectaría hasta usarlo | Revisarlos a mano al tocarlos |
 | Maven 3.8.6 en local | Avisos con JDK 25 | Actualizar a Maven 3.9 |
 

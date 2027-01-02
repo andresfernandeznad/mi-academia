@@ -12,6 +12,8 @@ Escribes una utilidad que suma importes de una lista y no acepta `List<Integer>`
 
 ## Idea central
 
+Un `<T>` es un hueco para un tipo que se decide al usarlo. En `<T> T ultimo(List<T> lista)`, si pasas una `List<String>` devuelve un `String`. Aprenderás a escribir los tuyos en la lección 23.
+
 Los genéricos comprueban tipos **al compilar** y desaparecen al ejecutar (*type erasure*). Por eso no se puede hacer `new T()` ni preguntar si un `Object` es `instanceof List<String>`.
 
 Son **invariantes**: aunque `Integer` sea un `Number`, `List<Integer>` *no* es una `List<Number>`. Si lo fuera, podrías meter un `Double` en una lista de enteros. Los **comodines** flexibilizan esa regla con seguridad:

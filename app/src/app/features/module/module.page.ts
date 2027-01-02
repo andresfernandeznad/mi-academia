@@ -40,6 +40,9 @@ import { ProjectStatusService } from '../../project-status/project-status.servic
               }
             </p>
           }
+          @if (module.workshop; as workshop) {
+            <app-exercise-card class="workshop" kind="taller" label="Taller con código existente" [moduleId]="module.id" [project]="workshop" />
+          }
           @if (module.challenge; as challenge) {
             <div class="challenge">
               <h2>Reto a los 30 días</h2>

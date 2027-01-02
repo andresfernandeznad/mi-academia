@@ -1,0 +1,54 @@
+[
+  {
+    "id": "build-roto-1",
+    "type": "quiz",
+    "prompt": "mvn package termina con 40 errores de compilación. ¿Por cuál empiezas?",
+    "options": [
+      "Por el último, que resume lo que ha pasado",
+      "Por el que más veces se repite en la salida",
+      "Por el primero, porque puede causar los demás",
+      "Por cualquiera: son independientes entre sí"
+    ],
+    "answer": 2,
+    "explanation": "Una clase que no compila arrastra a las que la usan. Se arregla la primera, se repite y a menudo desaparecen casi todos."
+  },
+  {
+    "id": "build-roto-2",
+    "type": "quiz",
+    "prompt": "El build termina en BUILD SUCCESS y no hay ninguna línea «Tests run:». ¿Qué significa?",
+    "options": [
+      "Que los tests pasaron y Maven resume la salida",
+      "Que no se ha ejecutado ningún test",
+      "Que los tests se ejecutan en la fase install",
+      "Que hay tests desactivados, pero el resto pasó"
+    ],
+    "answer": 1,
+    "explanation": "Maven no falla si no encuentra tests. Hay que mirar el nombre de las clases, la carpeta y si alguien ha puesto skipTests."
+  },
+  {
+    "id": "build-roto-3",
+    "type": "quiz",
+    "prompt": "Un proyecto compila en tu Windows y en GitHub, con Linux, falla: «package com.taller.Util does not exist». El fichero está en Git. ¿Qué miras primero?",
+    "options": [
+      "Las mayúsculas de la carpeta y del import",
+      "La memoria asignada a Maven",
+      "La versión de Git de tu ordenador",
+      "El orden de las dependencias en el pom"
+    ],
+    "answer": 0,
+    "explanation": "Windows encuentra com/taller/util aunque escribas Util. Linux distingue mayúsculas y no lo encuentra."
+  },
+  {
+    "id": "build-roto-4",
+    "type": "open-answer",
+    "prompt": "En tu ordenador los tests pasan y en GitHub fallan dos. ¿Cómo lo investigas?",
+    "answer": "Leo en GitHub el primer error y qué esperaban esos tests. Comparo versiones de JDK y de Maven. Pruebo en un clon nuevo con mvn clean test, por si dependía de restos o de un fichero sin subir. Después miro lo que cambia entre máquinas: zona horaria, idioma y orden. Cuando encuentro la diferencia, la reproduzco en mi ordenador, por ejemplo con -Duser.timezone=UTC, y arreglo el test o el código para que no dependa de ella.",
+    "criteria": [
+      "Lee el primer error concreto de GitHub",
+      "Prueba en limpio: clon nuevo o mvn clean",
+      "Compara versiones y entorno",
+      "Reproduce la diferencia en local antes de arreglar"
+    ],
+    "explanation": "«En mi máquina funciona» no cierra el problema: dice que hay una diferencia y que ya puedes buscarla."
+  }
+]

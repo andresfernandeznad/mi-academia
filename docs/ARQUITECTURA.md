@@ -124,7 +124,7 @@ Así se cambia el almacenamiento sin tocar la lógica, y los tests no dependen d
 - `EvidenceService` junta las dos pruebas de un módulo y el estado de su reto. Lo usan el roadmap, la página del módulo, «Hoy» y el mapa.
 - El reto se abre 30 días después de superar el módulo. El día sale de la ejecución correcta más antigua que devuelve GitHub, para que sea el mismo en todos los dispositivos, o de la entrega.
 - Un reto cerrado con objetivos sin cumplir queda «por reforzar» y se propone otra vez a los 30 días.
-- Proyecto y reto comparten página (`features/project/`) y formato de guía. El progreso se guarda con la clave del módulo o con `<módulo>/reto`.
+- Proyecto, taller y reto comparten página (`features/project/`) y formato de guía. El progreso se guarda con la clave del módulo, con `<módulo>/taller` o con `<módulo>/reto`. Solo el proyecto decide «Superado»: así un taller añadido después no quita nada a quien ya lo tenía.
 - Las entregas se guardan en `localStorage`, por cuenta, y van en la copia de seguridad.
 - El botón «Preguntar a tu IA» solo copia texto: la app no llama a ninguna API.
 
