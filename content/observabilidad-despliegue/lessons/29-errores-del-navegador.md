@@ -49,12 +49,12 @@ Se registra con `{ provide: ErrorHandler, useClass: ReportingErrorHandler }`. Co
 - **Una vez cada error, y diez como mucho.** Un fallo en un temporizador manda mil avisos por minuto y por persona.
 - **`keepalive`** deja que salga aunque se cierre la página.
 - **El `catch` vacío, aquí sí.** Si avisar falla y eso genera otro aviso, tienes un bucle.
-- **`version`,** el commit. Sin ella no sabes si ya está arreglado.
+- **`version`,** el commit. Sin ella no sabes si ya está arreglado. `APP_VERSION` no existe: lo pone el build. Se declara en el código con `declare const APP_VERSION: string;` y se le da valor con la opción `define`: `ng build --define "APP_VERSION='3f9c2ab'"`.
 - **Nada personal.** La ruta sin lo que va detrás de `?`, y nunca lo que la persona ha escrito. Una ruta también puede llevar un dato.
 
 **Quien lo recibe** es una dirección que cualquiera puede llamar: tamaño máximo, límite de intentos y el texto tratado como un dato, nunca como HTML. Lo escribe en el log como un aviso, con su versión y su ruta. Con eso ya se busca y se cuenta.
 
-**«main-K3F9QX2A.js:1:48213».** El código publicado está comprimido. El **mapa** (*source map*) lo traduce a tu fichero y tu línea. En Angular se generan sin enlazarlos, con `"sourceMap": { "scripts": true, "hidden": true }`. Se guardan con el commit y **no se publican**: llevan tu código entero. Para leer un error, Chrome deja cargar el mapa a mano.
+**«main-K3F9QX2A.js:1:48213».** El código publicado está comprimido. El **mapa** (*source map*) lo traduce a tu fichero y tu línea. En Angular se generan sin enlazarlos, con `"sourceMap": { "scripts": true, "hidden": true }`. Se guardan con el commit y **no se publican**: llevan tu código entero. Ojo: el build los deja junto a la web, y hay que apartarlos antes de copiarla. Para leer un error, Chrome deja cargar el mapa a mano: en «Sources», abre el fichero comprimido, pulsa dentro con el botón derecho y elige «Add source map».
 
 **Lo lento tampoco lo ve el servidor.** Tres medidas de lo que nota la gente, que se miran en el percentil 75: cuándo aparece lo principal (LCP, bien hasta 2,5 s), cuánto tarda en responder a un toque (INP, hasta 200 ms) y cuánto salta la página (CLS, hasta 0,1). En tu ordenador son estupendas. Importan las de los móviles de verdad.
 

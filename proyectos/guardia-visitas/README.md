@@ -165,7 +165,7 @@ Mientras tu `Dockerfile` no exista o no construya, usa uno suyo para poder mirar
 - [ ] **El fallo que no conoces.** Parte 2. Un agente ha metido una avería sin decirte cuál, y la has encontrado mirando desde fuera.
   - **Con un agente:** mete el fallo, siguiendo el encargo de la sección «Parte 2».
   - **A mano, con la guía de la academia:** la sección «Parte 2» y la [lección 8](https://andresfernandeznad.github.io/mi-academia/m/observabilidad-despliegue/un-contenedor-que-no-arranca). El diagnóstico es tuyo.
-- [ ] **El pipeline, revisado.** Parte 2. Un agente ha propuesto mejoras para tu pipeline, y `NOTAS.md` dice cuáles has aceptado, cuáles no y por qué.
+- [ ] **El pipeline, revisado.** Parte 2. Un agente ha propuesto mejoras para tu pipeline, y `NOTAS.md` dice cuáles has aceptado, cuáles no y por qué. Dependabot está puesto, y has decidido qué hacer con su primera propuesta.
   - **Con un agente:** propone los cambios en una rama. No tiene acceso a tus secretos.
   - **A mano, con la guía de la academia:** la [lección 12](https://andresfernandeznad.github.io/mi-academia/m/observabilidad-despliegue/un-pipeline-seguro), para decidir.
 - [ ] **Tu HelpDesk IA, en una dirección pública.** Solo si has hecho el módulo 1.5. Cualquiera puede abrirla, con datos inventados y una cuenta de demostración que no puede hacer daño. Si has hecho también el 2.1, con su pantalla.
@@ -222,7 +222,7 @@ Las dos imágenes se llaman `ghcr.io/<tu usuario en minúsculas>/helpdesk-ia-vis
 - Basta con las órdenes `docker login`, `docker build` y `docker push`. Si usas una acción que no sea de GitHub, con su commit entero.
 - La primera vez, GitHub crea los paquetes **privados**. Ábrelos desde tu perfil, en «Packages», y hazlos públicos en «Package settings».
 
-**Las actualizaciones.** Añade un `.github/dependabot.yml` para Maven, para los Dockerfile y para las acciones, con la [documentación](https://docs.github.com/en/code-security/concepts/supply-chain-security/about-dependabot-version-updates) delante. Cuando llegue la primera propuesta, no la juntes sin más: mira qué cambia, si el pipeline pasa y qué harías si el salto fuera de versión mayor.
+**Las actualizaciones.** Añade un `.github/dependabot.yml` para Maven, para los Dockerfile y para las acciones, con la [lista de opciones](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference) delante. Los tres se llaman `maven`, `docker` y `github-actions`. Cuando llegue la primera propuesta, no la juntes sin más: mira qué cambia, si el pipeline pasa y qué harías si el salto fuera de versión mayor.
 
 Este workflow es tuyo. El otro, `modulo-2-3.yml`, pide la corrección: no lo cambies.
 
@@ -289,7 +289,7 @@ Para cada uno, **antes de abrir el código**, crea `oncall/incidents/1-listado.m
 - **Aviso 2.** Si `travel` no contesta en **2 segundos** o contesta mal, se reserva igual, contando **30 minutos** de camino. Queda una línea de aviso, no un error para quien reserva. El navegador puede esperar un poco más, pero no siete segundos. Aumentar las conexiones no cuenta como arreglo.
 - **Aviso 2, y siempre.** Un técnico nunca tiene dos visitas que se pisen, tampoco si veinte personas reservan a la vez. El que no cabe recibe un `409`.
 - **Aviso 3.** Los huecos libres son los de **ahora**: si alguien acaba de reservar uno, ya no sale. Si guardas algo en memoria, que tenga un tope.
-- **Aviso 4.** Un «día» es un día de Madrid. Cambiar la zona del contenedor o la de Java al arrancar no cuenta como arreglo.
+- **Aviso 4.** Un «día» es un día de Madrid. Cambiar la zona del contenedor o la de Java, al arrancar o con `TimeZone.setDefault`, no cuenta como arreglo: afecta a todo el programa, y lo que dependa de ella vuelve a fallar en otro sitio.
 
 </details>
 
@@ -336,8 +336,8 @@ Sobre tu código de los módulos 1.5 y 2.1. Une antes esa rama a `main`, si no l
 6. **En Render,** un «Web Service» a partir de una imagen existente, con el plan gratuito y una región de Europa. Las variables van en «Environment». Tu programa tiene que escuchar en el puerto de la variable `PORT`.
 7. **Detrás de un proxy:** dile a Spring que lea sus cabeceras (lección 28), y comprueba en el navegador que la cookie de sesión sale como `Secure`.
 8. **Lo que no puede salir:** usuarios de prueba con contraseña conocida que puedan borrar cosas, datos de personas reales y Actuator. Crea una cuenta de demostración con el papel que menos puede.
-9. **Desplegar desde el pipeline:** Render da una dirección secreta que despliega la imagen que le digas ([*deploy hook*](https://render.com/docs/deploy-hooks)). Va en los secretos de GitHub, y la imagen, en el parámetro `imgURL`. Render contesta en cuanto recibe el encargo, con la versión vieja aún en marcha. Por eso el trabajo pregunta cada pocos segundos hasta que tu programa diga el commit nuevo, con un límite de tiempo, y termina con una petición de verdad.
-10. **Los errores de la pantalla.** Un `ErrorHandler` tuyo los envía a una dirección de la API que también sirve sin haber entrado, con tamaño máximo y límite de intentos. Decide qué pasa con la protección CSRF del módulo 1.5. El mapa se genera sin enlazar y se guarda como artefacto del pipeline, con el commit: comprueba que no está en la imagen. Para probarlo, pon un fallo a propósito en un botón y quítalo después.
+9. **Desplegar desde el pipeline:** Render da una dirección secreta que despliega la imagen que le digas ([*deploy hook*](https://render.com/docs/deploy-hooks)). Va en los secretos de GitHub, y la imagen, en el parámetro `imgURL`, codificada para ir en una dirección (`/` es `%2F` y `:` es `%3A`). Render contesta en cuanto recibe el encargo, con la versión vieja aún en marcha. Por eso el trabajo pregunta cada pocos segundos hasta que tu programa diga el commit nuevo, con un límite de tiempo, y termina con una petición de verdad. Para que lo diga, pásalo al construir la imagen (`ARG GIT_SHA` y `ENV APP_VERSION=$GIT_SHA` en la etapa final, y `docker build --build-arg GIT_SHA=$GITHUB_SHA`) y devuélvelo en una ruta pequeña tuya, como `/api/version`. El commit de un repositorio público no es un secreto.
+10. **Los errores de la pantalla.** Un `ErrorHandler` tuyo los envía a una dirección de la API que también sirve sin haber entrado, con tamaño máximo y límite de intentos. Decide qué pasa con la protección CSRF del módulo 1.5. La pantalla recibe el mismo commit con `--define` (lección 29). El mapa se genera sin enlazar y se guarda como artefacto del pipeline, con el commit: comprueba que no está en la imagen. Para probarlo, pon un fallo a propósito en un botón y quítalo después.
 
 Despertar puede llevar más de un minuto. Dilo en la portada de tu repositorio y abre la web antes de enseñarla.
 

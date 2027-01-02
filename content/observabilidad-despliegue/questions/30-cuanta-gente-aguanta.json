@@ -4,13 +4,13 @@
     "type": "quiz",
     "prompt": "Una prueba con 20 usuarios que esperan cada respuesta dice: 2 segundos de media y 10 peticiones por segundo. El viernes llegan 30 personas por segundo. ¿Qué sabes?",
     "options": [
-      "Que irá bien, porque 20 usuarios ya son bastantes",
-      "Que no dará abasto: atiende unas 10 por segundo y llegan 30",
+      "Que no dará abasto: atiende 10 por segundo y llegan 30",
+      "Aún no se sabe: la prueba no podía pedir más de 10",
       "Que tardará 6 segundos, el triple que en la prueba",
-      "Nada, hasta que se repita con 30 usuarios a la vez"
+      "Que irá bien si se repite con 30 usuarios a la vez"
     ],
     "answer": 1,
-    "explanation": "Veinte personas que esperan dos segundos hacen diez peticiones por segundo, y nunca más. Si llegan treinta, la cola crece sin parar: no son seis segundos, sino cada vez más."
+    "explanation": "Veinte personas que esperan dos segundos hacen diez peticiones por segundo, aguante lo que aguante el servidor: el diez es el tope de la prueba. Hay que fijar la llegada en treinta por segundo y mirar si el tiempo se mantiene."
   },
   {
     "id": "cuanta-gente-aguanta-2",
