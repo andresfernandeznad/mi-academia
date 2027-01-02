@@ -1,0 +1,49 @@
+[
+  {
+    "id": "jsonb-1",
+    "type": "quiz",
+    "prompt": "«ajustes» vale {\"revisado\": null}. ¿Qué devuelve «ajustes -> 'revisado' IS NULL»?",
+    "options": [
+      "Falso: es un null de JSON, que para SQL es un valor",
+      "Verdadero: la clave no tiene ningún valor",
+      "Un error: no se puede comparar un JSON con NULL",
+      "NULL: el resultado de comparar con null es nulo"
+    ],
+    "answer": 0,
+    "explanation": "Con «->» recibes un jsonb que contiene null. Con «->>» recibes un nulo de SQL, y la pregunta respondería verdadero."
+  },
+  {
+    "id": "jsonb-2",
+    "type": "quiz",
+    "prompt": "Hay un índice GIN sobre «ajustes». ¿Qué consulta lo aprovecha?",
+    "options": [
+      "ajustes @> '{\"gel\": \"azul\"}'",
+      "ajustes ->> 'gel' = 'azul'",
+      "ajustes ->> 'gel' LIKE 'az%'",
+      "(ajustes ->> 'potencia')::int = 5"
+    ],
+    "answer": 0,
+    "explanation": "El GIN indexa el contenido y responde a @> y a ?. Las que sacan un texto con ->> necesitan un índice sobre esa misma expresión."
+  },
+  {
+    "id": "jsonb-3",
+    "type": "find-the-bug",
+    "prompt": "La consulta tiene que dar los aparatos de más de 500 W. Sale uno de 90 W. ¿En qué línea está el fallo?",
+    "code": "SELECT num, ajustes ->> 'potencia' AS potencia\nFROM aparato\nWHERE ajustes ? 'potencia'\n  AND ajustes ->> 'potencia' > '500'\nORDER BY num;",
+    "answer": 4,
+    "explanation": "Compara textos, y '90' va después de '500' porque el 9 va después del 5. Hay que convertir: (ajustes ->> 'potencia')::int > 500."
+  },
+  {
+    "id": "jsonb-4",
+    "type": "open-answer",
+    "prompt": "Tu equipo guarda los pedidos como un solo documento jsonb, con cliente, fecha, líneas y total. Ahora quieren un informe de ventas por cliente y mes. ¿Qué propones y por qué?",
+    "answer": "Sacar a columnas lo que se usa para filtrar, unir y sumar: cliente, con su clave foránea, fecha y total. Y las líneas, a su tabla si se van a analizar. El documento puede quedarse para lo que solo se muestra o como copia de lo recibido. Así la base rechaza pedidos sin cliente, los índices son normales y las consultas no convierten textos. Se hace en fases: columnas nuevas, escribir en los dos sitios, rellenar por lotes y pasar las lecturas.",
+    "criteria": [
+      "Saca a columnas lo que se filtra, une o suma",
+      "Lo justifica con reglas, tipos o claves foráneas",
+      "Dice qué puede seguir en jsonb",
+      "Propone hacerlo en fases"
+    ],
+    "explanation": "No es un fallo haber empezado con un documento. El aviso es cuando las consultas del negocio dependen de lo que hay dentro."
+  }
+]

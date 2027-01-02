@@ -1,6 +1,6 @@
 {
   "id": "bases-de-datos",
-  "description": "PostgreSQL desde los fundamentos: modelar tablas que rechazan datos imposibles, migrar sin perder nada, consultar sin contar de más, leer un plan y crear el índice justo, y proteger los datos cuando varias personas escriben a la vez.",
+  "description": "PostgreSQL desde los fundamentos: modelar tablas que rechazan datos imposibles, migrar sin perder nada, consultar sin contar de más, crear el índice justo y proteger los datos cuando varias personas escriben a la vez. Y mantener una base que ya existe: entenderla, encontrar lo lento, resolver bloqueos y cambiarla sin parar.",
   "project": {
     "brief": "proyectos/bases-de-datos-esquema/README.md",
     "time": "unas 12 h",
@@ -9,7 +9,8 @@
       "workflow": "modulo-1-2.yml",
       "branch": "modulo-1-2",
       "grader": "andresfernandeznad/helpdesk-ia-base"
-    }
+    },
+    "after": "15-repartir-trabajo"
   },
   "challenge": {
     "brief": "proyectos/bases-de-datos-esquema/RETO.md",
@@ -30,6 +31,26 @@
     "12-transacciones",
     "13-aislamiento",
     "14-reglas-entre-filas",
-    "15-repartir-trabajo"
-  ]
+    "15-repartir-trabajo",
+    "16-esquema-ajeno",
+    "17-migracion-fallida",
+    "18-corregir-datos",
+    "19-encontrar-lo-lento",
+    "20-bloqueos-en-vivo",
+    "21-migrar-en-uso",
+    "22-importar-datos",
+    "23-informes-por-fecha",
+    "24-jsonb",
+    "25-permisos-y-copias"
+  ],
+  "workshop": {
+    "brief": "proyectos/bases-de-datos-esquema/TALLER.md",
+    "time": "12–15 h",
+    "tests": {
+      "repo": "helpdesk-ia",
+      "workflow": "taller-datos.yml",
+      "branch": "taller-datos",
+      "grader": "andresfernandeznad/helpdesk-ia-base"
+    }
+  }
 }

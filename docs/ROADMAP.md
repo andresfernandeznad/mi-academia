@@ -34,7 +34,7 @@ Además del plan original:
 - **Mapa de competencias** (F1), en `/competencias`: qué pide el sector, qué has demostrado con un proyecto superado y qué falta para full stack, product engineer o FDE.
 - **Tutor en tu agente de código** (F2): el `AGENTS.md` de `helpdesk-ia-base` pregunta y da pistas en lo que va a mano, sin dar la solución.
 - **Respuestas abiertas y revisión de cambios** (C1 y C2): escribes y comparas con una respuesta modelo, o revisas un diff y la app separa fallos encontrados, omitidos y falsas alarmas. Lo que escribes no se guarda.
-- **Módulo 1.2, Bases de datos:** 15 lecciones, proyecto corregido contra un PostgreSQL de verdad y reto a los 30 días.
+- **Módulo 1.2, Bases de datos:** 25 lecciones, proyecto corregido contra un PostgreSQL de verdad, taller sobre una base de datos heredada y reto a los 30 días.
 - **Módulo 1.3, Spring Boot y persistencia:** 15 lecciones, proyecto que pasa la API de la memoria a PostgreSQL, corregido con dos copias de la aplicación a la vez, y reto a los 30 días.
 - **Módulo 1.4, Concurrencia y JVM:** 15 lecciones, proyecto que reparte una avería general con un servicio de rutas lento, dos programas para diagnosticar y reto a los 30 días. No depende de los proyectos anteriores.
 - **Módulo 1.5, Seguridad web:** 15 lecciones, proyecto que pone entrada, roles y limpieza de datos personales a la API de 1.3, corregido con dos servidores a la vez, y un reto que consiste en auditar un portal con fallos puestos a propósito.

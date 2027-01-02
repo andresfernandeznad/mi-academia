@@ -1,0 +1,50 @@
+[
+  {
+    "id": "bloqueos-en-vivo-1",
+    "type": "quiz",
+    "prompt": "La 71 está bloqueada por la 64; la 64, por la 59; la 80, por la 64. La 59 no espera a nadie. ¿Cuál es la raíz?",
+    "options": [
+      "La 59",
+      "La 64",
+      "La 71",
+      "La 80"
+    ],
+    "answer": 0,
+    "explanation": "La 64 bloquea a más, pero ella misma está parada. Si se libera la 59, la cola avanza sola."
+  },
+  {
+    "id": "bloqueos-en-vivo-2",
+    "type": "quiz",
+    "prompt": "La raíz está «idle in transaction» desde hace 20 minutos. ¿Qué pasa si usas pg_cancel_backend con ella?",
+    "options": [
+      "Nada: no tiene ninguna consulta en marcha",
+      "Se deshace su transacción y avanza la cola",
+      "Se confirma su transacción y avanza la cola",
+      "Se cierra su conexión, sin deshacer nada"
+    ],
+    "answer": 0,
+    "explanation": "Cancelar actúa sobre la orden que se está ejecutando, y aquí no hay ninguna. Hace falta pg_terminate_backend, que cierra la conexión y deshace lo no confirmado."
+  },
+  {
+    "id": "bloqueos-en-vivo-3",
+    "type": "find-the-bug",
+    "prompt": "Esta función reserva dos salas. Cuando dos personas reservan las mismas en orden distinto, a una le sale «deadlock detected». ¿Qué línea hay que cambiar?",
+    "code": "-- p_salas: los números de sala, como los eligió la persona\nFOR v_sala IN\n  SELECT s FROM unnest(p_salas) AS s\nLOOP\n  UPDATE sala SET libres = libres - 1 WHERE id = v_sala;\nEND LOOP;",
+    "answer": 3,
+    "explanation": "Recorre las salas en el orden en que las eligieron. Con «ORDER BY s», todas las transacciones las piden igual y la segunda espera en lugar de cruzarse."
+  },
+  {
+    "id": "bloqueos-en-vivo-4",
+    "type": "open-answer",
+    "prompt": "Son las 10:15 y nadie puede guardar citas. Explica qué miras, en qué orden y qué haces antes de terminar ninguna sesión.",
+    "answer": "Consulto pg_stat_activity con pg_blocking_pids y busco las que esperan un bloqueo. Sigo la cadena hasta la que bloquea y no espera a nadie. Miro qué aplicación es, su estado, desde cuándo tiene la transacción abierta y su última orden, y lo copio todo. Si es de una persona o de un proceso conocido, aviso, porque al terminarla se pierde lo que no haya confirmado. Termino solo esa y compruebo que la cola avanza. Después busco en el código por qué dejó la transacción abierta y propongo un límite de tiempo.",
+    "criteria": [
+      "Busca la cadena y llega a la raíz",
+      "Guarda los datos antes de tocar",
+      "Sabe que se pierde lo no confirmado, y avisa",
+      "Termina solo la raíz y comprueba",
+      "Busca la causa después"
+    ],
+    "explanation": "Liberar el atasco lleva un minuto. Lo que evita el siguiente es haber apuntado quién era y qué hacía."
+  }
+]

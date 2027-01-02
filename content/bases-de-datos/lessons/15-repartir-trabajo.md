@@ -40,7 +40,7 @@ RETURNING vans.id;
 
 Hay que decir `vans.id`, con la tabla: con dos tablas en juego, `id` a secas es ambiguo.
 
-**Interbloqueo** (*deadlock*). A bloquea la fila 1 y pide la 2. B bloquea la 2 y pide la 1. Ninguno puede seguir. PostgreSQL lo detecta y cancela a uno con el error 40P01. Se evita **bloqueando siempre en el mismo orden**, por ejemplo por `id`, y con transacciones cortas.
+**Interbloqueo** (*deadlock*). A bloquea la fila 1 y pide la 2. B bloquea la 2 y pide la 1. Ninguno puede seguir. PostgreSQL lo detecta y cancela a uno con el error 40P01. Se evita **bloqueando siempre en el mismo orden**, por ejemplo por `id`, y con transacciones cortas. Cómo se encuentra quién bloquea a quién cuando ya está pasando se ve en «Quién bloquea a quién».
 
 ## Error típico
 

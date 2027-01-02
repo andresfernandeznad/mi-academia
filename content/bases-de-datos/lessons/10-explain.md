@@ -31,6 +31,8 @@ Se lee **de dentro hacia fuera**: las líneas con más sangría se ejecutan ante
 3. **`Buffers`.** Bloques de 8 kB leídos: 167. Compara esto antes que los milisegundos, que cambian según la máquina y lo que ya esté en memoria.
 4. **Filas estimadas frente a reales.** Cada nodo trae las dos. Si difieren mucho, el planificador elige a ciegas. Sus datos salen de las estadísticas que recoge `ANALYZE`; normalmente se actualizan solas, pero tras una carga grande conviene lanzarlo a mano.
 
+Aquí la consulta ya venía señalada. Cómo se encuentra cuál mirar cuando solo te dicen «va lento» está en «De «va lento» a la consulta culpable».
+
 ## Error típico
 
 Medir con 50 filas de prueba. PostgreSQL leerá la tabla entera, porque cabe en un bloque, y creerás que el índice no funciona. Prueba con un volumen parecido al real.

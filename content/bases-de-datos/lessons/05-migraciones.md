@@ -34,6 +34,8 @@ UPDATE visits SET cost = 35 WHERE cost IS NULL;
 ALTER TABLE visits ALTER COLUMN cost SET NOT NULL;
 ```
 
+Un `UPDATE` de la tabla entera vale para tablas pequeñas. En una grande y en uso se hace por partes, como explica la lección «Migrar una tabla grande sin parar».
+
 **Y en la aplicación que sigue funcionando.** Durante un despliegue conviven la versión vieja y la nueva. Si `cost` es obligatoria y no tiene `DEFAULT`, los `INSERT` de la vieja empiezan a fallar. La forma segura es en fases: primero añades algo que la versión vieja pueda ignorar, después despliegas el código que lo usa y, al final, quitas lo que sobra.
 
 ## Error típico

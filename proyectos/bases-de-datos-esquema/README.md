@@ -237,7 +237,7 @@ En `NOTAS.md`: qué ha pasado en cada nivel, qué tendría que hacer tu aplicaci
 
 ## Parte 2: con un agente
 
-**El encargo:** «Quiero saber cuánto tardamos en dar la primera respuesta en cada municipio, mes a mes, para decidir dónde reforzar».
+**El encargo:** «Quiero saber cuánto tardamos en dar la primera respuesta en cada municipio, mes a mes, para decidir dónde reforzar». La consulta resume un solo periodo: se ejecuta una vez por mes.
 
 1. **Instrucciones.** Añade a tu `AGENTS.md`, en «Mi proyecto», cómo se arranca la base de datos, cómo se lanzan los tests y que no se edita una migración ya subida.
 2. **Tests.** Escribe los tuyos en `database/src/test/java/dev/miacademia/helpdesk/database/own/` y míralos fallar. `TestDatabase` explica al principio cómo usarla. Piensa qué datos harían mentir a una consulta que parece correcta.
@@ -254,6 +254,10 @@ En `NOTAS.md`: qué ha pasado en cada nivel, qué tendría que hacer tu aplicaci
 | `median_minutes` | Mediana de los minutos entre la entrada y la **primera** respuesta (`REPLY`). Sin respuestas, `NULL` |
 
 Los tests oficiales de esta parte no vienen en tu copia, para que pienses primero los tuyos. Están en la [rama del corrector](https://github.com/andresfernandeznad/helpdesk-ia-base/tree/grader): míralos solo después.
+
+## Qué no practica
+
+Aquí todo lo has escrito tú y nadie más lo usa. Entender una base ajena, encontrar la consulta lenta entre muchas, resolver un atasco, cambiar una tabla mientras otros escriben, importar ficheros y dar permisos se practican después, en el taller [La base de datos que dejó otro equipo](https://andresfernandeznad.github.io/mi-academia/m/bases-de-datos/taller).
 
 ## Para tu portfolio
 

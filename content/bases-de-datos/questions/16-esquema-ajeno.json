@@ -1,0 +1,49 @@
+[
+  {
+    "id": "esquema-ajeno-1",
+    "type": "quiz",
+    "prompt": "Quieres saber si todas las citas tienen un médico que existe. En «\\d cit» no aparece ninguna clave foránea hacia los médicos. ¿Qué sabes?",
+    "options": [
+      "Que puede haber citas con un médico que no existe",
+      "Que seguro que hay citas con un médico inexistente",
+      "Que la aplicación lo comprueba en otro sitio",
+      "Que la columna del médico admite nulos"
+    ],
+    "answer": 0,
+    "explanation": "Sin clave foránea, la base no lo garantiza. Puede que los datos estén bien o no: hay que contarlos."
+  },
+  {
+    "id": "esquema-ajeno-2",
+    "type": "quiz",
+    "prompt": "Al insertar en «cit» cambia una fila de «sala», y en la aplicación no hay nada que toque «sala». ¿Dónde miras primero?",
+    "options": [
+      "En los disparadores, al final de \\d cit",
+      "En el historial de migraciones aplicadas",
+      "En las vistas que usan la tabla sala",
+      "En los índices de la tabla sala"
+    ],
+    "answer": 0,
+    "explanation": "Un disparador se ejecuta dentro de la misma orden. «\\d» los enseña al final y «\\sf» enseña el código de su función."
+  },
+  {
+    "id": "esquema-ajeno-3",
+    "type": "find-the-bug",
+    "prompt": "La consulta busca fichas con el documento repetido. En la base hay «12345678-Z» y «12345678z», y no salen. ¿En qué línea está el fallo?",
+    "code": "SELECT upper(replace(dni, '-', '')) AS dni, count(*)\nFROM pac\nWHERE dni IS NOT NULL\nGROUP BY pac.dni\nHAVING count(*) > 1;",
+    "answer": 4,
+    "explanation": "Agrupa por el valor tal como está guardado, así que cada variante forma su propio grupo de uno. Hay que agrupar por la misma expresión normalizada que se enseña."
+  },
+  {
+    "id": "esquema-ajeno-4",
+    "type": "open-answer",
+    "prompt": "Una tabla «rec» de recetas tiene una columna «tipo» con los valores 1, 2 y 9. Nadie sabe qué significan. Explica cómo lo averiguarías y qué escribirías al acabar.",
+    "answer": "Primero busco dónde se usa: funciones, vistas y disparadores de la base y, después, el código de la aplicación. Cuento cuántas filas hay de cada valor y entre qué fechas, y miro unas cuantas de cada uno para ver qué otras columnas cambian con él. Con eso escribo lo que está demostrado, lo que supongo y por qué. Lo que supongo lo pregunto a quien usa el programa antes de basar nada en ello.",
+    "criteria": [
+      "Busca en funciones, vistas, disparadores y código",
+      "Mira los datos: recuento, fechas o filas de ejemplo",
+      "Separa lo demostrado de lo supuesto",
+      "Lo pregunta a quien lo usa antes de depender de ello"
+    ],
+    "explanation": "Lo que distingue un buen informe es que diga cómo se sabe cada cosa. Una suposición sin marcar acaba en una consulta de facturación."
+  }
+]

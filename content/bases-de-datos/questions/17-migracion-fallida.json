@@ -1,0 +1,54 @@
+[
+  {
+    "id": "migracion-fallida-1",
+    "type": "quiz",
+    "prompt": "Una migración normal de tres órdenes falla en la tercera, en PostgreSQL y con Flyway. ¿Qué queda en la base?",
+    "options": [
+      "Nada de esa migración, ni su fila en el historial",
+      "Las dos primeras órdenes, sin fila en el historial",
+      "Nada, pero una fila con success = false",
+      "Las dos primeras órdenes y una fila fallida"
+    ],
+    "answer": 0,
+    "explanation": "Va todo en una transacción, también la fila del historial. En bases de datos que no permiten cambiar tablas dentro de una transacción sería distinto."
+  },
+  {
+    "id": "migracion-fallida-2",
+    "type": "quiz",
+    "prompt": "Un «CREATE INDEX CONCURRENTLY» se cortó a la mitad. ¿Qué haces antes de repetirlo?",
+    "options": [
+      "Borrar el índice inválido que ha dejado",
+      "Nada: se deshizo solo al cortarse",
+      "Ejecutar ANALYZE sobre la tabla",
+      "Aumentar el número de la migración"
+    ],
+    "answer": 0,
+    "explanation": "No va en una transacción, así que no se deshace. Queda marcado como INVALID y ocupa el nombre."
+  },
+  {
+    "id": "migracion-fallida-3",
+    "type": "design-decision",
+    "prompt": "V12 añade «UNIQUE (dni)» a los pacientes. Ya está aplicada en la base de pruebas del equipo y falla en producción por cuatro repetidos. ¿Qué haces?",
+    "options": [
+      "Corregir los repetidos allí con un script revisado y repetir V12",
+      "Editar V12 para que borre los repetidos antes de añadir la regla",
+      "Ejecutar repair en producción y dejar la regla para otro día",
+      "Crear V11.1 con la limpieza, para que se ejecute antes en todas"
+    ],
+    "answer": 0,
+    "explanation": "V12 no se puede editar: en pruebas ya está y cambiaría su huella. V11.1 llegaría tarde allí: Flyway daría error y no seguiría. Un script revisado y guardado en Git, solo para la base que lo necesita, no toca a las demás. Qué ficha se queda lo decide quien conoce a los pacientes."
+  },
+  {
+    "id": "migracion-fallida-4",
+    "type": "open-answer",
+    "prompt": "Una compañera te escribe: «Flyway dice que la huella de V9 no coincide y no arranca. ¿Lanzo repair?». ¿Qué le contestas?",
+    "answer": "Que todavía no. Ese error dice que el fichero V9 de su carpeta no es el que se aplicó en esa base. Primero hay que ver qué cambió, con el historial de Git de V9. Si alguien editó una migración aplicada, se recupera el fichero original y el cambio va en una migración nueva. Repair solo tendría sentido si la diferencia no cambia nada, como un comentario, y el equipo está de acuerdo. Si no, la base quedaría distinta de lo que dice el fichero.",
+    "criteria": [
+      "Dice qué significa el error: el fichero no es el que se aplicó",
+      "Mira en Git qué cambió antes de hacer nada",
+      "Restaura el original y pone el cambio en otra migración",
+      "Explica cuándo sí valdría repair"
+    ],
+    "explanation": "Repair cambia el historial para que el error desaparezca. Lo que hay en las tablas no cambia."
+  }
+]

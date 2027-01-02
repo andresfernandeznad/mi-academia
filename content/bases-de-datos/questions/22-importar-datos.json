@@ -1,0 +1,50 @@
+[
+  {
+    "id": "importar-datos-1",
+    "type": "quiz",
+    "prompt": "¿Por qué la tabla de paso tiene todas las columnas de tipo «text»?",
+    "options": [
+      "Para que el fichero entre entero y se pueda revisar",
+      "Porque COPY no sabe convertir a otros tipos",
+      "Porque ocupa menos espacio en el disco",
+      "Para poder crear índices sobre cada columna"
+    ],
+    "answer": 0,
+    "explanation": "Con «numeric», una sola celda mala haría fallar todo el COPY. En texto entra, y decides tú qué hacer con cada una."
+  },
+  {
+    "id": "importar-datos-2",
+    "type": "quiz",
+    "prompt": "Cargas dos veces el mismo fichero con «ON CONFLICT (dni) DO UPDATE SET visitas = pac.visitas + EXCLUDED.visitas». ¿Qué pasa?",
+    "options": [
+      "Las visitas quedan sumadas dos veces",
+      "Queda igual que tras la primera carga",
+      "La segunda carga falla por repetida",
+      "Los pacientes quedan duplicados"
+    ],
+    "answer": 0,
+    "explanation": "No se duplican filas, pero el resultado depende de cuántas veces se cargue. Repetible es asignar el valor del fichero, no sumarlo."
+  },
+  {
+    "id": "importar-datos-3",
+    "type": "find-the-bug",
+    "prompt": "Esta carga funciona hoy, pero nada garantiza que no falle un día con «invalid input syntax for type numeric: \"sesenta\"». ¿En qué línea está el riesgo?",
+    "code": "INSERT INTO pesos (dni, kg)\nSELECT dni, peso::numeric\nFROM carga_pac\nWHERE peso ~ '^[0-9]+([.][0-9]+)?$' AND peso::numeric < 400;",
+    "answer": 4,
+    "explanation": "No hay garantía de que las condiciones de un AND se evalúen en el orden en que están escritas. Con CASE, la conversión solo se intenta si el texto ya ha pasado la comprobación."
+  },
+  {
+    "id": "importar-datos-4",
+    "type": "open-answer",
+    "prompt": "Te piden cargar cada noche un CSV de 50.000 facturas de otra empresa. ¿Qué preguntas harías antes de empezar y cómo sabrías cada mañana que ha ido bien?",
+    "answer": "Preguntaría qué identifica a una factura, si el fichero trae todas o solo las nuevas, qué significa que una desaparezca, el formato de fechas y decimales, y a quién se devuelven las malas. Cada mañana miraría un resumen: líneas leídas, guardadas, cambiadas y rechazadas con sus motivos, y que las cuentas cuadren. Pondría un aviso si no llega el fichero, si viene vacío o si las rechazadas pasan de un límite. Y tiene que poder repetirse sin duplicar.",
+    "criteria": [
+      "Pregunta qué identifica una fila",
+      "Pregunta si es completo o parcial, y el formato",
+      "Cuadra leídas con guardadas y rechazadas",
+      "Avisa si no llega o viene raro",
+      "Se puede repetir sin duplicar"
+    ],
+    "explanation": "Casi todos los problemas de una importación son de acuerdos entre dos empresas. El SQL es la parte fácil."
+  }
+]

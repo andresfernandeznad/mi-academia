@@ -1,0 +1,87 @@
+[
+  {
+    "id": "migrar-en-uso-1",
+    "type": "quiz",
+    "prompt": "Un ALTER TABLE que tarda 1 ms lleva tres minutos parado, y los SELECT sobre esa tabla también. ¿Por qué?",
+    "options": [
+      "Espera a una transacción abierta, y los demás hacen cola detrás",
+      "Está reescribiendo la tabla y nadie puede leerla",
+      "Los SELECT tienen bloqueada la tabla y él no puede entrar",
+      "La tabla no tiene índices y los SELECT la recorren"
+    ],
+    "answer": 0,
+    "explanation": "Él no ha empezado. Pero ya está en la cola, y lo que llega después choca con lo que ha pedido. Con lock_timeout se habría rendido."
+  },
+  {
+    "id": "migrar-en-uso-2",
+    "type": "quiz",
+    "prompt": "Pones un «CHECK (…) NOT VALID» y hay filas antiguas que no lo cumplen. ¿Qué pasa si la aplicación cambia otra columna de una de ellas?",
+    "options": [
+      "Falla: la fila modificada tiene que cumplirlo",
+      "Funciona: las antiguas no se comprueban nunca",
+      "Funciona, hasta que se ejecute VALIDATE",
+      "Falla el VALIDATE que se lance después, no el cambio"
+    ],
+    "answer": 0,
+    "explanation": "NOT VALID no revisa lo que hay guardado, pero cualquier fila que se escriba, nueva o modificada, pasa por la regla."
+  },
+  {
+    "id": "migrar-en-uso-3",
+    "type": "find-the-bug",
+    "prompt": "Esta migración va en un solo fichero de Flyway y deja la tabla cerrada cuatro minutos. ¿Qué línea hace que el bloqueo de la primera dure tanto?",
+    "code": "ALTER TABLE cit ADD COLUMN canal text;\nUPDATE cit SET canal = 'telefono';\nALTER TABLE cit ALTER COLUMN canal SET NOT NULL;",
+    "answer": 2,
+    "explanation": "El ALTER de la línea 1 cierra la tabla y no la suelta hasta que acaba la transacción. El UPDATE de todas las filas ocurre con la puerta cerrada. Va en otra migración y por lotes."
+  },
+  {
+    "id": "migrar-en-uso-4",
+    "type": "review-change",
+    "prompt": "Un agente ha preparado el relleno por lotes de una tabla de 4 millones de facturas en uso. La aplicación ya guarda el país en las nuevas. Revisa el cambio y di qué pedirías antes de aprobarlo.",
+    "code": "+-- V44__rellena_pais.sql\n+DO $$\n+BEGIN\n+  FOR i IN 0..800 LOOP\n+    UPDATE facturas SET pais = 'ES'\n+    WHERE num > i * 5000 AND num <= (i + 1) * 5000;\n+  END LOOP;\n+END $$;\n+-- V45__pais_obligatorio.sql\n+ALTER TABLE facturas ALTER COLUMN pais SET NOT NULL;",
+    "issues": [
+      {
+        "lines": [
+          2,
+          3,
+          7,
+          8
+        ],
+        "explanation": "No hay COMMIT dentro del bucle, ni fichero .conf para ejecutarla sin transacción: los lotes no sirven de nada, porque todas las filas siguen bloqueadas hasta el final."
+      },
+      {
+        "lines": [
+          5,
+          6
+        ],
+        "explanation": "Sin «pais IS NULL» en el WHERE, pisa los países que la aplicación ya haya guardado y, si se corta, al repetir empieza de cero."
+      },
+      {
+        "lines": [
+          4
+        ],
+        "explanation": "El límite de 800 lotes está escrito a mano: si hay más facturas de las previstas, el final se queda sin rellenar."
+      },
+      {
+        "lines": [
+          10
+        ],
+        "explanation": "SET NOT NULL recorre los 4 millones de filas con la tabla cerrada y sin lock_timeout: falta el CHECK validado antes."
+      }
+    ],
+    "explanation": "Trocear solo ayuda si cada trozo se confirma. Es un error frecuente porque el código parece prudente."
+  },
+  {
+    "id": "migrar-en-uso-5",
+    "type": "open-answer",
+    "prompt": "Tienes que convertir en obligatoria la columna «email» de una tabla de 10 millones de filas. Hay 200.000 vacías, y la aplicación sigue guardando algunas sin email. ¿Qué harías y en qué orden?",
+    "answer": "Lo primero no es SQL: decidir qué se hace con las 200.000 y por qué la aplicación guarda sin email. Si no hay un valor correcto, no debería ser obligatoria. Si lo hay, corrijo antes la aplicación o pongo un disparador, para que dejen de entrar vacías. Relleno las antiguas por lotes con COMMIT, añado un CHECK NOT VALID, lo valido en otra migración y al final pongo SET NOT NULL y quito el CHECK. Los ALTER llevan lock_timeout, y lo ensayo con escrituras en marcha.",
+    "criteria": [
+      "Pregunta qué valor corresponde a las vacías",
+      "Corta la entrada de nuevas vacías antes de rellenar",
+      "Rellena por lotes confirmados",
+      "CHECK NOT VALID, VALIDATE y NOT NULL, separados",
+      "Usa lock_timeout y lo ensaya con carga"
+    ],
+    "explanation": "Rellenar mientras siguen entrando vacías es vaciar un barco sin tapar el agujero."
+  }
+]

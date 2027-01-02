@@ -95,6 +95,34 @@ Auditado el 2 de enero de 2027. «Proyecto» es la API de avisos y «taller», �
 
 No se practica aquí: CORS (1.5), iniciar sesión y permisos (1.5), *webhooks* (3.2), GraphQL, gRPC y WebSockets (3.3), trazas completas (2.3) y cortacircuitos, del que la lección 27 solo dice qué es.
 
+## 1.2 Bases de datos
+
+Auditado el 2 de enero de 2027. «Proyecto» es la base de avisos y «taller», «La base de datos que dejó otro equipo».
+
+| Tarea en el trabajo | Lección | Práctica |
+| --- | --- | --- |
+| Entender un esquema ajeno y qué no protege | 16 | Taller, el mapa y las tres consultas |
+| Modelar tablas y poner reglas | 2, 3 y 4 | Proyecto y reto |
+| Consultas con uniones, nulos, grupos y ventanas | 6, 7 y 8 | Proyecto y reto |
+| Añadir una columna con datos ya guardados | 5 | Proyecto |
+| Migrar una tabla grande mientras se usa | 21 | Taller, el cambio en marcha |
+| Sacar adelante una migración que falla | 17 | Taller, V5 |
+| Encontrar la consulta lenta y corregirla | 10 y 19 | Taller, la carga; el plan, en el proyecto |
+| Crear índices, justificarlos y quitar los que sobran | 9, 11 y 19 | Proyecto y taller |
+| Averiguar quién bloquea a quién | 20 | Taller, el atasco |
+| Corregir un interbloqueo | 15 y 20 | Taller, los traspasos |
+| Evitar actualizaciones perdidas y reglas rotas | 12 a 15 | Proyecto y reto |
+| Corregir datos reales y unir duplicados | 18 | Taller, la limpieza |
+| Importar un fichero con errores y repetirlo | 22 | Taller, el catálogo |
+| Informes por día y por mes, con huecos y acumulados | 23 | Taller, el informe |
+| Consultar `jsonb` y decidir cuándo usarlo | 24 | Taller, el informe |
+| Permisos justos para cada usuario | 25 | Taller, los permisos |
+| Hacer una copia y restaurarla | 25 | Taller |
+| Probar SQL contra PostgreSQL de verdad | 1 | Proyecto y taller, tests propios |
+| Revisar una consulta o una migración de otra persona o de un agente | 14, 17 y 21 | Proyecto, parte 2; taller, V5, `traspasar` e índices |
+
+No se practica aquí: el pool de conexiones, las consultas repetidas desde la aplicación y Testcontainers (1.3), paginar con cursor desde una API (1.1 y 1.3), y el servicio gestionado en la nube (2.4). Particionado, réplicas y ajuste de memoria o de *autovacuum* no entran: no son tareas habituales de este puesto.
+
 ## 2.2 Tests de verdad
 
 El proyecto es `compensations`; «tu HelpDesk IA» son los tres objetivos que se hacen sobre los módulos 1.3, 1.5 y 2.1.
