@@ -1,0 +1,48 @@
+[
+  {
+    "id": "rutas-1",
+    "type": "find-the-bug",
+    "prompt": "Desde la pista 3 hay un enlace a la 4. Al pulsarlo, la dirección cambia y la pantalla sigue enseñando la 3. ¿Qué línea lo provoca?",
+    "code": "export class CourtPage {\n  private readonly route = inject(ActivatedRoute);\n  private readonly id = this.route.snapshot.paramMap.get('id')!;\n  protected readonly court = httpResource<Court>(() => `/api/courts/${this.id}`);\n}",
+    "answer": 3,
+    "explanation": "Angular reutiliza el componente y no vuelve a crearlo, así que esa foto se queda con el primer valor. Con id = input.required<string>(), el recurso se entera."
+  },
+  {
+    "id": "rutas-2",
+    "type": "quiz",
+    "prompt": "Un filtro se guarda en la dirección. ¿Qué tiene que hacer el desplegable cuando alguien elige «tenis»?",
+    "options": [
+      "Cambiar la dirección y dejar que lo demás la siga",
+      "Cambiar un signal propio y después la dirección",
+      "Pedir la lista y, si va bien, cambiar la dirección",
+      "Recargar la página con la dirección nueva"
+    ],
+    "answer": 0,
+    "explanation": "Una sola fuente. Atrás cambia la dirección igual que el desplegable, así que los dos caminos funcionan sin código aparte."
+  },
+  {
+    "id": "rutas-3",
+    "type": "quiz",
+    "prompt": "En tu ordenador todo va bien. Publicada, al recargar /pistas/3 sale un 404 del servidor. ¿Qué falta?",
+    "options": [
+      "Que el servidor responda index.html en las rutas que no son ficheros",
+      "Añadir la ruta /pistas/3, una por una, a la lista de rutas de Angular",
+      "Activar la carga diferida de esa pantalla",
+      "Poner una barra al final de la dirección"
+    ],
+    "answer": 0,
+    "explanation": "Al recargar, la petición llega al servidor, que no tiene ningún fichero con ese nombre. Tiene que entregar la aplicación y que ella mire la dirección."
+  },
+  {
+    "id": "rutas-4",
+    "type": "open-answer",
+    "prompt": "Te piden que la búsqueda de socios, por nombre y teléfono, se pueda compartir con un enlace. ¿Qué pondrías en la dirección y qué no?",
+    "answer": "Los filtros que no identifican a nadie, como el tipo de cuota, el orden o la página, sí. El nombre y el teléfono son datos personales, y la dirección se queda en el historial, en los registros del servidor y donde se pegue el enlace. Propondría compartir el enlace a la ficha, con un identificador que no dice nada y que solo abre quien tenga permiso. Preguntaría para qué quieren compartir la búsqueda.",
+    "criteria": [
+      "Deja fuera el nombre y el teléfono",
+      "Explica dónde acaba guardada una dirección",
+      "Ofrece una alternativa"
+    ],
+    "explanation": "«Ponlo en la dirección» es un buen consejo general. Con datos personales deja de serlo."
+  }
+]

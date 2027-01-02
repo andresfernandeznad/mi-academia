@@ -1,0 +1,47 @@
+[
+  {
+    "id": "rapido-en-el-movil-1",
+    "type": "quiz",
+    "prompt": "Lighthouse da 41 puntos a tu aplicación abierta con «npm start». ¿Qué haces primero?",
+    "options": [
+      "Repetir la medida con la versión compilada",
+      "Cambiar los componentes más grandes por otros",
+      "Quitar las imágenes",
+      "Cambiar de framework"
+    ],
+    "answer": 0,
+    "explanation": "El servidor de desarrollo envía el código sin reducir. Esa medida no dice nada de lo que recibe la gente."
+  },
+  {
+    "id": "rapido-en-el-movil-2",
+    "type": "design-decision",
+    "prompt": "El paquete inicial ha pasado de 300 a 720 kB. ¿Por dónde empiezas?",
+    "options": [
+      "Convertir todos los métodos de las plantillas en computed",
+      "Subir el límite de budgets para que el build pase",
+      "Mirar qué ha entrado desde la última versión buena"
+    ],
+    "answer": 2,
+    "explanation": "Algo concreto lo ha doblado: una biblioteca, o una pantalla que ya no se carga aparte. Subir el límite apaga la alarma."
+  },
+  {
+    "id": "rapido-en-el-movil-3",
+    "type": "find-the-bug",
+    "prompt": "La pantalla de estadísticas la abre el 2 % de la gente, pero todos bajan su código. ¿Qué línea lo provoca?",
+    "code": "import { Stats } from './stats';\n\nexport const routes: Routes = [\n  { path: 'pistas', loadComponent: () => import('./courts').then((m) => m.Courts) },\n  { path: 'estadisticas', canActivate: [managers], component: Stats },\n  { path: '**', loadComponent: () => import('./missing').then((m) => m.Missing) },\n];",
+    "answer": 5,
+    "explanation": "component necesita la clase desde el principio, y con ella todo lo que usa. Con loadComponent se baja al entrar, y el import de arriba sobra."
+  },
+  {
+    "id": "rapido-en-el-movil-4",
+    "type": "open-answer",
+    "prompt": "Te dicen: «La web va lenta, arréglala». No sabes nada más. ¿Qué haces antes de tocar código?",
+    "answer": "Pregunto a quién le va lenta, en qué pantalla, con qué aparato y qué intenta hacer. Lo mido en la versión compilada simulando un móvil modesto, y miro si el tiempo se va en bajar código, en esperar a la API o en pintar. Según eso, elijo una cosa, pongo un objetivo, como que la lista se vea en 2,5 segundos, la cambio y mido otra vez.",
+    "criteria": [
+      "Concreta quién, dónde o con qué aparato",
+      "Mide antes de cambiar",
+      "Distingue si el tiempo está en el código, en la red o en la API"
+    ],
+    "explanation": "«Lenta» puede ser una consulta de cuatro segundos. Ningún cambio en Angular la arregla."
+  }
+]

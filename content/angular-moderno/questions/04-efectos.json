@@ -1,0 +1,46 @@
+[
+  {
+    "id": "efectos-1",
+    "type": "quiz",
+    "prompt": "¿Cuál de estas tareas es un buen trabajo para un effect?",
+    "options": [
+      "Calcular el precio con descuento cuando cambia la cuota",
+      "Enviar la reserva al pulsar el botón",
+      "Pedir la lista cuando cambia el filtro",
+      "Mover un mapa de otra biblioteca a la pista elegida"
+    ],
+    "answer": 3,
+    "explanation": "El mapa no entiende de signals y necesita que alguien le avise. Las otras tres tienen su sitio: computed, el método del botón y un recurso."
+  },
+  {
+    "id": "efectos-2",
+    "type": "find-the-bug",
+    "prompt": "La aplicación se queda bloqueada y la consola habla de un ciclo. ¿Qué línea lo cierra?",
+    "code": "constructor() {\n  effect(() => {\n    const list = this.visits();\n    document.title = `Visitas: ${list.length}`;\n    this.visits.set([...list].sort(byDate));\n  });\n}",
+    "answer": 5,
+    "explanation": "Escribe en lo que acaba de leer, y siempre es una lista nueva: se relanza sin fin. El orden es un dato que se deduce, así que va en un computed."
+  },
+  {
+    "id": "efectos-3",
+    "type": "design-decision",
+    "prompt": "Quieres recordar entre visitas si la persona prefiere ver la lista o el calendario. En el club hay un ordenador compartido. ¿Dónde lo guardas?",
+    "options": [
+      "En localStorage",
+      "En sessionStorage",
+      "En la dirección, como parámetro"
+    ],
+    "answer": 0,
+    "explanation": "Tiene que durar entre visitas, y que lo vea la siguiente persona no le hace daño a nadie. Con un dato personal, la respuesta sería otra."
+  },
+  {
+    "id": "efectos-4",
+    "type": "open-answer",
+    "prompt": "Encuentras este diseño: al pulsar «Pagar» se pone «paying» a verdadero; un effect lo ve y llama al servidor; otro effect ve la respuesta y navega. ¿Qué problema tiene y cómo lo dejarías?",
+    "answer": "Una acción de la persona se ha repartido en piezas que se activan solas. Para saber qué pasa al pagar hay que encontrar los dos efectos, y cualquier otra cosa que cambie «paying» lanzaría un pago. Lo escribiría seguido en el método del botón: comprobar que no hay otro en marcha, llamar al servidor, tratar el error y navegar si ha ido bien. El signal «paying» se queda solo para apagar el botón.",
+    "criteria": [
+      "Ve que el orden queda escondido o que algo ajeno puede lanzarlo",
+      "Lo lleva al método que responde al clic"
+    ],
+    "explanation": "Un efecto responde a «este dato ha cambiado»; un método, a «alguien ha pedido esto». Pagar es lo segundo."
+  }
+]

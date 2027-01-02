@@ -38,6 +38,7 @@ Además del plan original:
 - **Módulo 1.3, Spring Boot y persistencia:** 15 lecciones, proyecto que pasa la API de la memoria a PostgreSQL, corregido con dos copias de la aplicación a la vez, y reto a los 30 días.
 - **Módulo 1.4, Concurrencia y JVM:** 15 lecciones, proyecto que reparte una avería general con un servicio de rutas lento, dos programas para diagnosticar y reto a los 30 días. No depende de los proyectos anteriores.
 - **Módulo 1.5, Seguridad web:** 15 lecciones, proyecto que pone entrada, roles y limpieza de datos personales a la API de 1.3, corregido con dos servidores a la vez, y un reto que consiste en auditar un portal con fallos puestos a propósito.
+- **Módulo 2.1, Angular moderno:** 15 lecciones, proyecto que hace la aplicación web de los avisos contra una API de mentira que tarda y falla cuando el test quiere, corregido en un navegador de verdad, y un reto con los horarios de un autobús.
 - **Tus datos** (A4 y A5): exportar el progreso, recuperarlo en otro navegador y borrarlo, desde «Cuenta», y una página que explica qué se guarda y dónde.
 - **Licencia abierta** (A5), elegida por Andrés el 2 de enero de 2027: MIT para el código y CC BY 4.0 para el contenido.
 - **Tests de extremo a extremo** (A6): lección, repaso, sin conexión, copia de seguridad y cambio de cuenta. Si fallan, no se publica.

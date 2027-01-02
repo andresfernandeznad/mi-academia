@@ -1,0 +1,47 @@
+[
+  {
+    "id": "estados-de-una-pantalla-1",
+    "type": "find-the-bug",
+    "prompt": "Al abrir la pantalla se lee «No tienes reservas» durante un segundo, y después aparecen cinco. ¿Qué línea se adelanta?",
+    "code": "@if (bookings.error()) {\n  <p role=\"alert\">No se han podido cargar.</p>\n} @else if (!bookings.value()?.length) {\n  <p>No tienes reservas</p>\n} @else if (bookings.isLoading()) {\n  <p role=\"status\">Cargando…</p>\n} @else { <app-list [items]=\"bookings.value()!\" /> }",
+    "answer": 3,
+    "explanation": "Mientras carga no hay valor, y «no hay valor» parece «no hay reservas». Primero se pregunta si está cargando."
+  },
+  {
+    "id": "estados-de-una-pantalla-2",
+    "type": "design-decision",
+    "prompt": "La persona ve 40 resultados, pulsa «Ver más» y falla la red. ¿Qué enseñas?",
+    "options": [
+      "Los 40 y, junto al botón, que no han llegado más",
+      "La pantalla de error, con un botón para empezar de nuevo",
+      "Los 40, sin decir nada, para no preocupar"
+    ],
+    "answer": 0,
+    "explanation": "Lo que ya tenía sigue valiendo y estaba leyéndolo. Callar tampoco sirve: pensará que no hay más."
+  },
+  {
+    "id": "estados-de-una-pantalla-3",
+    "type": "quiz",
+    "prompt": "¿Qué añade role=\"alert\" a un mensaje de error?",
+    "options": [
+      "Lo pinta en rojo",
+      "Abre una ventana que hay que cerrar",
+      "Un lector de pantalla lo anuncia en cuanto aparece",
+      "Lleva el foco del teclado al mensaje para que se lea"
+    ],
+    "answer": 2,
+    "explanation": "Quien no ve la pantalla se entera sin tener que buscarlo. No cambia el aspecto ni mueve el foco."
+  },
+  {
+    "id": "estados-de-una-pantalla-4",
+    "type": "open-answer",
+    "prompt": "Vas a hacer la pantalla «Mis partidos». Escribe las cuatro frases que se leerán: cargando, error, vacío y una que dé contexto con datos. Di qué puede hacer la persona en cada caso.",
+    "answer": "Cargando: «Cargando tus partidos…», y espera. Error: «No hemos podido cargar tus partidos. Comprueba la conexión», con un botón para reintentar. Vacío: «Todavía no has jugado ninguno. Reserva una pista», con el enlace. Con datos: «12 partidos esta temporada», y puede abrir cada uno.",
+    "criteria": [
+      "El error no se confunde con el vacío",
+      "El vacío dice qué hacer",
+      "El error ofrece una salida"
+    ],
+    "explanation": "El vacío es el que peor se escribe: «Sin resultados» deja a la persona en un callejón. Casi siempre hay un siguiente paso."
+  }
+]

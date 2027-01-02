@@ -1,0 +1,47 @@
+[
+  {
+    "id": "signals-1",
+    "type": "find-the-bug",
+    "prompt": "Se añade un jugador y la lista de la pantalla no cambia. ¿Qué línea lo provoca?",
+    "code": "readonly players = signal<string[]>([]);\nreadonly count = computed(() => this.players().length);\n\nadd(name: string): void {\n  const clean = name.trim();\n  if (!clean) return;\n  this.players().push(clean);\n}",
+    "answer": 7,
+    "explanation": "Cambia la lista por dentro. El signal sigue teniendo la misma lista, así que no avisa. Hace falta otra: update((list) => [...list, clean])."
+  },
+  {
+    "id": "signals-2",
+    "type": "quiz",
+    "prompt": "El nivel elegido tiene que volver a «todos» cuando cambia el deporte, pero la persona puede cambiarlo mientras tanto. ¿Qué usas?",
+    "options": [
+      "computed",
+      "signal con un effect que lo reinicie",
+      "linkedSignal",
+      "Dos signals y una comparación en la plantilla"
+    ],
+    "answer": 2,
+    "explanation": "Se deduce del deporte y admite cambios. computed no se puede escribir, y un effect obliga a mantener dos datos a la vez: quien lo lea antes de que se ejecute ve el valor antiguo."
+  },
+  {
+    "id": "signals-3",
+    "type": "quiz",
+    "prompt": "¿Cuándo se vuelve a calcular un computed?",
+    "options": [
+      "Cada vez que se pinta la pantalla",
+      "En cuanto cambia cualquier signal de la clase, lo use o no",
+      "Cada vez que alguien lo lee, sin excepción",
+      "Cuando alguien lo lee y ha cambiado algo de lo que depende"
+    ],
+    "answer": 3,
+    "explanation": "Guarda el resultado y solo lo repite si algo que leyó ha cambiado. Por eso se puede usar en la plantilla sin preocuparse."
+  },
+  {
+    "id": "signals-4",
+    "type": "open-answer",
+    "prompt": "Un agente ha escrito: «effect(() => this.total.set(this.items().reduce((a, i) => a + i.price, 0)))». Funciona. ¿Qué le dices?",
+    "answer": "El total se deduce de la lista, así que tiene que ser un computed. Con el efecto hay dos datos que mantener de acuerdo, el total llega un momento después que la lista y cualquiera puede hacer total.set y desajustarlo. Además, quien lee no sabe de dónde sale sin buscar el efecto. Con computed queda en una línea y no se puede romper desde fuera.",
+    "criteria": [
+      "Propone computed",
+      "Explica un inconveniente del efecto: llega tarde o duplica el estado"
+    ],
+    "explanation": "«Funciona» es lo que lo hace peligroso: el problema aparece el día que otra parte del código también escribe en total."
+  }
+]

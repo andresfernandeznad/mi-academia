@@ -1,0 +1,58 @@
+[
+  {
+    "id": "pedir-datos-1",
+    "type": "review-change",
+    "prompt": "Pediste a un agente: «Que la lista de pistas se actualice al cambiar el deporte y que se pueda reservar desde ella». ¿Qué le devuelves?",
+    "code": " export class Courts {\n   private readonly http = inject(HttpClient);\n   readonly sport = input<string>();\n-  protected readonly courts = httpResource<Court[]>(() => '/api/courts');\n+  protected readonly courts = signal<Court[]>([]);\n+  protected readonly booking = signal<string | null>(null);\n+\n+  constructor() {\n+    effect(() => {\n+      const params = { sport: this.sport() ?? '' };\n+      this.http.get<Court[]>('/api/courts', { params })\n+        .subscribe((list) => this.courts.set(list));\n+    });\n+  }\n+\n+  protected async book(id: string): Promise<void> {\n+    if (this.booking()) return;\n+    this.booking.set(id);\n+    await firstValueFrom(this.http.post('/api/bookings', { court: id }));\n+    this.booking.set(null);\n+  }\n }",
+    "issues": [
+      {
+        "lines": [
+          11,
+          12
+        ],
+        "explanation": "No cancela la petición anterior: si la de tenis llega después que la de pádel, pisa la buena. Tampoco trata el error, así que un fallo parece una lista vacía. El httpResource que había hacía las dos cosas; bastaba con darle el parámetro."
+      },
+      {
+        "lines": [
+          19,
+          20
+        ],
+        "explanation": "Si la reserva falla, la línea 20 no se ejecuta y «booking» se queda puesto: no se puede volver a reservar nada. Falta try/finally y decirle a la persona qué ha pasado."
+      }
+    ],
+    "explanation": "Protegerse del doble clic está bien. El resto funciona en una demostración con la API rápida y en marcha, que es justo como lo habrá probado."
+  },
+  {
+    "id": "pedir-datos-2",
+    "type": "find-the-bug",
+    "prompt": "El botón «Anular» no da ningún error, pero la reserva sigue ahí, y en la pestaña de red no aparece ninguna petición. ¿Qué línea no hace nada?",
+    "code": "async cancel(id: string): Promise<void> {\n  if (!this.canCancel(id)) return;\n  this.message.set('');\n  this.http.delete(`/api/bookings/${id}`);\n  this.message.set('Reserva anulada');\n}",
+    "answer": 4,
+    "explanation": "HttpClient devuelve un Observable, que no envía nada hasta que alguien se suscribe. Falta «await firstValueFrom(...)». Y el mensaje miente, porque nadie espera la respuesta."
+  },
+  {
+    "id": "pedir-datos-3",
+    "type": "quiz",
+    "prompt": "Tienes httpResource<Court[]> y la API empieza a devolver { items: [...] }. ¿Cuándo te enteras?",
+    "options": [
+      "Al compilar, porque el tipo no coincide",
+      "En cuanto llega la respuesta, con un error claro que dice qué falta",
+      "Cuando la plantilla intente recorrer algo que no es una lista",
+      "Nunca: Angular lo convierte"
+    ],
+    "answer": 2,
+    "explanation": "El tipo lo has prometido tú y desaparece al compilar. Para comprobarlo al llegar está la opción parse."
+  },
+  {
+    "id": "pedir-datos-4",
+    "type": "open-answer",
+    "prompt": "Explica a alguien que empieza por qué en el móvil se ven a veces los resultados del filtro anterior y en tu ordenador no. ¿Cómo lo reproducirías?",
+    "answer": "Cada cambio de filtro lanza una petición, y las respuestas no llegan en orden. Si la primera tarda más que la segunda, llega la última y pisa la buena. En mi ordenador todas tardan unos milisegundos y nunca se cruzan. Para reproducirlo haría que el servidor de pruebas tarde dos segundos solo con el primer filtro, cambiaría enseguida al segundo y esperaría. La cura es cancelar o ignorar la anterior, que es lo que hace un recurso.",
+    "criteria": [
+      "Explica que las respuestas pueden llegar en otro orden",
+      "Propone retrasar una de ellas a propósito",
+      "Dice que la anterior se cancela o se ignora"
+    ],
+    "explanation": "Poner lenta toda la red no basta: si las dos tardan lo mismo, llegan en orden. Tiene que ser más lenta la primera."
+  }
+]

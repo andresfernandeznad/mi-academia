@@ -1,0 +1,52 @@
+[
+  {
+    "id": "sesion-en-el-navegador-1",
+    "type": "quiz",
+    "prompt": "La cookie de sesión es HttpOnly. ¿Cómo sabe la pantalla si hay alguien dentro?",
+    "options": [
+      "Preguntando al servidor al abrirse",
+      "Leyendo la cookie con document.cookie",
+      "Mirando si guardó algo en localStorage",
+      "No puede saberlo: hay que entrar cada vez"
+    ],
+    "answer": 0,
+    "explanation": "JavaScript no ve esa cookie, y es lo que se busca. El servidor sí la ve y responde quién es."
+  },
+  {
+    "id": "sesion-en-el-navegador-2",
+    "type": "quiz",
+    "prompt": "En un navegador recién abierto, entrar da 403 aunque la contraseña sea buena. Si recargas y repites, funciona. ¿Qué pasa?",
+    "options": [
+      "El servidor tarda en arrancar",
+      "El navegador bloquea la primera cookie de cada sitio",
+      "La contraseña se cifra mal la primera vez",
+      "En el primer envío aún no había cookie con el token CSRF"
+    ],
+    "answer": 3,
+    "explanation": "El token llega con una respuesta del servidor, y el primer envío salió sin haber recibido ninguna. Basta con preguntar antes quién hay dentro."
+  },
+  {
+    "id": "sesion-en-el-navegador-3",
+    "type": "design-decision",
+    "prompt": "En tu ordenador, la web está en el puerto 4200 y la API en el 8080. En producción compartirán dominio. ¿Cómo las conectas mientras desarrollas?",
+    "options": [
+      "Con CORS abierto en la API para el 4200",
+      "Con el proxy del servidor de desarrollo",
+      "Con la dirección completa de la API en cada petición"
+    ],
+    "answer": 1,
+    "explanation": "El navegador ve un solo origen, como en producción. Con la dirección completa, Angular ni siquiera añade el token CSRF."
+  },
+  {
+    "id": "sesion-en-el-navegador-4",
+    "type": "open-answer",
+    "prompt": "Un ordenador del mostrador lo usan varias personas. Al salir una y entrar otra, durante medio segundo se ve el nombre y la agenda de la anterior. ¿Por qué, y qué comprobarías al arreglarlo?",
+    "answer": "Los servicios viven mientras la aplicación esté abierta, y salir solo ha cambiado de pantalla. Hasta que llega la respuesta nueva se pinta lo que había. Al salir hay que vaciar todo lo que dependa de la persona, y la pantalla debe decir «cargando» en lugar de enseñar lo viejo. Lo comprobaría con una respuesta lenta a propósito, para tener tiempo de verlo, y mirando también localStorage.",
+    "criteria": [
+      "Explica que el estado sigue en memoria tras salir",
+      "Vacía lo que depende de la persona",
+      "Propone comprobarlo con una respuesta lenta"
+    ],
+    "explanation": "Medio segundo basta para leer un nombre. Y con la red lenta son cinco."
+  }
+]

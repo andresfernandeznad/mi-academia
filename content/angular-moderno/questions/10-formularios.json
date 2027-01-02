@@ -1,0 +1,47 @@
+[
+  {
+    "id": "formularios-1",
+    "type": "quiz",
+    "prompt": "¿Cuándo conviene enseñar «Escribe tu nombre» por primera vez?",
+    "options": [
+      "Al abrir el formulario, para que se vea qué es obligatorio",
+      "Con cada letra que escribe",
+      "Al salir del campo sin rellenarlo o al enviar",
+      "Solo cuando lo devuelve el servidor"
+    ],
+    "answer": 2,
+    "explanation": "Antes, nadie ha hecho nada mal. touched() es verdadero justo en esos dos momentos."
+  },
+  {
+    "id": "formularios-2",
+    "type": "find-the-bug",
+    "prompt": "El error existe, pero un lector de pantalla no lo lee al llegar al campo. ¿Qué línea hay que cambiar?",
+    "code": "<label for=\"phone\">Teléfono</label>\n<input id=\"phone\" type=\"tel\" [formField]=\"booking.phone\" />\n<span id=\"phone-error\" class=\"red\">\n  @if (booking.phone().touched() && booking.phone().invalid()) {\n    {{ booking.phone().errors()[0].message }}\n  }\n</span>",
+    "answer": 2,
+    "explanation": "El texto está cerca para quien mira, pero nada lo une al campo. Falta aria-describedby=\"phone-error\" en el input."
+  },
+  {
+    "id": "formularios-3",
+    "type": "design-decision",
+    "prompt": "Faltan dos campos obligatorios. ¿Cómo dejas el botón «Reservar»?",
+    "options": [
+      "Apagado hasta que todo esté bien, para evitar errores",
+      "Escondido, para que nadie se equivoque",
+      "Activo, y al pulsarlo se señala lo que falta"
+    ],
+    "answer": 2,
+    "explanation": "Un botón apagado no dice por qué. Activo, lleva a la persona al primer problema."
+  },
+  {
+    "id": "formularios-4",
+    "type": "open-answer",
+    "prompt": "El servidor responde 422 con dos errores: el correo ya existe y la fecha es de un día festivo. ¿Qué hace tu formulario, paso a paso?",
+    "answer": "Conserva todo lo escrito. Pone cada mensaje junto a su campo, unido para que se lea al llegar a él, y lleva el foco al primero. El botón vuelve a estar activo. Cuando la persona corrige uno, ese mensaje desaparece y el otro sigue. Si llega un error de un campo que no está en la pantalla, lo enseña arriba en vez de callarlo. Al enviar otra vez, es el servidor quien confirma.",
+    "criteria": [
+      "No borra lo escrito",
+      "Cada mensaje va a su campo",
+      "El mensaje se quita al corregir o el botón vuelve a funcionar"
+    ],
+    "explanation": "El caso que casi nadie cubre es el del campo que no está en pantalla: el formulario parece no hacer nada."
+  }
+]

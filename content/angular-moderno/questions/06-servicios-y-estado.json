@@ -1,0 +1,47 @@
+[
+  {
+    "id": "servicios-y-estado-1",
+    "type": "quiz",
+    "prompt": "¿Cuántas copias de un servicio declarado con @Service() hay en la aplicación?",
+    "options": [
+      "Una por cada componente que lo pide",
+      "Una por cada ruta que se abre",
+      "Una, que comparten todos los que la piden",
+      "Una nueva cada vez que se llama a inject()"
+    ],
+    "answer": 2,
+    "explanation": "Por eso sirve para compartir estado, y por eso mismo no se vacía solo al cambiar de pantalla."
+  },
+  {
+    "id": "servicios-y-estado-2",
+    "type": "find-the-bug",
+    "prompt": "A veces, el carrito de un socio se vacía y nadie sabe quién ha sido. ¿Qué línea permite que sea cualquiera?",
+    "code": "@Service()\nexport class Cart {\n  private readonly http = inject(HttpClient);\n  readonly lines = signal<Line[]>([]);\n  readonly total = computed(() => this.lines().reduce((sum, l) => sum + l.price, 0));\n  add(line: Line): void { this.lines.update((all) => [...all, line]); }\n}",
+    "answer": 4,
+    "explanation": "Es público y se puede escribir: cualquier componente hace cart.lines.set([]). Se guarda en privado y se enseña con asReadonly()."
+  },
+  {
+    "id": "servicios-y-estado-3",
+    "type": "design-decision",
+    "prompt": "¿Dónde guardas qué página de resultados está mirando la persona?",
+    "options": [
+      "En un servicio, para que no se pierda",
+      "En un campo del componente",
+      "En la dirección, como parámetro"
+    ],
+    "answer": 2,
+    "explanation": "Querrá compartirla, recargar y volver atrás. La dirección da las tres cosas; un servicio, ninguna."
+  },
+  {
+    "id": "servicios-y-estado-4",
+    "type": "open-answer",
+    "prompt": "Un agente propone un servicio que guarda las reservas del día la primera vez y las reutiliza «para ahorrar peticiones». ¿Qué le preguntas antes de aceptarlo?",
+    "answer": "Cuándo se vacía. Otra persona puede reservar mientras tanto, así que la copia puede ser mentira y alguien se presentará en una pista ocupada. Pregunto también qué pasa al cambiar de día, al hacer yo una reserva y al salir una persona y entrar otra. Y si hay un problema de verdad: cuántas peticiones son y cuánto tardan. Si no lo hay, pediría otra vez al abrir la pantalla.",
+    "criteria": [
+      "Pregunta cuándo caducan o se vacían los datos",
+      "Menciona un caso en que la copia deja de ser verdad",
+      "Cuestiona si hace falta ahorrar esas peticiones"
+    ],
+    "explanation": "Una caché es fácil de llenar. Lo que cuesta es saber cuándo deja de valer, y eso es lo que falta en la propuesta."
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "componentes-1",
+    "type": "find-the-bug",
+    "prompt": "Al marcar una reserva como pagada, la tarjeta cambia, pero el total de arriba no. ¿En qué línea está el fallo?",
+    "code": "export class BookingCard {\n  readonly booking = input.required<Booking>();\n  readonly paid = output<string>();\n\n  protected markAsPaid(): void {\n    this.booking().paid = true;\n  }\n}",
+    "answer": 6,
+    "explanation": "Cambia por dentro un objeto que es del padre, y este no se entera. El hijo avisa con this.paid.emit(...) y el padre decide."
+  },
+  {
+    "id": "componentes-2",
+    "type": "quiz",
+    "prompt": "Una lista usa «track $index». Alguien escribe una nota en la primera fila y, en ese momento, llega una fila nueva arriba. ¿Qué ve?",
+    "options": [
+      "Su nota, pero ahora junto a la fila nueva",
+      "Un error de compilación por usar $index",
+      "La lista se queda igual hasta recargar",
+      "La fila nueva aparece al final de la lista"
+    ],
+    "answer": 0,
+    "explanation": "Para Angular, «la fila 0» sigue siendo la fila 0, y el campo con la nota se queda ahí aunque ahora sea otra reserva. Con el identificador, la nota se mueve con su fila."
+  },
+  {
+    "id": "componentes-3",
+    "type": "design-decision",
+    "prompt": "La tarjeta de una pista necesita reservar. ¿Dónde pones la petición al servidor?",
+    "options": [
+      "En la pantalla que usa la tarjeta, cuando recibe el aviso",
+      "En la tarjeta, que es donde está el botón",
+      "En la plantilla de la tarjeta, directamente dentro del (click)"
+    ],
+    "answer": 0,
+    "explanation": "La tarjeta avisa de lo que quieren y la pantalla sabe qué hacer. Así la misma tarjeta sirve en una vista donde solo se consulta."
+  },
+  {
+    "id": "componentes-4",
+    "type": "open-answer",
+    "prompt": "Te piden partir una pantalla de 900 líneas con un calendario, un filtro, una lista y un formulario. ¿Cómo decides los trozos y cómo se hablan?",
+    "answer": "Busco partes con nombre propio: calendario, filtro, lista y formulario. La pantalla se queda con los datos y las acciones; cada trozo recibe lo que pinta por entradas y avisa de lo que quiere la persona con salidas. El filtro no toca la lista: avisa del cambio y la pantalla le da otra. Empezaría por el que tenga menos relación con los demás, y pararía cuando un trozo ya no tenga un nombre claro.",
+    "criteria": [
+      "Parte por responsabilidades con nombre, no por número de líneas",
+      "Dice que los datos bajan y los avisos suben",
+      "Deja los datos y las acciones en la pantalla"
+    ],
+    "explanation": "Lo que se suele olvidar es lo último: si cada trozo pide sus datos, has repartido el problema en lugar de resolverlo."
+  }
+]
