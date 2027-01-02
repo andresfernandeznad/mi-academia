@@ -32,5 +32,17 @@
     "code": "@Component\n@RequestMapping(\"/outages\")\nclass OutageController {\n    @GetMapping\n    List<Outage> findAll() {\n        return List.of();\n    }\n}",
     "answer": 1,
     "explanation": "@Component registra un objeto cualquiera. Con @RestController, Spring busca rutas en la clase y convierte en JSON lo que devuelven sus métodos."
+  },
+  {
+    "id": "spring-primera-ruta-4",
+    "type": "open-answer",
+    "prompt": "Tu compañera ha creado un controlador correcto, la aplicación arranca sin errores y su ruta responde 404. ¿Qué mirarías primero y por qué no aparece ningún error?",
+    "answer": "Miraría en qué paquete está la clase. Spring solo busca componentes en el paquete de la aplicación y en los de dentro, así que un controlador de fuera no se registra. Para Spring no es un error: no sabe que esa clase existe. Lo arreglo moviéndola, no ampliando la búsqueda.",
+    "criteria": [
+      "Dice que hay que mirar el paquete de la clase, o si lleva @RestController",
+      "Explica que Spring solo registra lo que encuentra en su búsqueda de componentes",
+      "Explica que no hay error porque Spring no sabe que la clase existe"
+    ],
+    "explanation": "Se suele buscar el fallo en la ruta o en el puerto. Un 404 dice que nadie atiende esa dirección, y una causa es que tu clase no esté registrada."
   }
 ]

@@ -30,6 +30,10 @@ Además del plan original:
 - **Días de estudio y racha** (feature 1): racha, «X de 5 días esta semana» y los siete días marcados en el roadmap.
 - **Progreso por cuenta** (tarea A2 del [plan](PLAN.md)): cada cuenta ve y sincroniza solo lo suyo en un dispositivo compartido. El progreso guardado sin cuenta se une a la tuya cuando lo confirmas.
 - **Repaso sostenible** (tarea B4 del [plan](PLAN.md)): intervalos de hasta 90 días y un máximo de 20 repasos al día, con opción de seguir.
+- **Curso 0 en el repositorio de cada persona** (tarea A3 del [plan](PLAN.md)): el código y los tests de la CLI están en `helpdesk-ia-base`, y la app lee el resultado de la copia de quien estudia.
+- **Mapa de competencias** (F1), en `/competencias`: qué pide el sector, qué has demostrado con un proyecto superado y qué falta para full stack, product engineer o FDE.
+- **Tutor en tu agente de código** (F2): el `AGENTS.md` de `helpdesk-ia-base` pregunta y da pistas en lo que va a mano, sin dar la solución.
+- **Respuestas abiertas y revisión de cambios** (C1 y C2): escribes y comparas con una respuesta modelo, o revisas un diff y la app separa fallos encontrados, omitidos y falsas alarmas. Lo que escribes no se guarda.
 
 **Congelación de features:** terminó el 22 de noviembre de 2026, con el periodo de prueba.
 

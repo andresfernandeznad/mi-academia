@@ -31,5 +31,17 @@
     ],
     "answer": 1,
     "explanation": "Así el formato se decide en un solo sitio. Repetir el try/catch acaba en tres formatos, y capturar Exception enseña detalles internos y mezcla errores distintos."
+  },
+  {
+    "id": "spring-validar-errores-4",
+    "type": "open-answer",
+    "prompt": "El frontend quiere marcar en rojo cada campo incorrecto de un formulario. Tu API valida con @Valid y extiende ResponseEntityExceptionHandler. ¿Qué falta, y qué caso se escapará aunque lo añadas?",
+    "answer": "Falta nombrar los campos: hay que sobrescribir handleMethodArgumentNotValid y poner en la respuesta los que devuelve getFieldErrors(). Se escapa lo que falla al convertir el JSON, como una fecha mal escrita o un valor que no está en un enum, porque ocurre antes de la validación. Si también hay que nombrar ese campo, lo recibo como texto y lo compruebo yo.",
+    "criteria": [
+      "Dice que por defecto la respuesta no nombra los campos",
+      "Propone sobrescribir el método del error de validación y usar sus errores de campo",
+      "Identifica que un dato que no se puede convertir falla antes de validarse"
+    ],
+    "explanation": "El segundo caso es el que se olvida: @Valid no llega a ejecutarse si el JSON no se puede convertir en tu objeto."
   }
 ]

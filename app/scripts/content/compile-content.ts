@@ -29,6 +29,7 @@ interface RoadmapModule {
   id: string;
   title: string;
   hours: number;
+  track?: ModuleSummary['track'];
 }
 
 interface RoadmapPhase {
@@ -122,6 +123,10 @@ export function compileContent(contentDir: string, repoDir = join(contentDir, '.
 
   const compileModule = (entry: RoadmapModule): ModuleSummary => {
     const summary: ModuleSummary = { id: entry.id, title: entry.title, hours: entry.hours, available: false, lessons: [] };
+    if (entry.track !== undefined) {
+      if (entry.track === 'product' || entry.track === 'fde') summary.track = entry.track;
+      else errors.push(`roadmap.json: track of ${entry.id} must be "product" or "fde"`);
+    }
     const moduleFile = `${entry.id}/module.json`;
     if (!existsSync(join(contentDir, moduleFile))) {
       return summary;

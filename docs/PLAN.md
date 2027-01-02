@@ -32,11 +32,11 @@ Comprobado en el código el 30 de diciembre de 2026, incluidos los PR 1, 2 y 3, 
 | --- | --- | --- |
 | La sincronización no funciona: el proyecto de Supabase ya no existe | A todos | A1 |
 | ~~El progreso del navegador no está separado por cuenta. Si entra otra persona en el mismo dispositivo, se sube a su cuenta el progreso de la anterior~~ | A quien comparta dispositivo | A2, hecho |
-| «Superado» del Curso 0 consulta siempre el repositorio de Andrés. En los proyectos de HelpDesk IA cada persona ya ve lo suyo | A cualquier otra persona | A3 |
+| ~~«Superado» del Curso 0 consulta siempre el repositorio de Andrés~~ | A cualquier otra persona | A3, hecho |
 | No se puede exportar ni borrar el progreso, ni hay aviso de privacidad | A cualquier otra persona | A4, A5 |
 | El repositorio es público, pero no tiene licencia: nadie más tiene permiso claro para reutilizarlo | A cualquier otra persona | A5 |
 | No hay bienvenida, ni explicación del método, ni prueba de nivel | A quien llega nuevo | B1, B2, B7 |
-| Todas las preguntas se responden eligiendo una opción o una línea | A todos | C1, C2 |
+| Las lecciones ya escritas solo tienen preguntas de elegir: la app ya admite respuestas abiertas y revisar un cambio | A todos | C1, C2 |
 | Solo hay contenido para 3 módulos y proyecto para 2 | A todos | C3, D |
 
 ## El método que la app tiene que apoyar
@@ -70,7 +70,7 @@ Sin esto no se debe invitar a nadie más.
 | --- | --- | --- | --- |
 | A1 | **Recuperar la sincronización** (PR 1 y su configuración manual) | S | El progreso aparece en un segundo dispositivo |
 | A2 | **Hecho.** **Separar el progreso por cuenta** en el dispositivo. El progreso anónimo se une a la primera cuenta que entra, previa confirmación | M | Con dos cuentas en un navegador, ninguna ve ni sube datos de la otra, y nadie pierde progreso al actualizar |
-| A3 | **Hecho para HelpDesk IA;** falta mover ahí el Curso 0. **«Superado» por persona:** consultar el repositorio de prácticas de quien estudia, no uno fijo | M | Dos personas con resultados distintos ven cada una el suyo |
+| A3 | **Hecho.** **«Superado» por persona:** consultar el repositorio de prácticas de quien estudia, no uno fijo | M | Dos personas con resultados distintos ven cada una el suyo |
 | A4 | **Exportar, importar y borrar** el progreso desde «Cuenta» | M | Se recupera todo en un navegador limpio desde el fichero; al borrar, desaparecen las filas de Supabase y los datos locales |
 | A5 | **Licencia y aviso de privacidad:** qué se guarda, dónde y cómo borrarlo | S | Hay `LICENSE` y una página enlazada desde «Cuenta» |
 | A6 | **Tests de extremo a extremo** de lección, repaso, sin conexión y cambio de cuenta | M | Se ejecutan antes de publicar y un fallo lo impide |
@@ -94,8 +94,8 @@ Sin esto no se debe invitar a nadie más.
 
 | Id | Qué | Tamaño | Hecho cuando |
 | --- | --- | --- | --- |
-| C1 | **Respuesta abierta:** escribes, ves la respuesta modelo con sus criterios y te autoevalúas | M | El validador admite el tipo y cada lección nueva incluye al menos una |
-| C2 | **Revisar un cambio completo:** un diff con varios fallos o ninguno, y marcas dónde está cada uno | L | Distingue fallos encontrados, omitidos y falsas alarmas, y es usable a 390 px |
+| C1 | **Hecho en la app;** falta añadirlas a las lecciones ya escritas. **Respuesta abierta:** escribes, ves la respuesta modelo con sus criterios y te autoevalúas | M | El validador admite el tipo y cada lección nueva incluye al menos una |
+| C2 | **Hecho en la app;** falta una por módulo ya escrito. **Revisar un cambio completo:** un diff con varios fallos o ninguno, y marcas dónde está cada uno | L | Distingue fallos encontrados, omitidos y falsas alarmas, y es usable a 390 px |
 | C3 | **Empezado: módulo 1.1.** **Repositorio `helpdesk-ia`** (Spring Boot + Angular) con el proyecto de cada módulo, sus tests y su workflow | L | Otra persona lo copia, resuelve un módulo y la app se lo marca como superado |
 | C4 | **Guía de ejercicio en dos partes:** a mano y con un agente. **Hecho:** la guía con finalidad, objetivos, resultado del último push y portfolio, en todos los módulos con ejercicio. **Falta:** las dos partes en un mismo módulo | M | El módulo 1.1 tiene sus dos partes y se siguen sin leer el repositorio entero |
 | C5 | **Preguntar a tu propia IA:** botón que copia un prompt con la lección y la orden de guiar sin dar la solución | S | Funciona con cualquier asistente y la app no llama a ninguna API |
@@ -119,7 +119,7 @@ El temario pasa a **25 módulos y unas 405 horas**, repartidas en un tronco com�
 | Orden | Módulos | Estado |
 | --- | --- | --- |
 | 1 | 0.1 Java esencial | Hecho |
-| 2 | 1.1 HTTP y APIs | Lecciones y proyecto publicados, con una guía de Spring Boot de 5 lecciones antes del proyecto; faltan las respuestas abiertas (C1), la revisión de cambios (C2) y el reto (C6) |
+| 2 | 1.1 HTTP y APIs | Lecciones y proyecto publicados, con una guía de Spring Boot de 5 lecciones antes del proyecto; faltan las respuestas abiertas (C1) de las 15 primeras lecciones, la revisión de cambios (C2) y el reto (C6) |
 | 3 | **0.2 Desarrollar con agentes** (nuevo) | 15 lecciones escritas, con una práctica guiada sobre la CLI del Curso 0; faltan las respuestas abiertas (C1), la revisión de cambios (C2) y el reto a los 30 días (C6). Caduca antes que el resto: revisarlo en marzo de 2027 |
 | 4 | 1.2 Bases de datos, **1.3 Spring Boot y persistencia** (nuevo), 1.4 Concurrencia, 1.5 Seguridad web | Pendiente; el siguiente es 1.2 |
 | 5 | 2.1 Angular, 2.2 Tests, 2.3 Observabilidad y despliegue, **2.4 Nube e infraestructura** (nuevo) | Pendiente |
@@ -157,8 +157,8 @@ Son **funciones de la plataforma, no temario**: no añaden módulos ni horas de 
 
 | Id | Qué | Se apoya en | Tamaño | Hecho cuando |
 | --- | --- | --- | --- | --- |
-| F1 | **Mapa de competencias con pruebas:** cada habilidad de la tabla de [SECTOR.md](SECTOR.md), enlazada a lo que la demuestra, y lo que falta para full stack, product engineer o FDE | A3, B8, C2, C3, C6 | L | Cada habilidad demostrada enlaza a un proyecto superado, un reto sin ayuda o una revisión acertada. Leer lecciones no cuenta como prueba, y lo que no la tiene aparece como pendiente |
-| F2 | **Tutor en tu propio asistente:** instrucciones para tu agente de código, incluidas en el repositorio de prácticas, que conocen el ejercicio, hacen preguntas y revisan sin dar la solución. Amplía C5, que solo copia un prompt de la lección | C3, C5 | M | Probado en el módulo 1.1 con dos agentes distintos: ante «dame la solución», ambos responden con preguntas o pistas. La app no llama a ninguna API |
+| F1 | **Hecho con proyectos superados;** los retos (C6) y las revisiones (C2) se sumarán como prueba cuando existan. **Mapa de competencias con pruebas:** cada habilidad de la tabla de [SECTOR.md](SECTOR.md), enlazada a lo que la demuestra, y lo que falta para full stack, product engineer o FDE | A3, B8, C2, C3, C6 | L | Cada habilidad demostrada enlaza a un proyecto superado, un reto sin ayuda o una revisión acertada. Leer lecciones no cuenta como prueba, y lo que no la tiene aparece como pendiente |
+| F2 | **Hecho; falta probarlo con un segundo agente.** Está en el `AGENTS.md` de `helpdesk-ia-base` y se probó con un agente de Claude. **Tutor en tu propio asistente:** instrucciones para tu agente de código, incluidas en el repositorio de prácticas, que conocen el ejercicio, hacen preguntas y revisan sin dar la solución. Amplía C5, que solo copia un prompt de la lección | C3, C5 | M | Probado en el módulo 1.1 con dos agentes distintos: ante «dame la solución», ambos responden con preguntas o pistas. La app no llama a ninguna API |
 | F3 | **Simulacros de trabajo real:** una caída con sus logs, un cliente que pide algo ambiguo o un cambio de un agente con fallos escondidos. Decides y comparas con una decisión razonada. El tercer tipo reutiliza C2 | C1, C2 | L | Hay un simulacro de cada tipo, se hacen sin ayuda y la comparación usa criterios visibles, revisados por una persona |
 | F4 | **Portfolio generado:** página pública con tus proyectos, el problema que resuelven y las decisiones que tomaste | C3, F1 | M | Se genera con lo que ya hay en la app y en tu repositorio, se publica en tu GitHub a 0 € y solo incluye lo que eliges, tras verlo antes |
 | F5 | **Entrevistas de práctica:** defender tu proyecto y tu diseño ante las preguntas de tu asistente | F2, F4 | M | Hay un guion con criterios para cada salida, las preguntas se basan en tu proyecto y terminas con una lista de puntos débiles enlazados a su módulo |

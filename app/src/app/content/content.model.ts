@@ -1,7 +1,7 @@
 // Shape of the compiled content that the app reads from /content/*.json.
 // Produced by scripts/build-content.ts from the repo-level content/ folder.
 
-export type QuestionType = 'quiz' | 'find-the-bug' | 'design-decision';
+export type QuestionType = 'quiz' | 'find-the-bug' | 'design-decision' | 'open-answer' | 'review-change';
 
 interface QuestionBase {
   id: string;
@@ -31,7 +31,33 @@ export interface DesignDecisionQuestion extends QuestionBase {
   answer: number;
 }
 
-export type Question = QuizQuestion | FindTheBugQuestion | DesignDecisionQuestion;
+/** The learner writes, then compares with the model answer and ticks the criteria that they met. */
+export interface OpenAnswerQuestion extends QuestionBase {
+  type: 'open-answer';
+  /** Model answer. */
+  answer: string;
+  /** 2 to 5 statements that can be checked with yes or no. */
+  criteria: string[];
+}
+
+export interface ChangeIssue {
+  /** 1-based lines of `code`. Marking any of them finds the issue. */
+  lines: number[];
+  explanation: string;
+}
+
+/** The learner marks every faulty line of a diff, or none: `issues` may be empty. */
+export interface ReviewChangeQuestion extends QuestionBase {
+  type: 'review-change';
+  /** Every line starts with "+", "-" or a space. */
+  code: string;
+  issues: ChangeIssue[];
+}
+
+/** Answered by picking one thing. */
+export type ChoiceQuestion = QuizQuestion | FindTheBugQuestion | DesignDecisionQuestion;
+
+export type Question = ChoiceQuestion | OpenAnswerQuestion | ReviewChangeQuestion;
 
 export interface LessonSummary {
   id: string;
@@ -121,10 +147,15 @@ export interface ProjectBrief {
   htmlAfter: string;
 }
 
+/** What the learner wants to become. Both exits include the whole full stack trunk. */
+export type StudyPath = 'full-stack' | 'product' | 'fde';
+
 export interface ModuleSummary {
   id: string;
   title: string;
   hours: number;
+  /** Only for the modules of an exit; the rest are for everybody. */
+  track?: Exclude<StudyPath, 'full-stack'>;
   /** False when the module is planned in the roadmap but has no content yet. */
   available: boolean;
   description?: string;
@@ -150,4 +181,16 @@ export type ReviewQuestion = Question & {
 export interface ContentIndex {
   title: string;
   phases: Phase[];
+}
+
+/** How much a path needs a skill. */
+export type SkillLevel = 'core' | 'helpful' | 'none';
+
+/** One row of the table of docs/SECTOR.md. Compiled to /content/competencias.json. */
+export interface Skill {
+  id: string;
+  title: string;
+  levels: Record<StudyPath, SkillLevel>;
+  /** Ids of the modules where it is learnt and proved. */
+  modules: string[];
 }

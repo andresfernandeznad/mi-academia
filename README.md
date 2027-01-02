@@ -12,13 +12,13 @@ Plataforma personal de aprendizaje: una PWA para estudiar en el móvil y practic
 - **Repaso espaciado diario** con el sistema Leitner: las preguntas vuelven según cómo te fueron.
 - **Funciona sin conexión.** El progreso se guarda en el dispositivo (IndexedDB) y se sincroniza entre dispositivos al entrar con GitHub (Supabase).
 - **Aviso de versión nueva** cuando se publica un cambio.
-- **Proyecto práctico por módulo:** el del Curso 0 es una CLI de tickets con tests que hay que poner en verde ([`proyectos/curso-0-tickets-cli`](proyectos/curso-0-tickets-cli/README.md)).
+- **Proyecto práctico por módulo:** el del Curso 0 es una CLI de tickets con tests que hay que poner en verde, en tu copia de [`helpdesk-ia-base`](https://github.com/andresfernandeznad/helpdesk-ia-base) ([`proyectos/curso-0-tickets-cli`](proyectos/curso-0-tickets-cli/README.md)).
 
 Coste: 0 €. GitHub Pages, plan gratuito de Supabase y ninguna API de IA en ejecución. El contenido se escribe en sesiones de Claude y se versiona en `content/`.
 
 ## Arrancar en local
 
-Requisitos: **Node ≥ 24.15** (`.nvmrc` fija la 24.22.2). Para el proyecto Java: **JDK 25** y Maven.
+Requisitos: **Node ≥ 24.15** (`.nvmrc` fija la 24.22.2).
 
 ```bash
 cd app
@@ -49,7 +49,7 @@ app/                       PWA en Angular 22 (zoneless, standalone, signals)
     sync/                  Login con GitHub y sincronización con Supabase
     theme/ update/         Modo noche y aviso de versión nueva
 content/                   Roadmap, módulos, lecciones (Markdown) y preguntas (JSON)
-proyectos/                 Proyectos de práctica en Java, con tests
+proyectos/                 Guías de los proyectos de práctica (el código está en helpdesk-ia-base)
 supabase/migrations/       Esquema y políticas RLS
 .github/workflows/         deploy.yml (Pages) y keepalive.yml (Supabase)
 docs/                      Diseño, arquitectura, contenido, roadmap y Supabase

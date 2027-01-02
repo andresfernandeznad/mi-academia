@@ -31,5 +31,18 @@
     ],
     "answer": 2,
     "explanation": "putIfAbsent comprueba y guarda en una sola operación, y te dice si llegaste segundo. synchronized también es correcto, pero hace esperar a todos los cortes, no solo a los iguales. Buscar antes deja un hueco entre los dos pasos."
+  },
+  {
+    "id": "spring-cambios-4",
+    "type": "open-answer",
+    "prompt": "Una IA revisa tu código, ve un get seguido de un put sobre un HashMap y responde: «Cámbialo por ConcurrentHashMap y ya es seguro». ¿Está resuelto? Explica qué puede seguir pasando.",
+    "answer": "No. ConcurrentHashMap hace segura cada operación, pero siguen siendo dos. Dos peticiones pueden leer el mismo valor, calcular cada una su cambio y guardar: la última borra el trabajo de la primera sin ningún error. La lectura, la decisión y el guardado tienen que ir en una sola operación, como compute o putIfAbsent.",
+    "criteria": [
+      "Dice que no está resuelto",
+      "Distingue una operación segura de dos seguidas",
+      "Cuenta un orden concreto en el que se pierde un cambio",
+      "Propone una operación única, como compute o putIfAbsent"
+    ],
+    "explanation": "Cambiar el mapa es necesario, pero no suficiente. Contar el orden exacto de los pasos es la mejor forma de comprobar si lo entiendes."
   }
 ]

@@ -14,6 +14,8 @@ content/
 ```
 
 - Un módulo que aparece en `roadmap.json` sin carpeta se muestra como «Próximamente».
+- `track` en un módulo de `roadmap.json` es opcional: `"product"` o `"fde"` si solo es de esa salida.
+- Todo módulo tiene que aparecer en la tabla «Qué pide el sector y dónde se aprende» de [SECTOR.md](SECTOR.md): de ahí sale el mapa de competencias.
 - El `id` de `module.json` tiene que coincidir con el nombre de la carpeta.
 - `project` en `module.json` es opcional: el ejercicio práctico del módulo. Está explicado en «Ejercicio práctico».
 - `lessons` en `module.json` lista los nombres de fichero sin extensión, en orden: `"01-java-hoy"`.
@@ -72,7 +74,7 @@ El README del ejercicio es la **única** copia de la guía: se lee en GitHub y e
 "project": {
   "brief": "proyectos/curso-0-tickets-cli/README.md",
   "time": "3–6 h",
-  "tests": { "repo": "propietario/nombre", "workflow": "curso-0-tickets-cli.yml", "branch": "curso-0" }
+  "tests": { "repo": "helpdesk-ia", "workflow": "curso-0.yml", "branch": "curso-0", "grader": "andresfernandeznad/helpdesk-ia-base" }
 }
 ```
 
@@ -126,7 +128,9 @@ El build exige un título `# …` en la primera línea, enlaces `https` (los rel
 - Alterna los dos apoyos dentro de un ejercicio: si todo lleva guía, no se practica resolver algo solo con la documentación.
 - «Cómo empezar» termina con el párrafo «Qué haces a mano», que explica las etiquetas. Cópialo de otro ejercicio.
 
-**Corrección automática.** El workflow tiene un paso `Compile` y un paso `Objetivo: <título>` por cada objetivo con tests; el build comprueba que coinciden si el workflow está en este repositorio. Todos se ejecutan aunque falle uno anterior. [`report-test-failures.py`](../.github/scripts/report-test-failures.py) publica cada test fallido como anotación, y la app la muestra junto a su objetivo. Usa [`curso-0-tickets-cli.yml`](../.github/workflows/curso-0-tickets-cli.yml) como plantilla.
+**Corrección automática.** El workflow tiene un paso `Compile` y un paso `Objetivo: <título>` por cada objetivo con tests; el build comprueba que coinciden si el workflow está en este repositorio. Todos se ejecutan aunque falle uno anterior. `report-test-failures.py`, en la rama [`grader`](https://github.com/andresfernandeznad/helpdesk-ia-base/tree/grader) de `helpdesk-ia-base`, publica cada test fallido como anotación, y la app la muestra junto a su objetivo. Usa `grade-curso-0.yml`, de esa misma rama, como plantilla.
+
+**Tutor.** El `AGENTS.md` de `helpdesk-ia-base` hace que el agente de código de cada persona guíe en lo que va a mano sin dar la solución. Lee las etiquetas de la guía. Al añadir un ejercicio, agrega a su tabla la rama, la carpeta y la dirección de la guía.
 
 Ninguna lección puede tener el id `proyecto`, porque es la dirección de esta página.
 
@@ -139,8 +143,25 @@ Un array JSON con **al menos 3 preguntas**. Los `id` tienen que ser **únicos en
 | `quiz` | `options` (2 o más) | Índice de la opción correcta (desde 0) |
 | `find-the-bug` | `code` (obligatorio) | Número de línea del fallo (desde 1) |
 | `design-decision` | `options` (2 o más) | Índice de la opción recomendada; se autoevalúa |
+| `open-answer` | `criteria` (de 2 a 5) | La respuesta modelo, en texto. Se escribe, se compara y se marca qué criterios cumple |
+| `review-change` | `code` (un diff) e `issues` | No lleva. Los fallos van en `issues` |
 
 Todos llevan `id`, `type`, `prompt` y `explanation`. `code` es opcional en `quiz` y `design-decision`.
+
+**Respuesta abierta (`open-answer`).** Al menos una por lección nueva. Pregunta por un porqué o por qué harías en un caso, no por una definición. Cada criterio se contesta con sí o no («dice que el servidor puede haber guardado ya el aviso»), y `explanation` cuenta qué se suele olvidar.
+
+```json
+{ "id": "idempotency-key-4", "type": "open-answer", "prompt": "…", "answer": "…", "criteria": ["…", "…"], "explanation": "…" }
+```
+
+**Revisar un cambio (`review-change`).** Al menos una por módulo, dentro de las preguntas de una lección. `prompt` dice qué se encargó y qué tenía que cumplir. En `code`, cada línea empieza por `+`, `-` o un espacio; que sean cortas y entre 15 y 40. Las líneas de `issues` se cuentan desde 1 dentro de `code`, y marcar cualquiera de las de un fallo vale. Si el cambio está bien, `issues` es `[]`: hazlo a veces, o se aprende que siempre hay algo que marcar.
+
+```json
+{
+  "id": "revisar-cambios-4", "type": "review-change", "prompt": "…", "code": "+…\n …\n-…",
+  "issues": [{ "lines": [4, 5], "explanation": "qué falla y cómo se nota" }], "explanation": "…"
+}
+```
 
 Las opciones se **barajan** al mostrarlas, así que da igual en qué posición pongas la correcta. Aun así, no escribas siempre la correcta primero: cualquiera que lea el JSON aprendería el patrón.
 

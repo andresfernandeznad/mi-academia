@@ -31,5 +31,18 @@
     ],
     "answer": 0,
     "explanation": "Es una regla de negocio: vale igual si el corte llega por HTTP o desde un fichero. El controlador solo traduce HTTP. El frontend puede avisar antes, pero no protege la API."
+  },
+  {
+    "id": "spring-servicio-4",
+    "type": "open-answer",
+    "prompt": "Un compañero guarda en un campo del servicio el usuario de la petición actual «porque así no hay que pasarlo por cinco métodos». En sus pruebas funciona. ¿Qué le dirías?",
+    "answer": "El servicio es un único objeto para todas las peticiones, y el servidor atiende varias a la vez. Si entran dos, la segunda cambia el campo mientras la primera aún lo usa, y una persona actúa con los datos de otra. Sus pruebas no lo ven porque envía las peticiones de una en una. El dato va en parámetros o en variables locales.",
+    "criteria": [
+      "Dice que hay un solo objeto compartido por todas las peticiones",
+      "Describe cómo una petición ve los datos de otra",
+      "Explica por qué probando solo no aparece",
+      "Propone parámetros o variables locales"
+    ],
+    "explanation": "Se suele olvidar por qué no lo detectaron las pruebas: hacen falta dos peticiones a la vez."
   }
 ]
