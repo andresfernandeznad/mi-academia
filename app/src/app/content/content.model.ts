@@ -219,3 +219,57 @@ export interface SearchEntry {
   /** Plain text of the page. */
   text: string;
 }
+
+/** An outage, a client with an ambiguous request, or the change of an agent with hidden faults. */
+export type SimulationKind = 'incident' | 'client' | 'change';
+
+/** What there is to look at: a log, a table, some notes. Plain text. */
+export interface Exhibit {
+  title: string;
+  text: string;
+}
+
+export interface SimulationStep {
+  /** What has happened since the last answer, as HTML. */
+  intro?: string;
+  exhibits: Exhibit[];
+  question: Question;
+}
+
+/** A case of real work, decided without help. All of them are compiled to /content/simulacros.json. */
+export interface Simulation {
+  id: string;
+  kind: SimulationKind;
+  title: string;
+  minutes: number;
+  /** Modules that are better learnt before. */
+  modules: { id: string; title: string }[];
+  /** HTML, like `debrief`. */
+  situation: string;
+  steps: SimulationStep[];
+  debrief: string;
+  /** What to read again. */
+  lessons: { module: string; lesson: string; title: string }[];
+}
+
+export interface InterviewCriterion {
+  text: string;
+  /** Where it is learnt. */
+  module: { id: string; title: string; available: boolean };
+}
+
+export interface InterviewRound {
+  title: string;
+  minutes: number;
+  /** What the assistant has to do. */
+  ask: string;
+  criteria: InterviewCriterion[];
+}
+
+/** Script for practising with the learner's own assistant. Compiled to /content/entrevistas.json. */
+export interface Interview {
+  path: 'full-stack' | Track;
+  title: string;
+  summary: string;
+  rounds: InterviewRound[];
+}

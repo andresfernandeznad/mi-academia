@@ -34,7 +34,7 @@ Decide **qué** construir además de construirlo. [PostHog](https://posthog.com/
 Lleva un producto, casi siempre de IA o datos, a funcionar **dentro de un cliente**: descubre el problema, integra, despliega y acompaña.
 
 - Una [lectura de 224 ofertas](https://jobsbyculture.com/blog/forward-deployed-engineer-boom-2026) agrupa lo que piden en cuatro áreas: IA en producción, comunicación con el cliente, responsabilidad de principio a fin y criterio de negocio. Cita Python y TypeScript como lenguajes habituales. No explica su método.
-- [Palantir en Madrid](https://www.jobleads.com/es/job/forward-deployed-software-engineer-spain--madrid--eb9f3a7df79e6505e46132a734ba1ca60) pide Python, Java, C++ o TypeScript, español fluido, viajar hasta un 25 %, con flexibilidad, y habilitación de seguridad o poder obtenerla.
+- [Palantir en Madrid](https://jobs.lever.co/palantir/53fb4c05-f949-4146-a046-5c063c36a628) pide Python, Java, C++ o TypeScript, español fluido, viajar hasta un 25 %, con flexibilidad, y habilitación de seguridad o poder obtenerla.
 - [OpenAI en Madrid](https://jobs.ashbyhq.com/openai/14c5d693-7e85-4c26-8ca7-0b6f68fe6ace/application) pide llevar el despliegue desde el descubrimiento hasta producción y viajar hasta un 50 %.
 - [Un portal especializado](https://deployaijobs.com/fde-jobs-in-spain/) recogía unas dos docenas de puestos de FDE y perfiles cercanos en España: es un mercado pequeño.
 

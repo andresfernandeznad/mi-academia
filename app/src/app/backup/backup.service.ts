@@ -2,6 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { ActiveAccount, RELOAD } from '../account/active-account';
 import { DELIVERIES_STORAGE_KEY, DeliveriesService } from '../evidence/deliveries.service';
 import { OBJECTIVES_STORAGE_KEY, ObjectivesService } from '../exercises/objectives.service';
+import { PORTFOLIO_STORAGE_KEY, PortfolioService } from '../portfolio/portfolio.service';
 import { LEARNER_REPO_STORAGE_KEY, LearnerRepoService } from '../project-status/learner-repo.service';
 import { PROJECT_FEEDBACK_STORAGE_KEY } from '../project-status/project-feedback.service';
 import { PROJECT_STATUS_STORAGE_KEY } from '../project-status/project-status.service';
@@ -31,6 +32,7 @@ export class BackupService {
   private readonly path = inject(StudyPathService);
   private readonly plan = inject(StudyPlanService);
   private readonly deliveries = inject(DeliveriesService);
+  private readonly portfolio = inject(PortfolioService);
   private readonly limit = inject(DailyLimit);
   private readonly cardStore = inject(ReviewRepository);
   private readonly dayStore = inject(StudyDaysRepository);
@@ -53,6 +55,7 @@ export class BackupService {
       path: this.path.current(),
       plan: this.plan.current(),
       deliveries: this.deliveries.all(),
+      portfolio: this.portfolio.draft(),
     };
   }
 
@@ -67,6 +70,7 @@ export class BackupService {
     this.path.choose(backup.path);
     if (backup.plan) this.plan.change(backup.plan);
     this.deliveries.merge(backup.deliveries ?? {});
+    if (backup.portfolio) this.portfolio.merge(backup.portfolio);
     return { cards: backup.cards.length, days: backup.days.length };
   }
 
@@ -93,6 +97,7 @@ export class BackupService {
     const own = [
       OBJECTIVES_STORAGE_KEY,
       DELIVERIES_STORAGE_KEY,
+      PORTFOLIO_STORAGE_KEY,
       LEARNER_REPO_STORAGE_KEY,
       STUDY_PATH_STORAGE_KEY,
       STUDY_PLAN_STORAGE_KEY,
