@@ -1,6 +1,5 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { marked } from 'marked';
 import type {
   ContentIndex,
   ExerciseKind,
@@ -13,6 +12,7 @@ import type {
   ProjectSummary,
   ReviewQuestion,
 } from '../../src/app/content/content.model.ts';
+import { toHtml, toInlineHtml } from './markdown.ts';
 import { parseBrief, parseLesson, validateProject, validateQuestions } from './validators.ts';
 
 export interface CompiledContent {
@@ -85,8 +85,8 @@ export function compileContent(contentDir: string, repoDir = join(contentDir, '.
     const { title, before, after } = parsed.brief;
     const objectives = parsed.brief.objectives.map(({ markdown, ways, ...objective }) => ({
       ...objective,
-      html: marked.parseInline(markdown, { async: false }),
-      ways: ways.map((way) => ({ kind: way.kind, html: marked.parseInline(way.markdown, { async: false }) })),
+      html: toInlineHtml(markdown),
+      ways: ways.map((way) => ({ kind: way.kind, html: toInlineHtml(way.markdown) })),
     }));
     checkGraded(briefFile, objectives, tests);
     if (kind === 'reto' && tests) errors.push(`${moduleFile}: a challenge has no tests, the learner grades it`);
@@ -94,9 +94,9 @@ export function compileContent(contentDir: string, repoDir = join(contentDir, '.
       moduleId,
       kind,
       title,
-      html: marked.parse(before, { async: false }),
+      html: toHtml(before),
       objectives,
-      htmlAfter: marked.parse(after, { async: false }),
+      htmlAfter: toHtml(after),
     });
     return {
       title,
@@ -181,8 +181,8 @@ export function compileContent(contentDir: string, repoDir = join(contentDir, '.
       }
 
       if (parsed.lesson && checked && checked.errors.length === 0) {
-        const { markdown, ...meta } = parsed.lesson;
-        const html = marked.parse(markdown, { async: false });
+        const { markdown, reviewed: _, ...meta } = parsed.lesson;
+        const html = toHtml(markdown);
         lessons.push({ ...meta, html, moduleId: entry.id, questions: checked.questions });
         summary.lessons.push({
           id: meta.id,

@@ -118,7 +118,7 @@ describe('compileContent', () => {
 
     assert.match(first.html, /<h2[^>]*>Por qué importa<\/h2>/);
     assert.match(first.html, /<code>jshell<\/code>/);
-    assert.match(first.html, /<pre><code class="language-java">int a = 1;/);
+    assert.match(first.html, /<pre><code class="language-java"><span class="hljs-type">int<\/span>/);
     assert.equal('markdown' in first, false);
   });
 

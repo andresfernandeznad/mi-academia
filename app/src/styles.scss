@@ -19,6 +19,7 @@
   --correct-bg: #15261b;
   --incorrect: #f28b80;
   --incorrect-bg: #2b1715;
+  --code-value: #6cc68f;
   color-scheme: dark;
 }
 
@@ -38,6 +39,7 @@
   --correct-bg: #dff1e4;
   --incorrect: #b3261e;
   --incorrect-bg: #f8e1df;
+  --code-value: #17652f; // darker than --correct: it is read on the inset
   color-scheme: light;
 
   --font-display: 'Pixelify Sans Variable', ui-monospace, monospace;
@@ -382,6 +384,25 @@ a.row {
     font-size: 0.875em;
     background: var(--inset);
     padding: 0.1em 0.35em;
+  }
+
+  // Code colored at build time (scripts/content/markdown.ts). Few colors, all readable on the inset.
+  .hljs-keyword,
+  .hljs-built_in,
+  .hljs-tag,
+  .hljs-name {
+    color: var(--accent-ink);
+  }
+
+  .hljs-string,
+  .hljs-number,
+  .hljs-literal {
+    color: var(--code-value);
+  }
+
+  .hljs-comment,
+  .hljs-meta {
+    color: var(--muted);
   }
 
   // Tables scroll inside their own box on a phone; the page never scrolls sideways.

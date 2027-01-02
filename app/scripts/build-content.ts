@@ -4,6 +4,7 @@ import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { compileContent } from './content/compile-content.ts';
 import { GUIDES, compileGuide } from './content/compile-guides.ts';
+import { compileSearch } from './content/compile-search.ts';
 import { compileSkills } from './content/compile-skills.ts';
 
 const contentDir = resolve(import.meta.dirname, '../../content');
@@ -27,6 +28,8 @@ mkdirSync(outDir, { recursive: true });
 writeFileSync(join(outDir, 'index.json'), JSON.stringify(index));
 writeFileSync(join(outDir, 'competencias.json'), JSON.stringify(sector.skills));
 writeFileSync(join(outDir, 'guias.json'), JSON.stringify(guides.map((result) => result.guide)));
+const modules = index.phases.flatMap((phase) => phase.modules);
+writeFileSync(join(outDir, 'busqueda.json'), JSON.stringify(compileSearch(modules, lessons, briefs)));
 writeFileSync(join(outDir, 'questions.json'), JSON.stringify(questions));
 for (const lesson of lessons) {
   const moduleDir = join(outDir, lesson.moduleId);

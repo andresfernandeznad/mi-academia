@@ -5,12 +5,13 @@ import { ContentService } from '../../content/content.service';
 import { OutsideNote } from '../../exercises/outside-note';
 import { LessonQuiz } from '../../quiz/lesson-quiz';
 import { QuestionAnswer } from '../../quiz/question-card';
+import { ReportLink } from '../../report/report-link';
 import { ReviewService } from '../../review/review.service';
 import { StudyDaysService } from '../../study-days/study-days.service';
 
 @Component({
   selector: 'app-lesson-page',
-  imports: [AskAi, RouterLink, LessonQuiz, OutsideNote],
+  imports: [AskAi, RouterLink, LessonQuiz, OutsideNote, ReportLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './lesson.page.scss',
   template: `
@@ -39,6 +40,7 @@ import { StudyDaysService } from '../../study-days/study-days.service';
         }
         <app-ask-ai kind="lesson" [title]="lesson.title" [html]="lesson.html" />
         <app-lesson-quiz [questions]="lesson.questions" (answered)="onAnswered($event)" />
+        <app-report-link kind="la lección" [id]="moduleId() + '/' + lesson.id" />
       </div>
       <nav class="pager" aria-label="Lecciones">
         <a class="button" [routerLink]="['/m', moduleId()]">Índice</a>

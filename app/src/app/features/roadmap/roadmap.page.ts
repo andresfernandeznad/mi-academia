@@ -58,6 +58,9 @@ import { TodayCard } from '../../today/today-card';
               </li>
             }
           </ol>
+          @if (!isNew()) {
+            <a class="more" routerLink="/reforzar">Ver qué reforzar →</a>
+          }
         </div>
 
         @if (exercises(); as count) {
