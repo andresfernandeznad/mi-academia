@@ -1,0 +1,48 @@
+[
+  {
+    "id": "deadlocks-1",
+    "type": "find-the-bug",
+    "prompt": "Dos encargados pasan piezas entre almacenes a la vez, uno de Norte a Sur y otro de Sur a Norte. La aplicación se queda parada. ¿En qué línea se decide el orden que lo provoca?",
+    "code": "void move(Depot from, Depot to, Part part) {\n    Objects.requireNonNull(part);\n    synchronized (from) {\n        synchronized (to) {\n            from.remove(part);\n            to.add(part);\n        }\n    }\n}",
+    "answer": 3,
+    "explanation": "El primer cerrojo depende de cómo llegan los parámetros: uno coge Norte y el otro, Sur. Hay que elegirlo por algo fijo, como el identificador menor."
+  },
+  {
+    "id": "deadlocks-2",
+    "type": "quiz",
+    "prompt": "En un volcado ves 40 hilos en WAITING, todos esperando una tarea nueva en la cola de su grupo. El programa responde bien. ¿Qué haces?",
+    "options": [
+      "Nada: es un grupo que no tiene trabajo ahora mismo",
+      "Reiniciar: hay un interbloqueo de 40 hilos",
+      "Aumentar el grupo, porque están todos ocupados y falta sitio",
+      "Interrumpirlos para que suelten sus cerrojos"
+    ],
+    "answer": 0,
+    "explanation": "WAITING solo dice que esperan. Lo que importa es a qué. Esperar trabajo es lo normal; esperar todos una conexión o un permiso, no."
+  },
+  {
+    "id": "deadlocks-3",
+    "type": "quiz",
+    "prompt": "Un ejecutor de 4 hilos tiene 4 tareas en marcha. Cada una envía otra tarea al mismo ejecutor y llama a get(). ¿Qué pasa?",
+    "options": [
+      "Java detecta el interbloqueo y cancela una de las cuatro",
+      "Se paran todas: lo que esperan está en la cola, sin hilo",
+      "El ejecutor crea cuatro hilos más mientras dura la espera",
+      "Cada get() ejecuta la tarea en su propio hilo"
+    ],
+    "answer": 1,
+    "explanation": "No hay cerrojos cruzados, así que tampoco sale «deadlock» en el volcado. Verás cuatro hilos en WAITING dentro de get()."
+  },
+  {
+    "id": "deadlocks-4",
+    "type": "open-answer",
+    "prompt": "Son las 11:00, la aplicación no responde y el procesador está al 1 %. Te piden que reinicies ya. ¿Qué haces antes y qué buscas después?",
+    "answer": "Saco dos o tres volcados con jcmd y Thread.print, separados por unos segundos: se tarda menos de un minuto. Después reinicio. En los volcados busco un aviso de interbloqueo y, si no hay, qué hilos siguen en la misma línea en todos y a qué esperan: un cerrojo, una conexión, un permiso o un servicio externo.",
+    "criteria": [
+      "Saca un volcado de hilos antes de reiniciar",
+      "Saca varios para ver cuáles no avanzan",
+      "Busca a qué espera cada hilo parado"
+    ],
+    "explanation": "Reiniciar devuelve el servicio y borra la prueba. Un minuto antes es la diferencia entre arreglarlo y esperar a la próxima."
+  }
+]

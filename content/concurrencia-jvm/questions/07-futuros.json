@@ -1,0 +1,52 @@
+[
+  {
+    "id": "futuros-1",
+    "type": "quiz",
+    "prompt": "Tres consultas tardan 300 ms cada una. El código hace «executor.submit(a).get()», después «executor.submit(b).get()» y después «executor.submit(c).get()». ¿Cuánto tarda?",
+    "options": [
+      "Unos 300 ms, porque las tres van en hilos distintos del tuyo",
+      "Unos 900 ms, porque espera a una antes de lanzar la otra",
+      "Unos 100 ms, porque se reparten el trabajo",
+      "Depende solo de cuántos procesadores haya"
+    ],
+    "answer": 1,
+    "explanation": "get() bloquea. Para que vayan a la vez, primero se lanzan las tres y después se espera a las tres."
+  },
+  {
+    "id": "futuros-2",
+    "type": "quiz",
+    "prompt": "«future.get(2, TimeUnit.SECONDS)» lanza TimeoutException. ¿Qué pasa con la tarea?",
+    "options": [
+      "Se interrumpe sola al cumplirse el plazo",
+      "Vuelve a la cola para otro intento",
+      "Se marca como fallida y se descarta",
+      "Sigue ejecutándose como si nada"
+    ],
+    "answer": 3,
+    "explanation": "El plazo es de tu espera, no de la tarea. Si ya no la quieres, tienes que cancelarla tú."
+  },
+  {
+    "id": "futuros-3",
+    "type": "design-decision",
+    "prompt": "La ficha de una visita junta cliente, piezas y previsión del tiempo. El servicio del tiempo falla a menudo. ¿Qué haces con su error?",
+    "options": [
+      "Enseñar la ficha e indicar que la previsión no está disponible",
+      "Devolver un error, porque la ficha no está completa sin ella",
+      "Poner una previsión vacía y no decir nada, para no alarmar"
+    ],
+    "answer": 0,
+    "explanation": "Lo que no es imprescindible no debería tumbar lo demás, pero hay que decirlo: «no lo sabemos» y «no va a llover» no son lo mismo para quien sale a la calle. Con el cliente, la decisión sería otra."
+  },
+  {
+    "id": "futuros-4",
+    "type": "open-answer",
+    "prompt": "Un agente propone acelerar 200 llamadas a una API externa con «visits.parallelStream().map(api::call)». ¿Qué le dices?",
+    "answer": "parallelStream usa un grupo de hilos común a toda la aplicación, con más o menos tantos hilos como procesadores, y está pensado para calcular. Con llamadas que esperan a la red apenas irían unas pocas a la vez, y además dejarían esperando a cualquier otra parte que use ese grupo. Mejor un hilo virtual por llamada, con un límite para no saturar a la API y mirando los fallos de cada una.",
+    "criteria": [
+      "Dice que usa un grupo común a toda la aplicación",
+      "Explica que está dimensionado para calcular, no para esperar",
+      "Propone otra forma, con un ejecutor propio o hilos virtuales"
+    ],
+    "explanation": "Parece la solución más corta, y por eso sale tanto. El coste lo paga otra parte del programa, así que cuesta relacionarlo."
+  }
+]

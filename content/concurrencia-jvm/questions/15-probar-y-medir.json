@@ -1,0 +1,47 @@
+[
+  {
+    "id": "probar-y-medir-1",
+    "type": "quiz",
+    "prompt": "Un test lanza 20 hilos contra un código con una carrera y siempre pasa. Cada hilo se crea y empieza a trabajar al momento. ¿Cuál es la causa más probable?",
+    "options": [
+      "Los primeros acaban antes de que nazcan los siguientes",
+      "JUnit ejecuta los hilos de un test de uno en uno",
+      "20 hilos son pocos para que exista una carrera",
+      "El test necesita un Thread.sleep al final"
+    ],
+    "answer": 0,
+    "explanation": "Crear el hilo tarda más que la operación, así que no coinciden. Una puerta con CountDownLatch los hace salir juntos, y repetir muchas rondas aumenta las ocasiones."
+  },
+  {
+    "id": "probar-y-medir-2",
+    "type": "find-the-bug",
+    "prompt": "Este test pasa aunque reserve devuelva siempre false. ¿Qué línea contiene una comprobación que no puede hacerlo fallar?",
+    "code": "@Test\nvoid everyVisitGetsItsPart() throws Exception {\n    var stock = new Stock(Map.of(\"router\", 20));\n    try (var executor = Executors.newVirtualThreadPerTaskExecutor()) {\n        for (int i = 0; i < 20; i++) {\n            executor.submit(() -> assertThat(stock.reserve(\"router\")).isTrue());\n        }\n    }\n}",
+    "answer": 6,
+    "explanation": "El error se lanza en otro hilo y se queda en un Future que nadie mira. Hay que guardar los Future, llamar a get() y comprobar en el hilo del test."
+  },
+  {
+    "id": "probar-y-medir-3",
+    "type": "design-decision",
+    "prompt": "Tienes un test de concurrencia en verde con 500 rondas. ¿Qué haces para confiar más en él?",
+    "options": [
+      "Subirlo a 50.000 rondas y dejarlo toda la noche",
+      "Quitar el cerrojo un momento y ver que falla",
+      "Ejecutarlo en otro ordenador más rápido"
+    ],
+    "answer": 1,
+    "explanation": "Si con el código roto también pasa, no vigila nada, y más rondas de un test que no ve el fallo siguen sin verlo. Las otras dos ayudan, pero después."
+  },
+  {
+    "id": "probar-y-medir-4",
+    "type": "open-answer",
+    "prompt": "Un agente te dice: «Con hilos virtuales el informe es tres veces más rápido», y enseña dos tiempos medidos con nanoTime, uno antes y otro después. ¿Qué le preguntas?",
+    "answer": "Cuántas veces lo ha medido y en qué máquina, porque la primera ejecución siempre es más lenta: la JVM aún está compilando. También si los dos casos tenían los mismos datos y si solo ha cambiado los hilos. Y qué hacía el informe: si espera a la red tiene sentido, y si calcula, no. Le pediría varias medidas de cada versión en condiciones iguales, mirando también las peores.",
+    "criteria": [
+      "Pregunta por las repeticiones o el calentamiento de la JVM",
+      "Comprueba que solo ha cambiado una cosa y con los mismos datos",
+      "Busca una explicación: si el trabajo espera o calcula"
+    ],
+    "explanation": "Un número sin condiciones es una anécdota. Lo que permite creerlo es que otra persona pueda repetirlo y que haya una razón para el cambio."
+  }
+]

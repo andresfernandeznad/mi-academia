@@ -1,0 +1,52 @@
+[
+  {
+    "id": "recolector-de-basura-1",
+    "type": "quiz",
+    "prompt": "En el log lees «Pause Young 240M->38M(512M) 6.1ms». ¿Qué te dice?",
+    "options": [
+      "Quedan 240 MB ocupados de 512",
+      "Ha liberado 38 MB y ha tardado 6,1 ms",
+      "El heap ha pasado de 240 a 512 MB",
+      "Después de limpiar quedan 38 MB ocupados"
+    ],
+    "answer": 3,
+    "explanation": "Es antes, después y el tamaño actual del heap. El dato que interesa seguir en el tiempo es el segundo: lo que queda vivo."
+  },
+  {
+    "id": "recolector-de-basura-2",
+    "type": "quiz",
+    "prompt": "Dos objetos se apuntan el uno al otro y nadie más los usa. ¿Se eliminan?",
+    "options": [
+      "No: cada uno mantiene vivo al otro",
+      "Sí: no se llega a ellos desde ninguna raíz",
+      "Solo si llamas a System.gc()",
+      "Solo cuando uno de los dos pone su campo a null"
+    ],
+    "answer": 1,
+    "explanation": "El recolector no cuenta referencias: parte de los hilos y los campos static y mira a qué llega. Lo que queda fuera, sobra."
+  },
+  {
+    "id": "recolector-de-basura-3",
+    "type": "design-decision",
+    "prompt": "Un proceso nocturno recorre diez millones de visitas y nadie espera su respuesta. Tarda tres horas y el 20 % es recolección. ¿Qué pruebas?",
+    "options": [
+      "El recolector Parallel, que prioriza el trabajo total",
+      "ZGC, que es el que tiene las pausas más cortas",
+      "Llamar a System.gc() cada mil visitas, para no acumular"
+    ],
+    "answer": 0,
+    "explanation": "Aquí no importan las pausas, sino acabar antes. Mide el antes y el después con la misma entrada, y mira también si guardas más de lo que necesitas: crear menos ayuda con cualquier recolector."
+  },
+  {
+    "id": "recolector-de-basura-4",
+    "type": "open-answer",
+    "prompt": "Una petición de cada mil tarda 900 ms en lugar de 40. Un agente propone cambiar a ZGC. ¿Qué le pides antes?",
+    "answer": "Que demuestre que la causa es el recolector. Con -Xlog:gc veo si hay una pausa parecida a esa hora. Si las pausas son de 10 ms, el retraso viene de otro sitio: una espera por una conexión, un cerrojo o una llamada externa. Si sí coinciden, miro también si falta heap antes de cambiar. Y después del cambio, lo mido otra vez con la misma carga.",
+    "criteria": [
+      "Pide una prueba en el log del recolector",
+      "Comprueba si las pausas coinciden con las peticiones lentas",
+      "Menciona otra causa posible o medir después del cambio"
+    ],
+    "explanation": "Cambiar de recolector es una línea y por eso tienta. Sin el dato no sabrás si ha servido ni por qué."
+  }
+]

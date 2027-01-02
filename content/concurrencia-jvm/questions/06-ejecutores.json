@@ -1,0 +1,52 @@
+[
+  {
+    "id": "ejecutores-1",
+    "type": "quiz",
+    "prompt": "Un newFixedThreadPool(8) recibe 100 tareas por segundo y termina 60. ¿Qué pasa con las demás?",
+    "options": [
+      "Se rechazan con una excepción en cuanto los 8 están ocupados",
+      "Se crean hilos nuevos hasta que da abasto",
+      "Las ejecuta el hilo que las envía",
+      "Se acumulan en una cola sin límite"
+    ],
+    "answer": 3,
+    "explanation": "Su cola no tiene tope: crece, cada tarea espera más que la anterior y al final falta memoria. Con una cola limitada, alguien se entera antes."
+  },
+  {
+    "id": "ejecutores-2",
+    "type": "quiz",
+    "prompt": "Envías 500 tareas con submit() y no guardas los Future. Treinta lanzan una excepción. ¿Dónde lo ves?",
+    "options": [
+      "En ningún sitio: se queda dentro de cada Future",
+      "En el log de la aplicación, una traza por cada fallo",
+      "En el hilo que llamó a submit()",
+      "En close(), que lanza la primera"
+    ],
+    "answer": 0,
+    "explanation": "submit guarda el error para quien llame a get(). Si nadie lo hace, las tareas fallan en silencio. Es el motivo más común de «faltan filas y no hay errores»."
+  },
+  {
+    "id": "ejecutores-3",
+    "type": "design-decision",
+    "prompt": "Un proceso nocturno lee 200.000 visitas y genera un PDF de cada una. Leer es mucho más rápido que generar. ¿Cómo lo montas?",
+    "options": [
+      "Un hilo virtual por PDF, porque son muchísimos y no ocupan casi nada",
+      "Tantos hilos como procesadores, con una cola limitada que frena la lectura",
+      "Un newCachedThreadPool, que crea los hilos que hagan falta y luego los retira"
+    ],
+    "answer": 1,
+    "explanation": "Generar un PDF es calcular, así que más hilos que procesadores no aceleran. Y sin límite en la cola, las 200.000 visitas acabarían en memoria esperando."
+  },
+  {
+    "id": "ejecutores-4",
+    "type": "open-answer",
+    "prompt": "Un servicio crea un Executors.newFixedThreadPool(4) dentro de cada petición, lanza cuatro tareas y devuelve la respuesta. A los dos días, la aplicación cae. ¿Qué ha pasado y cómo lo cambias?",
+    "answer": "Nadie cierra esos ejecutores. Cada petición deja cuatro hilos vivos esperando trabajo, hasta que no caben más. Lo cambiaría por uno compartido que se crea al arrancar y se cierra al parar. Si de verdad tiene que ser de una petición, dentro de un try con recursos, que lo cierra y espera a las tareas.",
+    "criteria": [
+      "Identifica que los hilos se quedan vivos porque nadie cierra el ejecutor",
+      "Propone un ejecutor compartido o un try con recursos",
+      "Dice cuándo se cierra"
+    ],
+    "explanation": "Un grupo de hilos existe para reutilizarlos. Crearlo en cada petición paga el coste y no obtiene nada."
+  }
+]

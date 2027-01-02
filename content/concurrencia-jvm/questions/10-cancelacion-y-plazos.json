@@ -1,0 +1,65 @@
+[
+  {
+    "id": "cancelacion-y-plazos-1",
+    "type": "quiz",
+    "prompt": "Llamas a «interrupt()» sobre un hilo que está sumando números en un bucle, sin dormir ni esperar nada. ¿Qué ocurre?",
+    "options": [
+      "Se para en la siguiente suma",
+      "Lanza una InterruptedException en ese punto",
+      "Queda marcado y sigue sumando hasta que mire la marca",
+      "No se puede: interrumpir un hilo ocupado lanza un error"
+    ],
+    "answer": 2,
+    "explanation": "Interrumpir es pedir. Solo lanzan la excepción los métodos que esperan, como sleep, acquire o get. Un cálculo largo tiene que mirar la marca él mismo."
+  },
+  {
+    "id": "cancelacion-y-plazos-2",
+    "type": "find-the-bug",
+    "prompt": "Al desplegar, la aplicación tarda en cerrarse hasta que el sistema la mata. ¿Detrás de qué línea falta algo para no perder la petición de parar?",
+    "code": "void run() {\n    while (!Thread.currentThread().isInterrupted()) {\n        try {\n            sendPending();\n            Thread.sleep(5_000);\n        } catch (InterruptedException e) {\n            log.warn(\"interrupted while waiting\");\n        }\n    }\n}",
+    "answer": 7,
+    "explanation": "Al lanzarse la excepción, la marca se borra, así que el while no la ve y sigue. Después de apuntarlo hay que volver a ponerla con Thread.currentThread().interrupt() o salir."
+  },
+  {
+    "id": "cancelacion-y-plazos-3",
+    "type": "review-change",
+    "prompt": "Pediste a un agente: «La ficha de la visita pide la previsión a un servicio externo que a veces no contesta. Espera dos segundos como mucho y enseña la ficha sin previsión. Que una avería suya no nos afecte». ¿Qué le devuelves?",
+    "code": " class VisitCards {\n+    private final ExecutorService executor = Executors.newVirtualThreadPerTaskExecutor();\n     private final WeatherApi weather;\n \n-    VisitCard card(Visit visit) throws InterruptedException {\n-        return new VisitCard(visit, weather.forTown(visit.town()));\n-    }\n+    VisitCard card(Visit visit) {\n+        Future<Forecast> forecast = executor.submit(() -> weather.forTown(visit.town()));\n+        try {\n+            return new VisitCard(visit, forecast.get(2, TimeUnit.SECONDS));\n+        } catch (TimeoutException e) {\n+            log.info(\"forecast timed out for {}\", visit.town());\n+            return new VisitCard(visit, Forecast.sunny());\n+        } catch (ExecutionException e) {\n+            log.warn(\"forecast failed for {}\", visit.town(), e.getCause());\n+            return new VisitCard(visit, Forecast.sunny());\n+        } catch (InterruptedException e) {\n+            return new VisitCard(visit, Forecast.sunny());\n+        }\n+    }\n+\n+    @PreDestroy\n+    void stop() {\n+        executor.shutdownNow();\n+    }\n }",
+    "issues": [
+      {
+        "lines": [
+          12,
+          13
+        ],
+        "explanation": "Cuando se cumple el plazo no cancela la tarea. Si el servicio no contesta, las llamadas colgadas se acumulan: la avería suya sí te afecta."
+      },
+      {
+        "lines": [
+          14,
+          17
+        ],
+        "explanation": "Se inventa «sunny». La persona no distingue «hará sol» de «no lo sabemos», y el encargo pedía la ficha sin previsión."
+      },
+      {
+        "lines": [
+          18,
+          19
+        ],
+        "explanation": "Se traga InterruptedException: ni la deja pasar ni vuelve a poner la marca, así que quien pidió parar no lo consigue."
+      }
+    ],
+    "explanation": "El plazo está y la ficha sale, así que una prueba rápida lo da por bueno. Los hilos virtuales, el log y el cierre están bien. Lo que falta solo se nota cuando el otro servicio se cae de verdad."
+  },
+  {
+    "id": "cancelacion-y-plazos-4",
+    "type": "open-answer",
+    "prompt": "Un informe lanza cuatro tareas a la vez. La primera falla a los 100 ms y el método lanza la excepción. Las otras tres tardan un minuto cada una. ¿Qué problema hay y cómo lo evitas?",
+    "answer": "Las otras tres siguen trabajando para un resultado que nadie va a leer, y gastan conexiones y llamadas. Si la persona reintenta, se acumulan. Guardaría los Future y los cancelaría todos en un finally, con cancel(true): a los que ya han acabado no les hace nada. Las tareas, a su vez, tienen que hacer caso a la interrupción.",
+    "criteria": [
+      "Ve que las otras tareas siguen en marcha sin que nadie las espere",
+      "Propone cancelarlas al salir, por ejemplo en un finally",
+      "Dice que la tarea tiene que atender a la interrupción, o que cancelar una terminada no hace daño"
+    ],
+    "explanation": "Quien lanza trabajo es responsable de recogerlo, también cuando sale antes de tiempo."
+  }
+]

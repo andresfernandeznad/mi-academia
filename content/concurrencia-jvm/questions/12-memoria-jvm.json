@@ -1,0 +1,52 @@
+[
+  {
+    "id": "memoria-jvm-1",
+    "type": "quiz",
+    "prompt": "Un contenedor de 512 MB ejecuta «java -Xmx512m». Con carga, desaparece con el código 137 y sin nada en el log de Java. ¿Qué ha pasado?",
+    "options": [
+      "El heap se ha llenado y Java ha salido solo",
+      "Hay una recursión sin fin en algún método",
+      "El proceso entero ha pasado del límite y lo han matado",
+      "El recolector ha apagado la aplicación por ser demasiado lenta"
+    ],
+    "answer": 2,
+    "explanation": "El heap no es todo: también ocupan los hilos, las clases y los buffers. Si el heap hubiera sido el problema, verías un OutOfMemoryError."
+  },
+  {
+    "id": "memoria-jvm-2",
+    "type": "quiz",
+    "prompt": "No pones ninguna opción de memoria y el contenedor tiene un límite de 1 GB. ¿Cuánto heap puede usar Java, más o menos?",
+    "options": [
+      "256 MB, una cuarta parte",
+      "1 GB, todo lo que hay",
+      "La mitad, 512 MB",
+      "Lo que tenga el servidor, sin mirar el contenedor"
+    ],
+    "answer": 0,
+    "explanation": "Por defecto es el 25 %, y la JVM ve el límite del contenedor. Por eso una aplicación puede fallar por falta de heap con memoria de sobra."
+  },
+  {
+    "id": "memoria-jvm-3",
+    "type": "design-decision",
+    "prompt": "La aplicación da «OutOfMemoryError: Java heap space» cada dos semanas. ¿Qué haces primero?",
+    "options": [
+      "Duplicar el heap y ver si aguanta un mes",
+      "Programar un reinicio cada domingo por la noche, cuando no hay nadie",
+      "Mirar si, después de cada limpieza, queda cada vez más ocupado"
+    ],
+    "answer": 2,
+    "explanation": "Decide el camino: si el suelo sube, hay una fuga, y más memoria solo la retrasa. Si se mantiene y el pico es de una operación grande, puede que sí falte heap. Un reinicio puede servir mientras, pero dicho como lo que es."
+  },
+  {
+    "id": "memoria-jvm-4",
+    "type": "open-answer",
+    "prompt": "Explica a alguien que empieza qué hay en la pila y qué en el heap cuando un método hace «var visit = new Visit(id);» y qué pasa al terminar el método.",
+    "answer": "El objeto Visit se crea en el heap, que es común a todos los hilos. La variable visit es una referencia a ese objeto y está en la pila, que es propia de cada hilo. Al terminar el método, su parte de la pila desaparece, y la referencia con ella. El objeto sigue en el heap hasta que el recolector ve que nada más lo apunta; si alguien lo guardó en un campo o una lista, se queda.",
+    "criteria": [
+      "Sitúa el objeto en el heap y la referencia en la pila",
+      "Dice que el heap es compartido y la pila es de cada hilo",
+      "Explica que el objeto se elimina después, cuando nadie lo referencia"
+    ],
+    "explanation": "Esa diferencia explica a la vez las carreras, que son por lo que está en el heap, y las fugas, que son objetos que alguien sigue apuntando."
+  }
+]

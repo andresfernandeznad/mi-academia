@@ -1,0 +1,52 @@
+[
+  {
+    "id": "atomicos-y-colecciones-1",
+    "type": "quiz",
+    "prompt": "«visits» es un ConcurrentHashMap. ¿Cuál de estas líneas puede perder una suma?",
+    "options": [
+      "visits.merge(town, 1, Integer::sum)",
+      "visits.put(town, visits.getOrDefault(town, 0) + 1)",
+      "visits.compute(town, (k, v) -> v == null ? 1 : v + 1)",
+      "Ninguna, porque el mapa es concurrente"
+    ],
+    "answer": 1,
+    "explanation": "Son dos llamadas, leer y guardar, y entre ellas cabe otro hilo. merge y compute hacen el cambio entero en un solo paso para esa clave."
+  },
+  {
+    "id": "atomicos-y-colecciones-2",
+    "type": "quiz",
+    "prompt": "Recorres un ConcurrentHashMap mientras otros hilos añaden y quitan. ¿Qué obtienes?",
+    "options": [
+      "Una foto exacta de cuando empezaste",
+      "Una ConcurrentModificationException en cuanto cambie algo",
+      "Un recorrido válido, que puede incluir unos cambios y otros no",
+      "Un bloqueo de los demás hilos hasta que termines el bucle"
+    ],
+    "answer": 2,
+    "explanation": "No falla ni bloquea a nadie, pero tampoco es una foto. Si necesitas que cuadre en un instante, hace falta un cerrojo que también usen quienes escriben."
+  },
+  {
+    "id": "atomicos-y-colecciones-3",
+    "type": "design-decision",
+    "prompt": "Mover una pieza de un almacén a otro cambia dos cifras, y el inventario que se enseña tiene que sumar siempre lo mismo. ¿Con qué lo proteges?",
+    "options": [
+      "Un ConcurrentHashMap, con un merge para cada almacén",
+      "Un AtomicInteger por almacén, sin ningún mapa",
+      "Un cerrojo que usan quien mueve y quien lee"
+    ],
+    "answer": 2,
+    "explanation": "La regla une dos cifras. Cada merge es atómico y el conjunto no: quien lea entre uno y otro verá una pieza de menos. El cerrojo solo sirve si también lo coge quien lee."
+  },
+  {
+    "id": "atomicos-y-colecciones-4",
+    "type": "open-answer",
+    "prompt": "Un compañero cambia todos los HashMap del proyecto por ConcurrentHashMap «y así nos olvidamos». ¿En qué caso le das la razón y en cuál no?",
+    "answer": "Evita que el mapa se estropee y basta si cada cambio es una sola llamada, como merge para un contador. No basta cuando hay un get y después un put, ni cuando la regla une dos claves o dos mapas: la colección protege cada llamada, no la operación entera. Y donde el mapa es local de un método o no cambia nunca, no aporta nada.",
+    "criteria": [
+      "Reconoce que una sola llamada compuesta, como merge, sí es segura",
+      "Dice que dos llamadas seguidas no son atómicas",
+      "Menciona un caso donde la regla une varios datos o donde el cambio sobra"
+    ],
+    "explanation": "Elegir colección viene después de saber qué regla hay que proteger."
+  }
+]

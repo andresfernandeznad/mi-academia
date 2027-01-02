@@ -1,0 +1,47 @@
+[
+  {
+    "id": "synchronized-y-locks-1",
+    "type": "quiz",
+    "prompt": "Una clase tiene «synchronized void add()» y otro método que modifica la misma lista dentro de «synchronized (lock)», con lock como campo privado. ¿Está protegida la lista?",
+    "options": [
+      "Sí, porque los dos usan synchronized",
+      "Sí, pero irá más lenta al haber dos cerrojos",
+      "Solo si la lista es un campo final",
+      "No: cada uno usa un cerrojo distinto"
+    ],
+    "answer": 3,
+    "explanation": "El método usa «this» y el bloque usa «lock». Dos hilos pueden estar dentro a la vez, cada uno con el suyo."
+  },
+  {
+    "id": "synchronized-y-locks-2",
+    "type": "find-the-bug",
+    "prompt": "Cuando la web del fabricante va lenta, se para toda la aplicación, también para quien solo consulta el stock. ¿Qué línea lo causa?",
+    "code": "Reservation reserve(String part) {\n    synchronized (lock) {\n        var price = manufacturer.currentPrice(part);\n        units.merge(part, -1, Integer::sum);\n        var reservation = new Reservation(part, price);\n        reservations.add(reservation);\n        return reservation;\n    }\n}",
+    "answer": 3,
+    "explanation": "Es una llamada a la red con el cerrojo cogido: nadie más puede entrar mientras dura. El precio se pide antes de entrar."
+  },
+  {
+    "id": "synchronized-y-locks-3",
+    "type": "design-decision",
+    "prompt": "Un servicio guarda en memoria turnos y huecos libres, que siempre tienen que cuadrar. Lo usan unas 50 personas. ¿Cómo lo proteges?",
+    "options": [
+      "Un solo cerrojo privado para las dos cosas",
+      "Un cerrojo para los turnos y otro para los huecos",
+      "Un cerrojo por técnico, para que nadie espere a otro"
+    ],
+    "answer": 0,
+    "explanation": "La regla une los dos datos, así que se protegen juntos. Dentro solo hay operaciones en memoria, que duran microsegundos: repartir cerrojos añadiría riesgo sin una medida que lo justifique."
+  },
+  {
+    "id": "synchronized-y-locks-4",
+    "type": "open-answer",
+    "prompt": "Un agente ha puesto «synchronized» en todos los métodos de Stock. El código que lo usa hace «if (stock.left(p) > 0) stock.take(p)». Dice que ya es seguro. ¿Qué le falta?",
+    "answer": "Cada llamada es segura por separado, pero entre left y take el cerrojo se suelta y otro hilo puede llevarse la última unidad. La operación completa tiene que ir dentro de un solo bloqueo: un método como tryTake, que compruebe y descuente, y devuelva si lo ha conseguido. Así quien lo usa no puede equivocarse.",
+    "criteria": [
+      "Ve el hueco entre las dos llamadas",
+      "Dice que comprobar y descontar van en la misma operación",
+      "Propone un único método que devuelva si ha salido bien"
+    ],
+    "explanation": "Una clase con todos sus métodos sincronizados no hace atómico lo que otros construyen con ellos."
+  }
+]

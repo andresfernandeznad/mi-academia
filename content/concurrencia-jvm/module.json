@@ -1,0 +1,19 @@
+{
+  "id": "concurrencia-jvm",
+  "description": "Qué pasa cuando muchas peticiones usan tu código a la vez: carreras, cerrojos, ejecutores e hilos virtuales, límites, plazos y cancelación. También dónde va la memoria y cómo diagnosticar una aplicación parada o que no deja de crecer.",
+  "project": {
+    "brief": "proyectos/concurrencia-asignacion/README.md",
+    "time": "unas 9 h",
+    "tests": {
+      "repo": "helpdesk-ia",
+      "workflow": "modulo-1-4.yml",
+      "branch": "modulo-1-4",
+      "grader": "andresfernandeznad/helpdesk-ia-base"
+    }
+  },
+  "challenge": {
+    "brief": "proyectos/concurrencia-asignacion/RETO.md",
+    "time": "2–3 h"
+  },
+  "lessons": ["01-hilos","02-visibilidad","03-synchronized-y-locks","04-atomicos-y-colecciones","05-compartir-menos","06-ejecutores","07-futuros","08-hilos-virtuales","09-limitar-llamadas","10-cancelacion-y-plazos","11-deadlocks","12-memoria-jvm","13-recolector-de-basura","14-fugas-de-memoria","15-probar-y-medir"]
+}

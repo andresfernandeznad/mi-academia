@@ -36,6 +36,7 @@ Además del plan original:
 - **Respuestas abiertas y revisión de cambios** (C1 y C2): escribes y comparas con una respuesta modelo, o revisas un diff y la app separa fallos encontrados, omitidos y falsas alarmas. Lo que escribes no se guarda.
 - **Módulo 1.2, Bases de datos:** 15 lecciones, proyecto corregido contra un PostgreSQL de verdad y reto a los 30 días.
 - **Módulo 1.3, Spring Boot y persistencia:** 15 lecciones, proyecto que pasa la API de la memoria a PostgreSQL, corregido con dos copias de la aplicación a la vez, y reto a los 30 días.
+- **Módulo 1.4, Concurrencia y JVM:** 15 lecciones, proyecto que reparte una avería general con un servicio de rutas lento, dos programas para diagnosticar y reto a los 30 días. No depende de los proyectos anteriores.
 - **Tus datos** (A4 y A5): exportar el progreso, recuperarlo en otro navegador y borrarlo, desde «Cuenta», y una página que explica qué se guarda y dónde.
 - **Licencia abierta** (A5), elegida por Andrés el 2 de enero de 2027: MIT para el código y CC BY 4.0 para el contenido.
 - **Tests de extremo a extremo** (A6): lección, repaso, sin conexión, copia de seguridad y cambio de cuenta. Si fallan, no se publica.
