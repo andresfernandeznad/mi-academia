@@ -23,20 +23,20 @@ Construye y opera aplicaciones completas, integra IA en ellas y trabaja con agen
 
 ### Product engineer
 
-Decide **qué** construir además de construirlo. [PostHog](https://posthog.com/product-engineer/skills), que contrata este perfil, pide hablar con clientes, analítica de producto, experimentos, UX y programar con IA.
+Decide **qué** construir además de construirlo. [PostHog](https://posthog.com/product-engineer/skills), que contrata este perfil, pide hablar con clientes, analítica de producto, experimentos, UX y programar con IA. También pide entender el negocio, escribir bien y probar en producción.
 
 - En España el título casi no aparece en los portales de empleo; [Manfred](https://www.getmanfred.com/tech-career-report) espera que crezca, aunque avisa de que es su lectura y no un dato. Conviene buscar también «full stack» en empresas de producto.
 - [Una oferta de Madrid](https://freehire.me/jobs/product-engineer-remoto-primeit-espana-kjpwaffp) (3 de diciembre) pide Java o Kotlin, o TypeScript con React; uso habitual de agentes, trato con negocio y justificar decisiones.
-- Las cuatro ofertas con stack visible en [Hacker News](https://hnhiring.com/technologies/typescript) usan React; ninguna, Angular ni Java. Son pocas, así que solo es una pista.
+- Las pocas ofertas con stack visible en [Hacker News](https://hnhiring.com/technologies/typescript) usan React; en diciembre ninguna pedía Angular ni Java. Son pocas, así que solo es una pista.
 
 ### Forward deployed engineer (FDE)
 
 Lleva un producto, casi siempre de IA o datos, a funcionar **dentro de un cliente**: descubre el problema, integra, despliega y acompaña.
 
 - Una [lectura de 224 ofertas](https://jobsbyculture.com/blog/forward-deployed-engineer-boom-2026) agrupa lo que piden en cuatro áreas: IA en producción, comunicación con el cliente, responsabilidad de principio a fin y criterio de negocio. Cita Python y TypeScript como lenguajes habituales. No explica su método.
-- [Palantir en Madrid](https://www.jobleads.com/es/job/forward-deployed-software-engineer-spain--madrid--eb9f3a7df79e6505e46132a734ba1ca60) pide Python, Java, C++ o TypeScript, español fluido, viajar hasta un 25 % y habilitación de seguridad.
+- [Palantir en Madrid](https://www.jobleads.com/es/job/forward-deployed-software-engineer-spain--madrid--eb9f3a7df79e6505e46132a734ba1ca60) pide Python, Java, C++ o TypeScript, español fluido, viajar hasta un 25 %, con flexibilidad, y habilitación de seguridad o poder obtenerla.
 - [OpenAI en Madrid](https://jobs.ashbyhq.com/openai/14c5d693-7e85-4c26-8ca7-0b6f68fe6ace/application) pide llevar el despliegue desde el descubrimiento hasta producción y viajar hasta un 50 %.
-- [Un portal especializado](https://deployaijobs.com/fde-jobs-in-spain/) recoge 23 puestos en España: es un mercado pequeño.
+- [Un portal especializado](https://deployaijobs.com/fde-jobs-in-spain/) recogía unas dos docenas de puestos de FDE y perfiles cercanos en España: es un mercado pequeño.
 
 **Antes de elegir FDE:** suele implicar viajes y trato constante con clientes. Eso no se aprende con lecciones, así que conviene probarlo con un cliente real (módulo 6.3).
 

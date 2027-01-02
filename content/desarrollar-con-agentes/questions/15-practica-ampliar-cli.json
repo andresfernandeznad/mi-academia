@@ -31,5 +31,17 @@
     ],
     "answer": 2,
     "explanation": "El fallo es una pregunta: ¿querías cambiar un formato que alguien puede estar usando? Si la respuesta es sí, cambias el test a propósito y lo anotas en la especificación."
+  },
+  {
+    "id": "practica-ampliar-cli-4",
+    "type": "open-answer",
+    "prompt": "El cambio está terminado y los tests pasan. ¿Qué tres cosas comprobarías antes de decirle a la responsable de soporte que está listo?",
+    "answer": "Que los tests antiguos no han cambiado, mirando su diff. Que cada criterio de la especificación tiene un test que falla si rompo el código. Y que, al ejecutar el programa con un caso que el agente no ha visto, el resultado es el que ella esperaría.",
+    "criteria": [
+      "Comprueba que los tests anteriores siguen sin modificar",
+      "Relaciona cada criterio con una comprobación",
+      "Prueba el programa de verdad con un caso nuevo"
+    ],
+    "explanation": "La que más se salta es la última, porque con todo en verde parece innecesaria."
   }
 ]

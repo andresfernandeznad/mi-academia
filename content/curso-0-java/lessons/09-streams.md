@@ -5,7 +5,7 @@ minutes: 9
 sources:
   - https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/package-summary.html
   - https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Collectors.html
-  - https://dev.java/learn/api/streams/
+  - https://dev.java/learn/api/collections-and-streams/streams/
 ---
 ## Por qué importa
 
@@ -41,6 +41,8 @@ Map<Estado, Long> porEstado = tickets.stream()
                 () -> new EnumMap<>(Estado.class), Collectors.counting()));
 ```
 
+`groupingBy` solo crea claves para los valores que **aparecen**: un estado sin tickets no sale, ni siquiera con `EnumMap`. Si el informe necesita los ceros, tienes que ponerlos tú, recorriendo todos los `Estado.values()`.
+
 ## Error típico
 
 Reutilizar un stream: guardarlo en una variable y recorrerlo dos veces lanza `IllegalStateException`, porque un stream se consume una sola vez. Si necesitas dos resultados, crea dos streams desde la colección.
@@ -51,4 +53,4 @@ Las IA también rellenan listas externas desde `forEach` (`resultado.add(...)`).
 
 - [Javadoc de java.util.stream](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/package-summary.html)
 - [Javadoc de Collectors](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Collectors.html)
-- [dev.java: The Stream API](https://dev.java/learn/api/streams/)
+- [dev.java: The Stream API](https://dev.java/learn/api/collections-and-streams/streams/)

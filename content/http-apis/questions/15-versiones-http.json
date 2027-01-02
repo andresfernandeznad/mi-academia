@@ -36,5 +36,17 @@
     ],
     "answer": 2,
     "explanation": "Casi todo el tiempo está en la consulta, y ningún cambio de protocolo lo reduce. Juntar las llamadas ahorra poco y puede hacer que todo espere a la más lenta."
+  },
+  {
+    "id": "versiones-http-4",
+    "type": "open-answer",
+    "prompt": "Una pantalla tarda 4 segundos y alguien propone activar HTTP/2. ¿Cómo averiguarías si va a servir?",
+    "answer": "Miraría en la pestaña de red dónde se va el tiempo. Si hay muchas peticiones pequeñas haciendo cola, HTTP/2 ayuda porque comparten conexión sin esperar turno. Si una sola petición tarda 3 segundos en el servidor, tardará lo mismo. También miraría si ya está activo.",
+    "criteria": [
+      "Mide antes de decidir",
+      "Dice cuándo ayuda: muchas peticiones esperando",
+      "Dice cuándo no: tiempo gastado en el servidor"
+    ],
+    "explanation": "Cambiar el protocolo es fácil de proponer porque no toca el código. Por eso conviene medir primero."
   }
 ]

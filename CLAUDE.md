@@ -43,7 +43,7 @@ content/                  roadmap.json y un directorio por módulo (module.json,
 proyectos/                Guías de los proyectos de práctica; su código y sus tests están en helpdesk-ia-base
 supabase/migrations/      SQL de tablas y políticas RLS
 .github/workflows/        deploy.yml, keepalive.yml
-docs/                     DISENO, ARQUITECTURA, CONTENIDO, ROADMAP, SUPABASE
+docs/                     DISENO, PLAN, SECTOR, ARQUITECTURA, CONTENIDO, ROADMAP, SUPABASE
 ```
 
 ## Formato del contenido
@@ -63,7 +63,7 @@ Las reglas completas están en `docs/CONTENIDO.md`, y el validador las aplica en
 
 MVP completo y publicado en <https://andresfernandeznad.github.io/mi-academia/>.
 
-Criterio de éxito cumplido: Andrés la usó al menos 5 días por semana durante 3 semanas (del 2 al 22 de noviembre de 2026). Ya se puede generar contenido de la fase 1, empezando por `http-apis`.
+Criterio de éxito cumplido: Andrés la usó al menos 5 días por semana durante 3 semanas (del 2 al 22 de noviembre de 2026). Publicados: 0.1, 0.2 y 1.1. El orden de lo que falta está en `docs/PLAN.md`.
 
 ## Comandos (en `app/`)
 

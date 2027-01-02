@@ -31,5 +31,40 @@
     ],
     "answer": 1,
     "explanation": "Una línea mal formada es un caso esperado, no excepcional: modelarla como dato permite importar lo válido e informar de todo lo inválido de una vez. Abortar castiga 9.999 líneas buenas por una mala, y saltarla en silencio oculta el problema."
+  },
+  {
+    "id": "excepciones-4",
+    "type": "open-answer",
+    "prompt": "Importas 10.000 líneas y el código tiene un solo try/catch (Exception e) alrededor de todo el bucle. Explica qué dos problemas tiene y dónde pondrías el control de errores.",
+    "answer": "El primero: la primera línea mala detiene el resto. El segundo: al capturar Exception también escondo mis propios fallos, como un NullPointerException. Pondría el try dentro del bucle, alrededor de una línea, capturando solo las excepciones que produce un dato incorrecto, y guardaría el número de línea y el motivo.",
+    "criteria": [
+      "Dice que un error detiene las líneas siguientes",
+      "Dice que capturar Exception oculta fallos de programación",
+      "Pone el control dentro del bucle, línea a línea",
+      "Conserva qué línea falló y por qué"
+    ],
+    "explanation": "Mover el try dentro del bucle y dejar Exception es lo más frecuente: la importación continúa, pero un fallo tuyo parecerá un dato malo."
+  },
+  {
+    "id": "excepciones-5",
+    "type": "review-change",
+    "prompt": "Se encargó importar agentes desde un CSV con id, nombre y turno (MORNING o EVENING). Una línea inválida no detiene la importación: se anota con su número, empezando en 1, y el motivo. También es inválida sin id o con un id repetido. Marca lo que no cumple el encargo.",
+    "code": "+enum Shift { MORNING, EVENING }\n+record Agent(String id, String name, Shift shift) { }\n+\n+ImportResult importLines(List<String> lines) {\n+    var agents = new ArrayList<Agent>();\n+    var errors = new ArrayList<String>();\n+    var seen = new HashSet<String>();\n+    for (int i = 0; i < lines.size(); i++) {\n+        try {\n+            var cols = lines.get(i).split(\";\", -1);\n+            var id = cols[0].strip();\n+            if (id == \"\") continue;\n+            var shift = Shift.valueOf(cols[2].strip());\n+            if (!seen.add(id)) throw new\n+                IllegalArgumentException(\"repetido \" + id);\n+            agents.add(new Agent(id, cols[1], shift));\n+        } catch (Exception e) {\n+            errors.add(\"Línea \" + i + \": dato incorrecto\");\n+        }\n+    }\n+    return new ImportResult(agents, errors);\n+}",
+    "issues": [
+      {
+        "lines": [
+          12
+        ],
+        "explanation": "Compara con ==, que no es fiable entre textos. Y, cuando se cumple, se salta la línea sin anotar nada: la incidencia desaparece del informe."
+      },
+      {
+        "lines": [
+          17,
+          18
+        ],
+        "explanation": "El mensaje no dice el motivo, aunque la excepción lo traía, y el número empieza en 0: quien corrija la hoja mirará la línea equivocada. Capturar Exception también hace pasar un fallo del programa por un dato malo."
+      }
+    ],
+    "explanation": "split con -1, el Set para los repetidos y validar antes de reservar el id están bien. Los dos fallos tienen algo en común: el programa no se detiene y parece que funciona."
   }
 ]

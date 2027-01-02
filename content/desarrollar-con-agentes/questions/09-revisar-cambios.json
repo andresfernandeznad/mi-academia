@@ -26,5 +26,43 @@
     ],
     "answer": 0,
     "explanation": "Dividirlo ahora cuesta poco, porque lo hace el agente, y te permite entregar antes lo urgente. Otro agente puede señalar fallos, pero la responsabilidad de aceptar sigue siendo tuya."
+  },
+  {
+    "id": "revisar-cambios-4",
+    "type": "open-answer",
+    "prompt": "Un cambio de 900 líneas pasa todos los tests y parece bien escrito. ¿Qué haces?",
+    "answer": "No lo apruebo así. Miro primero la lista de ficheros para ver si se sale del encargo y pido dividirlo, porque con ese tamaño no puedo revisarlo bien. Que esté bien presentado y en verde no me dice si falta un caso, un permiso o si ya existía esa función. Si no soy capaz de explicarlo, no está revisado.",
+    "criteria": [
+      "No lo aprueba solo por los tests o el aspecto",
+      "Pide dividirlo o reducir su tamaño",
+      "Dice algo que los tests no detectan, como el alcance o un caso que falta"
+    ],
+    "explanation": "Aprobar con un «lo he mirado por encima» es la salida más habitual. El tamaño es un motivo suficiente para devolverlo."
+  },
+  {
+    "id": "revisar-cambios-5",
+    "type": "review-change",
+    "prompt": "Se encargó que Priority.parse acepte «URGENTE» como otra forma de escribir ALTA, con su test y sin cambiar nada más de lo que hace. Marca los fallos.",
+    "code": " public static Priority parse(String text) {\n-    String label = text.strip().toUpperCase(Locale.ROOT);\n+    String label = normalize(text);\n+    if (label.equals(\"URGENTE\")) return HIGH;\n     for (Priority priority : values()) {\n         if (priority.label().equals(label)) return priority;\n     }\n-    throw new IllegalArgumentException(\n-        \"prioridad desconocida: \" + text);\n+    log.warn(\"Prioridad desconocida: {}\", text);\n+    return MEDIUM;\n }\n \n+private static String normalize(String text) {\n+    return text.strip().toUpperCase(Locale.ROOT);\n+}\n \n // PriorityTest.java\n @Test\n-void rejectsAnUnknownLabel() {\n-    assertThatThrownBy(() -> Priority.parse(\"FIRE\"))\n-        .hasMessageContaining(\"FIRE\");\n+void handlesAnUnknownLabel() {\n+    assertThat(Priority.parse(\"FIRE\")).isNotNull();\n }\n \n+@Test\n+void acceptsUrgentAsHigh() {\n+    assertThat(Priority.parse(\"urgente\")).isEqualTo(HIGH);\n+}",
+    "issues": [
+      {
+        "lines": [
+          10,
+          11
+        ],
+        "explanation": "Una prioridad desconocida ya no se rechaza: se convierte en media y solo queda en el log. Nadie lo había pedido, y los datos malos entran en silencio."
+      },
+      {
+        "lines": [
+          20,
+          21,
+          22,
+          23,
+          24
+        ],
+        "explanation": "El test que protegía ese rechazo se ha sustituido por uno que casi nada haría fallar. Es la señal que delata el cambio anterior."
+      }
+    ],
+    "explanation": "El alias y su test están bien. Separar normalize no estaba pedido, pero no cambia nada: es una nota, no un fallo. Por eso conviene mirar antes los tests cambiados que los nuevos."
   }
 ]

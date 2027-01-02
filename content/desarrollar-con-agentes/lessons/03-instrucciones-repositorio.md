@@ -12,7 +12,7 @@ Cada sesión empieza sin recordar que en este proyecto las fechas llegan en UTC 
 
 ## Idea central
 
-Un fichero de instrucciones en la raíz se carga al empezar. **AGENTS.md** es el formato abierto que leen muchas herramientas, entre ellas Codex, Cursor y el agente de Copilot. Claude Code usa **CLAUDE.md** y, si no existe, lee `AGENTS.md`. Es Markdown normal, sin campos obligatorios.
+Un fichero de instrucciones en la raíz se carga al empezar. **AGENTS.md** es el formato abierto que leen muchas herramientas, entre ellas Codex, Cursor y el agente de Copilot. Claude Code usa **CLAUDE.md** y lee `AGENTS.md` solo si no hay ningún `CLAUDE.md` en esa carpeta **ni en las superiores**. Si lo hay, crea al lado un `CLAUDE.md` con una línea, `@AGENTS.md`, y compruébalo con `/memory`. Es Markdown normal, sin campos obligatorios.
 
 ```markdown
 # Comandos

@@ -31,7 +31,7 @@ assertThat(result.errors()).isNotEmpty(); // antes: hasSize(4)
 Cómo defenderte:
 
 1. **Decide tú los casos.** El agente puede teclear los tests, pero los valores esperados salen de la especificación, no del código.
-2. **Míralos fallar** antes de implementar, y por el motivo correcto. Un test que nunca ha fallado no ha demostrado nada.
+2. **Míralos fallar** antes de implementar, y por el motivo correcto. Un test que nunca ha fallado no ha demostrado nada. En Java, que no compile no cuenta: crea antes el método con un resultado vacío.
 3. **Separa los pasos.** Primero los tests, revisados y con commit. Después, la implementación.
 4. **Prohíbe tocarlos** al implementar, y mira primero sus cambios en el diff. Si un test está mal, que lo diga y pare.
 5. **Guarda un caso** que no le hayas enseñado y pruébalo tú al final.

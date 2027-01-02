@@ -36,5 +36,17 @@
     ],
     "answer": 0,
     "explanation": "Cada paso se apoya en el anterior, así que una desviación crece. Interrumpir pronto es barato y conserva lo que ya ha entendido."
+  },
+  {
+    "id": "bucle-agente-4",
+    "type": "open-answer",
+    "prompt": "El agente termina con «He corregido el fallo y todos los tests pasan». ¿Qué necesitas ver antes de creerlo y por qué?",
+    "answer": "La salida del comando de los tests y el diff. El resumen es texto que genera el modelo, igual que el resto: puede ser falso o incompleto. La salida me dice qué tests se han ejecutado y el diff, qué ha cambiado, incluidos los propios tests.",
+    "criteria": [
+      "Pide la salida real del comando",
+      "Pide o revisa el diff",
+      "Explica que el resumen no es una prueba"
+    ],
+    "explanation": "Mirar solo la salida deja un hueco: los tests pueden pasar porque alguien los ha cambiado."
   }
 ]

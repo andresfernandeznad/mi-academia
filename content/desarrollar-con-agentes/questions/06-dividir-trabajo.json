@@ -23,7 +23,7 @@
       "Añadir el filtro ahora y los tests en otro cambio"
     ],
     "answer": 0,
-    "explanation": "Hace una sola cosa, y los tests existentes deben seguir pasando sin tocarlos. En los demás, la lógica nueva queda escondida entre ruido o llega sin comprobación."
+    "explanation": "Hace una sola cosa: en los tests solo puede cambiar el import o el paquete, nunca una aserción. En los demás, la lógica nueva queda escondida entre ruido o llega sin comprobación."
   },
   {
     "id": "dividir-trabajo-3",
@@ -36,5 +36,17 @@
     ],
     "answer": 2,
     "explanation": "Cada trozo funciona y se puede probar antes de seguir. Repartir por capas a la vez exige acordar antes el contrato; sin él, los errores aparecen al unir las piezas."
+  },
+  {
+    "id": "dividir-trabajo-4",
+    "type": "open-answer",
+    "prompt": "Tienes que añadir etiquetas a los tickets: guardarlas, mostrarlas y filtrar por ellas. Divide el trabajo y explica qué pondrías en paralelo.",
+    "answer": "Primero, guardar y ver las etiquetas de un ticket, de la base de datos a la pantalla. Después, editarlas. Por último, el filtro. Cada parte funciona y se puede probar sola. No pondría nada en paralelo al principio, porque todas dependen de cómo se guarda una etiqueta; cuando eso esté en main, editar y filtrar sí podrían ir a la vez.",
+    "criteria": [
+      "Propone partes que funcionan y se prueban por separado",
+      "Ordena las partes según sus dependencias",
+      "Justifica qué va en paralelo por ser independiente"
+    ],
+    "explanation": "Dividir en tabla, API y pantalla parece ordenado, pero nada se puede probar de verdad hasta que están las tres."
   }
 ]

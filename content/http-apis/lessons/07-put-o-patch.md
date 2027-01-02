@@ -37,7 +37,7 @@ El servidor debe aplicar un PATCH de forma **atómica**: o entran todos los camb
 
 ## Error típico
 
-Recibir el PATCH en un `record` con campos que pueden ser `null`. Al deserializar, «ausente» y «`null`» acaban siendo lo mismo, y no sabes si el cliente quería borrar el dato o no lo mencionó. Lee el cuerpo como `JsonNode` y usa `has("assignee")` para distinguirlos.
+Recibir el PATCH en un `record` con campos que pueden ser `null`. Al deserializar, «ausente» y «`null`» acaban siendo lo mismo, y no sabes si el cliente quería borrar el dato o no lo mencionó. Lee el cuerpo como `JsonNode` y usa `has("assignee")` para distinguirlos. En Spring Boot 4 se importa de `tools.jackson.databind`; si ves `com.fasterxml.jackson.databind`, el ejemplo es de Jackson 2.
 
 Es justo el código que suele proponer una IA: `if (request.assignee() != null) ...`. Compila, pasa la prueba del caso feliz y hace imposible quitar a la persona asignada.
 

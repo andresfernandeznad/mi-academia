@@ -18,6 +18,9 @@ La empresa es un supuesto, pero el problema es real: casi todo cambio de sistema
 - Informar de los errores sin detener el proceso.
 - Usar juntos records, enums, colecciones, streams, excepciones y fechas.
 - Trabajar guiándote por tests, con una rama y commits pequeños.
+- Escribir tus propios tests y comprobar que detectan fallos.
+
+La herencia, la composición y los comodines de los genéricos solo se comprueban aquí con preguntas: este programa no los necesita. La composición la practicarás en la guía de Spring Boot.
 
 ## Qué necesitas
 
@@ -93,7 +96,11 @@ En este ejercicio todo va a mano. En lo que va a mano, una IA puede aclararte un
 ### Los compruebas tú
 
 - [ ] **Prueba con datos tuyos.** Crea un CSV de al menos 10 filas con errores que no estén en `tickets.csv`. El informe tiene que decir qué corregir en cada una.
-  - **A mano, con la guía de la academia:** las secciones «El formato» y «Reglas del importador». Inventa tú los errores: pensarlos es el ejercicio.
+  - **A mano, con la guía de la academia:** las secciones «El formato» y «Reglas del importador». Inventa tú los errores: pensarlos es el ejercicio. Guarda el fichero como UTF-8 **sin BOM**: con él, la primera línea no coincide con la cabecera.
+- [ ] **Escribe dos tests tuyos.** En una clase nueva terminada en `Test`, comprueba dos reglas de esta guía con tus propios datos. Rompe el código a propósito: si tus tests siguen en verde, no comprueban nada.
+  - **A mano, con la guía de la academia:** la [lección 12](https://andresfernandeznad.github.io/mi-academia/m/curso-0-java/tests).
+- [ ] **Modela un estado con datos.** En una clase de prueba aparte, sin tocar la CLI, representa los estados de un ticket: «en curso» lleva el agente y «cerrado», la fecha y el motivo. Un método describe cualquiera y otro busca el agente, que puede no existir. Listo cuando, al añadir un estado nuevo, el compilador te señala qué falta.
+  - **A mano, con la documentación oficial:** [JEP 409: Sealed Classes](https://openjdk.org/jeps/409), [JEP 441: Pattern Matching for switch](https://openjdk.org/jeps/441) y [`Optional`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html).
 - [ ] **Explícalo sin mirar el código.** En dos minutos y en voz alta: por qué una línea inválida no detiene la importación y dónde se valida cada dato.
   - **A mano, con la guía de la academia:** repasa antes la [lección 4](https://andresfernandeznad.github.io/mi-academia/m/curso-0-java/records-e-inmutabilidad) y la [lección 10](https://andresfernandeznad.github.io/mi-academia/m/curso-0-java/excepciones). Después, ciérralo todo.
 - [ ] **Publícalo en tu portfolio.** La CLI, explicada en un README tuyo.
@@ -114,16 +121,18 @@ T-102;media;en_curso;2026-10-27
 | `estado` | `ABIERTO`, `EN_CURSO` o `CERRADO`, igual que la prioridad |
 | `creado` | Fecha ISO `AAAA-MM-DD` |
 
+La hoja solo guarda el día, sin hora ni zona: por eso aquí se usa `LocalDate` y no `Instant`.
+
 ## Reglas del importador
 
 1. Si la primera línea es la cabecera `id;prioridad;estado;creado`, se salta. Si no, es un dato más.
 2. Las líneas en blanco se ignoran, pero **cuentan** para numerar las líneas.
 3. Una línea inválida **no detiene** la importación: se convierte en un error con su número, como `Línea 6: prioridad desconocida «URGENTISIMA»`. Motivos de error:
-   - no tiene exactamente 4 columnas;
+   - no tiene exactamente 4 columnas, y una columna vacía también cuenta;
    - el id está vacío;
    - la prioridad o el estado son desconocidos (el mensaje incluye el valor);
    - la fecha no es ISO (el mensaje incluye el valor);
-   - el id ya apareció antes: se conserva el primero.
+   - el id ya lo tiene un ticket válido anterior: se conserva el primero.
 4. `ImportResult` devuelve listas que nadie puede modificar después.
 
 ## Estadísticas e informe

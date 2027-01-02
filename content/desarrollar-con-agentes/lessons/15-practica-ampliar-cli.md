@@ -17,7 +17,7 @@ Leer sobre agentes no enseña a dirigirlos. Esta práctica recorre el ciclo comp
 
 ## Idea central
 
-**El encargo:** «Quiero que el informe avise de los tickets estancados». Nada más. Lo que falta por decidir es parte del ejercicio.
+**El encargo:** «Quiero que el informe avise de los tickets estancados. Y los urgentes no pueden esperar lo mismo que los demás». Nada más. Lo que falta por decidir es parte del ejercicio.
 
 La guía divide el trabajo en objetivos. El orden importa, porque cada paso limita los errores del siguiente:
 

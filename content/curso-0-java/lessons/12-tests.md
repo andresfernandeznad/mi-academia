@@ -4,7 +4,7 @@ title: "Tests: JUnit y AssertJ, la base para todo el roadmap"
 minutes: 9
 sources:
   - https://docs.junit.org/current/user-guide/
-  - https://assertj.github.io/doc/
+  - https://docs.assertj.dev/
   - https://maven.apache.org/surefire/maven-surefire-plugin/examples/inclusion-exclusion.html
 outside:
   open: "La guía del ejercicio, en tu ordenador, junto a una terminal y tu editor."
@@ -61,5 +61,5 @@ Las IA generan a menudo tests que repiten la implementación: calculan el result
 ## Fuentes
 
 - [JUnit User Guide](https://docs.junit.org/current/user-guide/)
-- [AssertJ: documentación](https://assertj.github.io/doc/)
+- [AssertJ: documentación](https://docs.assertj.dev/)
 - [Maven Surefire: qué clases se ejecutan](https://maven.apache.org/surefire/maven-surefire-plugin/examples/inclusion-exclusion.html)

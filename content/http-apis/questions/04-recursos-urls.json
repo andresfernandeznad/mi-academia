@@ -31,5 +31,17 @@
     ],
     "answer": 0,
     "explanation": "La escalada tiene datos e historia, así que merece ser un recurso que se crea y se consulta. El booleano pierde el motivo y el autor, y un GET no debe cambiar nada."
+  },
+  {
+    "id": "recursos-urls-4",
+    "type": "open-answer",
+    "prompt": "Te piden un endpoint para «asignar un ticket a un técnico» y guardar quién lo asignó y cuándo. Propón la URL y el método, y explica tu elección.",
+    "answer": "POST /tickets/42/assignments. Cada asignación es una cosa con técnico, autor y fecha, así que es un recurso, y crear otra añade al historial. Si solo importara el técnico actual, bastaría un PATCH del ticket. No usaría /assignTicket, porque el verbo ya lo pone el método.",
+    "criteria": [
+      "Usa sustantivos en la URL y deja la acción al método",
+      "Convierte la asignación en un recurso para conservar quién y cuándo",
+      "Explica cuándo bastaría con cambiar el ticket"
+    ],
+    "explanation": "El dato decisivo del enunciado es el historial. Sin él, la respuesta más simple sería otra."
   }
 ]

@@ -4,8 +4,8 @@ title: "Paginación y filtros"
 minutes: 8
 sources:
   - https://opensource.zalando.com/restful-api-guidelines/
-  - https://www.rfc-editor.org/rfc/rfc8288.html
   - https://www.postgresql.org/docs/current/queries-limit.html
+  - https://www.postgresql.org/docs/current/functions-comparisons.html
 ---
 ## Por qué importa
 
@@ -49,5 +49,5 @@ Las IA proponen casi siempre `Pageable` con `Page<T>` porque es lo más común e
 ## Fuentes
 
 - [Zalando RESTful API and Event Guidelines](https://opensource.zalando.com/restful-api-guidelines/)
-- [RFC 8288: Web Linking](https://www.rfc-editor.org/rfc/rfc8288.html)
 - [PostgreSQL: LIMIT and OFFSET](https://www.postgresql.org/docs/current/queries-limit.html)
+- [PostgreSQL: comparar filas enteras, como `(a, b) < (x, y)`](https://www.postgresql.org/docs/current/functions-comparisons.html)

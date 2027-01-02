@@ -31,5 +31,17 @@
     ],
     "answer": 2,
     "explanation": "PATCH solo toca lo que menciona, así que una app antigua no borra campos que no conoce. PUT con datos incompletos los perdería, y GET más PUT sin If-Match puede pisar cambios ajenos."
+  },
+  {
+    "id": "put-o-patch-4",
+    "type": "open-answer",
+    "prompt": "Un formulario envía solo los campos que han cambiado. ¿Por qué con PUT se pierden datos, y cómo pedirías quitar el técnico asignado con un merge patch?",
+    "answer": "PUT reemplaza el recurso entero, así que lo que no va en el cuerpo deja de estar. PATCH aplica un cambio y respeta lo que no se menciona. Para quitar el técnico enviaría {\"assignee\": null}: null borra, y no mencionarlo significa no tocarlo.",
+    "criteria": [
+      "Dice que PUT reemplaza todo el recurso",
+      "Dice que PATCH respeta lo que no se menciona",
+      "Distingue null de campo ausente"
+    ],
+    "explanation": "El matiz entre null y ausente es lo que más falla en el servidor, porque muchos objetos no los distinguen."
   }
 ]

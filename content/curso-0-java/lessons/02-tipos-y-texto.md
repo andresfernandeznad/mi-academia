@@ -3,7 +3,7 @@ id: tipos-y-texto
 title: "Tipos y texto: primitivos, var, String y text blocks"
 minutes: 8
 sources:
-  - https://dev.java/learn/language-basics/
+  - https://dev.java/learn/language/constructs/basics/
   - https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html
   - https://openjdk.org/jeps/378
 ---
@@ -44,6 +44,8 @@ String consulta = """
     """;
 ```
 
+Para separar una línea, `split(";")` tiene una trampa: **descarta los campos vacíos del final**. `"a;b;;".split(";")` da 2 elementos; `"a;b;;".split(";", -1)`, los 4.
+
 ## Error típico
 
 Comparar `String` o wrappers con `==`. Los literales iguales comparten objeto, así que `"ABIERTO" == "ABIERTO"` da `true` en un test, pero un `String` leído de un fichero es otro objeto y la comparación falla. Usa siempre `equals`.
@@ -52,6 +54,6 @@ El segundo clásico es desempaquetar un `null`: `int total = contador;` lanza `N
 
 ## Fuentes
 
-- [dev.java: Language Basics](https://dev.java/learn/language-basics/)
+- [dev.java: Language Basics](https://dev.java/learn/language/constructs/basics/)
 - [Javadoc de Integer (caché de valueOf)](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Integer.html)
 - [JEP 378: Text Blocks](https://openjdk.org/jeps/378)

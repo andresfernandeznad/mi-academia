@@ -89,4 +89,4 @@ Todo lo que falta, con su orden y su criterio de terminado, está en [PLAN.md](P
 4. **Publica:** commit con conventional commits y push a `main`. El deploy publica solo si pasan los tests.
 5. **Cierra:** actualiza este documento. Marca lo hecho, añade lo que hayas descubierto y ajusta las prioridades.
 
-Para retomar con Claude Code: «Lee `docs/PLAN.md`, `docs/ROADMAP.md` y `docs/ARQUITECTURA.md` y propón cómo implementar la tarea A2».
+Para retomar con Claude Code: «Lee `docs/PLAN.md`, `docs/ROADMAP.md` y `docs/ARQUITECTURA.md` y propón cómo implementar la siguiente tarea».

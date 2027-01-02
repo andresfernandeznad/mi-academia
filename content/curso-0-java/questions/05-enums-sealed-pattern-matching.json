@@ -2,7 +2,7 @@
   {
     "id": "enums-sealed-pattern-matching-1",
     "type": "quiz",
-    "prompt": "Tienes un switch expresión sin default sobre una interfaz sellada. Añades un record nuevo que la implementa. ¿Qué pasa?",
+    "prompt": "Tienes un switch expresión sin default sobre una interfaz sellada. Añades un record nuevo que la implementa y lo incluyes en permits. ¿Qué pasa?",
     "options": [
       "Los switch que no cubren el nuevo caso dejan de compilar",
       "Compila y el nuevo caso devuelve null",
@@ -31,5 +31,17 @@
     ],
     "answer": 2,
     "explanation": "Con la interfaz sellada, cada estado solo tiene los datos que le corresponden y un switch lo trata sin nulls. El enum basta cuando los estados no llevan datos; los String no los protege el compilador."
+  },
+  {
+    "id": "enums-sealed-pattern-matching-4",
+    "type": "open-answer",
+    "prompt": "En una revisión, alguien añade default a un switch sobre una interfaz sellada «para que no falle nunca». ¿Qué le dirías?",
+    "answer": "Que justo queremos que falle, pero al compilar. Sin default, al añadir un caso nuevo el compilador señala cada switch que no lo trata. Con default, el caso nuevo cae ahí en silencio y lo descubrimos en producción. Como el conjunto es cerrado, no puede llegar un tipo que no conozcamos al compilar.",
+    "criteria": [
+      "Dice que default desactiva la comprobación de que están todos los casos",
+      "Explica qué pasa al añadir un caso nuevo, con y sin default",
+      "Relaciona la comprobación con que el conjunto de tipos es cerrado"
+    ],
+    "explanation": "Con un tipo abierto, como String o una interfaz normal, default sí hace falta. La diferencia es si el compilador puede conocer todos los casos."
   }
 ]

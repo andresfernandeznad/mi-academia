@@ -31,5 +31,46 @@
     ],
     "answer": 0,
     "explanation": "RFC 9457 permite añadir campos propios y su ejemplo de validación usa justo una lista errors. Así la persona corrige todo de una vez. Un 200 diría que la petición ha ido bien."
+  },
+  {
+    "id": "problem-details-4",
+    "type": "open-answer",
+    "prompt": "Tu API devuelve en los errores el mensaje de la excepción, «porque ayuda a depurar». ¿Qué riesgo tiene y cómo ayudarías a depurar sin él?",
+    "answer": "Puede enseñar nombres de tablas, consultas o clases a cualquiera, y un texto técnico no le sirve al usuario. Respondería con un problem+json con un tipo estable y un mensaje escrito por mí, y guardaría el detalle en los logs con un identificador que también va en la respuesta para poder encontrarlo.",
+    "criteria": [
+      "Nombra información interna que se filtraría",
+      "Propone un mensaje propio y un tipo estable",
+      "Guarda el detalle en los logs"
+    ],
+    "explanation": "Hay dos públicos: quien usa la API y quien la mantiene. Cada uno necesita un texto distinto."
+  },
+  {
+    "id": "problem-details-5",
+    "type": "review-change",
+    "prompt": "Se encargó un endpoint para cerrar un aviso, solo si nadie lo ha cambiado desde que se leyó (412 si no). Ningún error enseña detalles internos. service.find ya responde 404 si no existe. Marca los fallos.",
+    "code": "+@GetMapping(\"/tickets/{id}/close\")\n+ResponseEntity<Void> close(@PathVariable String id,\n+        @RequestHeader(\"If-Match\") String version) {\n+    var ticket = service.find(id);\n+    if (!ticket.etag().equals(version)) {\n+        throw new StaleTicketException(id);\n+    }\n+    service.save(ticket.closed());\n+    return ResponseEntity.noContent().build();\n+}\n+\n+@ExceptionHandler\n+ProblemDetail stale(StaleTicketException e) {\n+    return ProblemDetail.forStatusAndDetail(\n+        HttpStatus.PRECONDITION_FAILED,\n+        \"El aviso ha cambiado. Recárgalo.\");\n+}\n+\n+@ExceptionHandler\n+ProblemDetail any(Exception e) {\n+    return ProblemDetail.forStatusAndDetail(\n+        HttpStatus.INTERNAL_SERVER_ERROR,\n+        e.getMessage());\n+}",
+    "issues": [
+      {
+        "lines": [
+          1
+        ],
+        "explanation": "Un GET no debe cambiar nada: una precarga o un reintento automático podría cerrar avisos. Cerrar es un cambio, así que va con PATCH o POST."
+      },
+      {
+        "lines": [
+          4,
+          5,
+          8
+        ],
+        "explanation": "Comprueba la versión en un paso y guarda en otro. Entre los dos puede entrar otro cambio, y se pisaría sin aviso. Tienen que ser una sola operación."
+      },
+      {
+        "lines": [
+          23
+        ],
+        "explanation": "Envía al cliente el mensaje de cualquier excepción, que puede llevar consultas, tablas o nombres de clases. Para lo inesperado, un texto fijo y el detalle en los logs."
+      }
+    ],
+    "explanation": "El 412 con un texto pensado para personas está bien, y el 204 también. El fallo más difícil es el segundo: con una sola persona probando, nunca aparece."
   }
 ]

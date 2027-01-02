@@ -31,5 +31,17 @@
     ],
     "answer": 2,
     "explanation": "La petición es válida, pero choca con el estado actual del recurso: eso describe 409. Un 500 culparía al servidor y un 404 diría que el ticket no existe."
+  },
+  {
+    "id": "codigos-estado-4",
+    "type": "open-answer",
+    "prompt": "Una API responde siempre 200 y pone el error dentro del cuerpo. Explica a quién perjudica, con dos ejemplos.",
+    "answer": "A todo lo que lee el código y no el cuerpo. Las métricas muestran cero errores durante una caída. Una caché puede guardar el fallo como si fuera bueno. Y cada cliente tiene que abrir el cuerpo para saber si ha ido bien, así que alguno se olvidará.",
+    "criteria": [
+      "Dice que hay piezas que solo miran el código",
+      "Da un ejemplo de métricas, alertas, cachés o reintentos",
+      "Da un segundo ejemplo distinto"
+    ],
+    "explanation": "Se suele pensar solo en el frontend. Entre tu servidor y él hay más lectores del código de estado."
   }
 ]

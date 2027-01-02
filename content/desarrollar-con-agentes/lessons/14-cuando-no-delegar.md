@@ -24,7 +24,7 @@ Tres preguntas antes de delegar: **¿puedo comprobar el resultado? ¿Qué pasa s
 
 La columna derecha se parece mucho a lo que GitHub recomienda no asignar a su propio agente. «De cerca» no significa sin IA: puede buscar, explicar o discutir opciones mientras decides tú.
 
-**Qué se sabe de la productividad.** Menos de lo que parece. En un ensayo de METR de principios de 2025, desarrolladores con experiencia tardaron un 19 % **más** con IA. En la repetición de finales de ese año, los participantes que volvieron tardaron un 18 % menos, pero el margen iba del 38 % menos al 9 % más, y la propia METR considera poco fiable el dato. Mide tu caso y desconfía de la sensación de velocidad.
+**Qué se sabe de la productividad.** Menos de lo que parece. En un ensayo de METR de principios de 2025, desarrolladores con experiencia tardaron un 19 % **más** con IA. En la repetición de finales de ese año, los participantes que volvieron tardaron un 18 % menos, pero el margen iba del 38 % menos al 9 % más, y entre los participantes nuevos fue solo un 4 % menos. La propia METR considera poco fiable el dato y cree que la mejora real es mayor. Mide tu caso y desconfía de la sensación de velocidad.
 
 **Qué se sabe de aprender.** En un ensayo de Anthropic, que vende estas herramientas, 52 programadores usaron una librería nueva. Con IA sacaron un 50 % en el examen posterior; sin ella, un 67 %. Quienes preguntaban para entender obtuvieron mejores notas, aunque los grupos eran muy pequeños.
 

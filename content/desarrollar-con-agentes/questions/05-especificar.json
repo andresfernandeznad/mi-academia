@@ -15,7 +15,7 @@
       "Para listar los errores conocidos que se corregirán más adelante",
       "Para justificar el plazo y el presupuesto ante el cliente",
       "Para que el agente lo haga si termina antes de lo previsto",
-      "Para que nadie dé por incluido lo que no toca"
+      "Para que nadie, tampoco el agente, dé por incluido lo que no toca"
     ],
     "answer": 3,
     "explanation": "Un agente completa lo que parece lógico. Decir qué no hacer evita código que nadie pidió y da a la revisión un motivo claro para rechazarlo."
@@ -31,5 +31,17 @@
     ],
     "answer": 1,
     "explanation": "El proceso debe pesar menos que el cambio. Especificar compensa cuando hay decisiones que tomar o varias piezas que encajar."
+  },
+  {
+    "id": "especificar-4",
+    "type": "open-answer",
+    "prompt": "Te piden: «Que los clientes puedan reabrir un ticket». Escribe cuatro preguntas que deban tener respuesta antes de programar y di por qué no se las dejas al agente.",
+    "answer": "¿Hasta cuándo se puede reabrir? ¿Cuántas veces? ¿Vuelve a la misma persona o a la cola? ¿Qué pasa con el plazo de respuesta? Si no las decido, el código las responderá igualmente con lo más habitual, y lo descubriré cuando un cliente se queje.",
+    "criteria": [
+      "Hace al menos tres preguntas sobre reglas de negocio, no sobre tecnología",
+      "Incluye un límite o un caso poco frecuente",
+      "Explica que, si no se decide, el código decide igual"
+    ],
+    "explanation": "Preguntas como «¿qué tabla uso?» las puede responder leyendo el código. Las de negocio, no."
   }
 ]

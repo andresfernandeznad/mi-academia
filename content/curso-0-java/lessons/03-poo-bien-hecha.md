@@ -3,8 +3,8 @@ id: poo-bien-hecha
 title: "POO bien hecha: interfaces, composición, equals y hashCode"
 minutes: 9
 sources:
-  - https://dev.java/learn/interfaces/
-  - https://dev.java/learn/inheritance/
+  - https://dev.java/learn/language/oop/interfaces/
+  - https://dev.java/learn/language/oop/inheritance/
   - https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html
 ---
 ## Por qué importa
@@ -45,6 +45,6 @@ Otro clásico, que las IA generan cuando les pides «una lista que cuente lo que
 
 ## Fuentes
 
-- [dev.java: Interfaces](https://dev.java/learn/interfaces/)
-- [dev.java: Inheritance](https://dev.java/learn/inheritance/)
+- [dev.java: Interfaces](https://dev.java/learn/language/oop/interfaces/)
+- [dev.java: Inheritance](https://dev.java/learn/language/oop/inheritance/)
 - [Javadoc de Object: contrato de equals y hashCode](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html)

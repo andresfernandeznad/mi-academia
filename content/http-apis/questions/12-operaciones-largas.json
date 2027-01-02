@@ -31,5 +31,17 @@
     ],
     "answer": 1,
     "explanation": "El trabajo debe sobrevivir a que se cierre la pestaña, y el resultado se recoge más tarde. Una conexión de diez minutos se corta con facilidad, y SSE está pensado para texto que se muestra al momento."
+  },
+  {
+    "id": "operaciones-largas-4",
+    "type": "open-answer",
+    "prompt": "Generar un informe tarda dos minutos. Diseña la conversación entre el cliente y el servidor, incluido lo que pasa si falla.",
+    "answer": "El cliente hace POST /reports y recibe 202 con la dirección del trabajo, que ya está guardado. Consulta esa dirección cada pocos segundos y ve si está pendiente, terminado o fallido. Si termina, encuentra dónde descargar el informe; si falla, el motivo. Si el servidor se reinicia, el trabajo sigue registrado.",
+    "criteria": [
+      "Responde enseguida con 202 y una dirección que consultar",
+      "Guarda el trabajo antes de responder",
+      "El estado puede decir también que ha fallado"
+    ],
+    "explanation": "El caso feliz sale solo. Lo que falta casi siempre es un final para el fallo: sin él, el cliente pregunta para siempre."
   }
 ]

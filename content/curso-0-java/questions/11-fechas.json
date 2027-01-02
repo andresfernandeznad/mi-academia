@@ -13,7 +13,7 @@
     "prompt": "El informe muestra 29/12/2026 para un ticket del 29/12/2025. ¿Qué línea falla?",
     "code": "var formato = DateTimeFormatter.ofPattern(\"dd/MM/YYYY\");\nvar fecha = LocalDate.of(2025, 12, 29);\nSystem.out.println(formato.format(fecha));",
     "answer": 1,
-    "explanation": "YYYY es el año de la semana ISO, no el año de calendario: el 29/12/2025 pertenece a la semana 1 de 2026. El patrón correcto es dd/MM/yyyy."
+    "explanation": "YYYY es el año de la semana, no el de calendario. En España, el 29/12/2025 pertenece a la semana 1 de 2026. El patrón correcto es dd/MM/yyyy."
   },
   {
     "id": "fechas-3",
@@ -26,5 +26,17 @@
     ],
     "answer": 0,
     "explanation": "Un Instant es un punto inequívoco en el tiempo: se ordena y se compara sin ambigüedad. LocalDateTime no sabe en qué zona estaba. ZonedDateTime funciona, pero mezcla el dato con una preferencia de presentación que puede cambiar."
+  },
+  {
+    "id": "fechas-4",
+    "type": "open-answer",
+    "prompt": "El acuerdo dice «resolver en 2 días». ¿Sumarías plusDays(2) o Duration.ofHours(48)? Explica qué le preguntarías a negocio.",
+    "answer": "Depende de lo que signifique «día». plusDays(2) mantiene la hora del reloj y respeta el calendario; 48 horas cuenta tiempo exacto, y en un cambio de hora no coinciden. Preguntaría si son días de calendario u horas exactas, en qué zona horaria y si cuentan los festivos.",
+    "criteria": [
+      "Distingue días de calendario de horas exactas",
+      "Dice que el cambio de hora hace que no coincidan",
+      "Pregunta a negocio en lugar de decidir solo, al menos por la zona o por el tipo de día"
+    ],
+    "explanation": "No hay una respuesta técnica correcta hasta que alguien decide. Lo que falla es no saber que había algo que decidir."
   }
 ]

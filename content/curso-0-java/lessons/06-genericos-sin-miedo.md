@@ -3,7 +3,7 @@ id: genericos-sin-miedo
 title: "Genéricos sin miedo: comodines y la regla PECS"
 minutes: 9
 sources:
-  - https://dev.java/learn/generics/
+  - https://dev.java/learn/language/fp/generics/
   - https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collections.html
 ---
 ## Por qué importa
@@ -12,7 +12,7 @@ Escribes una utilidad que suma importes de una lista y no acepta `List<Integer>`
 
 ## Idea central
 
-Los genéricos comprueban tipos **al compilar** y desaparecen al ejecutar (*type erasure*). Por eso no se puede hacer `new T()` ni `instanceof List<String>`.
+Los genéricos comprueban tipos **al compilar** y desaparecen al ejecutar (*type erasure*). Por eso no se puede hacer `new T()` ni preguntar si un `Object` es `instanceof List<String>`.
 
 Son **invariantes**: aunque `Integer` sea un `Number`, `List<Integer>` *no* es una `List<Number>`. Si lo fuera, podrías meter un `Double` en una lista de enteros. Los **comodines** flexibilizan esa regla con seguridad:
 
@@ -39,5 +39,5 @@ Usar tipos crudos (`List lista`) o casts para «hacer que compile». El compilad
 
 ## Fuentes
 
-- [dev.java: Generics](https://dev.java/learn/generics/)
+- [dev.java: Generics](https://dev.java/learn/language/fp/generics/)
 - [Javadoc de Collections (firma de copy)](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Collections.html)

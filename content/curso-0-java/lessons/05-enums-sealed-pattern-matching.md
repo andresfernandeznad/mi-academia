@@ -25,6 +25,8 @@ String etiqueta = switch (estado) {
 };
 ```
 
+Ojo: un `switch` usado como *sentencia*, sin devolver un valor, compila aunque falten casos del enum.
+
 Si cada caso lleva datos distintos, usa una **interfaz sellada** (Java 17) con records. `permits` fija la lista cerrada de implementaciones:
 
 ```java
@@ -46,7 +48,7 @@ String describir(Evento e) {
 }
 ```
 
-Si mañana añades `record Escalado(...) implements Evento`, cada `switch` que no lo trate deja de compilar.
+Si mañana añades `record Escalado(...) implements Evento` y lo incluyes en `permits`, cada `switch` que no lo trate deja de compilar.
 
 ## Error típico
 

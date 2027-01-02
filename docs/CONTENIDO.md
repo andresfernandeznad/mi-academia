@@ -163,7 +163,7 @@ Todos llevan `id`, `type`, `prompt` y `explanation`. `code` es opcional en `quiz
 }
 ```
 
-Las opciones se **barajan** al mostrarlas, así que da igual en qué posición pongas la correcta. Aun así, no escribas siempre la correcta primero: cualquiera que lea el JSON aprendería el patrón.
+Las opciones se **barajan** al mostrarlas, así que da igual en qué posición pongas la correcta. Aun así, no escribas siempre la correcta primero: cualquiera que lea el JSON aprendería el patrón. Que tampoco se reconozca por ser la más corta o la más larga, ni porque las demás sean absurdas. Y que ninguna pregunta o lección resuelva lo que el ejercicio pide decidir.
 
 ## Antes de dar una lección por buena
 
@@ -177,7 +177,10 @@ Las opciones se **barajan** al mostrarlas, así que da igual en qué posición p
 
 1. Crea `content/<id>/module.json` con el mismo `id` que tiene en `roadmap.json`.
 2. Añade las lecciones y sus preguntas.
-3. Si tiene proyecto práctico, créalo en `proyectos/<id>-<nombre>/` con su guía (ver «Ejercicio práctico»), tests en rojo y una solución de referencia **fuera del repo** que demuestre que los tests se pueden cumplir.
+3. Si tiene proyecto práctico, créalo en `proyectos/<id>-<nombre>/` con su guía (ver «Ejercicio práctico»), tests en rojo y una solución de referencia **fuera del repo** que demuestre que los tests se pueden cumplir. Antes de publicarlo:
+   - resuélvelo solo con las lecciones y los enlaces de la guía, y anota cada concepto que hayas tenido que traer de fuera: es un hueco;
+   - prueba varias soluciones equivocadas, sobre todo el «Error típico» de cada lección. Si alguna pasa, falta un test;
+   - lo que el ejercicio no practica, lo dice su guía.
 4. Pasa la validación de la sección siguiente.
 
 ## Validación de lo que se añade al roadmap

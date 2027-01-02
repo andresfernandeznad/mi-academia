@@ -31,5 +31,17 @@
     ],
     "answer": 0,
     "explanation": "Con la interfaz, cada canal es una clase nueva y el servicio no cambia; además, en los tests inyectas un doble. Las subclases multiplican combinaciones (¿email y Slack a la vez?) y el if hace crecer Ticket con responsabilidades que no son suyas."
+  },
+  {
+    "id": "poo-bien-hecha-4",
+    "type": "open-answer",
+    "prompt": "Para contar cuántos elementos se añaden a un Set, una IA te propone heredar de HashSet y redefinir add y addAll. Explica el riesgo y tu alternativa.",
+    "answer": "La subclase depende de cómo está hecho HashSet por dentro: su addAll llama a add, así que cada elemento se cuenta dos veces. Y si una versión futura lo cambia, el recuento cambia sin tocar mi código. Haría una clase que tiene un Set dentro, le pasa el trabajo y cuenta en un solo sitio.",
+    "criteria": [
+      "Explica que la subclase depende de detalles internos del padre",
+      "Da el ejemplo de addAll llamando a add, o uno equivalente",
+      "Propone una clase que contiene el Set en lugar de heredar"
+    ],
+    "explanation": "Corregir el doble recuento quitando una línea arregla el síntoma. El acoplamiento sigue ahí."
   }
 ]

@@ -31,5 +31,17 @@
     ],
     "answer": 1,
     "explanation": "Con conflictos raros, el control optimista no estorba a nadie y solo actúa cuando hace falta. El bloqueo deja tickets atrapados si alguien cierra el portátil, y la última escritura pierde datos en silencio."
+  },
+  {
+    "id": "etag-condicionales-4",
+    "type": "open-answer",
+    "prompt": "Dos personas editan el mismo ticket y quien guarda después borra el cambio de la otra. Explica cómo lo evita If-Match y qué debería ver la segunda persona.",
+    "answer": "Cada persona recibe la versión en un ETag y la devuelve en If-Match al guardar. Si el ticket ya ha cambiado, el servidor responde 412 y no guarda nada. La segunda persona debería ver que alguien lo ha modificado, los datos actuales y su cambio sin perder, para decidir.",
+    "criteria": [
+      "Explica que se envía la versión sobre la que se editó",
+      "Dice que el servidor rechaza con 412 si la versión no coincide",
+      "Dice qué ve la persona, sin perder lo que había escrito"
+    ],
+    "explanation": "La parte técnica se recuerda; lo que se olvida es que un 412 sin una pantalla que lo explique también pierde el trabajo."
   }
 ]

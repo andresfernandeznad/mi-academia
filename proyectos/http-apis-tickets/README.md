@@ -50,7 +50,7 @@ cd backend
 mvn test
 ```
 
-**4. Lee el contrato.** `contract/openapi.yaml` dice qué rutas hay, qué recibe cada una y qué responde en cada caso. Los tests hablan con tu API por HTTP y no conocen tus clases: organiza el código como quieras.
+**4. Lee el contrato.** `contract/openapi.yaml` dice qué rutas hay, qué recibe cada una y qué responde en cada caso. Los tests hablan con tu API por HTTP y no conocen tus clases: organiza el código como quieras. Para leerlo: `$ref` lleva a una definición de más abajo, en `components`; `pattern: '\S'` pide algo que no sea un espacio; y una cabecera con `required: true` tiene que ir siempre. Fíjate en que todos los 422 llevan `errors`, también el de una clave reutilizada, que nombra la cabecera.
 
 **5. Programa objetivo a objetivo.** Para ejecutar solo los tests del primero:
 
@@ -82,9 +82,9 @@ En lo que va a mano, una IA puede aclararte un concepto, pero no darte el códig
 
 ### Los comprueban los tests
 
-- [ ] **Registrar y seguir un aviso.** Un cliente avisa y encuentra su caso con la clave que recibe. Tests: `RegisterTicketTest`. Lecciones 2, 3 y 4.
+- [ ] **Registrar y seguir un aviso.** Un cliente avisa y encuentra su caso con la clave que recibe. Tests: `RegisterTicketTest`. Lecciones 2, 3, 4 y 6.
   - **A mano, con la guía de la academia:** las partes [1](https://andresfernandeznad.github.io/mi-academia/m/http-apis/spring-primera-ruta) y [2](https://andresfernandeznad.github.io/mi-academia/m/http-apis/spring-servicio) de la guía de Spring Boot, que crean y consultan otro recurso. El `404` lleva ya el formato de error del contrato ([parte 3](https://andresfernandeznad.github.io/mi-academia/m/http-apis/spring-validar-errores)) y las respuestas, un `ETag` ([lección 6](https://andresfernandeznad.github.io/mi-academia/m/http-apis/etag-condicionales)).
-  - **A mano, con la documentación oficial:** [controladores de Spring MVC](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller.html) y [`ResponseEntity`](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-methods/responseentity.html).
+  - **A mano, con la documentación oficial:** [controladores de Spring MVC](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller.html) y [`ResponseEntity`](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-methods/responseentity.html). El contrato pide la hora en milisegundos: búscalo en [`Instant`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/Instant.html).
 - [ ] **Errores que dicen qué corregir.** Cada error sigue el contrato y nombra los campos que están mal. Tests: `ExplainErrorsTest`. Lecciones 3 y 9.
   - **A mano, con la guía de la academia:** la [parte 3](https://andresfernandeznad.github.io/mi-academia/m/http-apis/spring-validar-errores) de la guía de Spring Boot: qué método nombra los campos y por qué un valor desconocido falla antes de validarse.
   - **A mano, con la documentación oficial:** [validación](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-validation.html) y [respuestas de error](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-rest-exceptions.html) en Spring MVC.
@@ -97,7 +97,7 @@ En lo que va a mano, una IA puede aclararte un concepto, pero no darte el códig
 - [ ] **Reintentar sin duplicar.** Pulsar «Enviar» diez veces a la vez crea un solo aviso. Tests: `SafeRetryTest`.
   - **A mano, con la guía de la academia:** la [lección 8](https://andresfernandeznad.github.io/mi-academia/m/http-apis/idempotency-key) para las reglas. Como aún no hay base de datos, mira además qué métodos de [`ConcurrentHashMap`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html) son atómicos.
 - [ ] **Tests propios del listado.** Parte 2. Están escritos antes de delegar, fuera del paquete `grading`.
-  - **A mano, con la guía de la academia:** la tabla de la parte 2 y la [lección 10](https://andresfernandeznad.github.io/mi-academia/m/http-apis/paginacion). Los escribes tú: son lo que controla al agente.
+  - **A mano, con la guía de la academia:** la tabla de la parte 2 y la [lección 10](https://andresfernandeznad.github.io/mi-academia/m/http-apis/paginacion). Los escribes tú: son lo que controla al agente. La corrección solo ve que existen y pasan: si prueban algo lo compruebas tú, rompiendo el listado a propósito.
 - [ ] **Contrato ampliado.** Parte 2. `GET /tickets` está en `contract/openapi.yaml`, sin quitar nada de lo que había. Lecciones 13 y 14.
   - **A mano, con la documentación oficial:** [rutas](https://learn.openapis.org/specification/paths.html) y [parámetros](https://learn.openapis.org/specification/parameters.html) en OpenAPI.
 - [ ] **Listado de pendientes.** Parte 2. Se recorren todos los avisos sin repetir ni perder ninguno mientras entran otros. Lección 10.
@@ -109,6 +109,8 @@ En lo que va a mano, una IA puede aclararte un concepto, pero no darte el códig
   - **A mano, con la guía de la academia:** la sección «Parte 1: a mano». Preguntar un concepto sí vale.
 - [ ] **Reproduce el corte de fibra.** Arranca la API con `mvn spring-boot:run` y, desde la terminal, registra un aviso, reenvíalo con la misma clave y edítalo dos veces con la misma versión. Tienes que poder predecir cada respuesta.
   - **A mano, con la documentación oficial:** [peticiones HTTP con curl](https://curl.se/docs/httpscripting.html): método, cabeceras y cuerpo.
+- [ ] **Decide la caché del aviso.** Un aviso lleva el teléfono de una persona. `GET /tickets/{id}` envía la cabecera `Cache-Control` que le toca, la has visto con `curl -i` y sabes explicar por qué no vale `max-age=3600`.
+  - **A mano, con la guía de la academia:** la [lección 5](https://andresfernandeznad.github.io/mi-academia/m/http-apis/cache).
 - [ ] **Revisa al agente.** Has leído el cambio entero y has apuntado qué corregiste y por qué.
   - **A mano, con la guía de la academia:** la [lección 9](https://andresfernandeznad.github.io/mi-academia/m/desarrollar-con-agentes/revisar-cambios), del módulo «Desarrollar con agentes».
 - [ ] **Explícalo sin mirar el código.** En tres minutos y en voz alta: qué pasa si dos envíos con la misma clave llegan en el mismo instante.
@@ -120,7 +122,7 @@ En lo que va a mano, una IA puede aclararte un concepto, pero no darte el códig
 
 El contrato manda. Si un test falla y no entiendes por qué, busca en `contract/openapi.yaml` la respuesta que esperaba.
 
-Los avisos se guardan **en memoria** y se pierden al reiniciar. Es a propósito: los pasarás a una base de datos en el módulo 1.3. Aun así, tu código atiende muchas peticiones a la vez, y varios tests lo comprueban.
+Los avisos se guardan **en memoria** y se pierden al reiniciar. Es a propósito: los pasarás a una base de datos en el módulo 1.3. Hasta entonces no tienes ni el `UPDATE ... WHERE version` de la lección 6 ni la restricción `UNIQUE` de la 8, y una operación atómica en memoria hace su trabajo. Tu código atiende muchas peticiones a la vez, y varios tests lo comprueban.
 
 Tampoco hay usuarios ni pantallas todavía.
 
@@ -144,6 +146,8 @@ Tampoco hay usuarios ni pantallas todavía.
 | Petición incorrecta | Un error 4xx con el mismo formato que los demás. `limit=0` lo es |
 
 Los tests oficiales de esta parte no vienen en tu copia, para que pienses primero los tuyos. Están en la [rama del corrector](https://github.com/andresfernandeznad/helpdesk-ia-base/tree/grader): míralos solo después.
+
+Este proyecto no practica las lecciones 11 (consumir APIs) ni 12 (operaciones largas): HelpDesk IA aún no llama a nadie. Las usarás cuando clasifique avisos con un modelo de IA.
 
 ## Para tu portfolio
 

@@ -31,5 +31,17 @@
     ],
     "answer": 0,
     "explanation": "Ampliar y reducir evita la rotura sin duplicar la API. Incluso tu propia PWA puede estar abierta con una versión anterior. Una /v2 por un campo cuesta mucho más de lo que aporta."
+  },
+  {
+    "id": "evolucionar-api-4",
+    "type": "open-answer",
+    "prompt": "Hay que renombrar el campo user a requester en una API que usa una app móvil. Describe los pasos para no romper a nadie.",
+    "answer": "Primero devuelvo los dos campos con el mismo valor y marco user como obsoleto en el contrato. Después, paso los clientes a requester y publico la app. Mido quién sigue usando la versión antigua, porque hay móviles sin actualizar. Solo cuando nadie la use, o tras un plazo avisado, quito user.",
+    "criteria": [
+      "Mantiene los dos campos durante un tiempo",
+      "Cambia los clientes antes de quitar el antiguo",
+      "Mide o pone un plazo antes de quitarlo"
+    ],
+    "explanation": "El paso que se salta es medir. Desplegar backend y frontend a la vez no actualiza los móviles de la gente."
   }
 ]

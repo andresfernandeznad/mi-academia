@@ -31,5 +31,17 @@
     ],
     "answer": 0,
     "explanation": "La misma transacción garantiza que clave y ticket existen juntos, y la restricción UNIQUE resuelve los reintentos simultáneos. El mapa se pierde al reiniciar y no se comparte entre instancias."
+  },
+  {
+    "id": "idempotency-key-4",
+    "type": "open-answer",
+    "prompt": "Un compañero propone evitar duplicados rechazando dos tickets con el mismo texto en un minuto, en lugar de usar Idempotency-Key. ¿Qué le dirías?",
+    "answer": "Que no distingue un reintento de dos avisos reales: dos vecinos pueden escribir «no hay internet» a la vez. Y un reintento que llegue después del minuto se duplicaría. La clave identifica la operación: el cliente la genera una vez, la repite en cada reintento y el servidor devuelve el mismo resultado.",
+    "criteria": [
+      "Da un caso de dos peticiones iguales que son distintas",
+      "Da un caso de reintento que se escaparía",
+      "Explica que la clave identifica la operación y se repite en los reintentos"
+    ],
+    "explanation": "Comparar el contenido es adivinar la intención. Con la clave, el cliente la dice."
   }
 ]

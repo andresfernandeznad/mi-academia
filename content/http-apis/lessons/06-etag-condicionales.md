@@ -35,6 +35,8 @@ Si otra persona lo modificó, la respuesta es **412 Precondition Failed**. El cl
 
 Si quieres que sea obligatorio, responde **428 Precondition Required** cuando falte `If-Match`.
 
+Un ETag va entre comillas: `"7"`. Si empieza por `W/` es **débil** y no sirve para `If-Match`, que exige que la versión sea exactamente la misma.
+
 Un buen origen para el ETag es la columna de versión de la fila, la misma que usa `@Version` en JPA.
 
 ## Error típico

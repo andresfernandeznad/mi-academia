@@ -6,7 +6,7 @@
     "options": [
       "Una línea en AGENTS.md: «ejecuta siempre los tests»",
       "Pedirle en el encargo que no pare hasta que pasen",
-      "Una rama protegida que exige CI en verde",
+      "Una rama protegida que no deja fusionar sin CI en verde",
       "Pedirle que confirme por escrito que los ha ejecutado"
     ],
     "answer": 2,
@@ -26,10 +26,23 @@
     "prompt": "Vas a pedir un refactor de TicketStats, que apenas tiene tests. ¿Por dónde empiezas?",
     "options": [
       "Por el refactor, y después pides tests para el código nuevo",
-      "Por tests que fijen el comportamiento actual",
+      "Por tests que fijen lo que hace ahora, antes de cambiar nada",
       "Por el refactor, revisando tú el diff con mucha atención"
     ],
     "answer": 1,
     "explanation": "Un refactor promete no cambiar el comportamiento, y sin tests previos nadie puede comprobarlo. Si los escribes después, describirán lo que haga el código nuevo, con sus errores incluidos."
+  },
+  {
+    "id": "verificacion-4",
+    "type": "open-answer",
+    "prompt": "El agente va a cambiar cómo se calculan los plazos, y no hay tests de esa parte. ¿Qué le das para que pueda comprobarse solo?",
+    "answer": "Antes de cambiar nada, tests con ejemplos que fijen los plazos actuales y los que espero después, con valores calculados por mí. Le digo cómo ejecutar solo esos tests y que me enseñe la salida. Al final pruebo yo un caso real, porque los tests solo cubren lo que se me ha ocurrido.",
+    "criteria": [
+      "Da una comprobación con resultado claro antes de empezar",
+      "Los valores esperados no salen del código nuevo",
+      "Pide la evidencia de haberla ejecutado",
+      "Se reserva una comprobación propia al final"
+    ],
+    "explanation": "Pedir «prueba bien los cambios» no es una comprobación: no devuelve bien o mal."
   }
 ]

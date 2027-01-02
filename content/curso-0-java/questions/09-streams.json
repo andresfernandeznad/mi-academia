@@ -30,6 +30,18 @@
       "Un stream con filter y count por cada prioridad"
     ],
     "answer": 0,
-    "explanation": "groupingBy con counting recorre los datos una vez y no comparte estado mutable. El forEach con un mapa externo funciona hasta que alguien añade parallel(), y un stream por prioridad recorre la lista varias veces y hay que tocarlo cada vez que aparece una prioridad nueva."
+    "explanation": "groupingBy con counting recorre los datos una vez y no comparte estado mutable. El forEach con un mapa externo funciona hasta que alguien añade parallel(), y un stream por prioridad recorre la lista varias veces. Ojo: groupingBy no incluye las prioridades sin tickets; si el informe necesita los ceros, hay que añadirlos."
+  },
+  {
+    "id": "streams-4",
+    "type": "open-answer",
+    "prompt": "Una IA llena una lista externa desde un forEach de un stream. El resultado es correcto. ¿Lo aceptarías?",
+    "answer": "No, pediría toList() o collect. Funciona porque el stream es secuencial, pero comparte una lista modificable: si alguien añade parallel(), varios hilos escriben a la vez y se pierden elementos o falla. Además, collect dice lo que quiero obtener y no depende de nada de fuera.",
+    "criteria": [
+      "Señala que la lista externa es estado compartido",
+      "Explica qué puede pasar al ejecutarse en paralelo",
+      "Propone toList() o collect"
+    ],
+    "explanation": "«Da el resultado correcto» es verdad hoy. Al revisar, pregunta qué cambio razonable lo rompería."
   }
 ]
