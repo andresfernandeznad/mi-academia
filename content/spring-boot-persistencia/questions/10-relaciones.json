@@ -1,0 +1,48 @@
+[
+  {
+    "id": "relaciones-1",
+    "type": "quiz",
+    "prompt": "Escribes @ManyToOne sin nada más. ¿Cuándo se carga el objeto relacionado?",
+    "options": [
+      "Solo cuando lo usas, para ahorrar consultas",
+      "Siempre, aunque no lo uses",
+      "Nunca, hasta que añadas un JOIN",
+      "Depende del tamaño de la tabla"
+    ],
+    "answer": 1,
+    "explanation": "JPA define @ManyToOne como EAGER por defecto. Por eso se escribe fetch = FetchType.LAZY a propósito en todas."
+  },
+  {
+    "id": "relaciones-2",
+    "type": "find-the-bug",
+    "prompt": "Borrar una visita de prueba ha dejado a un técnico sin ficha, o ha fallado si tenía más visitas. ¿Qué línea lo causa?",
+    "code": "@Entity\n@Table(name = \"visits\")\nclass Visit {\n    @Id @GeneratedValue(strategy = GenerationType.UUID)\n    private UUID id;\n    @ManyToOne(fetch = FetchType.LAZY,\n               cascade = CascadeType.ALL)\n    private Technician technician;\n    private String address;\n}",
+    "answer": 7,
+    "explanation": "ALL incluye REMOVE, así que borrar la visita intenta borrar al técnico. La cascada va del padre a los hijos que dependen de él, no al revés."
+  },
+  {
+    "id": "relaciones-3",
+    "type": "quiz",
+    "prompt": "Technician tiene @OneToMany(mappedBy = \"technician\") List<Visit> visits. Haces technician.getVisits().add(visit) y nada más. ¿Qué se guarda en visits.technician_id?",
+    "options": [
+      "El id del técnico",
+      "Depende de si la lista es LAZY",
+      "El id, pero solo tras un flush()",
+      "Nada: no cambia"
+    ],
+    "answer": 3,
+    "explanation": "mappedBy indica que la relación la guarda el otro lado. Quien cuenta es el campo technician de la visita."
+  },
+  {
+    "id": "relaciones-4",
+    "type": "open-answer",
+    "prompt": "¿Añadirías a Technician la lista de todas sus visitas? Razónalo para una empresa que lleva cinco años usando la aplicación.",
+    "answer": "No de entrada. Un técnico puede tener miles de visitas, y tocar la lista las cargaría todas. Casi siempre necesito una parte, como las de esta semana, y eso es una consulta del repositorio con filtro y límite. Además tendría que mantener los dos lados de acuerdo. Me basta con el @ManyToOne de la visita.",
+    "criteria": [
+      "Señala que la lista crece sin límite o se carga entera",
+      "Propone consultar con el repositorio, filtrando o limitando",
+      "Ve que basta con el lado de la clave foránea"
+    ],
+    "explanation": "Que dos tablas estén relacionadas no obliga a navegar en los dos sentidos."
+  }
+]

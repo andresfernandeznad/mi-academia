@@ -1,0 +1,47 @@
+[
+  {
+    "id": "errores-de-unicidad-1",
+    "type": "quiz",
+    "prompt": "Dos transacciones insertan a la vez la misma clave con ON CONFLICT DO NOTHING. La primera aún no ha confirmado. ¿Qué hace la segunda?",
+    "options": [
+      "Devuelve 0 en el acto",
+      "Devuelve 1 y se crean dos filas",
+      "Falla con un error de clave repetida",
+      "Espera a ver cómo termina la primera"
+    ],
+    "answer": 3,
+    "explanation": "PostgreSQL no puede saber aún si la clave existirá. Si la primera confirma, la segunda recibe 0; si se deshace, entra."
+  },
+  {
+    "id": "errores-de-unicidad-2",
+    "type": "find-the-bug",
+    "prompt": "Para no fallar si la pieza ya existe, el agente ha escrito esto. Cuando existe, la petición termina en error 500. ¿En qué línea empieza algo que ya no puede funcionar?",
+    "code": "@Transactional\npublic Part findOrCreate(String code) {\n    try {\n        return parts.saveAndFlush(new Part(code));\n    } catch (DataIntegrityViolationException e) {\n        return parts.findByCode(code).orElseThrow();\n    }\n}",
+    "answer": 6,
+    "explanation": "Tras el error, la transacción está rota: PostgreSQL rechaza esa consulta y Spring ya la ha marcado para deshacerse. O se usa ON CONFLICT, o se captura fuera de la transacción."
+  },
+  {
+    "id": "errores-de-unicidad-3",
+    "type": "design-decision",
+    "prompt": "Alguien da de alta a un técnico con un correo que ya existe. ¿Cómo respondes?",
+    "options": [
+      "Con ON CONFLICT DO NOTHING y un 201, para no molestar",
+      "Dejando que falle UNIQUE y traduciéndolo a un 409 que lo explique",
+      "Buscando antes el correo y, si no está, confiando en que nadie más lo inserte"
+    ],
+    "answer": 1,
+    "explanation": "Aquí el duplicado es un error y la persona tiene que saberlo. Puedes buscar antes para dar un mensaje mejor, pero quien garantiza que no se repite es UNIQUE."
+  },
+  {
+    "id": "errores-de-unicidad-4",
+    "type": "open-answer",
+    "prompt": "En el ejemplo de los envíos, ¿por qué reservar la clave y sumar las piezas tienen que ir en la misma transacción? Cuenta qué pasa si van separadas y el servidor se cae en medio.",
+    "answer": "Si la reserva se confirma primero y el servidor cae antes de sumar, la clave queda usada y las piezas no están. El proveedor repite el aviso, la aplicación ve la clave y no hace nada: se han perdido para siempre. Juntas, al caerse se deshacen las dos y el reintento empieza de cero. Si alguien reintenta mientras tanto, espera.",
+    "criteria": [
+      "Describe la clave guardada con el trabajo sin hacer",
+      "Dice que el reintento ya no lo arregla",
+      "Explica que juntas se deshacen las dos"
+    ],
+    "explanation": "El orden contrario, sumar y después apuntar la clave, falla al revés: el reintento suma dos veces."
+  }
+]

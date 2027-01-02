@@ -1,0 +1,48 @@
+[
+  {
+    "id": "repositorios-1",
+    "type": "quiz",
+    "prompt": "Declaras findByAdress en un repositorio de Visit, cuya propiedad se llama address. ¿Qué pasa?",
+    "options": [
+      "La aplicación no arranca y dice qué propiedad no encuentra",
+      "Devuelve siempre una lista vacía",
+      "Compila y arranca, y falla la primera vez que alguien lo llama",
+      "Spring Data busca la propiedad que más se parece"
+    ],
+    "answer": 0,
+    "explanation": "Spring Data analiza los nombres al arrancar. Es una ventaja frente a un SQL escrito a mano, cuyo error aparece al ejecutarlo."
+  },
+  {
+    "id": "repositorios-2",
+    "type": "find-the-bug",
+    "prompt": "Con 30 visitas va bien. Con 200.000, la petición tarda segundos y la memoria se dispara. ¿Qué línea es la causa?",
+    "code": "List<VisitResponse> overdue(Instant limit) {\n    return visits.findAll().stream()\n            .filter(v -> v.getStatus() == PLANNED)\n            .filter(v -> v.getStartsAt().isBefore(limit))\n            .map(VisitResponse::of)\n            .toList();\n}",
+    "answer": 2,
+    "explanation": "findAll trae la tabla entera a la memoria para quedarse con unas pocas. El filtro tiene que ir en la consulta: así PostgreSQL puede usar un índice."
+  },
+  {
+    "id": "repositorios-3",
+    "type": "quiz",
+    "prompt": "En una @Query en JPQL, ¿qué nombres escribes?",
+    "options": [
+      "Los de las tablas y sus columnas",
+      "Los de las tablas y las propiedades",
+      "Los de las clases y sus propiedades",
+      "Los que prefieras, si los declaras"
+    ],
+    "answer": 2,
+    "explanation": "JPQL habla de Visit y startsAt; Hibernate lo traduce a visits y starts_at. Si necesitas SQL tal cual, usa JdbcClient."
+  },
+  {
+    "id": "repositorios-4",
+    "type": "open-answer",
+    "prompt": "Un método se llama findByStatusAndStartsAtBeforeAndTechnicianNameOrderByStartsAtDesc. ¿Qué le ves y qué harías?",
+    "answer": "Hay que descifrarlo cada vez, también donde se llama, y cualquier cambio en la consulta obliga a cambiar el nombre. Lo pasaría a una @Query con un nombre que diga para qué sirve, como overdueOf. Además le falta un límite de filas. Los nombres derivados van bien con una o dos condiciones.",
+    "criteria": [
+      "Señala que el nombre es difícil de leer o de cambiar",
+      "Propone @Query con un nombre que explique la intención",
+      "Se da cuenta de que la lista no tiene límite"
+    ],
+    "explanation": "El límite es lo que más se olvida: el nombre llama tanto la atención que tapa el problema que de verdad puede tumbar la aplicación."
+  }
+]

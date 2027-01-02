@@ -1,0 +1,48 @@
+[
+  {
+    "id": "bloqueo-optimista-1",
+    "type": "quiz",
+    "prompt": "Dos transacciones leen la visita en la versión 7, la cambian y confirman casi a la vez, con @Version. ¿Qué pasa con la segunda?",
+    "options": [
+      "Su UPDATE no encuentra la versión 7 y recibe una excepción",
+      "Espera a la primera y después guarda encima, con la versión 9",
+      "Guarda solo los campos que la primera no tocó",
+      "Se repite sola con los datos nuevos"
+    ],
+    "answer": 0,
+    "explanation": "El WHERE lleva la versión leída. Al tocar cero filas, Hibernate sabe que alguien se adelantó. Repetir o avisar es decisión tuya."
+  },
+  {
+    "id": "bloqueo-optimista-2",
+    "type": "find-the-bug",
+    "prompt": "Ana carga la visita, se va a comer y guarda. Pisa el cambio que hizo Luis mientras tanto, aunque la entidad tiene @Version. ¿En qué línea se ignora la versión de Ana?",
+    "code": "@Transactional\npublic VisitResponse move(UUID id, MoveRequest request) {\n    Visit visit = visits.findById(id).orElseThrow();\n    visit.setVersion(request.version());\n    visit.moveTo(request.address());\n    visits.flush();\n    return VisitResponse.of(visit);\n}",
+    "answer": 4,
+    "explanation": "En una entidad ya cargada, Hibernate usa la versión que leyó de la tabla y no la que tú pongas. Hay que comparar request.version() con visit.getVersion() y rechazar si no coinciden."
+  },
+  {
+    "id": "bloqueo-optimista-3",
+    "type": "quiz",
+    "prompt": "Tras un cambio correcto devuelves la versión sin hacer flush. ¿Qué nota el cliente?",
+    "options": [
+      "Nada: la versión del objeto se actualiza en cuanto lo cambias",
+      "Su siguiente edición se rechaza, porque tiene la versión vieja",
+      "Recibe un error 500 al leer la respuesta",
+      "Ve el cambio, pero no se ha guardado"
+    ],
+    "answer": 1,
+    "explanation": "El número sube en el flush. La respuesta sale con el anterior, así que el cliente se queda atrasado sin haber hecho nada mal."
+  },
+  {
+    "id": "bloqueo-optimista-4",
+    "type": "open-answer",
+    "prompt": "Un test lanza diez ediciones simultáneas y solo gana una. ¿Basta para decir que nadie perderá cambios? ¿Qué otro caso probarías?",
+    "answer": "No. Eso prueba el choque entre transacciones, del que se ocupa @Version. Falta el caso lento: dos personas abren la misma versión, una guarda, y la otra guarda minutos después. Las peticiones no coinciden, así que @Version no protesta. Probaría dos ediciones seguidas con la misma versión de partida, y que la segunda se rechace.",
+    "criteria": [
+      "Distingue las peticiones simultáneas de la pantalla con datos viejos",
+      "Dice que @Version no detecta por sí sola el segundo caso",
+      "Propone dos ediciones seguidas con la misma versión"
+    ],
+    "explanation": "El caso lento es el más frecuente en una oficina, y el que más a menudo se queda sin probar."
+  }
+]

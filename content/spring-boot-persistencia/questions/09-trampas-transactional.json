@@ -1,0 +1,47 @@
+[
+  {
+    "id": "trampas-transactional-1",
+    "type": "quiz",
+    "prompt": "importAll() no está anotado y llama a importOne(), de la misma clase, que sí lleva @Transactional. ¿Hay transacción en importOne()?",
+    "options": [
+      "Sí, la anotación está en el método que escribe",
+      "Sí, pero solo si importOne() es public",
+      "No, porque la llamada no pasa por el proxy",
+      "No, porque hay un bucle alrededor"
+    ],
+    "answer": 2,
+    "explanation": "Dentro de la clase, this es el objeto real. El proxy, que es quien abre la transacción, se queda fuera."
+  },
+  {
+    "id": "trampas-transactional-2",
+    "type": "find-the-bug",
+    "prompt": "Cuando falta una pieza, el cliente ve el error, pero la visita queda terminada en la base de datos. Spring confirma por el tipo de la excepción: ¿qué línea fija ese tipo?",
+    "code": "class OutOfStockException extends Exception {}\n\n@Transactional\npublic void finish(UUID id) throws OutOfStockException {\n    visits.findById(id).orElseThrow().finish();\n    stock.discount(id);   // throws OutOfStockException\n}",
+    "answer": 1,
+    "explanation": "Es una excepción comprobada, y con ellas Spring confirma por defecto. Haz que extienda RuntimeException o añade rollbackFor a la anotación."
+  },
+  {
+    "id": "trampas-transactional-3",
+    "type": "design-decision",
+    "prompt": "Importas un fichero de 500 visitas. Si 3 están mal, el negocio quiere guardar las otras 497 y una lista de errores. ¿Cómo repartes las transacciones?",
+    "options": [
+      "Una por fila, en un bean aparte, y capturas el error de cada una fuera",
+      "Una para todo el fichero, capturando dentro del bucle el error de cada fila",
+      "Ninguna, para que cada save se confirme solo"
+    ],
+    "answer": 0,
+    "explanation": "Cada fila es una unidad: se guarda entera o no se guarda. Con una sola transacción, el primer error de la base de datos la deja inservible. Sin ninguna, una fila con varias escrituras puede quedar a medias."
+  },
+  {
+    "id": "trampas-transactional-4",
+    "type": "open-answer",
+    "prompt": "Ves UnexpectedRollbackException. Una IA propone poner REQUIRES_NEW en el método de dentro. ¿Qué preguntarías antes de aceptarlo?",
+    "answer": "Preguntaría si tiene sentido guardar lo de dentro aunque lo de fuera se deshaga, porque eso es lo que hace: otra transacción que se confirma sola. El error significa que lo de dentro falló y alguien lo capturó fuera. Si todo es una operación, lo correcto es dejar salir la excepción. Además, cada petición pasa a necesitar dos conexiones.",
+    "criteria": [
+      "Explica que lo de dentro se confirma por separado",
+      "Relaciona el error con una excepción capturada en el método de fuera",
+      "Decide según si el negocio quiere todo o nada"
+    ],
+    "explanation": "Quitar el mensaje es fácil. La pregunta es de negocio: qué puede quedar guardado a medias."
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "n-mas-1-1",
+    "type": "quiz",
+    "prompt": "Una lista de 50 visitas de 12 técnicos distintos muestra el nombre del técnico, que es LAZY y no se ha pedido en la consulta. ¿Cuántas consultas salen?",
+    "options": [
+      "1",
+      "13",
+      "50",
+      "51"
+    ],
+    "answer": 1,
+    "explanation": "Una para la lista y una por cada técnico distinto: los ya cargados están en el contexto de persistencia. Con 50 técnicos distintos serían 51."
+  },
+  {
+    "id": "n-mas-1-2",
+    "type": "review-change",
+    "prompt": "Encargo a un agente: «La lista de visitas falla con LazyInitializationException al mostrar el técnico. Arréglalo sin añadir consultas por fila ni cambiar otras pantallas». Marca lo que no aceptarías.",
+    "code": " @Entity\n class Visit {\n-    @ManyToOne(fetch = FetchType.LAZY)\n+    @ManyToOne(fetch = FetchType.EAGER)\n     private Technician technician;\n }\n \n interface VisitRepository extends JpaRepository<Visit, UUID> {\n     List<Visit> findByStatus(VisitStatus status, Limit limit);\n }\n \n class VisitService {\n+    @Transactional(readOnly = true)\n     public List<VisitResponse> planned() {\n-        return visits.findByStatus(PLANNED, Limit.of(50))\n+        return visits.findAll()\n                 .stream()\n+                .filter(v -> v.getStatus() == PLANNED)\n                 .map(VisitResponse::of)\n                 .toList();\n     }\n }",
+    "issues": [
+      {
+        "lines": [
+          4
+        ],
+        "explanation": "EAGER no lo carga con un JOIN en esta consulta: lanza otra por cada técnico. Y afecta a todas las pantallas que usan Visit."
+      },
+      {
+        "lines": [
+          16,
+          18
+        ],
+        "explanation": "Ha cambiado la consulta por leer la tabla entera y filtrar en Java. Además ha quitado el límite de 50."
+      }
+    ],
+    "explanation": "@Transactional(readOnly = true) está bien: convierte a DTO dentro de la transacción. Lo que faltaba era pedir el técnico en esa consulta, con un EntityGraph o un join fetch."
+  },
+  {
+    "id": "n-mas-1-3",
+    "type": "quiz",
+    "prompt": "¿Cómo distingues un N+1 de una consulta lenta?",
+    "options": [
+      "Mirando si el servidor usa mucha CPU",
+      "Con EXPLAIN sobre la consulta principal",
+      "Midiendo cuánto tarda la petición con la caché vacía",
+      "Contando si el número de consultas crece con las filas"
+    ],
+    "answer": 3,
+    "explanation": "En un N+1 cada consulta es rápida y su plan es bueno. Lo que delata el problema es el número, que se ve en el log de SQL al pedir más filas."
+  },
+  {
+    "id": "n-mas-1-4",
+    "type": "open-answer",
+    "prompt": "Tu compañero quiere volver a poner open-in-view=true «porque así no hay LazyInitializationException». ¿Qué le explicas?",
+    "answer": "Que la excepción avisa de que falta pedir un dato en la consulta. Con open-in-view, ese dato se carga mientras se genera la respuesta, fuera del servicio y normalmente con una consulta por fila: funciona y va lento sin que nadie lo vea. Además se retiene la conexión más tiempo. Se arregla la consulta, con join fetch o una proyección.",
+    "criteria": [
+      "Dice que la excepción señala una consulta incompleta",
+      "Dice que con la opción activada aparecen consultas escondidas o un N+1",
+      "Propone arreglar la consulta"
+    ],
+    "explanation": "Cuando un ajuste quita un error, pregunta dónde se ha ido el problema."
+  }
+]

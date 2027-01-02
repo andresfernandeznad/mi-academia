@@ -1,0 +1,48 @@
+[
+  {
+    "id": "entidades-1",
+    "type": "quiz",
+    "prompt": "La tabla tiene «status text NOT NULL DEFAULT 'PLANNED'». Guardas una entidad nueva con status a null. ¿Qué pasa?",
+    "options": [
+      "Se aplica el valor por defecto de la tabla",
+      "Se guarda un texto vacío en la columna",
+      "Hibernate pone el primer valor del enum, que es PLANNED",
+      "Falla: el INSERT envía NULL y la columna no lo admite"
+    ],
+    "answer": 3,
+    "explanation": "El DEFAULT solo actúa si el INSERT no menciona la columna, y Hibernate las menciona todas. Pon el valor inicial en Java."
+  },
+  {
+    "id": "entidades-2",
+    "type": "find-the-bug",
+    "prompt": "Alguien ordenó alfabéticamente el enum y las visitas terminadas aparecen como planificadas. ¿Qué línea lo hizo posible?",
+    "code": "@Entity\n@Table(name = \"visits\")\nclass Visit {\n    @Id\n    @GeneratedValue(strategy = GenerationType.UUID)\n    private UUID id;\n    @Enumerated\n    private VisitStatus status;\n    private Instant startsAt;\n    protected Visit() {}\n}",
+    "answer": 7,
+    "explanation": "Sin indicar nada se guarda la posición: 0, 1, 2. Al reordenar, los números de la tabla pasan a significar otra cosa. EnumType.STRING guarda el nombre."
+  },
+  {
+    "id": "entidades-3",
+    "type": "quiz",
+    "prompt": "¿Por qué una entidad necesita un constructor sin argumentos, aunque tú no lo uses?",
+    "options": [
+      "Porque Hibernate crea el objeto y después rellena sus campos",
+      "Porque Java lo exige en cualquier clase con anotaciones",
+      "Porque Jackson lo usa para convertirla en JSON",
+      "Porque Spring tiene que registrarla como bean"
+    ],
+    "answer": 0,
+    "explanation": "Al leer una fila, Hibernate construye el objeto y pone los valores. Si lo declaras protected, tu código sigue obligado a usar el constructor con datos."
+  },
+  {
+    "id": "entidades-4",
+    "type": "open-answer",
+    "prompt": "Una IA te propone convertir las entidades en record «porque son solo datos». ¿Por qué no funciona y dónde sí usarías un record?",
+    "answer": "Un record es final y no cambia. Hibernate necesita crear el objeto vacío y rellenarlo, heredar de él para cargar datos más tarde, y que se pueda modificar para detectar los cambios. El record encaja en lo que no cambia: lo que recibe y devuelve la API, o el resultado de una consulta.",
+    "criteria": [
+      "Dice que un record no se puede modificar o que es final",
+      "Lo relaciona con algo que hace Hibernate: rellenar, heredar o detectar cambios",
+      "Propone los record para los DTO o para resultados de consultas"
+    ],
+    "explanation": "Una entidad no es «solo datos»: tiene identidad y vida propia. La fila 7 sigue siendo la 7 aunque cambie de dirección."
+  }
+]

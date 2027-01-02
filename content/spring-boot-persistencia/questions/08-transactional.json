@@ -1,0 +1,47 @@
+[
+  {
+    "id": "transactional-1",
+    "type": "quiz",
+    "prompt": "Un método de servicio sin @Transactional hace visits.save(a) y después parts.save(b). El segundo falla. ¿Qué queda guardado?",
+    "options": [
+      "La visita, porque cada save tuvo su propia transacción",
+      "Nada, porque van en el mismo método",
+      "Las dos, aunque la segunda queda a la espera de un reintento",
+      "Nada, porque Spring deshace al ver la excepción"
+    ],
+    "answer": 0,
+    "explanation": "Los métodos de los repositorios son transaccionales por separado. Para que dos operaciones vayan juntas, la transacción tiene que empezar en tu servicio."
+  },
+  {
+    "id": "transactional-2",
+    "type": "find-the-bug",
+    "prompt": "A veces se cierra la visita y las piezas no se descuentan, sin que el usuario vea ningún error. ¿Qué línea lo provoca?",
+    "code": "@Transactional\npublic void finish(UUID id, List<String> used) {\n    Visit visit = visits.findById(id).orElseThrow();\n    visit.finish();\n    try {\n        stock.discount(used);\n    } catch (OutOfStockException e) {\n        log.warn(\"Could not discount parts\", e);\n    }\n}",
+    "answer": 7,
+    "explanation": "El catch se queda el error y el método termina bien, así que se confirma la visita cerrada. Si es todo o nada, no lo captures ahí: deja que salga y que la transacción se deshaga."
+  },
+  {
+    "id": "transactional-3",
+    "type": "design-decision",
+    "prompt": "Para planificar una visita hay que calcular la ruta en un servicio externo, que tarda entre 1 y 15 segundos, y después guardarla. ¿Dónde empieza la transacción?",
+    "options": [
+      "Antes de pedir la ruta, para que las dos cosas vayan juntas",
+      "En el controlador, que es donde empieza la petición",
+      "Después de tener la ruta, solo para guardar"
+    ],
+    "answer": 2,
+    "explanation": "Mientras dura la transacción ocupas una de las pocas conexiones del grupo. Con diez rutas lentas a la vez, el resto de la aplicación espera. Además, una llamada externa no se puede deshacer."
+  },
+  {
+    "id": "transactional-4",
+    "type": "open-answer",
+    "prompt": "Un método termina con «return VisitResponse.of(visit);» y el cliente recibe un error 500, aunque el método no ha lanzado nada. ¿Cómo es posible?",
+    "answer": "Porque la confirmación ocurre después del return, en el proxy que Spring pone delante. Ahí se envían los cambios pendientes, y pueden fallar: una restricción UNIQUE o un choque de versiones. El método ya ha terminado, así que un try dentro no lo ve. Se captura en quien lo llama o en el @RestControllerAdvice, o se adelanta con flush.",
+    "criteria": [
+      "Dice que el commit ocurre después del return",
+      "Da un ejemplo de algo que falla al enviar o confirmar los cambios",
+      "Dice dónde se puede capturar"
+    ],
+    "explanation": "Muchas personas buscan el fallo en la última línea del método. La pista es que la excepción sale de una clase de Spring, no de la tuya."
+  }
+]

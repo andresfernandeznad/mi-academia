@@ -1,0 +1,52 @@
+[
+  {
+    "id": "migraciones-al-arrancar-1",
+    "type": "quiz",
+    "prompt": "Con ddl-auto=validate, la entidad tiene un campo cuya columna no existe. ¿Cuándo te enteras?",
+    "options": [
+      "Cuando alguien consulta esa entidad por primera vez, con un 500",
+      "Al arrancar: la aplicación no llega a aceptar peticiones",
+      "Nunca: el campo se queda siempre a nulo",
+      "Al compilar el proyecto con Maven"
+    ],
+    "answer": 1,
+    "explanation": "Hibernate compara clases y tablas antes de que el servidor acepte peticiones. Un fallo al arrancar se ve en el despliegue; uno en la primera petición lo ve un cliente."
+  },
+  {
+    "id": "migraciones-al-arrancar-2",
+    "type": "quiz",
+    "prompt": "Arrancan a la vez dos copias de la aplicación con una migración nueva. ¿Qué pasa?",
+    "options": [
+      "Las dos la ejecutan y una falla porque la tabla ya existe",
+      "Ninguna la ejecuta hasta que la lances con Maven",
+      "Cada una migra su propia copia del esquema",
+      "Una la aplica mientras la otra espera a que termine"
+    ],
+    "answer": 3,
+    "explanation": "Flyway usa un bloqueo en la base de datos. Cuando la segunda consigue el turno, mira el historial y ve que ya está aplicada."
+  },
+  {
+    "id": "migraciones-al-arrancar-3",
+    "type": "design-decision",
+    "prompt": "Cambias «address» por «street» en la entidad. Hay 50.000 visitas guardadas. ¿Cómo cambias la tabla?",
+    "options": [
+      "Con una migración que renombra la columna",
+      "Con ddl-auto=update, que detecta el cambio",
+      "Editando la V1, que es donde se crea la tabla"
+    ],
+    "answer": 0,
+    "explanation": "«update» ve un campo sin columna y crea una vacía: los datos siguen en la vieja. Editar la V1 hace que falle el arranque donde ya se aplicó. Si durante el despliegue convive la versión anterior, ese cambio se hace además en varios pasos."
+  },
+  {
+    "id": "migraciones-al-arrancar-4",
+    "type": "open-answer",
+    "prompt": "La aplicación no arranca: «Migration checksum mismatch for migration version 2». ¿Qué ha pasado y qué haces?",
+    "answer": "Alguien ha modificado el fichero de la V2 después de haberse aplicado en esta base de datos. Flyway guardó su suma de comprobación y ya no coincide. Recupero en Git la V2 original y escribo lo que se quería cambiar en una migración nueva. Borrar la base de datos solo vale en local, y «repair» acepta el fichero nuevo sin aplicar su contenido.",
+    "criteria": [
+      "Dice que se ha editado una migración ya aplicada",
+      "Propone recuperar el fichero original",
+      "Propone una migración nueva para el cambio"
+    ],
+    "explanation": "«repair» es tentador porque hace desaparecer el error. Lo que queda es una base de datos que no es como dicen los ficheros."
+  }
+]
