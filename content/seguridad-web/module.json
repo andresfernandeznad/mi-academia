@@ -1,0 +1,35 @@
+{
+  "id": "seguridad-web",
+  "description": "Abrir una aplicación a internet sin regalar los datos: contraseñas y sesiones, Spring Security por dentro, permisos por ruta y por dato, CSRF, CORS y XSS, entrar con la cuenta de otro, y qué datos personales guardar y hasta cuándo.",
+  "project": {
+    "brief": "proyectos/seguridad-acceso/README.md",
+    "time": "unas 12 h",
+    "tests": {
+      "repo": "helpdesk-ia",
+      "workflow": "modulo-1-5.yml",
+      "branch": "modulo-1-5",
+      "grader": "andresfernandeznad/helpdesk-ia-base"
+    }
+  },
+  "challenge": {
+    "brief": "proyectos/seguridad-acceso/RETO.md",
+    "time": "2–3 h"
+  },
+  "lessons": [
+    "01-que-puede-salir-mal",
+    "02-contrasenas",
+    "03-sesiones-y-cookies",
+    "04-spring-security-por-dentro",
+    "05-permisos-por-ruta",
+    "06-permisos-por-dato",
+    "07-csrf",
+    "08-cors",
+    "09-xss-y-cabeceras",
+    "10-entradas-peligrosas",
+    "11-fuerza-bruta",
+    "12-oauth2-y-oidc",
+    "13-jwt",
+    "14-datos-personales",
+    "15-vigilar"
+  ]
+}

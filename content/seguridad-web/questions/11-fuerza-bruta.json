@@ -1,0 +1,47 @@
+[
+  {
+    "id": "fuerza-bruta-1",
+    "type": "quiz",
+    "prompt": "Alguien tiene una lista de correos y contraseñas filtrados de otra web y prueba cada pareja una sola vez. ¿Qué medida lo para mejor?",
+    "options": [
+      "Bloquear la cuenta tras cinco fallos",
+      "Un captcha después del tercer intento",
+      "Pedir un símbolo en la contraseña",
+      "Un segundo factor"
+    ],
+    "answer": 3,
+    "explanation": "Falla o acierta a la primera en cada cuenta, así que un contador por cuenta no salta. Con un segundo factor, saber la contraseña no basta."
+  },
+  {
+    "id": "fuerza-bruta-2",
+    "type": "find-the-bug",
+    "prompt": "La pantalla dice siempre «Correo o contraseña incorrectos». Aun así, alguien averigua qué correos existen midiendo. ¿Qué línea lo delata?",
+    "code": "Session enter(String email, String password) {\n    var person = people.findByEmail(email);\n    if (person.isEmpty()) throw new WrongLogin();\n    if (!encoder.matches(password, person.get().hash())) throw new WrongLogin();\n    return sessions.open(person.get());\n}",
+    "answer": 3,
+    "explanation": "Si no existe, responde sin calcular el hash, que es lo lento: unos milisegundos frente a cien. El AuthenticationManager de Spring Security calcula uno de mentira en ese caso."
+  },
+  {
+    "id": "fuerza-bruta-3",
+    "type": "design-decision",
+    "prompt": "Un contador por cuenta bloquea la entrada tras varios fallos. ¿Qué haces cuando se alcanza?",
+    "options": [
+      "Esperar un rato corto, que crece si sigue fallando",
+      "Bloquear hasta que llame a soporte, que es lo más seguro",
+      "Avisar en pantalla de que la cuenta existe y está bloqueada"
+    ],
+    "answer": 0,
+    "explanation": "Con un bloqueo sin fin, cualquiera puede dejar fuera a otra persona fallando a propósito. Una espera de minutos ya hace inútil probar miles."
+  },
+  {
+    "id": "fuerza-bruta-4",
+    "type": "open-answer",
+    "prompt": "Un agente ha limitado los intentos con un ConcurrentHashMap<String, Integer> en el controlador. La aplicación corre en dos servidores. ¿Qué problemas ves?",
+    "answer": "Cada servidor cuenta los suyos, así que se permite el doble, y al reiniciar se pierde la cuenta. Además, nadie quita las entradas: quien pruebe correos inventados hace crecer el mapa sin fin. Y si solo suma, una persona despistada se queda bloqueada para siempre. Hace falta un sitio que compartan los dos servidores, contar solo lo reciente y olvidar lo demás.",
+    "criteria": [
+      "Ve que cada servidor cuenta por su lado",
+      "Ve que el mapa crece o que la cuenta no caduca",
+      "Propone un sitio común con caducidad"
+    ],
+    "explanation": "Junta lo que has visto en tres módulos: lo que vive en memoria no se comparte, no sobrevive y, si no se limpia, es una fuga."
+  }
+]

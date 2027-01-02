@@ -1,0 +1,47 @@
+[
+  {
+    "id": "permisos-por-ruta-1",
+    "type": "quiz",
+    "prompt": "Un técnico que ha entrado pide los informes, que no le tocan. No es secreto que existen. ¿Qué respondes?",
+    "options": [
+      "401",
+      "403",
+      "404",
+      "422"
+    ],
+    "answer": 1,
+    "explanation": "Sabemos quién es y no puede. Un 401 le pediría entrar otra vez, y no cambiaría nada. El 404 se reserva para cuando ni siquiera debe saber que existe."
+  },
+  {
+    "id": "permisos-por-ruta-2",
+    "type": "find-the-bug",
+    "prompt": "Solo los encargados pueden borrar visitas, o eso parece. Las pruebas de un técnico borrando pasan de largo. La clase de configuración no menciona la seguridad de métodos. ¿Qué línea no está haciendo nada?",
+    "code": "@Service\nclass VisitService {\n    @PreAuthorize(\"hasRole('MANAGER')\")\n    void delete(UUID id) {\n        visits.deleteById(id);\n    }\n}",
+    "answer": 3,
+    "explanation": "Sin @EnableMethodSecurity en una clase de configuración, la anotación es decoración y nadie avisa. Por eso cada «no» necesita su prueba."
+  },
+  {
+    "id": "permisos-por-ruta-3",
+    "type": "design-decision",
+    "prompt": "¿Cómo terminas la lista de reglas de una API donde cada mes se añaden rutas?",
+    "options": [
+      "anyRequest().authenticated(), porque hay que haber entrado",
+      "anyRequest().permitAll(), y se cierran las delicadas",
+      "anyRequest().denyAll(), y cada ruta nueva pide su regla"
+    ],
+    "answer": 2,
+    "explanation": "Con authenticated(), una ruta olvidada queda abierta a todo el equipo sin que nadie lo decida. Con denyAll() da 403 el primer día y alguien tiene que pensar quién entra."
+  },
+  {
+    "id": "permisos-por-ruta-4",
+    "type": "open-answer",
+    "prompt": "Te piden añadir el rol «becario», que puede ver visitas de su zona y nada más. ¿Por dónde empiezas y cómo sabes que has terminado?",
+    "answer": "Por la tabla de permisos: añado la columna y relleno cada fila, también las que son «no». Las de ruta van en la cadena de filtros; «de su zona» depende de cada visita y va en la consulta. Termino cuando hay una prueba por cada celda, sobre todo por las negativas: que no ve las de otra zona, no cambia nada y no entra en los informes.",
+    "criteria": [
+      "Parte de la tabla de permisos completa",
+      "Distingue lo que depende de la ruta de lo que depende del dato",
+      "Pide pruebas de lo que no puede hacer"
+    ],
+    "explanation": "Lo que se suele olvidar es qué hacen las rutas antiguas con un rol nuevo: si acaban en authenticated(), el becario ya está dentro."
+  }
+]

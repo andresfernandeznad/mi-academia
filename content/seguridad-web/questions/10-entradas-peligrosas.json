@@ -1,0 +1,48 @@
+[
+  {
+    "id": "entradas-peligrosas-1",
+    "type": "find-the-bug",
+    "prompt": "Este método descarga el plano que el cliente ha enlazado. Alguien consigue leer una página interna del servidor. ¿Qué comprobación no basta?",
+    "code": "byte[] plan(String link) throws Exception {\n    var uri = URI.create(link);\n    if (!\"https\".equals(uri.getScheme())) throw new InvalidLink();\n    if (uri.getHost().equals(\"localhost\")) throw new InvalidLink();\n    var request = HttpRequest.newBuilder(uri).timeout(Duration.ofSeconds(5)).build();\n    return client.send(request, BodyHandlers.ofByteArray()).body();\n}",
+    "answer": 4,
+    "explanation": "Prohíbe un nombre, y hay muchos más que llevan dentro: 127.0.0.1, una dirección privada o un dominio cualquiera que apunte a ella. Se comprueba contra una lista de dominios permitidos."
+  },
+  {
+    "id": "entradas-peligrosas-2",
+    "type": "quiz",
+    "prompt": "La lista se puede ordenar por una columna que llega en la URL. Un parámetro de SQL no sirve para el nombre de una columna. ¿Qué haces?",
+    "options": [
+      "Pegarlo en el SQL después de quitarle las comillas",
+      "Rechazar los textos que contengan DROP o DELETE",
+      "Ordenar en el navegador para no tocar la consulta",
+      "Traducirlo con un mapa de opciones que has escrito tú"
+    ],
+    "answer": 3,
+    "explanation": "Lo que llega solo elige entre textos tuyos y nunca entra en la consulta. Si no está en el mapa, es un error de quien pide."
+  },
+  {
+    "id": "entradas-peligrosas-3",
+    "type": "quiz",
+    "prompt": "Alguien sube «../../config/application.properties» como nombre de una foto. ¿Qué es lo más seguro?",
+    "options": [
+      "Quitar los dos puntos y las barras del nombre que llega",
+      "Generar tú el nombre y guardar el original solo como texto",
+      "Aceptar solo nombres que terminen en .jpg",
+      "Comprobar que el Content-Type es image/jpeg"
+    ],
+    "answer": 1,
+    "explanation": "Si su texto no llega al sistema de ficheros, no hay nada que limpiar. La extensión y el Content-Type los escribe quien envía."
+  },
+  {
+    "id": "entradas-peligrosas-4",
+    "type": "open-answer",
+    "prompt": "Vas a permitir que los técnicos suban fotos de la instalación. Di qué decides sobre el nombre, el tamaño, el tipo y dónde se guardan.",
+    "answer": "El nombre lo genero yo, con un identificador aleatorio. Pongo un tamaño máximo, por ejemplo 10 MB, y un máximo por visita. Compruebo que es una imagen leyéndola, no por la extensión. Se guardan fuera de la carpeta que sirve la web y se descargan por una ruta que comprueba si esa persona puede ver la visita. Además, las fotos llevan la ubicación dentro: la quitaría si no hace falta.",
+    "criteria": [
+      "Genera el nombre en lugar de usar el que llega",
+      "Limita el tamaño y comprueba el contenido",
+      "Controla quién puede descargarlas o las guarda fuera de la web"
+    ],
+    "explanation": "Se suele olvidar la última parte: proteger la visita y dejar sus fotos en una dirección abierta."
+  }
+]

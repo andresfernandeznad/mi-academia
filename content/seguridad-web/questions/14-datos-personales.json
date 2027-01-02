@@ -1,0 +1,52 @@
+[
+  {
+    "id": "datos-personales-1",
+    "type": "quiz",
+    "prompt": "Sustituyes los nombres por códigos y guardas aparte la tabla que dice qué código es cada persona. ¿Son datos anónimos?",
+    "options": [
+      "Sí, porque en la tabla principal no hay nombres",
+      "Sí, si los códigos son aleatorios y largos",
+      "Solo lo serían si borras también los pueblos",
+      "No: con la otra tabla se vuelve a la persona"
+    ],
+    "answer": 3,
+    "explanation": "Eso es seudonimizar. Reduce el riesgo, y está bien hacerlo, pero siguen siendo datos personales y se aplican las mismas reglas."
+  },
+  {
+    "id": "datos-personales-2",
+    "type": "design-decision",
+    "prompt": "Te piden añadir la fecha de nacimiento a la ficha del cliente «por si algún día hacemos promociones». ¿Qué propones?",
+    "options": [
+      "Añadirla, pero como campo opcional",
+      "Añadirla y borrarla al cabo de un año",
+      "No pedirla hasta que haya un uso concreto"
+    ],
+    "answer": 2,
+    "explanation": "Cada dato necesita una finalidad, y «por si acaso» no lo es. Añadir una columna el día que haga falta cuesta poco; explicar una filtración de datos que nadie usaba, mucho."
+  },
+  {
+    "id": "datos-personales-3",
+    "type": "quiz",
+    "prompt": "Vacías los teléfonos antiguos de la tabla de visitas y lo das por terminado. ¿Dónde es más probable que sigan?",
+    "options": [
+      "En los índices de esa misma columna",
+      "En la pantalla de quien los consultó ayer",
+      "En ninguna parte, si la transacción terminó bien",
+      "En otras tablas, registros y exportaciones"
+    ],
+    "answer": 3,
+    "explanation": "Los datos se copian sin que nadie lo decida: colas, cachés, logs, hojas de cálculo. Por eso el primer paso es saber dónde están."
+  },
+  {
+    "id": "datos-personales-4",
+    "type": "open-answer",
+    "prompt": "Una clienta pide que borréis todo lo que tenéis de ella. Tiene tres averías cerradas y dos facturas del año pasado. ¿Qué haces antes de ejecutar un DELETE?",
+    "answer": "Compruebo que es ella quien lo pide. Busco en qué sitios aparece: visitas, comentarios, textos libres, registros y exportaciones. Pregunto a quien lleva lo legal qué hay que conservar: las facturas, seguramente, durante el plazo que marca la ley. De las averías puedo quitar lo personal y dejar la fecha y el pueblo para las estadísticas. Después le contesto qué se ha borrado y qué no, y por qué, y dejo constancia.",
+    "criteria": [
+      "Busca todas las copias, no una sola tabla",
+      "Dice que parte puede tener que conservarse, como las facturas",
+      "Comprueba la identidad o responde a la persona explicando qué se ha hecho"
+    ],
+    "explanation": "Se suele ir directo al DELETE. Lo difícil es saber dónde está todo y qué no se puede borrar todavía."
+  }
+]

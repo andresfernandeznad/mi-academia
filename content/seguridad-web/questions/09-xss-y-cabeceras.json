@@ -1,0 +1,47 @@
+[
+  {
+    "id": "xss-y-cabeceras-1",
+    "type": "find-the-bug",
+    "prompt": "Un cliente escribió código en el motivo de la visita y se ejecutó en el navegador de la encargada. ¿En qué línea?",
+    "code": "@Component({\n  selector: 'app-visit',\n  template: `\n    <h2>{{ visit().town }}</h2>\n    <p [innerHTML]=\"reason()\"></p>\n  `,\n})\nexport class VisitCard {\n  private readonly sanitizer = inject(DomSanitizer);\n  readonly visit = input.required<Visit>();\n  readonly reason = computed(() => this.sanitizer.bypassSecurityTrustHtml(this.visit().reason));\n}",
+    "answer": 11,
+    "explanation": "innerHTML por sí solo limpia lo peligroso. Es bypassSecurityTrustHtml quien le dice a Angular que se fíe de un texto escrito por otra persona. Con {{ }} bastaba."
+  },
+  {
+    "id": "xss-y-cabeceras-2",
+    "type": "quiz",
+    "prompt": "La cookie de sesión es HttpOnly. Se cuela código en la página. ¿Qué puede hacer?",
+    "options": [
+      "Nada importante: sin poder leer la cookie no tiene la sesión",
+      "Leer la cookie, pero no enviarla a otro sitio",
+      "Hacer peticiones como esa persona mientras tiene la página abierta",
+      "Solo cambiar los colores y los textos de la página"
+    ],
+    "answer": 2,
+    "explanation": "El navegador añade la cookie a las peticiones de la propia página, y el código puede leer también el token CSRF. HttpOnly evita que se lleve la sesión, no que la use."
+  },
+  {
+    "id": "xss-y-cabeceras-3",
+    "type": "design-decision",
+    "prompt": "Quieres poner una Content-Security-Policy en una web que ya usa mucha gente. ¿Cómo empiezas?",
+    "options": [
+      "Con la política más estricta, y se corrige lo que se rompa",
+      "Con una que permita todo, para no molestar a nadie",
+      "En modo de solo aviso, y se ajusta con lo que llegue"
+    ],
+    "answer": 2,
+    "explanation": "El modo Report-Only dice qué se habría bloqueado sin bloquearlo. Así ajustas la política con datos antes de activarla."
+  },
+  {
+    "id": "xss-y-cabeceras-4",
+    "type": "open-answer",
+    "prompt": "Un compañero propone quitar los caracteres «<» y «>» de todo lo que se guarda, «y así no hay XSS». ¿Qué le contestas?",
+    "answer": "Estropea textos legítimos, como «potencia < 20», y no protege del todo: el peligro depende de dónde se pinta, y hay sitios donde no hacen falta esos caracteres. Además, basta con otra entrada que no los quite, como una importación. Lo fiable es guardar el texto tal cual y escaparlo al mostrarlo, que es lo que hace Angular con las llaves. Y una CSP como segunda capa.",
+    "criteria": [
+      "Dice que estropea datos válidos",
+      "Explica que lo importante es escapar al mostrar",
+      "Señala que otra entrada o otro contexto se salta el filtro"
+    ],
+    "explanation": "Guardar lo que la gente escribió y protegerlo al enseñarlo también permite mostrarlo bien en un PDF o en un correo, donde las reglas son otras."
+  }
+]

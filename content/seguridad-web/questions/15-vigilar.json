@@ -1,0 +1,47 @@
+[
+  {
+    "id": "vigilar-1",
+    "type": "find-the-bug",
+    "prompt": "Este registro ayuda a investigar entradas sospechosas, pero crea un problema nuevo. ¿En qué línea?",
+    "code": "void onFailedLogin(String email, String password, String ip) {\n    var event = log.atWarn();\n    event = event.addKeyValue(\"event\", \"login_failed\");\n    event = event.addKeyValue(\"account\", email);\n    event = event.addKeyValue(\"password\", password);\n    event = event.addKeyValue(\"ip\", ip);\n    event.log(\"login failed\");\n}",
+    "answer": 5,
+    "explanation": "La contraseña equivocada suele ser la buena con una errata, o la de otra web. Y el log lo lee más gente que la base de datos."
+  },
+  {
+    "id": "vigilar-2",
+    "type": "quiz",
+    "prompt": "Dependabot avisa de un fallo grave en una biblioteca que usas. ¿Qué haces primero?",
+    "options": [
+      "Ver si usas la parte afectada y si le llega algo de fuera",
+      "Actualizar todas las dependencias del proyecto de golpe",
+      "Cerrar el aviso, porque las pruebas siguen en verde",
+      "Cambiar la biblioteca por otra parecida"
+    ],
+    "answer": 0,
+    "explanation": "Eso decide la urgencia: esta noche o esta semana. Después actualizas esa, con su prueba. Cambiarlo todo de golpe mezcla el arreglo con problemas nuevos."
+  },
+  {
+    "id": "vigilar-3",
+    "type": "design-decision",
+    "prompt": "Un agente añade «spring-tenant-helper», que no te suena, para ahorrar treinta líneas. ¿Qué haces?",
+    "options": [
+      "Aceptarlo: si compila y pasan las pruebas, es que existe",
+      "Comprobar quién la publica y si compensa, antes de instalarla",
+      "Instalarla en una rama y ver si pasan las pruebas"
+    ],
+    "answer": 1,
+    "explanation": "Que exista no la hace fiable: hay quien registra nombres que las IA se inventan. Instalarla «para probar» ya ejecuta su código en tu ordenador. Por treinta líneas, quizá no compense."
+  },
+  {
+    "id": "vigilar-4",
+    "type": "open-answer",
+    "prompt": "El lunes ves en el registro que, el sábado, una cuenta consultó 4.000 visitas en una hora. ¿Qué haces, en orden?",
+    "answer": "Primero corto: cierro las sesiones de esa cuenta y la bloqueo. Guardo una copia de los registros antes de que se borren. Miro con quien la usa si fue esa persona. Averiguo qué vio y si hay más cuentas igual, y cambio los secretos que haya podido tocar. Como son datos de clientes, aviso en cuanto lo sospecho a quien lleva la protección de datos, porque hay un plazo de 72 horas. Después, un límite y un aviso para la próxima vez.",
+    "criteria": [
+      "Corta el acceso al principio",
+      "Conserva los registros",
+      "Avisa pronto a quien decide sobre los datos personales"
+    ],
+    "explanation": "Lo que más se retrasa es avisar, «hasta estar seguros». El plazo no espera a que termines de investigar."
+  }
+]

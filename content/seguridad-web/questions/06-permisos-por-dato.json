@@ -1,0 +1,58 @@
+[
+  {
+    "id": "permisos-por-dato-1",
+    "type": "review-change",
+    "prompt": "Pediste a un agente: «Que cada cliente vea solo sus facturas y pueda corregir su correo de contacto. Lo que no es suyo, como si no existiera». ¿Qué le devuelves?",
+    "code": " @RestController\n class InvoiceController {\n \n     @GetMapping(\"/invoices\")\n-    List<Invoice> list() {\n-        return invoices.findAll();\n+    List<Invoice> list(Authentication who) {\n+        return invoices.findByCustomer(who.getName());\n     }\n \n     @GetMapping(\"/invoices/{id}\")\n-    Invoice find(@PathVariable UUID id) {\n-        return invoices.findById(id).orElseThrow(NotFound::new);\n+    Invoice find(@PathVariable UUID id, Authentication who) {\n+        return invoices.findByIdAndCustomer(id, who.getName()).orElseThrow(NotFound::new);\n     }\n \n     @GetMapping(\"/invoices/{id}/pdf\")\n     byte[] pdf(@PathVariable UUID id) {\n         return printer.pdf(invoices.findById(id).orElseThrow(NotFound::new));\n     }\n+\n+    @PatchMapping(\"/invoices/{id}\")\n+    Invoice update(@PathVariable UUID id, @RequestBody Map<String, Object> changes, Authentication who) {\n+        var invoice = invoices.findByIdAndCustomer(id, who.getName()).orElseThrow(NotFound::new);\n+        mapper.updateValue(invoice, changes);\n+        return invoices.save(invoice);\n+    }\n }",
+    "issues": [
+      {
+        "lines": [
+          19,
+          20,
+          21
+        ],
+        "explanation": "El PDF no ha cambiado: sigue dando la factura de cualquiera. El agente ha protegido lo que tocó y no ha buscado las demás rutas."
+      },
+      {
+        "lines": [
+          26
+        ],
+        "explanation": "Aplica todo lo que llega. El cliente puede enviar «total» o «customer» y cambiarlos. Hay que aceptar solo el correo de contacto."
+      }
+    ],
+    "explanation": "El listado y el detalle están bien: la persona sale de la sesión y va en la consulta. Lo que queda abierto está al lado, en una línea que no sale en verde y en otra que parece cómoda."
+  },
+  {
+    "id": "permisos-por-dato-2",
+    "type": "quiz",
+    "prompt": "Cambiáis los identificadores 1, 2, 3 por UUID aleatorios. ¿Queda resuelto que alguien vea facturas ajenas?",
+    "options": [
+      "Sí: no hay manera de adivinarlos",
+      "Sí, siempre que la conexión vaya cifrada",
+      "No: falta comprobar de quién es la factura",
+      "No, porque los UUID se repiten a menudo"
+    ],
+    "answer": 2,
+    "explanation": "Cuesta más adivinarlos, pero las direcciones se reenvían y se quedan en historiales y registros. Saber un identificador no da permiso."
+  },
+  {
+    "id": "permisos-por-dato-3",
+    "type": "find-the-bug",
+    "prompt": "En el historial de una visita aparece un comentario de Ana que ella no ha escrito. ¿Qué línea lo permite?",
+    "code": "@PostMapping(\"/visits/{id}/comments\")\nComment add(@PathVariable UUID id, @RequestBody NewComment body, Authentication who) {\n    var visit = visits.findForPerson(id, who.getName()).orElseThrow(NotFound::new);\n    var text = body.text().strip();\n    var author = people.findByEmail(body.author()).orElseThrow(NotFound::new);\n    return comments.save(new Comment(visit, text, author));\n}",
+    "answer": 5,
+    "explanation": "El autor sale del cuerpo, que lo escribe quien envía. La sesión ya dice quién es: who.getName()."
+  },
+  {
+    "id": "permisos-por-dato-4",
+    "type": "open-answer",
+    "prompt": "Un agente asegura que «cada técnico ve solo sus visitas» y enseña una prueba: entra Luis y ve las suyas. ¿Qué pruebas le pides?",
+    "answer": "Esa solo demuestra que ve las suyas. Pido dos técnicos con una visita cada uno, y que Luis intente con la de Eva todo lo que hay: leerla, cambiarla, sus comentarios y el listado. Tiene que recibir 404, igual que con una que no existe, y la visita de Eva tiene que seguir igual en la base de datos. También el caso de una visita que deja de ser suya.",
+    "criteria": [
+      "Pide un segundo técnico y que uno intente con lo del otro",
+      "Cubre más de una operación, no solo leer",
+      "Comprueba que no ha cambiado nada o que la respuesta no delata que existe"
+    ],
+    "explanation": "Las pruebas de permisos demuestran que algo no se puede. Una que solo enseña lo permitido pasaría igual sin ningún permiso."
+  }
+]

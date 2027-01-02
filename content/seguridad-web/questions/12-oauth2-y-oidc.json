@@ -1,0 +1,48 @@
+[
+  {
+    "id": "oauth2-y-oidc-1",
+    "type": "quiz",
+    "prompt": "Quieres que el equipo entre con su cuenta de Google y saber quién es cada uno. ¿Qué necesitas?",
+    "options": [
+      "OpenID Connect, que dice quién ha entrado",
+      "Solo OAuth 2.0, pidiendo permiso para el calendario",
+      "Un JWT firmado por tu propia aplicación",
+      "La contraseña de Google, guardada con bcrypt"
+    ],
+    "answer": 0,
+    "explanation": "OAuth 2.0 delega permisos; OIDC añade la identidad con el ID token. Nunca tienes que ver la contraseña."
+  },
+  {
+    "id": "oauth2-y-oidc-2",
+    "type": "quiz",
+    "prompt": "¿Para qué sirve PKCE en el flujo con código?",
+    "options": [
+      "Para cifrar el correo que envía el proveedor",
+      "Para que el código solo le sirva a quien empezó la entrada",
+      "Para que la sesión dure más tiempo sin volver a entrar",
+      "Para no tener que registrar la dirección de vuelta"
+    ],
+    "answer": 1,
+    "explanation": "Quien cambia el código por los tokens tiene que presentar el secreto cuyo resumen envió al principio. Un código robado del historial no basta."
+  },
+  {
+    "id": "oauth2-y-oidc-3",
+    "type": "find-the-bug",
+    "prompt": "Desde que se entra con Google, ha aparecido en la agenda gente que no es del equipo. ¿Qué línea lo permite?",
+    "code": "Person onLogin(OidcUser google) {\n    return people.findBySubject(google.getSubject())\n        .orElseGet(() -> {\n            log.info(\"first login\");\n            return people.save(new Person(google.getSubject(), \"TECHNICIAN\"));\n        });\n}",
+    "answer": 5,
+    "explanation": "Cualquiera con una cuenta de Google completa la entrada, y aquí recibe un rol. Google dice quién es; si pertenece al equipo lo decides tú, con una lista o una invitación."
+  },
+  {
+    "id": "oauth2-y-oidc-4",
+    "type": "open-answer",
+    "prompt": "El operador pregunta si os encargáis vosotros de las contraseñas o si se entra con las cuentas de Google que ya tienen. ¿Qué recomiendas y qué hay que dejar hecho en los dos casos?",
+    "answer": "Entrar con Google: ya tienen segundo factor, y al dar de baja la cuenta se pierde la entrada aquí. Nos ahorra guardar contraseñas y recuperar cuentas. A cambio, dependemos de Google para entrar. En los dos casos, los roles y el permiso sobre cada visita son nuestros, y hay que decidir qué pasa con las sesiones abiertas cuando alguien se va.",
+    "criteria": [
+      "Recomienda una opción con un motivo",
+      "Nombra un coste o una dependencia",
+      "Dice que los permisos siguen siendo de la aplicación"
+    ],
+    "explanation": "Se suele creer que con «Entrar con Google» la seguridad está resuelta. Resuelve quién eres; lo que puedes hacer sigue siendo trabajo tuyo."
+  }
+]

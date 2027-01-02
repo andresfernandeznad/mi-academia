@@ -1,0 +1,52 @@
+[
+  {
+    "id": "que-puede-salir-mal-1",
+    "type": "quiz",
+    "prompt": "Luis entra con su contraseña y, cambiando un número en la dirección, ve la visita de otra persona. ¿Qué ha fallado?",
+    "options": [
+      "La autenticación: entró, pero no ha demostrado que es Luis",
+      "El cifrado de la conexión",
+      "La autorización: podía entrar, pero no ver esa visita",
+      "La contraseña, que era demasiado corta"
+    ],
+    "answer": 2,
+    "explanation": "Sabemos quién es y eso está bien. Lo que nadie ha comprobado es si ese dato le toca. Es el riesgo que más se repite."
+  },
+  {
+    "id": "que-puede-salir-mal-2",
+    "type": "design-decision",
+    "prompt": "Un compañero dice: «El botón de borrar solo sale si eres encargada, así que un técnico no puede borrar». ¿Qué haces?",
+    "options": [
+      "Comprobar el permiso también en el servidor",
+      "Darlo por bueno: sin botón no hay manera",
+      "Cifrar la petición de borrar desde la pantalla"
+    ],
+    "answer": 0,
+    "explanation": "La petición se puede enviar sin la pantalla. Esconder el botón es comodidad para quien lo usa; el permiso se decide en el servidor."
+  },
+  {
+    "id": "que-puede-salir-mal-3",
+    "type": "quiz",
+    "prompt": "¿Cuál de estas frases es «cerrado por defecto»?",
+    "options": [
+      "Se bloquean las rutas que han dado problemas",
+      "Cada ruta nueva queda prohibida hasta que alguien decide quién entra",
+      "Todo el equipo entra en todo y se revisa el registro cada semana",
+      "Las rutas internas tienen nombres difíciles de adivinar"
+    ],
+    "answer": 1,
+    "explanation": "El olvido se convierte en un error visible, no en un agujero. Si solo cierras lo que ya ha fallado, el siguiente fallo llega antes que tú."
+  },
+  {
+    "id": "que-puede-salir-mal-4",
+    "type": "open-answer",
+    "prompt": "Vas a añadir a la agenda un enlace para que el cliente vea cuándo llega el técnico, sin contraseña. Haz un modelo de amenazas breve: qué vale algo, quién podría abusar y qué harías.",
+    "answer": "El enlace enseña cuándo hay alguien en casa y, si me descuido, la dirección y el teléfono. Podría verlo quien adivine la dirección, a quien se lo reenvíen o quien lo encuentre en un historial. Usaría un identificador largo y aleatorio que solo sirva para esa visita, enseñaría solo la franja horaria y caducaría al terminar. Acepto por escrito que quien tenga el enlace lo ve.",
+    "criteria": [
+      "Dice qué dato tiene valor para otra persona",
+      "Nombra a alguien que podría abusar y cómo",
+      "Propone reducir lo que se enseña, hacerlo caducar o que no se pueda adivinar"
+    ],
+    "explanation": "Se suele pensar en quien adivina la dirección y olvidar a quien la recibe reenviada. Por eso ayuda enseñar poco."
+  }
+]
