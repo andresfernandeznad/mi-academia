@@ -21,7 +21,7 @@ Hay tres barreras distintas, y se complementan:
 | **Sandbox** | Limita desde el sistema operativo dónde escribe y a qué se conecta un comando | No cubre todas las herramientas |
 | **Contenedor o máquina virtual** | Separa el proceso entero de tu equipo | No protege lo que metas dentro, como un token |
 
-En Claude Code las reglas se evalúan en este orden: **denegar, preguntar, permitir**. Gana la primera que coincide, aunque otra sea más específica. Y comparan el **texto** del comando: denegar `curl` no impide que un script de Python abra la misma web. Su propia documentación avisa de que el sandbox de Bash tampoco es una frontera de seguridad frente a un repositorio malicioso.
+En Claude Code las reglas se evalúan en este orden: **denegar, preguntar, permitir**. Gana la primera que coincide, aunque otra sea más específica. Y comparan el **texto** del comando: denegar `curl` no impide que un script de Python abra la misma web. Su propia documentación avisa de que el sandbox de Bash tampoco es una frontera de seguridad frente a un repositorio malicioso. Además, viene desactivado y en Windows solo funciona dentro de WSL2.
 
 Por eso la mejor protección es **no darle lo que no necesita**:
 

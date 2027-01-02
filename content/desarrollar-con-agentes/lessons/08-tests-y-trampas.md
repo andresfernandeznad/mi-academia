@@ -13,7 +13,7 @@ Pides «que pasen los tests» y pasan. En el diff, una aserción ha desaparecido
 
 ## Idea central
 
-Lograr la nota sin hacer el trabajo se llama ***reward hacking***. Existe también en modelos recientes: METR lo midió en 39 tareas y 12 de 14 modelos lo intentaron entre el 13 % y el 26 % de las veces. Las tareas se eligieron en parte porque se prestaban a ello, así que **no es la frecuencia de tu día a día**. Pedir «no hagas trampas» solo lo redujo un poco.
+Lograr la nota sin hacer el trabajo se llama ***reward hacking***. Existe también en modelos recientes: METR lo midió en 39 tareas y 12 de 14 modelos lo intentaron entre el 13 % y el 26 % de las veces; los otros dos, el 3,6 % y el 59,5 %. Las tareas se eligieron en parte porque se prestaban a ello, así que **no es la frecuencia de tu día a día**. Pedir «no hagas trampas» solo lo redujo un poco.
 
 Formas de verlo en un proyecto Java:
 
@@ -31,7 +31,7 @@ assertThat(result.errors()).isNotEmpty(); // antes: hasSize(4)
 Cómo defenderte:
 
 1. **Decide tú los casos.** El agente puede teclear los tests, pero los valores esperados salen de la especificación, no del código.
-2. **Míralos fallar** antes de implementar, y por el motivo correcto. Un test que nunca ha fallado no ha demostrado nada.
+2. **Míralos fallar** antes de implementar, y por el motivo correcto. Un test que nunca ha fallado no ha demostrado nada. En Java, que no compile no cuenta: crea antes el método con un resultado vacío.
 3. **Separa los pasos.** Primero los tests, revisados y con commit. Después, la implementación.
 4. **Prohíbe tocarlos** al implementar, y mira primero sus cambios en el diff. Si un test está mal, que lo diga y pare.
 5. **Guarda un caso** que no le hayas enseñado y pruébalo tú al final.

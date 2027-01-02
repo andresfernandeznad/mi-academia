@@ -30,6 +30,18 @@
       "Un proyecto Maven con un test"
     ],
     "answer": 0,
-    "explanation": "Para explorar una API, JShell da la respuesta en segundos sin crear nada. Cuando ese comportamiento importe para tu código (por ejemplo, en la CLI de tickets), fíjalo con un test en el proyecto Maven."
+    "explanation": "Para explorar una API, JShell da la respuesta en segundos sin crear nada: verás que \"a;b;;\".split(\";\") devuelve 2 elementos, porque descarta los vacíos del final, y que con split(\";\", -1) devuelve 4. Cuando ese comportamiento importe para tu código (por ejemplo, en la CLI de tickets), fíjalo con un test en el proyecto Maven."
+  },
+  {
+    "id": "java-hoy-4",
+    "type": "open-answer",
+    "prompt": "Un compañero dice: «En mi portátil compila y en el servidor falla con NoSuchMethodError». ¿Qué ha pasado probablemente y cómo harías que el fallo saliera al compilar?",
+    "answer": "Ha compilado con un JDK más nuevo que el que ejecuta el servidor y ha usado un método que allí no existe. Fijaría maven.compiler.release con la versión del servidor: así javac comprueba también la API, no solo el lenguaje, y el build falla antes de desplegar.",
+    "criteria": [
+      "Señala que se compila con un JDK más nuevo que el que ejecuta",
+      "Propone release con la versión de destino",
+      "Explica que release comprueba la API y source/target no"
+    ],
+    "explanation": "Lo que se suele olvidar es el porqué: con source y target el bytecode es compatible, pero nadie mira si los métodos existen en la versión antigua."
   }
 ]

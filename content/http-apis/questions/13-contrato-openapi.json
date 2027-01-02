@@ -31,5 +31,17 @@
     ],
     "answer": 0,
     "explanation": "Con el contrato acordado, el frontend trabaja con datos simulados y las dudas salen el primer día. Generarlo al final obliga al frontend a esperar o a adivinar."
+  },
+  {
+    "id": "contrato-openapi-4",
+    "type": "open-answer",
+    "prompt": "Backend propone generar el contrato OpenAPI a partir del código «cuando esté terminado». ¿Qué pierde el equipo de frontend y qué puede salir mal?",
+    "answer": "No puede avanzar en paralelo ni opinar: recibe el contrato cuando cambiarlo ya es caro. Además, el contrato pasa a ser una consecuencia del código, así que renombrar una clase puede cambiarlo sin que nadie lo decida. Escribirlo antes permite acordarlo y generar el cliente desde el primer día.",
+    "criteria": [
+      "Dice que el frontend tiene que esperar o no puede opinar a tiempo",
+      "Dice que un cambio interno puede cambiar el contrato sin querer",
+      "Explica qué permite acordarlo antes"
+    ],
+    "explanation": "Generarlo desde el código es válido en equipos pequeños, si alguien revisa qué ha cambiado en el contrato."
   }
 ]

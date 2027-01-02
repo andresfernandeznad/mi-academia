@@ -26,5 +26,17 @@
     ],
     "answer": 0,
     "explanation": "En un proceso por pasos, devolver un valor nuevo deja claro qué paso cambió qué, y nadie modifica un ticket ajeno por sorpresa. Una clase mutable tiene sentido cuando un framework la exige (por ejemplo, una entidad JPA)."
+  },
+  {
+    "id": "records-e-inmutabilidad-4",
+    "type": "open-answer",
+    "prompt": "Tu record Informe(List<String> lineas) no tiene setters. ¿Puedes asegurar que nadie cambiará su contenido? Explica qué harías.",
+    "answer": "No. El campo no cambia, pero apunta a una lista que puede ser modificable: quien la creó conserva la referencia y quien llama a lineas() también puede añadir. En el constructor compacto guardaría List.copyOf(lineas), que es una copia y además inmutable.",
+    "criteria": [
+      "Dice que la inmutabilidad del record es superficial",
+      "Identifica que quien pasó la lista todavía puede cambiarla",
+      "Propone una copia inmutable en el constructor"
+    ],
+    "explanation": "Se suele pensar solo en quien lee el record. Envolver la lista sin copiarla evita que la cambie quien la lee, pero no quien la creó."
   }
 ]

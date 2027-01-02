@@ -20,11 +20,36 @@
     "type": "design-decision",
     "prompt": "Tu equipo discute cuándo usar var en variables locales. ¿Qué norma propones?",
     "options": [
-      "var cuando el tipo es evidente en la propia línea (new, literal o un método con nombre claro)",
-      "var en todas partes: menos texto, más legible",
-      "Nunca var: oculta el tipo"
+      "var cuando el tipo ya se lee en la propia línea",
+      "var en todas partes: hay menos texto y se lee mejor",
+      "Nunca var: oculta el tipo y obliga a adivinarlo siempre"
     ],
     "answer": 0,
     "explanation": "var no cambia el tipado estático, solo cuánto se escribe. Ayuda cuando el tipo ya se lee en la línea; perjudica cuando obliga a adivinar qué devuelve un método poco claro."
+  },
+  {
+    "id": "tipos-y-texto-4",
+    "type": "open-answer",
+    "prompt": "Un filtro de tickets funciona en los tests y falla en producción. El código compara el estado con ==. ¿Por qué los tests no lo detectan?",
+    "answer": "En el test, los dos textos son literales iguales y Java reutiliza el mismo objeto, así que == da true. En producción el texto se lee de un fichero o de la red y es otro objeto con el mismo contenido: == compara identidad y da false. Hay que usar equals y probar con textos creados al leer.",
+    "criteria": [
+      "Dice que == compara identidad, no contenido",
+      "Explica que los literales iguales comparten objeto",
+      "Explica que el texto leído es otro objeto"
+    ],
+    "explanation": "Decir «hay que usar equals» no basta: si no sabes por qué el test pasaba, escribirás otro test que tampoco lo detecte."
+  },
+  {
+    "id": "tipos-y-texto-5",
+    "type": "quiz",
+    "prompt": "¿Qué contiene este text block?",
+    "code": "String aviso = \"\"\"\n    Hola:\n      tu ticket está cerrado\n    \"\"\";",
+    "options": [
+      "Las dos líneas con sus espacios iniciales y sin salto final",
+      "Las dos líneas sin la sangría común y con un salto de línea al final",
+      "Las dos líneas sin ningún espacio inicial y sin salto final"
+    ],
+    "answer": 1,
+    "explanation": "Java quita solo la sangría común a todas las líneas, contando la del cierre: la segunda conserva sus dos espacios. Como el cierre va en su propia línea, el texto acaba en salto de línea."
   }
 ]

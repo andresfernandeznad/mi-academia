@@ -3,7 +3,7 @@ id: excepciones
 title: "Excepciones: checked frente a unchecked y try-with-resources"
 minutes: 8
 sources:
-  - https://dev.java/learn/exceptions/
+  - https://dev.java/learn/language/annotations-exceptions/exceptions/
   - https://docs.oracle.com/javase/specs/jls/se25/html/jls-14.html#jls-14.20.3
   - https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/AutoCloseable.html
 ---
@@ -38,6 +38,8 @@ Si falla el cuerpo y además falla `close()`, se propaga la excepción del cuerp
 
 Las excepciones son para lo **excepcional**. Una línea mal formada en un CSV de 10.000 líneas no lo es: se espera. Recoge esos errores como datos y continúa.
 
+En la práctica, el `try/catch` va **dentro** del bucle, rodea una sola línea y captura solo las excepciones que esperas de un dato incorrecto. Un `catch (Exception e)` también escondería tus propios fallos de programación.
+
 ## Error típico
 
 `catch (Exception e) { e.printStackTrace(); }` o, peor, un `catch` vacío: el programa sigue con un estado incorrecto y el error aparece lejos de su causa. Las IA generan este patrón constantemente para «hacer que compile».
@@ -46,6 +48,6 @@ Igual de dañino es relanzar sin la causa: `throw new IllegalStateException("Fal
 
 ## Fuentes
 
-- [dev.java: Exceptions](https://dev.java/learn/exceptions/)
+- [dev.java: Exceptions](https://dev.java/learn/language/annotations-exceptions/exceptions/)
 - [JLS 14.20.3: try-with-resources](https://docs.oracle.com/javase/specs/jls/se25/html/jls-14.html#jls-14.20.3)
 - [Javadoc de AutoCloseable](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/AutoCloseable.html)

@@ -36,5 +36,17 @@
     ],
     "answer": 1,
     "explanation": "En AGENTS.md ocuparía contexto en todas las tareas. La skill se carga solo cuando hace falta, se versiona y la comparte el equipo. Al tener efectos, conviene que solo la inicie una persona."
+  },
+  {
+    "id": "ampliar-agente-4",
+    "type": "open-answer",
+    "prompt": "Cada vez que preparas una versión, el agente olvida actualizar el registro de cambios. ¿Instrucción, skill, hook o paso de CI? Justifica tu elección.",
+    "answer": "Los pasos de publicar se usan de vez en cuando, así que encajan en una skill. Pero si no se puede publicar sin el registro, hace falta algo que no decida el modelo: un hook o, mejor, un paso de CI que falle si no ha cambiado. La skill ayuda a hacerlo bien y CI lo garantiza.",
+    "criteria": [
+      "Distingue un procedimiento ocasional de una regla permanente",
+      "Distingue lo que el modelo puede saltarse de lo que se impone",
+      "Elige según si admite excepciones"
+    ],
+    "explanation": "No hay una sola pieza correcta. El fallo es elegir una instrucción para algo que tiene que ocurrir siempre."
   }
 ]

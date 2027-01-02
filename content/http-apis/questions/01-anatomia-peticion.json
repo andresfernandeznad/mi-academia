@@ -31,5 +31,17 @@
     ],
     "answer": 2,
     "explanation": "Vary avisa a la caché de que la respuesta depende de esa cabecera y guarda una variante por idioma. Desactivar la caché renuncia al beneficio, y guardar el idioma en memoria rompe la ausencia de estado."
+  },
+  {
+    "id": "anatomia-peticion-4",
+    "type": "open-answer",
+    "prompt": "Tu API guarda en memoria el filtro que eligió cada usuario. Funciona en pruebas y, con dos servidores, a veces se pierde. ¿Por qué, y cómo lo cambiarías?",
+    "answer": "HTTP no tiene estado y cada petición puede llegar a un servidor distinto: el que no atendió la primera no conoce el filtro. Haría que cada petición lleve lo que necesita, por ejemplo el filtro en la URL, o lo guardaría en un almacén compartido por los dos.",
+    "criteria": [
+      "Explica que cada petición puede llegar a otro servidor",
+      "Dice que la memoria de uno no la ve el otro",
+      "Propone enviarlo en la petición o guardarlo en un sitio compartido"
+    ],
+    "explanation": "Hacer que cada usuario vaya siempre al mismo servidor oculta el problema hasta que ese servidor se reinicia."
   }
 ]

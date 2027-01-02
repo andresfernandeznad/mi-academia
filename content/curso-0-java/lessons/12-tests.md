@@ -4,7 +4,7 @@ title: "Tests: JUnit y AssertJ, la base para todo el roadmap"
 minutes: 9
 sources:
   - https://docs.junit.org/current/user-guide/
-  - https://assertj.github.io/doc/
+  - https://docs.assertj.dev/
   - https://maven.apache.org/surefire/maven-surefire-plugin/examples/inclusion-exclusion.html
 outside:
   open: "La guía del ejercicio, en tu ordenador, junto a una terminal y tu editor."
@@ -18,7 +18,7 @@ Todos los proyectos del roadmap se corrigen con tests: te entregan tests en rojo
 
 ## Idea central
 
-**JUnit** (versión 6, sucesor directo de JUnit 5 con el mismo modelo de programación, *Jupiter*) ejecuta los tests. **AssertJ** expresa lo que esperas de forma legible. Un buen test sigue el patrón *preparar, actuar, comprobar*:
+**JUnit** (versión 6, sucesor directo de JUnit 5 con el mismo modelo de programación, *Jupiter*) ejecuta los tests. **AssertJ** expresa lo que esperas de forma legible. Un buen test sigue el patrón *preparar, actuar, comprobar*.
 
 Así son los tests del proyecto de este curso (en inglés, como el código):
 
@@ -58,8 +58,10 @@ Maven Surefire solo ejecuta por defecto las clases cuyo nombre empieza por `Test
 
 Las IA generan a menudo tests que repiten la implementación: calculan el resultado esperado con la misma fórmula que el código, así que si la fórmula está mal, el test también. Escribe los valores esperados a mano, a partir de ejemplos concretos.
 
+Para saber si un test sirve, **rompe el código a propósito**: cambia una condición o devuelve otro valor y ejecútalo. Si sigue en verde, no comprueba esa regla. Después deshaz el cambio.
+
 ## Fuentes
 
 - [JUnit User Guide](https://docs.junit.org/current/user-guide/)
-- [AssertJ: documentación](https://assertj.github.io/doc/)
+- [AssertJ: documentación](https://docs.assertj.dev/)
 - [Maven Surefire: qué clases se ejecutan](https://maven.apache.org/surefire/maven-surefire-plugin/examples/inclusion-exclusion.html)

@@ -42,7 +42,7 @@ var classifierClient = RestClient.builder()
 Classification classify(Ticket ticket) { ... }
 ```
 
-Necesita `@EnableResilientMethods`. Con `maxRetries = 2` hay hasta **tres** llamadas: la inicial y dos reintentos.
+Necesita `@EnableResilientMethods`. Con `maxRetries = 2` hay hasta **tres** llamadas: la inicial y dos reintentos. Este ejemplo repite cualquier 5xx y los fallos de conexión, pero no cubre el 429: para respetar `Retry-After` tienes que leer la cabecera tú.
 
 **4. Decide qué pasa si no responde.** Un ticket sin clasificar es mejor que un ticket sin crear.
 

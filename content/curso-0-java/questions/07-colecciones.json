@@ -26,5 +26,18 @@
     ],
     "answer": 2,
     "explanation": "EnumMap mantiene el orden de declaración del enum y es muy compacto. HashMap no garantiza ningún orden, y TreeMap con String ordena alfabéticamente: ABIERTO, CERRADO, EN_CURSO."
+  },
+  {
+    "id": "colecciones-4",
+    "type": "open-answer",
+    "prompt": "Una importación tarda 1 segundo con 10.000 líneas y 100 con 100.000. ¿Qué sospechas y cómo lo comprobarías?",
+    "answer": "Diez veces más datos tardan cien veces más: es cuadrático. Buscaría una operación lineal dentro del bucle, como contains sobre una List, y la cambiaría por un HashSet. Lo comprobaría midiendo otra vez con los dos tamaños: el tiempo tendría que crecer unas diez veces, no cien.",
+    "criteria": [
+      "Reconoce que el tiempo crece de forma cuadrática",
+      "Busca una operación lineal dentro del bucle",
+      "Propone un Set o un Map para esa búsqueda",
+      "Comprueba el cambio midiendo con dos tamaños"
+    ],
+    "explanation": "Con los datos de prueba no se nota. La pista es cómo crece el tiempo, no cuánto tarda una vez."
   }
 ]

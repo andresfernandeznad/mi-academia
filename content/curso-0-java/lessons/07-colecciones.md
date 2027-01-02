@@ -3,13 +3,13 @@ id: colecciones
 title: "Colecciones: List, Set y Map, cuál elegir y su coste"
 minutes: 9
 sources:
-  - https://dev.java/learn/api/collections-framework/
+  - https://dev.java/learn/api/collections-and-streams/collections-framework/
   - https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html
   - https://openjdk.org/jeps/431
 ---
 ## Por qué importa
 
-Importar 100.000 tickets tarda minutos. El motivo: por cada línea se comprueba si el id ya existe con `lista.contains(id)`, que recorre la lista entera. Con un `Set` la misma comprobación es casi instantánea. Elegir la colección es elegir el coste.
+Importar 100.000 tickets tarda muchos segundos y, con el doble, cuatro veces más. El motivo: por cada línea se comprueba si el id ya existe con `lista.contains(id)`, que recorre la lista entera. Con un `Set` la misma comprobación es casi instantánea. Elegir la colección es elegir el coste.
 
 ## Idea central
 
@@ -45,6 +45,6 @@ El segundo error es intentar modificar el resultado de `List.of` o de `stream().
 
 ## Fuentes
 
-- [dev.java: The Collections Framework](https://dev.java/learn/api/collections-framework/)
+- [dev.java: The Collections Framework](https://dev.java/learn/api/collections-and-streams/collections-framework/)
 - [Javadoc de List (listas inmutables)](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/List.html)
 - [JEP 431: Sequenced Collections](https://openjdk.org/jeps/431)

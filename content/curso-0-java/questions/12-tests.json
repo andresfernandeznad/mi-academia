@@ -4,9 +4,9 @@
     "type": "quiz",
     "prompt": "Escribes la clase TicketImporterChecks con varios @Test. Ejecutas mvn test. ¿Qué pasa?",
     "options": [
-      "No se ejecuta: Surefire solo incluye por defecto Test*, *Test, *Tests y *TestCase",
+      "No se ejecuta: el nombre no encaja con los que busca Surefire",
       "Se ejecuta: Surefire busca anotaciones @Test en todas las clases",
-      "Falla la compilación",
+      "Falla la compilación: una clase de test debe acabar en Test",
       "Se ejecuta solo si está en src/test/java/pruebas"
     ],
     "answer": 0,
@@ -25,11 +25,23 @@
     "type": "design-decision",
     "prompt": "Quieres probar que Priority.parse acepta «alta», «ALTA», « Alta » y rechaza «urgentísima». ¿Cómo lo organizas?",
     "options": [
-      "Un @ParameterizedTest para los válidos y un test aparte para el rechazo",
-      "Un único @Test con un bucle sobre todos los casos",
-      "Solo probar «ALTA»: el resto es lo mismo"
+      "Un @ParameterizedTest para los válidos y un test para el rechazo",
+      "Un único @Test con un bucle que recorre todos los casos, también el malo",
+      "Solo probar «ALTA»: el resto de los casos siguen el mismo camino"
     ],
     "answer": 0,
     "explanation": "El test parametrizado informa de cada caso por separado (sabes cuál falló) y el rechazo es otro comportamiento, así que merece su propio test. El bucle se para en el primer fallo y oculta el resto; probar un solo caso deja sin cubrir justo la normalización que quieres comprobar."
+  },
+  {
+    "id": "tests-4",
+    "type": "open-answer",
+    "prompt": "Una IA te entrega diez tests en verde para código que también ha escrito ella. ¿Cómo averiguas si sirven para algo?",
+    "answer": "Rompo el código a propósito, por ejemplo cambiando una condición, y miro si alguno falla. También compruebo que los valores esperados salen de ejemplos que puedo calcular a mano y no de la misma fórmula del código, y que cada test comprueba algo de verdad.",
+    "criteria": [
+      "Propone romper el código y ver si falla algún test",
+      "Comprueba de dónde salen los valores esperados",
+      "Busca tests que no pueden fallar"
+    ],
+    "explanation": "El número de tests y el color verde no dicen nada. Un test vale por los errores que detecta."
   }
 ]

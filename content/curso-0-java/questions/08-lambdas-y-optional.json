@@ -25,11 +25,23 @@
     "type": "design-decision",
     "prompt": "Un ticket puede no tener agente asignado. ¿Cómo lo representas en la clase?",
     "options": [
-      "Campo String agente (nullable) y un accesor Optional<String> agente()",
-      "Campo Optional<String> agente",
-      "Campo String agente con el valor \"\" cuando no hay agente"
+      "Campo que puede ser null y un accesor Optional<String> agente()",
+      "Campo Optional<String> agente, con un accesor que lo devuelve tal cual",
+      "Campo String agente con el valor \"\" cuando todavía no hay agente"
     ],
     "answer": 0,
     "explanation": "Optional está pensado como tipo de retorno: el campo puede ser null por dentro y el accesor obliga a quien llama a tratar la ausencia. Un Optional como campo añade un objeto más y no se serializa bien; la cadena vacía es un valor mágico que nadie recuerda comprobar."
+  },
+  {
+    "id": "lambdas-y-optional-4",
+    "type": "open-answer",
+    "prompt": "Un método buscarAgente devuelve null cuando no hay agente. ¿Qué gana quien lo llama si devuelves Optional, y qué error seguirá siendo posible?",
+    "answer": "El tipo avisa de que puede no haber resultado y ofrece formas de tratarlo, como map, orElse u orElseThrow. Sigue siendo posible llamar a get() sin comprobar, que lanza NoSuchElementException, o devolver null en lugar de Optional.empty().",
+    "criteria": [
+      "Dice que la ausencia queda visible en el tipo de retorno",
+      "Nombra una forma de tratar la ausencia",
+      "Nombra un mal uso que todavía falla"
+    ],
+    "explanation": "Optional no elimina el problema: lo hace visible. Un get() sin pensar es el mismo fallo con otro nombre."
   }
 ]

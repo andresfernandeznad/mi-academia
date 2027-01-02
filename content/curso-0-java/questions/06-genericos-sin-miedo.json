@@ -31,5 +31,17 @@
     ],
     "answer": 0,
     "explanation": "PECS: el origen produce tickets (extends) y el destino los consume (super). Así acepta, por ejemplo, una List<TicketVip> como origen y una List<Object> como destino. La versión con tipos crudos renuncia a la comprobación de tipos."
+  },
+  {
+    "id": "genericos-sin-miedo-4",
+    "type": "open-answer",
+    "prompt": "Una List<Integer> no se puede pasar a un método que pide List<Number>. Explica por qué Java lo impide y cómo cambiarías el método si solo lee.",
+    "answer": "Porque dentro el método podría añadir un Double, que es un Number, y mi lista de enteros quedaría estropeada. Si solo lee, la firma puede ser List<? extends Number>: acepta listas de cualquier subtipo y, a cambio, el compilador no deja añadir.",
+    "criteria": [
+      "Da un ejemplo de lo que se podría estropear si se permitiera",
+      "Propone ? extends Number",
+      "Dice que a cambio no se puede añadir"
+    ],
+    "explanation": "El comodín no es un truco para que compile: cambia permiso de escribir por flexibilidad al leer."
   }
 ]

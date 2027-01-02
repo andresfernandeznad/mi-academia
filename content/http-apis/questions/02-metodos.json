@@ -30,6 +30,18 @@
       "GET /tickets/create?id={id}"
     ],
     "answer": 0,
-    "explanation": "Con la URL conocida de antemano, PUT crea o reemplaza ese recurso y repetirlo no lo duplica. POST a la colección crearía otro ticket en cada intento, y GET nunca debe crear."
+    "explanation": "Con la URL conocida de antemano, PUT crea o reemplaza ese recurso y repetirlo no lo duplica. POST a la colección no lo garantiza por sí solo: haría falta una clave de idempotencia (lección 8). GET nunca debe crear."
+  },
+  {
+    "id": "metodos-4",
+    "type": "open-answer",
+    "prompt": "La app envía una orden, se corta la conexión y no llega respuesta. ¿Qué sabe el cliente, y de qué depende que pueda repetirla?",
+    "answer": "Solo sabe que no ha recibido respuesta: el servidor puede no haberla recibido o haberla cumplido ya. Puede repetirla si es idempotente, porque hacerla dos veces deja el mismo efecto que una. Con GET, PUT o DELETE puede; con un POST, solo si hay otro mecanismo que evite duplicar.",
+    "criteria": [
+      "Dice que la orden puede haberse cumplido ya",
+      "Relaciona poder repetir con que sea idempotente",
+      "Distingue POST de los métodos idempotentes"
+    ],
+    "explanation": "El error es dar por hecho que sin respuesta no ha pasado nada."
   }
 ]

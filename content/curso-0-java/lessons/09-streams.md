@@ -5,7 +5,7 @@ minutes: 9
 sources:
   - https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/package-summary.html
   - https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Collectors.html
-  - https://dev.java/learn/api/streams/
+  - https://dev.java/learn/api/collections-and-streams/streams/
 ---
 ## Por qué importa
 
@@ -33,13 +33,9 @@ Map<Estado, Long> porEstado = tickets.stream()
         .collect(Collectors.groupingBy(Ticket::estado, Collectors.counting()));
 ```
 
-Para que el informe salga en el orden del enum (lección 7), indica el mapa de destino:
+`groupingBy` devuelve un mapa sin orden garantizado. Tiene otra versión, con tres argumentos, que recibe también cómo crear el mapa de destino: búscala en el Javadoc de `Collectors` cuando necesites el orden del enum (lección 7).
 
-```java
-Map<Estado, Long> porEstado = tickets.stream()
-        .collect(Collectors.groupingBy(Ticket::estado,
-                () -> new EnumMap<>(Estado.class), Collectors.counting()));
-```
+`groupingBy` solo crea claves para los valores que **aparecen**: un estado sin tickets no sale, ni siquiera con `EnumMap`. Si el informe necesita los ceros, tienes que ponerlos tú, recorriendo todos los `Estado.values()`.
 
 ## Error típico
 
@@ -51,4 +47,4 @@ Las IA también rellenan listas externas desde `forEach` (`resultado.add(...)`).
 
 - [Javadoc de java.util.stream](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/package-summary.html)
 - [Javadoc de Collectors](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Collectors.html)
-- [dev.java: The Stream API](https://dev.java/learn/api/streams/)
+- [dev.java: The Stream API](https://dev.java/learn/api/collections-and-streams/streams/)

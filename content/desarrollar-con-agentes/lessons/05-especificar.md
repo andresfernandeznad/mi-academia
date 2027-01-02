@@ -13,20 +13,20 @@ sources:
 
 ## Idea central
 
-Para un cambio pequeño basta un buen encargo. Cuando hay varias decisiones, escribe antes una **especificación** corta: define **qué** debe pasar, no cómo programarlo.
+Para un cambio pequeño basta un buen encargo. Cuando hay varias decisiones, escribe antes una **especificación** corta: define **qué** debe pasar, no cómo programarlo. Este ejemplo es de otra función; la de los estancados la decides tú en la práctica.
 
 ```markdown
-# Tickets estancados
-Objetivo: que soporte vea qué tickets nadie ha cerrado a tiempo.
+# Posibles duplicados
+Objetivo: que soporte vea qué avisos pueden ser la misma avería.
 
 ## Criterios
-1. Estancado: no cerrado y creado hace MÁS de 14 días.
-2. Con 14 días justos, no aparece.
-3. Orden: el más antiguo primero; si empatan, por id.
-4. Sin estancados, la sección no se imprime.
+1. Posible duplicado: mismo cliente y mismo asunto, con MENOS de 24 horas entre los dos.
+2. Con 24 horas justas, no se marca.
+3. En el asunto no cuentan las mayúsculas ni los espacios de los extremos.
+4. Solo se marca el segundo. Los dos se conservan.
 
 ## Fuera de alcance
-- Enviar avisos. Configurar el plazo.
+- Unir o borrar avisos. Configurar el plazo.
 ```
 
 Lo valioso son los **criterios comprobables**, los **casos límite** y lo que queda **fuera de alcance**. Cada criterio se convertirá en un test.

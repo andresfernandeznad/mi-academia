@@ -31,5 +31,17 @@
     ],
     "answer": 2,
     "explanation": "El negocio tolera una hora de retraso, así que max-age=3600 elimina casi todas las peticiones con un riesgo conocido. no-store descarta la caché sin necesidad y no poner nada deja la decisión a cada caché."
+  },
+  {
+    "id": "cache-4",
+    "type": "open-answer",
+    "prompt": "Un cliente ve en su pantalla los datos de otro. La respuesta llevaba Cache-Control: max-age=600 y pasa por una CDN. ¿Qué ha ocurrido y qué pondrías?",
+    "answer": "La CDN guarda una copia compartida, y durante diez minutos entrega a todos la primera respuesta. max-age dice cuánto dura, no quién puede guardarla. Pondría private para que solo la guarde el navegador y no-cache para que pregunte antes de reutilizarla; o no-store si no debe quedar guardada.",
+    "criteria": [
+      "Explica que una caché compartida ha reutilizado la respuesta",
+      "Propone private o no-store",
+      "Distingue cuánto dura de quién puede guardarla"
+    ],
+    "explanation": "Bajar max-age solo reduce el tiempo durante el que se filtran datos."
   }
 ]

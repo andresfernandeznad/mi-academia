@@ -17,7 +17,7 @@
     "type": "quiz",
     "prompt": "Has corregido el mismo error dos veces y el tercer intento sigue mal. ¿Qué suele funcionar mejor?",
     "options": [
-      "Una sesión limpia con un encargo mejor",
+      "Abrir una sesión limpia con un encargo que incluya lo aprendido",
       "Repetir la corrección con más énfasis y en mayúsculas",
       "Pedirle que piense más despacio y se esfuerce más",
       "Seguir en la misma sesión para que no pierda el contexto"
@@ -36,5 +36,17 @@
     ],
     "answer": 1,
     "explanation": "La tarea no tiene relación. Lo que conviene conservar entre sesiones debe estar en las instrucciones del repositorio, no en una conversación larga. Pedirle que olvide no saca nada de la ventana."
+  },
+  {
+    "id": "contexto-agente-4",
+    "type": "open-answer",
+    "prompt": "Llevas dos correcciones sobre lo mismo y el agente sigue sin acertar. ¿Qué haces y por qué no corriges una tercera vez?",
+    "answer": "Empiezo una sesión limpia con un encargo mejor, que incluya lo que he aprendido de los intentos. En la sesión actual, el agente sigue leyendo sus propuestas fallidas y mis correcciones, y ese ruido pesa en lo siguiente.",
+    "criteria": [
+      "Propone empezar una sesión nueva",
+      "Lleva al encargo nuevo lo aprendido",
+      "Explica que los intentos fallidos siguen en el contexto"
+    ],
+    "explanation": "Empezar de cero con el mismo encargo repite el resultado. Lo que cambia las cosas es lo que añades."
   }
 ]

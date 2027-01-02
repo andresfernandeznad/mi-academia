@@ -31,5 +31,17 @@
     ],
     "answer": 0,
     "explanation": "Cualquiera puede escribir una incidencia, así que lee contenido no fiable. Quitarle los secretos y dejar la fusión a una persona rompe la combinación peligrosa. Los tests no detectan una puerta trasera."
+  },
+  {
+    "id": "inyeccion-instrucciones-4",
+    "type": "open-answer",
+    "prompt": "Quieres que un agente lea los tickets de los clientes y les responda por correo. ¿Dónde está el riesgo y cómo lo diseñarías?",
+    "answer": "El ticket lo escribe un desconocido y puede traer instrucciones. Si además el agente accede a datos de otros clientes y puede enviar correos, alguien podría sacarlos. Quitaría uno de los tres ingredientes: solo ve los datos de ese cliente, o escribe un borrador que envía una persona. Pedirle que ignore órdenes ajenas no es suficiente.",
+    "criteria": [
+      "Identifica que el texto del ticket no es de fiar",
+      "Nombra el acceso a datos o la posibilidad de enviar como lo que completa el riesgo",
+      "Propone un límite fuera del texto: permisos, datos o una persona que aprueba"
+    ],
+    "explanation": "La defensa que se propone casi siempre es mejorar el prompt, y compite en el mismo terreno que el ataque."
   }
 ]

@@ -26,16 +26,15 @@ Versión del 2 de enero de 2027. Este documento dice **qué falta y en qué orde
 
 ## Qué falla hoy
 
-Comprobado en el código el 30 de diciembre de 2026, incluidos los PR 1, 2 y 3, aún sin fusionar.
+Comprobado en el código el 30 de diciembre de 2026 y actualizado el 2 de enero de 2027.
 
 | Qué pasa | A quién afecta | Se arregla en |
 | --- | --- | --- |
-| La sincronización no funciona: el proyecto de Supabase ya no existe | A todos | A1 |
+| La sincronización se ha movido al proyecto de Supabase de `studyplanner`; falta confirmarla con un segundo dispositivo | A todos | A1 |
 | ~~El progreso del navegador no está separado por cuenta. Si entra otra persona en el mismo dispositivo, se sube a su cuenta el progreso de la anterior~~ | A quien comparta dispositivo | A2, hecho |
 | ~~«Superado» del Curso 0 consulta siempre el repositorio de Andrés~~ | A cualquier otra persona | A3, hecho |
 | No hay bienvenida, ni explicación del método, ni prueba de nivel | A quien llega nuevo | B1, B2, B7 |
-| Las lecciones ya escritas solo tienen preguntas de elegir: la app ya admite respuestas abiertas y revisar un cambio | A todos | C1, C2 |
-| Solo hay contenido para 4 de los 25 módulos | A todos | C3, D |
+| Solo hay contenido y ejercicio para 4 de los 25 módulos; el de 0.2 no tiene corrección automática | A todos | C3, D |
 
 ## El método que la app tiene que apoyar
 
@@ -92,10 +91,10 @@ Sin esto no se debe invitar a nadie más.
 
 | Id | Qué | Tamaño | Hecho cuando |
 | --- | --- | --- | --- |
-| C1 | **Hecho en la app;** falta añadirlas a las lecciones ya escritas. **Respuesta abierta:** escribes, ves la respuesta modelo con sus criterios y te autoevalúas | M | El validador admite el tipo y cada lección nueva incluye al menos una |
-| C2 | **Hecho en la app;** falta una por módulo ya escrito. **Revisar un cambio completo:** un diff con varios fallos o ninguno, y marcas dónde está cada uno | L | Distingue fallos encontrados, omitidos y falsas alarmas, y es usable a 390 px |
+| C1 | **Hecho,** en todas las lecciones publicadas. **Respuesta abierta:** escribes, ves la respuesta modelo con sus criterios y te autoevalúas | M | El validador admite el tipo y cada lección nueva incluye al menos una |
+| C2 | **Hecho,** con una por módulo publicado. **Revisar un cambio completo:** un diff con varios fallos o ninguno, y marcas dónde está cada uno | L | Distingue fallos encontrados, omitidos y falsas alarmas, y es usable a 390 px |
 | C3 | **Empezado: módulo 1.1.** **Repositorio `helpdesk-ia`** (Spring Boot + Angular) con el proyecto de cada módulo, sus tests y su workflow | L | Otra persona lo copia, resuelve un módulo y la app se lo marca como superado |
-| C4 | **Guía de ejercicio en dos partes:** a mano y con un agente. **Hecho:** la guía con finalidad, objetivos, resultado del último push y portfolio, en todos los módulos con ejercicio. **Falta:** las dos partes en un mismo módulo | M | El módulo 1.1 tiene sus dos partes y se siguen sin leer el repositorio entero |
+| C4 | **Guía de ejercicio en dos partes:** a mano y con un agente. **Hecho:** la guía con finalidad, objetivos, resultado del último push y portfolio, en todos los módulos con ejercicio. Las dos partes, en 1.1. **Falta:** comprobar que otra persona las sigue | M | El módulo 1.1 tiene sus dos partes y se siguen sin leer el repositorio entero |
 | C5 | **Hecho.** **Preguntar a tu propia IA:** botón que copia un prompt con la lección y la orden de guiar sin dar la solución | S | Funciona con cualquier asistente y la app no llama a ninguna API |
 | C6 | **Hecho en la app,** con los retos de 0.1, 0.2, 1.1 y 1.2; cada módulo nuevo trae el suyo. **Reto a los 30 días:** ejercicio corto sin ayuda, distinto del original, que propone la pantalla «Hoy» | M | La página del módulo muestra si está superado, demostrado o por reforzar |
 
@@ -116,9 +115,9 @@ El temario pasa a **25 módulos y unas 405 horas**, repartidas en un tronco com�
 
 | Orden | Módulos | Estado |
 | --- | --- | --- |
-| 1 | 0.1 Java esencial | Hecho |
-| 2 | 1.1 HTTP y APIs | Lecciones y proyecto publicados, con una guía de Spring Boot de 5 lecciones antes del proyecto; faltan las respuestas abiertas (C1) de las 15 primeras lecciones y la revisión de cambios (C2) |
-| 3 | **0.2 Desarrollar con agentes** (nuevo) | 15 lecciones escritas, con una práctica guiada sobre la CLI del Curso 0; faltan las respuestas abiertas (C1) y la revisión de cambios (C2). Caduca antes que el resto: revisarlo en marzo de 2027 |
+| 1 | 0.1 Java esencial | Lecciones, preguntas abiertas, revisión de un cambio y proyecto publicados. Su parte con agente es el ejercicio de 0.2 |
+| 2 | 1.1 HTTP y APIs | Lecciones y proyecto publicados, con una guía de Spring Boot de 5 lecciones antes del proyecto |
+| 3 | **0.2 Desarrollar con agentes** (nuevo) | 15 lecciones escritas, con una práctica guiada sobre la CLI del Curso 0. Caduca antes que el resto: revisarlo en marzo de 2027 |
 | 4 | 1.2 Bases de datos, **1.3 Spring Boot y persistencia** (nuevo), 1.4 Concurrencia, 1.5 Seguridad web | 1.2 publicado: 15 lecciones, proyecto y reto. El resto, pendiente; el siguiente es 1.3 |
 | 5 | 2.1 Angular, 2.2 Tests, 2.3 Observabilidad y despliegue, **2.4 Nube e infraestructura** (nuevo) | Pendiente |
 | 6 | **5.1 Descubrir qué construir** (nuevo) | Pendiente; se adelanta para decidir con usuarios qué hace la IA de la fase 4 |
@@ -126,6 +125,8 @@ El temario pasa a **25 módulos y unas 405 horas**, repartidas en un tronco com�
 | 8 | 4.1 LLMs, 4.2 RAG, 4.3 Evaluación, **4.4 Agentes y seguridad de LLM** (nuevo) | Pendiente |
 | Salida product engineer | **5.2 UX y accesibilidad, 5.3 Métricas y experimentos, 5.4 React para quien viene de Angular** (nuevos) | Pendiente |
 | Salida FDE | **6.1 Python para IA y datos, 6.2 Integrar sistemas de un cliente, 6.3 Llevar un despliegue con un cliente** (nuevos) | Pendiente |
+
+Es el orden en que se escribe. Se estudia en el orden de los módulos en la app, salvo 5.1, que va antes de la fase 3. Antes de publicar 5.1, «Hoy» tiene que respetar ese orden; entonces se quita el aviso de [COMO-ESTUDIAR.md](COMO-ESTUDIAR.md).
 
 **Por qué 1.3 va después de Bases de datos.** JPA genera SQL por ti: para saber si lo hace bien hay que entender antes tablas, índices y transacciones. Además, el proyecto de HTTP guarda los avisos en memoria a propósito. En 1.2 se diseña el esquema y en 1.3 la aplicación empieza a usarlo.
 
@@ -173,7 +174,7 @@ Son **funciones de la plataforma, no temario**: no añaden módulos ni horas de 
 | **Invitar a otra persona** | Hitos A y B, C3, C4 y las fases 0 y 1 con contenido |
 | **Completa** | Hitos A a D y F, y la comprobación con otra persona. El hito E no termina: es mantenimiento |
 
-**Siguientes pasos, en orden:** confirmar la sincronización (A1), probar el proyecto de HTTP con una copia resuelta (C3), escribir 1.3 y los módulos siguientes con sus proyectos, y después F1 y F2. El resto sigue el orden de los hitos, con F3 a F5 a continuación de las tareas en las que se apoyan.
+**Siguientes pasos, en orden:** confirmar la sincronización (A1), probar el proyecto de HTTP con una copia resuelta (C3), escribir 1.3 y los módulos siguientes con sus proyectos, y probar F2 con un segundo agente. El resto sigue el orden de los hitos, con F3 a F5 a continuación de las tareas en las que se apoyan.
 
 ## Decisiones pendientes
 

@@ -5,7 +5,7 @@ minutes: 9
 sources:
   - https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/package-summary.html
   - https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/format/DateTimeFormatter.html
-  - https://dev.java/learn/date-time/
+  - https://dev.java/learn/api/date-time-regex/date-time/
 ---
 ## Por qué importa
 
@@ -33,7 +33,9 @@ creado.plusDays(1);                  // 25/10 a las 10:00: mismo reloj, día sig
 creado.plus(Duration.ofHours(24));   // 25/10 a las 09:00: 24 horas reales
 ```
 
-Al formatear, `yyyy` es el año; `YYYY` es el **año de la semana ISO**, que cambia antes o después que el año de calendario:
+Para leer una fecha ISO (`AAAA-MM-DD`) basta `LocalDate.parse("2026-10-30")`. Si el texto no es una fecha válida (`30/10/2026`, o un 30 de febrero), lanza `DateTimeParseException`. Es *unchecked*, pero **no** hereda de `IllegalArgumentException`: si solo capturas esta, la otra se escapa.
+
+Al formatear, `yyyy` es el año; `YYYY` es el **año de la semana**, que depende del idioma configurado (en España, la semana ISO) y cambia antes o después que el año de calendario:
 
 ```java
 DateTimeFormatter.ofPattern("dd/MM/YYYY").format(LocalDate.of(2025, 12, 29));
@@ -44,10 +46,10 @@ DateTimeFormatter.ofPattern("dd/MM/YYYY").format(LocalDate.of(2025, 12, 29));
 
 Usar `LocalDateTime.now()` para registrar cuándo ocurrió algo: en un servidor en UTC y un usuario en Madrid, las horas no cuadran y los cambios de hora generan duplicados o huecos.
 
-Las IA siguen generando `java.util.Date` y `SimpleDateFormat`, que son mutables, no son seguros entre hilos y no tienen zona explícita. Son APIs de Java 1.1; en código nuevo, siempre `java.time`.
+Las IA siguen generando `java.util.Date` y `SimpleDateFormat`, que son mutables, no son seguros entre hilos y no tienen zona explícita. Son de las primeras versiones de Java; en código nuevo, siempre `java.time`.
 
 ## Fuentes
 
 - [Javadoc de java.time](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/package-summary.html)
 - [Javadoc de DateTimeFormatter (patrones y Y frente a y)](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/format/DateTimeFormatter.html)
-- [dev.java: The Date Time API](https://dev.java/learn/date-time/)
+- [dev.java: The Date Time API](https://dev.java/learn/api/date-time-regex/date-time/)

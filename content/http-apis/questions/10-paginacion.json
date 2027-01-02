@@ -31,5 +31,18 @@
     ],
     "answer": 2,
     "explanation": "Nadie salta a la página 7 en un desplazamiento infinito, y el cursor no repite filas cuando entran tickets nuevos. El total no se muestra, así que no hace falta calcularlo."
+  },
+  {
+    "id": "paginacion-4",
+    "type": "open-answer",
+    "prompt": "En un listado con ?limit=20&offset=20, entran tres tickets nuevos mientras alguien pasa de la primera página a la segunda. ¿Qué ve y cómo lo evita un cursor?",
+    "answer": "Como los nuevos van primero, todo baja tres puestos y los tres últimos de la primera página se repiten en la segunda. Un cursor no cuenta posiciones: guarda el último elemento visto y pide los siguientes a partir de él. Necesita un orden sin empates, por ejemplo fecha e id.",
+    "criteria": [
+      "Explica que las posiciones se desplazan",
+      "Dice que se repiten elementos en la página siguiente",
+      "Explica que el cursor parte del último visto",
+      "Menciona el desempate"
+    ],
+    "explanation": "Si se borraran tickets en lugar de entrar, no verías repetidos: te saltarías algunos, y eso se nota menos."
   }
 ]

@@ -31,5 +31,17 @@
     ],
     "answer": 1,
     "explanation": "El CSV con comillas tiene muchos casos límite, y una librería madura ya los resuelve. Si tu formato nunca lleva comillas, split basta. La pregunta es si hace falta, no si las dependencias son malas."
+  },
+  {
+    "id": "dependencias-inventadas-4",
+    "type": "open-answer",
+    "prompt": "Dos IA distintas te recomiendan la misma librería, y existe en Maven Central. ¿Por qué no es suficiente para añadirla?",
+    "answer": "Porque los modelos comparten nombres inventados, así que coincidir no prueba nada, y quien ataca publica justo un paquete con ese nombre para que exista. Buscaría el enlace desde la documentación oficial del proyecto, miraría versiones, mantenedores y licencia, y antes que nada si me hace falta.",
+    "criteria": [
+      "Explica que la coincidencia entre modelos no prueba nada",
+      "Explica que existir no prueba que sea la auténtica",
+      "Propone comprobarlo desde la documentación oficial del proyecto"
+    ],
+    "explanation": "«¿Hace falta?» suele quedar fuera, y es la pregunta más barata."
   }
 ]

@@ -4,7 +4,7 @@ title: "Records e inmutabilidad: cuándo record y cuándo clase"
 minutes: 8
 sources:
   - https://openjdk.org/jeps/395
-  - https://dev.java/learn/records/
+  - https://dev.java/learn/language/oop/records/
 ---
 ## Por qué importa
 
@@ -48,4 +48,4 @@ Las IA tienden a convertir los records en clases con setters o a usar `@Data` de
 ## Fuentes
 
 - [JEP 395: Records](https://openjdk.org/jeps/395)
-- [dev.java: Using Record to Model Immutable Data](https://dev.java/learn/records/)
+- [dev.java: Using Record to Model Immutable Data](https://dev.java/learn/language/oop/records/)

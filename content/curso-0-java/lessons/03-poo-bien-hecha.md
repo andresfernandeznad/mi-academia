@@ -3,8 +3,8 @@ id: poo-bien-hecha
 title: "POO bien hecha: interfaces, composición, equals y hashCode"
 minutes: 9
 sources:
-  - https://dev.java/learn/interfaces/
-  - https://dev.java/learn/inheritance/
+  - https://dev.java/learn/language/oop/interfaces/
+  - https://dev.java/learn/language/oop/inheritance/
   - https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html
 ---
 ## Por qué importa
@@ -41,10 +41,10 @@ La herencia acopla la subclase a los detalles internos de su padre. Resérvala p
 
 Redefinir `equals` sin `hashCode`: dos etiquetas «iguales» acaban en cajones distintos y `set.contains(new Etiqueta("bug"))` devuelve `false`. Si es un objeto de datos, un `record` (lección 4) genera los dos correctamente.
 
-Otro clásico, que las IA generan cuando les pides «una lista que cuente lo que se añade», es heredar de una colección y redefinir `add` y `addAll`. `HashSet.addAll` llama internamente a `add`, así que cada elemento se cuenta dos veces. Con composición (una clase que *tiene* un `Set`) ese acoplamiento oculto desaparece.
+Otro clásico, que las IA generan cuando les pides «un conjunto que cuente lo que se añade», es heredar de una colección y redefinir `add` y `addAll`. `HashSet.addAll` llama internamente a `add`, así que cada elemento se cuenta dos veces. Con composición (una clase que *tiene* un `Set`) ese acoplamiento oculto desaparece.
 
 ## Fuentes
 
-- [dev.java: Interfaces](https://dev.java/learn/interfaces/)
-- [dev.java: Inheritance](https://dev.java/learn/inheritance/)
+- [dev.java: Interfaces](https://dev.java/learn/language/oop/interfaces/)
+- [dev.java: Inheritance](https://dev.java/learn/language/oop/inheritance/)
 - [Javadoc de Object: contrato de equals y hashCode](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/Object.html)

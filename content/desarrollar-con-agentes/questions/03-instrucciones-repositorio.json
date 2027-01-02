@@ -31,5 +31,16 @@
     ],
     "answer": 2,
     "explanation": "Un «nunca» no puede depender de que el modelo lo recuerde. Una regla de denegación la aplica el arnés. Y como un script podría abrir el fichero igualmente, lo más seguro es que el secreto no esté ahí."
+  },
+  {
+    "id": "instrucciones-repositorio-4",
+    "type": "open-answer",
+    "prompt": "En AGENTS.md pone «nunca hagas push a main» y el agente lo ha hecho. ¿Qué ha fallado y cómo lo arreglas?",
+    "answer": "Ha fallado confiar en una instrucción para algo que no admite excepciones: el fichero es contexto y el modelo suele seguirlo, pero nada le obliga. Lo arreglo donde no dependa del modelo: protegiendo main en el servidor y denegando ese comando en los permisos. La frase puede quedarse como explicación.",
+    "criteria": [
+      "Dice que las instrucciones son contexto, no una garantía",
+      "Propone un control que no dependa del modelo, como proteger la rama o los permisos"
+    ],
+    "explanation": "Escribirlo en mayúsculas o repetirlo es la reacción habitual, y deja el mismo agujero."
   }
 ]

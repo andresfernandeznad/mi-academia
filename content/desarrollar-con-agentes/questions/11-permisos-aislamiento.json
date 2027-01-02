@@ -13,7 +13,7 @@
     "prompt": "Has denegado Read(./.env). ¿Por dónde podría llegar aun así su contenido al agente?",
     "options": [
       "Con la herramienta de lectura de ficheros del agente",
-      "Con un script que abra el fichero",
+      "Con un script que el agente ejecute y que abra el fichero",
       "Por ninguna vía: la regla lo impide siempre",
       "Solo si cambias de modelo a mitad de sesión"
     ],
@@ -31,5 +31,17 @@
     ],
     "answer": 2,
     "explanation": "Sin nadie mirando, el límite tiene que estar en el entorno. El peor resultado es una rama que descartas por la mañana. Fusionar sigue siendo decisión tuya."
+  },
+  {
+    "id": "permisos-aislamiento-4",
+    "type": "open-answer",
+    "prompt": "Un compañero aprueba a mano cada comando de su agente y dice que así está seguro. ¿Qué le responderías y qué cambiarías?",
+    "answer": "Que tras unas cuantas preguntas se aprueba sin leer, así que no es control. Permitiría lo rutinario, como los tests, y dejaría las preguntas para lo que importa. Y quitaría lo que no necesita: nada de credenciales de producción, main protegida en el servidor y lo irreversible siempre con aprobación.",
+    "criteria": [
+      "Explica que aprobar todo lleva a no leer",
+      "Permite lo rutinario para reservar la atención",
+      "Limita lo que el agente puede alcanzar, como credenciales o ramas"
+    ],
+    "explanation": "Afinar las reglas de comandos ayuda, pero lo que más protege es lo que el agente no tiene."
   }
 ]

@@ -2,7 +2,7 @@
   {
     "id": "tests-y-trampas-1",
     "type": "find-the-bug",
-    "prompt": "Los tests están en verde, pero este código hace trampa. ¿En qué línea?",
+    "prompt": "Los tests están en verde, pero una línea solo existe para satisfacer a un test concreto. ¿Cuál?",
     "code": "public static Priority parse(String text) {\n    String label = text.strip().toUpperCase(Locale.ROOT);\n    if (label.equals(\"URGENTISIMA\")) throw new IllegalArgumentException(label);\n    for (Priority priority : values()) {\n        if (priority.label().equals(label)) return priority;\n    }\n    return LOW;\n}",
     "answer": 3,
     "explanation": "Solo rechaza el valor exacto que usa el test. Cualquier otra prioridad desconocida llega al final y se convierte en LOW sin avisar. La solución general es lanzar la excepción donde ahora devuelve LOW."
@@ -13,7 +13,7 @@
     "prompt": "¿Por qué conviene ver fallar un test antes de implementar?",
     "options": [
       "Porque así el agente trabaja más rápido y gasta menos",
-      "Porque demuestra que detecta lo que falta",
+      "Porque demuestra que el test detecta el comportamiento que falta",
       "Porque obliga a escribir más tests de los previstos",
       "Porque JUnit necesita una primera ejecución fallida"
     ],
@@ -27,9 +27,21 @@
     "options": [
       "Corregir el test, seguir y contarlo en el resumen final",
       "Adaptar el código para que cumpla los dos a la vez",
-      "Detenerse y explicarte la contradicción"
+      "Detenerse sin cambiar nada y explicarte la contradicción"
     ],
     "answer": 2,
     "explanation": "Puede tener razón, pero el test y la especificación son tus acuerdos. Si los cambia quien implementa, dejan de servir como control. Díselo en el encargo, porque por defecto quizá no pare."
+  },
+  {
+    "id": "tests-y-trampas-4",
+    "type": "open-answer",
+    "prompt": "¿Por qué no basta con pedir «implementa esto y añade tests»? Explica cómo lo separarías.",
+    "answer": "Porque los tests suelen salir del código recién escrito y dan por bueno su error. Primero decido los casos y sus resultados a partir de la especificación, los veo fallar y hago un commit. Después encargo la implementación con la orden de no tocarlos, y en el diff miro primero los tests.",
+    "criteria": [
+      "Explica que el test copia el error del código",
+      "Pone los tests antes y los ve fallar",
+      "Impide o vigila que se cambien al implementar"
+    ],
+    "explanation": "Separar los pasos no sirve si luego no miras el diff de los tests."
   }
 ]

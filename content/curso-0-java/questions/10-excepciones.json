@@ -5,9 +5,9 @@
     "prompt": "En un try-with-resources falla el cuerpo y, al cerrar, también falla close(). ¿Qué excepción recibe quien llama?",
     "options": [
       "La del cuerpo, con la de close() como suprimida",
-      "La de close(), porque ocurre la última",
-      "Una excepción nueva que envuelve las dos",
-      "Ninguna: try-with-resources las ignora"
+      "La de close(), porque es la última que ocurre",
+      "Una excepción nueva que envuelve a las otras dos",
+      "Ninguna: try-with-resources las captura y las ignora"
     ],
     "answer": 0,
     "explanation": "Se propaga la excepción original y la del cierre se añade con addSuppressed. Las dos quedan disponibles: getSuppressed() devuelve la segunda."
@@ -31,5 +31,41 @@
     ],
     "answer": 1,
     "explanation": "Una línea mal formada es un caso esperado, no excepcional: modelarla como dato permite importar lo válido e informar de todo lo inválido de una vez. Abortar castiga 9.999 líneas buenas por una mala, y saltarla en silencio oculta el problema."
+  },
+  {
+    "id": "excepciones-4",
+    "type": "open-answer",
+    "prompt": "Importas 10.000 líneas y el código tiene un solo try/catch (Exception e) alrededor de todo el bucle. Explica qué dos problemas tiene y dónde pondrías el control de errores.",
+    "answer": "El primero: la primera línea mala detiene el resto. El segundo: al capturar Exception también escondo mis propios fallos, como un NullPointerException. Pondría el try dentro del bucle, alrededor de una línea, capturando solo las excepciones que produce un dato incorrecto, y guardaría el número de línea y el motivo.",
+    "criteria": [
+      "Dice que un error detiene las líneas siguientes",
+      "Dice que capturar Exception oculta fallos de programación",
+      "Pone el control dentro del bucle, línea a línea",
+      "Conserva qué línea falló y por qué"
+    ],
+    "explanation": "Mover el try dentro del bucle y dejar Exception es lo más frecuente: la importación continúa, pero un fallo tuyo parecerá un dato malo."
+  },
+  {
+    "id": "excepciones-5",
+    "type": "review-change",
+    "prompt": "Se encargó una clase que guarda y lee las líneas de un informe. El fichero se cierra siempre, también si falla la escritura. Si no se puede escribir o leer, quien llama recibe una excepción con la ruta y la causa original. Marca lo que no cumple el encargo.",
+    "code": "+final class ReportFile {\n+    private final Path path;\n+\n+    ReportFile(Path path) {\n+        this.path = path;\n+    }\n+\n+    void save(List<String> rows) {\n+        try {\n+            var out = Files.newBufferedWriter(path);\n+            for (var row : rows) {\n+                out.write(row);\n+                out.newLine();\n+            }\n+            out.close();\n+        } catch (IOException e) {\n+            throw new UncheckedIOException(\"No se pudo guardar \" + path, e);\n+        }\n+    }\n+\n+    List<String> load() {\n+        try {\n+            return Files.readAllLines(path);\n+        } catch (IOException e) {\n+            return List.of();\n+        }\n+    }\n+}",
+    "issues": [
+      {
+        "lines": [
+          10,
+          15
+        ],
+        "explanation": "Si write lanza una excepción, close() no llega a ejecutarse y el fichero queda abierto. Con try-with-resources se cierra siempre."
+      },
+      {
+        "lines": [
+          24,
+          25
+        ],
+        "explanation": "Un fichero que falta o sin permisos parece un informe vacío. Quien llama no se entera del fallo: se pierden la ruta y la causa."
+      }
+    ],
+    "explanation": "El catch de save está bien: conserva la ruta y pasa e como causa. Los dos fallos no se ven cuando todo va bien; para encontrarlos, pregunta en cada línea qué pasa si falla."
   }
 ]

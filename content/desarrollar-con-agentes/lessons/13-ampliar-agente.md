@@ -21,7 +21,7 @@ Por tercera vez pegas los mismos pasos para preparar una versión. Y por tercera
 | **Servidor MCP** | La información o la acción está en otro sistema | Consultar el gestor de incidencias |
 | **Subagente** | Conviene un contexto aparte | Revisar un cambio sin haberlo escrito |
 
-Una **skill** es una carpeta con un `SKILL.md`. El agente ve su nombre y su descripción, y lee el resto solo si la necesita, así que ocupa poco. Claude Code y Codex usan ese mismo fichero.
+Una **skill** es una carpeta con un `SKILL.md`. El agente ve su nombre y su descripción, y lee el resto solo si la necesita, así que ocupa poco. Claude Code y Codex usan ese mismo formato, en carpetas distintas: `.claude/skills` y `.agents/skills`.
 
 Un **hook** lo ejecuta el arnés en un momento fijo, por ejemplo antes de usar una herramienta. Por eso sirve para imponer y una instrucción, no.
 

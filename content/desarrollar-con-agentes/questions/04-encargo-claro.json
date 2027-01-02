@@ -31,5 +31,18 @@
     ],
     "answer": 0,
     "explanation": "La incertidumbre está en el diagnóstico, no en el código. Pedir primero mediciones y opciones te deja a ti la decisión y evita revisar tres implementaciones."
+  },
+  {
+    "id": "encargo-claro-4",
+    "type": "open-answer",
+    "prompt": "Convierte «la exportación va lenta, arréglala» en un encargo que puedas comprobar. Inventa los datos que necesites.",
+    "answer": "Objetivo: exportar 50.000 tickets tarda 90 segundos y debe bajar de 10. Contexto: ocurre en TicketExporter; creo que hace una consulta por ticket, pero no lo he medido. Restricciones: mismo formato de fichero y sin dependencias nuevas. Hecho cuando: la misma medición, antes y después, baja de 10 segundos y los tests siguen en verde.",
+    "criteria": [
+      "Describe el problema con un dato, no solo la solución",
+      "Separa lo que sabes de lo que supones",
+      "Pone al menos una restricción",
+      "Dice cómo se comprueba que está hecho"
+    ],
+    "explanation": "Lo que más se olvida es separar la sospecha del hecho. Si afirmas la causa, el agente arreglará eso aunque no sea."
   }
 ]

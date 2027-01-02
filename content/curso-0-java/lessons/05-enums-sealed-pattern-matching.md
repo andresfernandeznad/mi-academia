@@ -25,6 +25,10 @@ String etiqueta = switch (estado) {
 };
 ```
 
+Ojo: un `switch` usado como *sentencia*, sin devolver un valor, compila aunque falten casos del enum.
+
+Un enum también puede tener campos, constructor y métodos: cada constante se crea una sola vez con sus datos. `values()` devuelve todas las constantes en el orden en que están declaradas, y `valueOf("ABIERTO")` busca por el **nombre** de la constante, no por sus campos.
+
 Si cada caso lleva datos distintos, usa una **interfaz sellada** (Java 17) con records. `permits` fija la lista cerrada de implementaciones:
 
 ```java
@@ -46,7 +50,7 @@ String describir(Evento e) {
 }
 ```
 
-Si mañana añades `record Escalado(...) implements Evento`, cada `switch` que no lo trate deja de compilar.
+Si mañana añades `record Escalado(...) implements Evento` y lo incluyes en `permits`, cada `switch` que no lo trate deja de compilar.
 
 ## Error típico
 

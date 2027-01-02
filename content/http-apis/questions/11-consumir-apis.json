@@ -31,5 +31,17 @@
     ],
     "answer": 2,
     "explanation": "Registrar el problema es lo esencial para el usuario; clasificarlo es una mejora. Aislar lo opcional evita que la caída de otro servicio se convierta en la tuya."
+  },
+  {
+    "id": "consumir-apis-4",
+    "type": "open-answer",
+    "prompt": "El servicio que clasifica tickets tarda 40 segundos en responder. Explica cómo puede acabar tirando tu aplicación y qué dos medidas tomarías.",
+    "answer": "Cada petición ocupa un hilo mientras espera. Si llegan más de las que terminan, se agotan los hilos y dejan de responder también las pantallas que no usan ese servicio. Pondría un límite de tiempo corto y decidiría qué pasa si se supera, como guardar el ticket sin clasificar. Los reintentos, pocos, espaciados y en una sola capa.",
+    "criteria": [
+      "Explica que las esperas agotan hilos u otros recursos compartidos",
+      "Propone un límite de tiempo",
+      "Propone qué hacer cuando no responde, sin bloquear al usuario"
+    ],
+    "explanation": "Añadir reintentos sin límite de tiempo empeora la caída: más esperas para el mismo servicio saturado."
   }
 ]

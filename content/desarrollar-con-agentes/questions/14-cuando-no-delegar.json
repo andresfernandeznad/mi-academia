@@ -36,5 +36,18 @@
     ],
     "answer": 1,
     "explanation": "Así aprendes lo que necesitas para revisar los casos que delegues después. Delegarlo entero te deja aprobando algo que no sabes juzgar."
+  },
+  {
+    "id": "cuando-no-delegar-4",
+    "type": "open-answer",
+    "prompt": "Tienes que añadir inicio de sesión y nunca lo has hecho. ¿Qué parte harías tú, cuál delegarías y en qué orden?",
+    "answer": "Primero pediría que me explique cómo funciona y haría yo un caso pequeño, porque es justo lo que no sabría revisar y un error tiene consecuencias graves. Decidiría yo quién puede hacer qué. Después delegaría lo repetitivo, como la pantalla o más casos de prueba, y revisaría línea a línea lo que toque permisos.",
+    "criteria": [
+      "No delega de entrada lo que no entiende",
+      "Tiene en cuenta qué pasa si está mal",
+      "Delega alguna parte que sí puede comprobar",
+      "Usa la IA para entender, no solo para obtener código"
+    ],
+    "explanation": "«No usar IA» tampoco es la respuesta: puede explicar y buscar mientras decides tú."
   }
 ]
