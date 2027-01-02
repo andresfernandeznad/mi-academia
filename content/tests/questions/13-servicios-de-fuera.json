@@ -1,0 +1,52 @@
+[
+  {
+    "id": "servicios-de-fuera-1",
+    "type": "quiz",
+    "prompt": "El proveedor de SMS corta la conexión después de recibir tu petición. ¿Qué sabes?",
+    "options": [
+      "Que no ha enviado el mensaje: sin respuesta, no hay envío",
+      "Que lo ha enviado: si cortó, es que ya había terminado",
+      "Nada seguro: puede haberlo enviado o no",
+      "Que tu petición estaba mal y por eso la rechazó"
+    ],
+    "answer": 2,
+    "explanation": "Por eso se repite con la misma clave de idempotencia, y por eso un test comprueba que la clave va y que no cambia."
+  },
+  {
+    "id": "servicios-de-fuera-2",
+    "type": "quiz",
+    "prompt": "¿Qué fallo NO encontraría un test que sustituye el cliente HTTP por un doble de Mockito?",
+    "options": [
+      "Que se llama al proveedor dos veces por cada aviso",
+      "Que se le pide escribir al teléfono de otra persona",
+      "Que no se llama cuando la bici ya está entregada",
+      "Que el JSON lleva «phone» y el proveedor espera «to»"
+    ],
+    "answer": 3,
+    "explanation": "El doble recibe objetos de Java. El nombre del campo aparece al convertirlo en JSON, y eso solo ocurre si hay una petición de verdad."
+  },
+  {
+    "id": "servicios-de-fuera-3",
+    "type": "design-decision",
+    "prompt": "El proveedor tiene un entorno de pruebas gratuito, lento y que se cae a menudo. ¿Cómo lo usas?",
+    "options": [
+      "En todos los tests, para que sean realistas, repitiendo automáticamente los que fallen porque el entorno está caído",
+      "Un servidor de mentira en cada cambio, y cada noche unas pocas pruebas contra su entorno, que solo avisan",
+      "No lo usas: si el servidor de mentira está bien hecho, ya contesta lo mismo y no aporta nada más"
+    ],
+    "answer": 1,
+    "explanation": "El de mentira es rápido y falla cuando tú quieres, pero dice lo que tú crees que dicen ellos. De vez en cuando hay que comprobar que todavía se parece."
+  },
+  {
+    "id": "servicios-de-fuera-4",
+    "type": "open-answer",
+    "prompt": "Un cliente llama al proveedor y reintenta tres veces cualquier error. ¿Qué probarías y qué cambiarías?",
+    "answer": "Un 4xx no debería reintentarse: la petición está mal y saldrá igual, así que probaría que con un 422 se llama una sola vez. Con un 503 o un corte sí se reintenta, y comprobaría que se llama las veces previstas y que después se rinde con un error claro. Comprobaría que todos los intentos llevan la misma clave, para no enviar el mensaje dos veces. Y que hay un plazo: con un servidor que tarda demasiado, el total no puede pasar de un límite.",
+    "criteria": [
+      "Distingue los errores que tiene sentido repetir",
+      "Comprueba que los intentos comparten clave o que no se duplica el efecto",
+      "Habla del plazo o de rendirse"
+    ],
+    "explanation": "Lo que más se olvida es el tiempo total: tres intentos de 30 segundos son minuto y medio con alguien esperando."
+  }
+]

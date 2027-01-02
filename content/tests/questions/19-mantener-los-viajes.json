@@ -1,0 +1,51 @@
+[
+  {
+    "id": "mantener-los-viajes-1",
+    "type": "quiz",
+    "prompt": "Guardas la sesión en un fichero para no entrar en cada test. ¿Qué hay que cuidar?",
+    "options": [
+      "Que no llegue al repositorio: quien lo tenga entra como esa persona",
+      "Que se guarde en el repositorio, para que todo el equipo use la misma",
+      "Que se cree de nuevo antes de cada test, para que no caduque a la mitad",
+      "Que incluya también la contraseña, por si hay que volver a entrar"
+    ],
+    "answer": 0,
+    "explanation": "Contiene las cookies de una sesión abierta. Va en .gitignore, y la cuenta tiene que ser de pruebas."
+  },
+  {
+    "id": "mantener-los-viajes-2",
+    "type": "quiz",
+    "prompt": "Falseas con page.route la respuesta de la API en el viaje más importante, para que sea estable. ¿Qué pierdes?",
+    "options": [
+      "Velocidad: falsear la red obliga a esperar a cada respuesta",
+      "La traza, que no guarda las peticiones que se han falseado",
+      "Nada importante: la pantalla que se prueba es la misma",
+      "Saber que la pantalla y el servidor encajan, que era el motivo"
+    ],
+    "answer": 3,
+    "explanation": "Falsear sirve para lo que no puedes provocar. En el viaje principal, el servidor de verdad es lo que se está probando."
+  },
+  {
+    "id": "mantener-los-viajes-3",
+    "type": "design-decision",
+    "prompt": "Veinte viajes, 14 minutos. Doce comprueban mensajes de error de formularios. ¿Qué haces?",
+    "options": [
+      "Repartirlos entre varias máquinas a la vez, para que los veinte terminen en unos tres minutos",
+      "Pasar esos doce a tests de componente y dejar los viajes que recorren el negocio",
+      "Ejecutarlos una vez al día, de madrugada, y dejar los otros ocho en cada cambio"
+    ],
+    "answer": 1,
+    "explanation": "Están en un nivel más caro del que necesitan. Más máquinas acortan la espera, pero siguen siendo doce tests frágiles."
+  },
+  {
+    "id": "mantener-los-viajes-4",
+    "type": "open-answer",
+    "prompt": "Un viaje falla desde ayer: «getByRole('button', { name: 'Entregar' }) no encuentra nada». Un agente lo arregla con locator('button').nth(2). ¿Aceptas el cambio?",
+    "answer": "No sin saber qué ha cambiado. Puede que el botón ahora se llame de otra forma y haya que actualizar el nombre, o puede que haya desaparecido o haya perdido su nombre accesible, y entonces el test ha encontrado un fallo. nth(2) pulsa el tercer botón que haya, que mañana puede ser otro. Abro la pantalla, miro el botón y arreglo lo que corresponda con un localizador por papel y nombre.",
+    "criteria": [
+      "Se pregunta si el fallo está en la aplicación",
+      "Explica por qué nth(2) es frágil o peligroso"
+    ],
+    "explanation": "Un test en rojo es una pregunta. El cambio del agente la tapa."
+  }
+]

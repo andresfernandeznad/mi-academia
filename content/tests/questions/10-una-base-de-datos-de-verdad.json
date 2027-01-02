@@ -1,0 +1,52 @@
+[
+  {
+    "id": "una-base-de-datos-de-verdad-1",
+    "type": "quiz",
+    "prompt": "Un test inserta una reparación, la entrega y comprueba que está entregada. El código hace update repairs set status = 'DELIVERED', sin where. ¿Qué haría fallar al test?",
+    "options": [
+      "Comprobar también el código de respuesta y la fecha de entrega",
+      "Insertar otra reparación y comprobar que sigue sin entregar",
+      "Ejecutarlo dos veces seguidas, sin limpiar entre una y otra",
+      "Arrancar toda la aplicación con @SpringBootTest"
+    ],
+    "answer": 1,
+    "explanation": "Con una sola fila, cambiarlas todas y cambiar una es lo mismo. La fila de más es lo que distingue."
+  },
+  {
+    "id": "una-base-de-datos-de-verdad-2",
+    "type": "quiz",
+    "prompt": "¿Qué garantiza @JdbcTest entre un test y el siguiente?",
+    "options": [
+      "Que la base de datos se vuelve a crear con sus migraciones",
+      "Que las secuencias empiezan otra vez en 1 y los ids se repiten",
+      "Que cada test recibe un contenedor nuevo, sin datos",
+      "Que se deshace lo que se insertó en la transacción del test"
+    ],
+    "answer": 3,
+    "explanation": "Solo deshace la transacción. Los números de las secuencias siguen avanzando, y por eso no se escribe «el id es 1»."
+  },
+  {
+    "id": "una-base-de-datos-de-verdad-3",
+    "type": "design-decision",
+    "prompt": "La suite con PostgreSQL tarda 40 segundos y alguien propone H2 para bajar a 15. ¿Qué haces?",
+    "options": [
+      "Aceptar: el SQL es un estándar, y los tests rápidos se ejecutan más veces, que es lo que importa",
+      "Mantener PostgreSQL y mirar cuántas veces arranca el contexto y qué casos no necesitan base de datos",
+      "Usar H2 en cada cambio y PostgreSQL una vez a la semana, con alguien encargado de mirar el resultado"
+    ],
+    "answer": 1,
+    "explanation": "El tiempo suele irse en arranques repetidos. Con H2 dejas de probar lo que se ejecuta de verdad, y el fallo aparece cuando ya se ha publicado."
+  },
+  {
+    "id": "una-base-de-datos-de-verdad-4",
+    "type": "open-answer",
+    "prompt": "Una consulta devuelve las bicis listas entre dos fechas. ¿Qué filas pondrías en el test, y por qué esas?",
+    "answer": "Una dentro del periodo. Una lista justo al empezar y otra justo al terminar, para fijar si los extremos entran. Una de antes y otra de después, que no deben salir. Una que todavía no está lista, con la fecha a null. Y si hay varios clientes, una de otro. Así, cada error habitual en el where cambia el resultado.",
+    "criteria": [
+      "Incluye los dos extremos justos",
+      "Incluye filas que no deben salir",
+      "Incluye la fecha vacía"
+    ],
+    "explanation": "Las filas que no deben salir son las que prueban el where. Se suelen olvidar porque el test «ya encuentra la suya»."
+  }
+]

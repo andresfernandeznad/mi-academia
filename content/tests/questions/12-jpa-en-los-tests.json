@@ -1,0 +1,47 @@
+[
+  {
+    "id": "jpa-en-los-tests-1",
+    "type": "find-the-bug",
+    "prompt": "El test está en verde, pero en producción la nota no se guarda, porque el campo lleva @Transient. ¿Después de qué línea falta un flush y un clear?",
+    "code": "@Test\nvoid theNoteIsKept() {\n  Repair repair = new Repair(\"Roja\");\n  repair.note(\"Cuidado con el freno\");\n  repairs.save(repair);\n  Repair found = repairs.findById(repair.id()).orElseThrow();\n  assertThat(found.note()).isEqualTo(\"Cuidado con el freno\");\n}",
+    "answer": 5,
+    "explanation": "Sin limpiar, findById devuelve el mismo objeto que acabas de guardar. Con flush y clear después de save, se lee la fila y la nota falta."
+  },
+  {
+    "id": "jpa-en-los-tests-2",
+    "type": "quiz",
+    "prompt": "Cambias el nombre de una bici por otro que ya existe, en un @DataJpaTest, y esperas que save falle por el UNIQUE. No falla. ¿Por qué?",
+    "options": [
+      "Porque @DataJpaTest quita las restricciones para ir más rápido",
+      "Porque JPA compara los nombres en memoria y no ha visto el otro",
+      "Porque el update no se ha enviado todavía: falta un flush",
+      "Porque save solo comprueba las restricciones al insertar"
+    ],
+    "answer": 2,
+    "explanation": "JPA envía los cambios al final, o cuando se lo pides. En un test que se deshace, ese final no llega."
+  },
+  {
+    "id": "jpa-en-los-tests-3",
+    "type": "quiz",
+    "prompt": "Un servicio lee una relación perezosa y olvida @Transactional. El test lo llama desde una clase con @DataJpaTest y pasa. ¿Cómo lo descubres en un test?",
+    "options": [
+      "Quitando la transacción del test y limpiando los datos a mano",
+      "Añadiendo db.clear() al final y comprobando que no falla",
+      "Comprobando el resultado dos veces dentro del mismo test",
+      "Cambiando el repositorio por un doble que devuelva la relación"
+    ],
+    "answer": 0,
+    "explanation": "La transacción del test hace el papel de la que falta. Sin ella aparece LazyInitializationException, como en producción."
+  },
+  {
+    "id": "jpa-en-los-tests-4",
+    "type": "open-answer",
+    "prompt": "«Uso PostgreSQL de verdad con Testcontainers, así que mis tests de JPA comprueban lo que hay en la base de datos.» ¿Es verdad?",
+    "answer": "No siempre. El contenedor es de verdad, pero JPA guarda en memoria las entidades de la transacción. Si guardo y busco por id en el mismo test, me devuelve el objeto que ya tenía, sin hacer un select. Hay que mandar los cambios con flush y vaciar el contexto con clear antes de leer. Se ve activando el registro del SQL: si no aparece el select, no se ha leído.",
+    "criteria": [
+      "Explica que JPA devuelve el objeto que tiene en memoria",
+      "Propone flush y clear antes de leer"
+    ],
+    "explanation": "Es el falso verde más común con JPA."
+  }
+]

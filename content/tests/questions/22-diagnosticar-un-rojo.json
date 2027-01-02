@@ -1,0 +1,52 @@
+[
+  {
+    "id": "diagnosticar-un-rojo-1",
+    "type": "quiz",
+    "prompt": "Fallan 34 tests en cinco clases. Treinta y tres dicen «ApplicationContext failure threshold exceeded» y uno tiene una traza larga. ¿Qué lees?",
+    "options": [
+      "El último de la lista, porque es el más reciente",
+      "El de la traza larga, hasta el último Caused by",
+      "Uno de los 33, porque son la mayoría y dicen lo mismo",
+      "Ninguno: primero se repite, por si era pasajero"
+    ],
+    "answer": 1,
+    "explanation": "Los 33 dicen que Spring ya había fallado al arrancar. El motivo está solo en el primero que lo intentó."
+  },
+  {
+    "id": "diagnosticar-un-rojo-2",
+    "type": "quiz",
+    "prompt": "Un test falla en la integración continua y pasa en tu ordenador. Esperaba «2027-03-01» y sale «2027-02-28». ¿Qué pruebas primero?",
+    "options": [
+      "Ejecutarlo en tu ordenador con la zona horaria en UTC",
+      "Ejecutarlo en la integración continua con más memoria",
+      "Cambiar la fecha esperada por la que sale allí",
+      "Ejecutar toda la suite en tu ordenador otra vez"
+    ],
+    "answer": 0,
+    "explanation": "Un día de diferencia alrededor de medianoche es una zona horaria, y las máquinas de integración continua suelen estar en UTC."
+  },
+  {
+    "id": "diagnosticar-un-rojo-3",
+    "type": "quiz",
+    "prompt": "«remindsOnTime» pasa solo y falla con los demás de su clase. ¿Qué causa encaja?",
+    "options": [
+      "Que la versión de Java es distinta al ejecutarlos juntos",
+      "Un campo static que otro test deja cambiado",
+      "Que el test es lento y a los demás les falta tiempo",
+      "Un fallo en la regla del aviso que solo se ve a veces"
+    ],
+    "answer": 1,
+    "explanation": "Si solo pasa, el problema es la compañía: algo que se comparte. Cambiando el orden se ve quién lo deja así."
+  },
+  {
+    "id": "diagnosticar-un-rojo-4",
+    "type": "open-answer",
+    "prompt": "El martes todo pasaba. Hoy, sin que nadie haya subido nada, un test falla siempre, en todos los ordenadores. ¿Qué sospechas y cómo lo confirmas?",
+    "answer": "Si el código no ha cambiado, ha cambiado lo de alrededor. Lo primero, la fecha: el test usa el reloj de verdad y se ha pasado un día, un mes o un plazo. Busco now(), new Date() o una fecha escrita en el test que ya es pasado. Lo confirmo dándole un reloj fijo del martes y viendo que pasa. Si no es eso, miro si depende de algo de fuera: otra web, una versión que se actualiza sola, un certificado caducado.",
+    "criteria": [
+      "Sospecha del reloj o de algo externo, porque el código no ha cambiado",
+      "Propone confirmarlo repitiendo la situación anterior"
+    ],
+    "explanation": "git bisect no ayuda aquí: el commit del martes también falla hoy. Esa es otra forma de confirmarlo."
+  }
+]

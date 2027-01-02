@@ -1,0 +1,52 @@
+[
+  {
+    "id": "probar-las-peticiones-1",
+    "type": "quiz",
+    "prompt": "Un test crea la página y hace await fixture.whenStable() antes de contestar la petición. No termina nunca. ¿Por qué?",
+    "options": [
+      "Porque falta llamar a http.verify() antes de esperar",
+      "Porque hay una petición pendiente, y la tienes que contestar tú",
+      "Porque el componente pide los datos en bucle cada vez que pinta",
+      "Porque sin zone.js solo se puede esperar con fakeAsync"
+    ],
+    "answer": 1,
+    "explanation": "whenStable espera a que no quede nada pendiente. Antes de contestar se usa TestBed.tick(), que solo pinta."
+  },
+  {
+    "id": "probar-las-peticiones-2",
+    "type": "quiz",
+    "prompt": "¿Cómo pruebas que dos clics rápidos en «Entregar» envían una sola petición?",
+    "options": [
+      "Dos click() seguidos y después expectOne, que falla si hay dos",
+      "Un click(), contestar, otro click() y comprobar que sale otra petición",
+      "Comprobar con un espía que el método del componente se llamó una vez",
+      "Dos click() con un segundo de espera entre uno y otro"
+    ],
+    "answer": 0,
+    "explanation": "expectOne falla con cero y con más de una. Se contesta después de los dos clics, que es cuando puede duplicarse."
+  },
+  {
+    "id": "probar-las-peticiones-3",
+    "type": "quiz",
+    "prompt": "La pantalla dice «No hay bicis» durante un segundo y luego aparecen doce. ¿Qué test lo habría encontrado?",
+    "options": [
+      "Uno que conteste con doce bicis y cuente las filas",
+      "Uno que conteste con una lista vacía",
+      "Uno que mire el texto antes de contestar la petición",
+      "Uno que conteste con un 500"
+    ],
+    "answer": 2,
+    "explanation": "Mientras carga no se sabe si hay. Ese momento solo existe antes de contestar."
+  },
+  {
+    "id": "probar-las-peticiones-4",
+    "type": "open-answer",
+    "prompt": "Al fallar un envío, la pantalla enseña el error y el botón queda desactivado para siempre. Los tests pasan todos. ¿Qué test falta, paso a paso?",
+    "answer": "Creo la página y contesto la carga inicial. Pulso el botón y contesto la petición con un 500. Espero a que se pinte y compruebo que aparece el error y que el botón se puede pulsar otra vez. Lo pulso de nuevo, compruebo que sale una segunda petición, la contesto bien y miro que el error desaparece y el resultado es el correcto.",
+    "criteria": [
+      "Contesta con un fallo y mira el botón",
+      "Repite el envío y comprueba que sale otra petición"
+    ],
+    "explanation": "Se suele probar que sale el error y parar ahí. Lo que le importa a la persona es poder continuar."
+  }
+]

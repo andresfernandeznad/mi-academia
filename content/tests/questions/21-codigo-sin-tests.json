@@ -1,0 +1,52 @@
+[
+  {
+    "id": "codigo-sin-tests-1",
+    "type": "quiz",
+    "prompt": "No sabes si la factura debería redondear por línea o al final, y tienes que tocar otra parte. ¿Qué test escribes sobre el redondeo?",
+    "options": [
+      "Ninguno, hasta que alguien confirme por escrito cuál es la regla de verdad",
+      "Uno que fije lo que sale hoy, con un nombre que no diga que es lo correcto",
+      "Uno que exija redondear al final, que es lo que hace la mayoría de programas",
+      "Uno que acepte hasta un euro de diferencia, para que valgan las dos formas"
+    ],
+    "answer": 1,
+    "explanation": "Es un test de caracterización: avisa si lo cambias sin querer, y el nombre deja claro que nadie ha confirmado la regla."
+  },
+  {
+    "id": "codigo-sin-tests-2",
+    "type": "quiz",
+    "prompt": "Una clase hace new Date() por dentro y la crean en 40 sitios. ¿Cuál es la costura más barata?",
+    "options": [
+      "Cambiar los 40 sitios para que cada uno pase su reloj, y quitar el constructor viejo",
+      "Cambiar la hora del ordenador al empezar el test y ponerla bien al terminar",
+      "Un constructor que recibe el reloj, y el de siempre, que lo llama con el del sistema",
+      "Un if (testing) alrededor de la fecha, que solo se cumpla en los tests"
+    ],
+    "answer": 2,
+    "explanation": "Los 40 sitios siguen igual y el test puede elegir la hora. El if mete el test dentro del programa."
+  },
+  {
+    "id": "codigo-sin-tests-3",
+    "type": "design-decision",
+    "prompt": "Escribes un test de la regla escrita y falla: el programa cobra 3 € de menos desde hace dos años. Tu tarea era otra. ¿Qué haces?",
+    "options": [
+      "Arreglarlo en el mismo cambio, ya que estás: el test demuestra que estaba mal y nadie quiere cobrar de menos",
+      "Borrar el test para no distraer de la tarea, y comentarlo en persona la próxima vez que os veáis",
+      "Anotarlo, avisar a quien lleva las facturas con un caso concreto y arreglarlo aparte cuando se confirme"
+    ],
+    "answer": 2,
+    "explanation": "Puede que alguien lo compense a mano o que la regla cambiara. Con el test y un ejemplo, la conversación dura cinco minutos."
+  },
+  {
+    "id": "codigo-sin-tests-4",
+    "type": "open-answer",
+    "prompt": "Tienes que añadir un recargo de urgencia en una clase de 300 líneas sin tests que lee de la base de datos y manda correos. Cuenta los pasos, hasta entregar.",
+    "answer": "Busco por dónde puedo llamarla desde fuera y qué puedo ver. Escribo unos pocos tests de lo que voy a tocar: de la regla si la conozco, y si no, de lo que hace hoy. Si el correo o la hora estorban, abro una costura mínima. Con eso en verde, coloco el código para que el recargo tenga un sitio claro, sin cambiar resultados, en un commit. Después escribo el test del recargo, lo veo fallar y lo añado, en otro commit. No limpio nada más.",
+    "criteria": [
+      "Escribe tests de lo que va a tocar antes de tocarlo",
+      "Separa reorganizar de cambiar el comportamiento",
+      "Limita el alcance"
+    ],
+    "explanation": "Lo que más se olvida es parar: el objetivo es hacer el cambio con seguridad, no dejar la clase perfecta."
+  }
+]

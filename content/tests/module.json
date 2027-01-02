@@ -1,0 +1,43 @@
+{
+  "id": "tests",
+  "description": "Cómo saber que un programa funciona y que seguirá funcionando mañana: elegir los casos, probar reglas, SQL, permisos, servicios ajenos, pantallas y el viaje completo, y averiguar por qué falla un test.",
+  "project": {
+    "brief": "proyectos/tests-compensaciones/README.md",
+    "time": "unas 25 h",
+    "tests": {
+      "repo": "helpdesk-ia",
+      "workflow": "modulo-2-2.yml",
+      "branch": "modulo-2-2",
+      "grader": "andresfernandeznad/helpdesk-ia-base"
+    }
+  },
+  "challenge": {
+    "brief": "proyectos/tests-compensaciones/RETO.md",
+    "time": "2–3 h"
+  },
+  "lessons": [
+    "01-para-que-sirve-un-test",
+    "02-un-test-que-se-lee",
+    "03-elegir-los-casos",
+    "04-la-piramide",
+    "05-dobles",
+    "06-tests-que-fallan-a-veces",
+    "07-codigo-que-se-deja-probar",
+    "08-spring-por-partes",
+    "09-probar-los-permisos",
+    "10-una-base-de-datos-de-verdad",
+    "11-datos-de-prueba",
+    "12-jpa-en-los-tests",
+    "13-servicios-de-fuera",
+    "14-contratos",
+    "15-probar-un-componente",
+    "16-probar-las-peticiones",
+    "17-rutas-y-formularios",
+    "18-de-extremo-a-extremo",
+    "19-mantener-los-viajes",
+    "20-quien-prueba-a-los-tests",
+    "21-codigo-sin-tests",
+    "22-diagnosticar-un-rojo",
+    "23-la-suite-en-equipo"
+  ]
+}

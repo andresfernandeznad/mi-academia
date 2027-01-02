@@ -1,0 +1,48 @@
+[
+  {
+    "id": "elegir-los-casos-1",
+    "type": "quiz",
+    "prompt": "«Envío gratis desde 50 €». Solo puedes escribir tres casos. ¿Cuáles?",
+    "options": [
+      "10 €, 60 € y 100 €",
+      "49,99 €, 50 € y 120 €",
+      "0 €, 25 € y 49 €",
+      "50 €, 51 € y 52 €"
+    ],
+    "answer": 1,
+    "explanation": "El valor justo, el de al lado y uno normal del otro grupo. «10, 60 y 100» no nota que el límite sea 40 o «más de 50»; «0, 25 y 49» pasa aunque nunca sea gratis, y «50, 51 y 52» pasa aunque lo sea siempre."
+  },
+  {
+    "id": "elegir-los-casos-2",
+    "type": "find-the-bug",
+    "prompt": "El código suma las unidades en lugar de multiplicar por el precio, y esta tabla no lo nota. ¿Qué fila hay que cambiar para que lo note?",
+    "code": "@CsvSource({\n    // unidades, precio, total\n    \"0, 0, 0\",\n    \"2, 2, 4\",\n})\nvoid totalIsUnitsTimesPrice(int units, int price, int total) {\n  assertThat(Line.total(units, price)).isEqualTo(total);\n}",
+    "answer": 4,
+    "explanation": "2 + 2 y 2 × 2 dan lo mismo. Con «3, 5, 15» se notaría. La fila del cero tampoco distingue, pero es un caso que interesa por sí mismo."
+  },
+  {
+    "id": "elegir-los-casos-3",
+    "type": "quiz",
+    "prompt": "Una regla cobra «por días naturales» entre dos instantes. ¿Qué caso encuentra un fallo que los demás no?",
+    "options": [
+      "Un martes de mayo, de 10:00 a 12:00",
+      "El 1 de enero, que es festivo",
+      "El último domingo de marzo, que en España tiene 23 horas",
+      "Un año con tres cifras iguales"
+    ],
+    "answer": 2,
+    "explanation": "Si el código divide entre 24 horas, ese día sale menos de uno. El festivo no cambia cuántos días pasan."
+  },
+  {
+    "id": "elegir-los-casos-4",
+    "type": "open-answer",
+    "prompt": "Un elevador del taller se reserva por horas: inicio y fin. La regla es «no puede haber dos reservas a la vez». Escribe los casos que probarías, sin código.",
+    "answer": "Ninguna reserva previa. Dos separadas en el tiempo. Dos que se solapan al principio y dos que se solapan al final. Una contenida en otra, y al revés. Dos iguales. Una que empieza justo cuando acaba la anterior, que debe admitirse. Dos a la misma hora en elevadores distintos. Y que dé igual el orden en que se registraron.",
+    "criteria": [
+      "Incluye solapamiento parcial y una contenida en otra",
+      "Incluye la frontera: una empieza justo cuando acaba la otra",
+      "Incluye algún caso que sí se admite"
+    ],
+    "explanation": "Los intervalos son una fuente clásica de fallos. Sin casos que sí se admiten, un código que lo rechace todo pasaría los tests."
+  }
+]

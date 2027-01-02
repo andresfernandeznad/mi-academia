@@ -1,0 +1,51 @@
+[
+  {
+    "id": "codigo-que-se-deja-probar-1",
+    "type": "quiz",
+    "prompt": "Para probar una cuenta necesitas seis dobles. ¿Qué te está diciendo el test?",
+    "options": [
+      "Que hace falta una librería de dobles mejor",
+      "Que esa clase decide y hace a la vez, y conviene separar la cuenta",
+      "Que esa cuenta no se puede probar",
+      "Que hay que probarla desde el navegador"
+    ],
+    "answer": 1,
+    "explanation": "La cuenta no necesita nada de eso. Sácala a una función que recibe datos y devuelve un resultado."
+  },
+  {
+    "id": "codigo-que-se-deja-probar-2",
+    "type": "quiz",
+    "prompt": "En el ciclo de TDD, ¿para qué sirve ver el test en rojo antes de escribir el código?",
+    "options": [
+      "Para que quede registrado en el historial",
+      "Para medir cuánto se tarda en arreglarlo",
+      "Para saber que el test detecta que eso falta",
+      "Para no tener que escribir más tests"
+    ],
+    "answer": 2,
+    "explanation": "Si sale en verde sin haber escrito nada, el test no comprueba lo que crees. El rojo es la prueba del test."
+  },
+  {
+    "id": "codigo-que-se-deja-probar-3",
+    "type": "design-decision",
+    "prompt": "Heredas un cálculo de 400 líneas sin tests y hay que cambiar una tarifa. ¿Cómo empiezas?",
+    "options": [
+      "Reescribes el cálculo entero, ya con tests",
+      "Cambias la tarifa y lo miras a mano con un par de ejemplos",
+      "Escribes tests de las reglas que afectan a la tarifa y luego la cambias"
+    ],
+    "answer": 2,
+    "explanation": "Los tests te dicen qué había antes y avisan si rompes algo. Reescribir sin red cambia cosas que nadie pidió."
+  },
+  {
+    "id": "codigo-que-se-deja-probar-4",
+    "type": "open-answer",
+    "prompt": "Al poner tests a un código heredado, uno falla: desde hace años se cobra un euro de menos en un caso raro. ¿Qué haces antes de arreglarlo?",
+    "answer": "Apuntarlo y preguntar a quien conoce el negocio cuál es la regla buena, porque quizá la regla escrita está vieja o alguien cuenta con ese comportamiento. Ver a cuántos casos afecta y desde cuándo. Si se confirma que es un fallo, dejo el test con el resultado correcto, lo veo fallar, cambio el código en un cambio aparte y aviso de qué va a ser distinto.",
+    "criteria": [
+      "Confirma cuál es el comportamiento correcto antes de tocar",
+      "Lo arregla aparte, con su test delante"
+    ],
+    "explanation": "El código en producción también es un acuerdo con quien lo usa, aunque nadie lo escribiera."
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "dobles-1",
+    "type": "quiz",
+    "prompt": "Quieres comprobar que no se manda un SMS a quien ha pedido no recibirlos. ¿Qué necesitas del doble de «Messages»?",
+    "options": [
+      "Que funcione de verdad, pero guardando en memoria los envíos de todos los tests",
+      "Que apunte lo que le piden, para comprobar que no le pidieron nada",
+      "Que devuelva siempre verdadero",
+      "Nada: se mira en el registro de la aplicación"
+    ],
+    "answer": 1,
+    "explanation": "Es lo que hace verify(messages, never()). Lo que importa aquí es algo que no debe salir hacia fuera."
+  },
+  {
+    "id": "dobles-2",
+    "type": "find-the-bug",
+    "prompt": "Este test dice probar el cálculo del presupuesto. Da igual lo que hagas con ese cálculo: siempre pasa. ¿Qué línea lo estropea?",
+    "code": "@Test\nvoid addsPartsAndLabour() {\n  Quote quote = mock();\n  when(quote.totalCents()).thenReturn(5000);\n  int total = new QuotePrinter(quote).total();\n  assertThat(total).isEqualTo(5000);\n}",
+    "answer": 3,
+    "explanation": "El presupuesto es un doble, así que la suma no se ejecuta nunca. La línea 4 es la consecuencia. Un Quote es un dato: se crea de verdad, con sus piezas y su mano de obra."
+  },
+  {
+    "id": "dobles-3",
+    "type": "quiz",
+    "prompt": "Todos tus tests usan un doble del repositorio y están en verde. En producción, buscar un cliente que no existe lanza una excepción. ¿Cómo ha podido pasar?",
+    "options": [
+      "Mockito no funciona igual con la aplicación compilada",
+      "El doble respondía lo que creías, no lo que hace el de verdad",
+      "Falta un verify sobre la búsqueda",
+      "Había que usar un stub en lugar de un mock"
+    ],
+    "answer": 1,
+    "explanation": "Un doble repite tu suposición. Hace falta otro test que compruebe el repositorio de verdad."
+  },
+  {
+    "id": "dobles-4",
+    "type": "open-answer",
+    "prompt": "Cambias el orden de dos llamadas internas que no dependen entre sí. La aplicación funciona igual y fallan 20 tests. ¿Qué te dice eso de los tests y qué harías?",
+    "answer": "Que están comprobando cómo está hecho y no qué hace: seguramente tienen verify de cada llamada, en orden. Así no protegen de errores y estorban cada mejora. Los cambiaría para mirar el resultado o lo que sale hacia fuera y se notaría, usaría objetos de verdad donde no cueste y dejaría los dobles para los bordes, como el correo o el cobro.",
+    "criteria": [
+      "Identifica que prueban la implementación y no el comportamiento",
+      "Propone comprobar resultados o efectos hacia fuera"
+    ],
+    "explanation": "Un buen test no falla cuando el comportamiento sigue bien."
+  }
+]

@@ -1,0 +1,46 @@
+[
+  {
+    "id": "tests-que-fallan-a-veces-1",
+    "type": "find-the-bug",
+    "prompt": "Este test pasó el 8 de marzo y falla desde el día 9. ¿En qué línea tendrías que darle un reloj?",
+    "code": "@Test\nvoid aRepairFinishedTodayIsNotLate() {\n  Repair repair = new Repair(\"Roja\", LocalDate.of(2027, 3, 8));\n  Reminders reminders = new Reminders();\n  assertThat(reminders.isLate(repair)).isFalse();\n}\n// Reminders.isLate compara repair.readyOn() con LocalDate.now()",
+    "answer": 4,
+    "explanation": "La fecha del test está fija y Reminders mira el reloj del ordenador, que sigue andando. Recibiendo un Clock fijo del 8 de marzo, el test y la clase hablan siempre del mismo momento."
+  },
+  {
+    "id": "tests-que-fallan-a-veces-2",
+    "type": "quiz",
+    "prompt": "Un test pasa solo y falla cuando se ejecuta con los demás. ¿Cuál es la primera sospecha?",
+    "options": [
+      "Que la máquina es lenta",
+      "Que JUnit tiene un fallo con muchos tests",
+      "Que el nombre está repetido en otra clase",
+      "Que depende de datos que otro deja o cambia"
+    ],
+    "answer": 3,
+    "explanation": "Es el síntoma de los datos compartidos: una tabla, un fichero, una variable estática. Cada test crea lo suyo."
+  },
+  {
+    "id": "tests-que-fallan-a-veces-3",
+    "type": "design-decision",
+    "prompt": "Un test del pago falla una vez de cada treinta. La entrega es mañana. ¿Qué haces?",
+    "options": [
+      "Lo repites tres veces de forma automática y sigues",
+      "Buscas la causa: puede ser un fallo del código",
+      "Lo borras, porque ya no es de fiar"
+    ],
+    "answer": 1,
+    "explanation": "Un fallo intermitente en un cobro puede ser real: dos peticiones que se pisan. Si al final es del test y no da tiempo, se aparta con una nota y una fecha, a la vista. Reintentarlo esconde las dos cosas."
+  },
+  {
+    "id": "tests-que-fallan-a-veces-4",
+    "type": "open-answer",
+    "prompt": "Un test espera con Thread.sleep(3000) a que se guarde un aviso que se procesa en segundo plano. ¿Qué tiene de malo y qué pondrías?",
+    "answer": "Gasta tres segundos siempre, aunque esté listo en diez milisegundos, y falla igual el día que la máquina tarda cuatro. Esperaría a la condición, que el aviso esté guardado, mirando cada poco y con un límite generoso. Así va tan rápido como puede y solo agota el tiempo cuando de verdad algo va mal. Otra opción es hacer que en el test ese trabajo se ejecute al momento.",
+    "criteria": [
+      "Dice que es lento y que aun así puede fallar",
+      "Propone esperar a una condición con un límite"
+    ],
+    "explanation": "Esperar a algo, no un rato. Es lo que hace Playwright con cada expect."
+  }
+]

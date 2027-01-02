@@ -1,0 +1,52 @@
+[
+  {
+    "id": "la-piramide-1",
+    "type": "quiz",
+    "prompt": "Sospechas que una consulta se deja fuera las reparaciones sin fecha de entrega. ¿En qué nivel lo pruebas?",
+    "options": [
+      "Con un doble del repositorio que devuelva una lista",
+      "Desde el navegador, mirando la pantalla",
+      "Con la consulta contra PostgreSQL y unas pocas filas",
+      "Con un test de unidad que compare el texto del SQL"
+    ],
+    "answer": 2,
+    "explanation": "El fallo está en el SQL, y solo la base de datos lo ejecuta. Un doble devolvería lo que tú le digas; el navegador lo encontraría, más despacio y sin decir dónde."
+  },
+  {
+    "id": "la-piramide-2",
+    "type": "quiz",
+    "prompt": "¿Por qué la pirámide pone pocos tests arriba?",
+    "options": [
+      "Porque son lentos, frágiles y dicen poco al fallar",
+      "Porque los navegadores no se pueden automatizar bien",
+      "Porque solo los puede escribir alguien de calidad",
+      "Porque no encuentran fallos que no encuentre otro nivel"
+    ],
+    "answer": 0,
+    "explanation": "Sí encuentran algo que los demás no ven: lo que no está conectado. Por eso hay alguno. Pero cada uno cuesta mucho más."
+  },
+  {
+    "id": "la-piramide-3",
+    "type": "design-decision",
+    "prompt": "Un descuento tiene nueve combinaciones. Hoy se prueban las nueve desde el navegador y tardan tres minutos. ¿Qué haces?",
+    "options": [
+      "Dejarlo: es lo más parecido a la realidad",
+      "Ejecutarlas solo por la noche",
+      "Borrarlas: los descuentos casi nunca cambian",
+      "Pasar las nueve a la regla y dejar un viaje"
+    ],
+    "answer": 3,
+    "explanation": "Las combinaciones son de la regla y ahí se prueban en milisegundos. Un viaje dice que la pantalla usa esa regla. Dejarlas para la noche retrasa la noticia sin abaratarla."
+  },
+  {
+    "id": "la-piramide-4",
+    "type": "open-answer",
+    "prompt": "Un servicio solo recibe un JSON, cambia dos nombres y lo manda a otro sistema. Tu compañera quiere muchos tests de unidad «porque lo dice la pirámide». ¿Qué opinas?",
+    "answer": "La pirámide no es una ley: pregunta por el nivel más barato que encontraría el fallo. Aquí casi no hay reglas, así que lo que puede fallar son las uniones: el formato que entra, el que sale y qué pasa si el otro no contesta. Pondría más tests en medio, con el JSON de verdad y el otro sistema sustituido, y quizá un contrato. De unidad, solo el cambio de nombres si tiene casos raros.",
+    "criteria": [
+      "Razona desde qué puede fallar en ese servicio",
+      "Propone más peso en integración o contrato que en unidad"
+    ],
+    "explanation": "La forma es la consecuencia de dónde viven los fallos, no el objetivo."
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "spring-por-partes-1",
+    "type": "quiz",
+    "prompt": "Quieres comprobar que una fecha mal escrita en la dirección responde 400. ¿Qué arrancas?",
+    "options": [
+      "Nada: se llama al método del controlador",
+      "Solo la base de datos",
+      "@WebMvcTest con ese controlador",
+      "@SpringBootTest y un navegador"
+    ],
+    "answer": 2,
+    "explanation": "Quien convierte la dirección en una fecha y responde 400 es Spring. Si llamas al método a mano, ya le das la fecha convertida. No hace falta nada más."
+  },
+  {
+    "id": "spring-por-partes-2",
+    "type": "find-the-bug",
+    "prompt": "El test falla al arrancar: «No qualifying bean of type Repairs». Repairs es un @Repository propio, con JdbcClient. ¿Qué línea hay que completar?",
+    "code": "@JdbcTest\n@AutoConfigureTestDatabase(replace = Replace.NONE)\n@Import(Database.class)\nclass RepairsTest {\n  @Autowired Repairs repairs;\n}",
+    "answer": 3,
+    "explanation": "La rodaja de JDBC no busca tus clases. Hay que pedirla: @Import({Repairs.class, Database.class})."
+  },
+  {
+    "id": "spring-por-partes-3",
+    "type": "quiz",
+    "prompt": "Quince clases con @SpringBootTest, cada una con un @MockitoBean distinto. ¿Por qué tarda tanto la suite?",
+    "options": [
+      "Porque Mockito es lento creando dobles",
+      "Porque cada combinación distinta arranca otro contexto",
+      "Porque JUnit ejecuta las clases por orden alfabético",
+      "Porque se vacía la base de datos entre una y otra"
+    ],
+    "answer": 1,
+    "explanation": "Spring reutiliza el contexto solo si la configuración es la misma. Quince combinaciones son quince arranques."
+  },
+  {
+    "id": "spring-por-partes-4",
+    "type": "open-answer",
+    "prompt": "Una clase suma importes y aplica un descuento. Está anotada con @Service. Su test usa @SpringBootTest y @Autowired. ¿Qué cambiarías y qué ganas?",
+    "answer": "La crearía con new, pasándole lo que necesite en el constructor, en un test normal de JUnit. La anotación no cambia la suma: Spring no aporta nada a esa regla. Gano velocidad, de segundos a milisegundos, así que puedo probar muchos más casos, y deja de fallar por cosas que no tienen que ver, como una base de datos apagada.",
+    "criteria": [
+      "Crea el objeto con new, sin Spring",
+      "Explica la ganancia: rapidez, más casos o menos motivos ajenos para fallar"
+    ],
+    "explanation": "Spring hace falta cuando lo que pruebas lo hace Spring."
+  }
+]
