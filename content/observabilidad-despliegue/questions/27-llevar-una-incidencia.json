@@ -1,0 +1,52 @@
+[
+  {
+    "id": "llevar-una-incidencia-1",
+    "type": "quiz",
+    "prompt": "Seis personas investigan una caída. ¿Qué es lo primero que hace falta?",
+    "options": [
+      "Que cada una pruebe un arreglo distinto, para ganar tiempo",
+      "Que una coordine y solo ella autorice los cambios",
+      "Que se conecte también quien escribió ese código",
+      "Que alguien empiece ya a redactar el informe final"
+    ],
+    "answer": 1,
+    "explanation": "Seis cambios a la vez no dicen cuál funcionó y pueden estorbarse. Coordinar es un papel, no un premio a quien más sabe."
+  },
+  {
+    "id": "llevar-una-incidencia-2",
+    "type": "quiz",
+    "prompt": "¿Cuál es una buena acción en un informe de incidencia?",
+    "options": [
+      "Tener más cuidado al cambiar la configuración",
+      "Recordar a todo el equipo la importancia de los tests",
+      "Hablar con la persona que hizo el cambio",
+      "Un test con el pago sin contestar, de Irene, para el día 15"
+    ],
+    "answer": 3,
+    "explanation": "Es concreta, tiene nombre y fecha, y cambia algo. Las otras dependen de que nadie se equivoque."
+  },
+  {
+    "id": "llevar-una-incidencia-3",
+    "type": "quiz",
+    "prompt": "¿Qué se cuenta a las personas afectadas durante la incidencia?",
+    "options": [
+      "Qué no funciona, qué pueden hacer y cuándo habrá más noticias",
+      "Una hora de arreglo, aunque todavía no se sepa bien la causa",
+      "Los detalles técnicos, para que vean que se está trabajando",
+      "Nada, hasta tener la causa y el arreglo confirmados"
+    ],
+    "answer": 0,
+    "explanation": "Necesitan decidir qué hacen ellas. Una hora inventada que no se cumple hace más daño que no darla."
+  },
+  {
+    "id": "llevar-una-incidencia-4",
+    "type": "open-answer",
+    "prompt": "Escribe el aviso para el cine: las compras por internet fallan desde las 20:10, la taquilla funciona y aún no sabes la causa. Son las 20:25.",
+    "answer": "«Desde las 20:10 no se pueden comprar entradas por internet. La taquilla funciona con normalidad y las entradas ya compradas valen. Podéis poner un cartel y vender en taquilla. Estamos trabajando en recuperarlo y todavía no conocemos la causa. Os escribimos otra vez a las 20:45, haya novedad o no.»",
+    "criteria": [
+      "Dice qué falla, desde cuándo y qué sí funciona",
+      "Dice qué pueden hacer y cuándo habrá más noticias, sin inventar una hora de arreglo"
+    ],
+    "explanation": "Sin jerga y con una hora para la próxima noticia. Así dejan de preguntar cada dos minutos."
+  }
+]

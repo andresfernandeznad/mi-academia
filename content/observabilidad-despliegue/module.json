@@ -1,0 +1,50 @@
+{
+  "id": "observabilidad-despliegue",
+  "description": "Llevar un programa desde tu ordenador hasta quien lo usa, y saber qué le pasa: contenedores, pipeline, despliegues sin cortes, logs, métricas y trazas, y cómo encontrar la causa de una lentitud o una caída.",
+  "project": {
+    "brief": "proyectos/guardia-visitas/README.md",
+    "time": "unas 36 h",
+    "tests": {
+      "repo": "helpdesk-ia",
+      "workflow": "modulo-2-3.yml",
+      "branch": "modulo-2-3",
+      "grader": "andresfernandeznad/helpdesk-ia-base"
+    }
+  },
+  "challenge": {
+    "brief": "proyectos/guardia-visitas/RETO.md",
+    "time": "2–3 h"
+  },
+  "lessons": [
+    "01-del-commit-al-usuario",
+    "02-linux-de-guardia",
+    "03-que-es-un-contenedor",
+    "04-escribir-un-dockerfile",
+    "05-java-en-un-contenedor",
+    "06-la-web-en-produccion",
+    "07-varios-contenedores",
+    "08-un-contenedor-que-no-arranca",
+    "09-configuracion-y-secretos",
+    "10-integracion-continua",
+    "11-una-imagen-por-commit",
+    "12-un-pipeline-seguro",
+    "13-un-pipeline-en-rojo",
+    "14-vivo-y-listo",
+    "15-desplegar-sin-cortes",
+    "16-cambiar-tablas-sin-parar",
+    "17-volver-atras",
+    "18-logs-que-se-buscan",
+    "19-metricas",
+    "20-preguntar-a-las-metricas",
+    "21-trazas",
+    "22-opentelemetry-en-spring",
+    "23-objetivos-y-alertas",
+    "24-diagnosticar-una-lentitud",
+    "25-llamar-a-otros-sin-caer",
+    "26-mirar-dentro-de-la-jvm",
+    "27-llevar-una-incidencia",
+    "28-una-direccion-publica",
+    "29-errores-del-navegador",
+    "30-cuanta-gente-aguanta"
+  ]
+}

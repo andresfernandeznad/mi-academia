@@ -1,0 +1,52 @@
+[
+  {
+    "id": "java-en-un-contenedor-1",
+    "type": "quiz",
+    "prompt": "Un contenedor de 512 MB con «-Xmx512m» muere a las tres semanas con código 137 y sin nada en los logs. ¿Qué ha pasado?",
+    "options": [
+      "El heap se llenó y Java lanzó un OutOfMemoryError",
+      "El heap y todo lo demás de Java superaron el límite",
+      "Docker reinicia los contenedores cada cierto tiempo",
+      "El recolector de basura paró el programa demasiado rato"
+    ],
+    "answer": 1,
+    "explanation": "El límite es para el proceso entero: clases, hilos y buffers también cuentan. Como lo mata el sistema, Java no tiene ocasión de escribir nada."
+  },
+  {
+    "id": "java-en-un-contenedor-2",
+    "type": "quiz",
+    "prompt": "¿Por qué se prefiere MaxRAMPercentage a un -Xmx con un número?",
+    "options": [
+      "Porque Java lo revisa en marcha y pide más si le falta",
+      "Porque también limita la memoria de fuera del heap",
+      "Porque se adapta si cambias el límite del contenedor",
+      "Porque -Xmx no funciona dentro de un contenedor"
+    ],
+    "answer": 2,
+    "explanation": "Es una parte del límite que haya. Se calcula al arrancar, y solo habla del heap: por eso hay que dejar sitio para lo demás."
+  },
+  {
+    "id": "java-en-un-contenedor-3",
+    "type": "quiz",
+    "prompt": "Cambias una línea de código y al publicar se vuelven a enviar 30 MB. ¿Qué lo arregla?",
+    "options": [
+      "Extraer el jar por capas y copiar cada una con su COPY",
+      "Comprimir el jar antes de copiarlo a la imagen",
+      "Usar una imagen base más pequeña, como alpine",
+      "Borrar la caché de Docker antes de construir"
+    ],
+    "answer": 0,
+    "explanation": "Las bibliotecas no cambian: si van en su propia capa, solo viaja la de tu código, que son unos KB."
+  },
+  {
+    "id": "java-en-un-contenedor-4",
+    "type": "open-answer",
+    "prompt": "Tienes que poner una aplicación con Spring en un alojamiento de 512 MB. ¿Cómo decides cuánto darle al heap?",
+    "answer": "Midiendo. La arranco con ese límite, le meto una carga parecida a la real y miro cuánto ocupa lo que no es heap: clases, hilos, código. Si son unos 220 MB, me quedan menos de 290 para el heap, así que pongo alrededor del 50 % y dejo margen. Repito la carga un rato largo y miro que no crezca y que no lo maten. Si no cabe, o la aplicación adelgaza o hace falta más memoria.",
+    "criteria": [
+      "Cuenta con la memoria de fuera del heap",
+      "Decide con una medida o una carga, no con un número copiado"
+    ],
+    "explanation": "No hay un porcentaje que valga para todos. En contenedores pequeños pesa más lo fijo, y el porcentaje del heap tiene que ser menor."
+  }
+]

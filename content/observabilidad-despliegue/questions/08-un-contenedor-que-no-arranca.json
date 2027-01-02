@@ -1,0 +1,52 @@
+[
+  {
+    "id": "un-contenedor-que-no-arranca-1",
+    "type": "quiz",
+    "prompt": "«docker ps -a» dice «Exited (0) 2 seconds ago» en lo que debería ser un servidor web. ¿Qué te sugiere?",
+    "options": [
+      "Que lo mató el sistema por falta de memoria",
+      "Que no tiene permisos para abrir el puerto 80",
+      "Que ha terminado sin error: nada se quedó en primer plano",
+      "Que su healthcheck ha fallado demasiadas veces"
+    ],
+    "answer": 2,
+    "explanation": "Un contenedor vive lo que su proceso principal. Si lanza el servidor en segundo plano y termina, el contenedor termina con él."
+  },
+  {
+    "id": "un-contenedor-que-no-arranca-2",
+    "type": "quiz",
+    "prompt": "Un contenedor está «Up (unhealthy)» y el programa contesta bien. ¿Dónde miras?",
+    "options": [
+      "En docker inspect, lo que contestó el healthcheck",
+      "En docker logs, porque ahí sale el healthcheck",
+      "En el Dockerfile, a ver si falta EXPOSE",
+      "En la imagen base, por si está desactualizada"
+    ],
+    "answer": 0,
+    "explanation": "El resultado de cada comprobación se guarda en .State.Health.Log, y no en los logs del programa."
+  },
+  {
+    "id": "un-contenedor-que-no-arranca-3",
+    "type": "quiz",
+    "prompt": "El contenedor se para al instante y no te da tiempo a entrar con «docker exec». ¿Cómo miras qué hay dentro?",
+    "options": [
+      "Con «docker start -a» repetido hasta que dé tiempo",
+      "Arrancando la misma imagen con otra orden, como sh",
+      "Añadiendo un «sleep» al código y volviendo a construir",
+      "Con «docker attach», que entra en contenedores parados"
+    ],
+    "answer": 1,
+    "explanation": "docker run --rm -it --entrypoint sh imagen. Ves los mismos ficheros y permisos sin tocar nada."
+  },
+  {
+    "id": "un-contenedor-que-no-arranca-4",
+    "type": "open-answer",
+    "prompt": "Un contenedor con Java está en «Restarting». Describe, en orden, qué miras para encontrar la causa.",
+    "answer": "Primero docker ps -a, para ver el código de salida. Después docker logs, buscando el primer error y el último Caused by. Si el código es 137 o los logs se cortan sin más, docker inspect para ver OOMKilled. Si el error es de conexión o de configuración, miro en docker inspect qué variables tiene de verdad. Y si falta un fichero o un permiso, arranco la misma imagen con sh. Cambio una sola cosa cada vez.",
+    "criteria": [
+      "Empieza por el estado y los logs antes de cambiar nada",
+      "Distingue el caso de la memoria del de un error del programa"
+    ],
+    "explanation": "Lo valioso es el orden: de lo que más dice y menos cuesta a lo que más cuesta."
+  }
+]

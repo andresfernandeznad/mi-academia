@@ -1,0 +1,51 @@
+[
+  {
+    "id": "integracion-continua-1",
+    "type": "quiz",
+    "prompt": "Un trabajo compila y otro, con «needs», necesita el jar. El segundo dice que no existe. ¿Por qué?",
+    "options": [
+      "Porque «needs» solo ordena, y cada trabajo es una máquina nueva",
+      "Porque el jar se borra al pasar los tests",
+      "Porque falta «permissions: contents: write»",
+      "Porque la caché de Maven tarda en actualizarse"
+    ],
+    "answer": 0,
+    "explanation": "Para pasar un fichero de un trabajo a otro hay que subirlo y bajarlo como artefacto."
+  },
+  {
+    "id": "integracion-continua-2",
+    "type": "quiz",
+    "prompt": "¿Qué comprueba GitHub cuando un workflow se ejecuta por «pull_request»?",
+    "options": [
+      "La última versión de la rama principal",
+      "Solo los ficheros que cambia la propuesta",
+      "La rama de la propuesta ya mezclada con la de destino",
+      "El último commit en el que los tests estaban en verde"
+    ],
+    "answer": 2,
+    "explanation": "Así se ve el problema de las dos ramas en verde que fallan juntas antes de unirlas."
+  },
+  {
+    "id": "integracion-continua-3",
+    "type": "design-decision",
+    "prompt": "La suite del pipeline tarda 35 minutos y el equipo ha empezado a juntar cambios sin esperarla. ¿Qué propones?",
+    "options": [
+      "Prohibir unir cambios sin el verde, para recuperar la disciplina desde mañana",
+      "Repartir los tests en trabajos a la vez, dejar en la propuesta los rápidos y medir qué tarda",
+      "Ejecutarla solo por la noche, y que alguien revise el resultado cada mañana"
+    ],
+    "answer": 1,
+    "explanation": "Si espera demasiado, la gente se la salta, y con razón. Primero se hace rápida; después, exigirla no molesta."
+  },
+  {
+    "id": "integracion-continua-4",
+    "type": "open-answer",
+    "prompt": "El pipeline de la rama principal lleva tres días en rojo por un test «que ya sabemos que falla». ¿Qué problema hay y qué haces?",
+    "answer": "Que el rojo ha dejado de avisar: si hoy se rompe otra cosa, nadie lo verá. Hoy mismo, o se arregla, o se revierte el cambio que lo rompió, o se aparta ese test con una tarea que tenga dueño y fecha. Lo importante es que la rama vuelva a verde y que un rojo signifique siempre algo nuevo.",
+    "criteria": [
+      "Explica que un rojo permanente oculta los fallos nuevos",
+      "Propone una acción para hoy, con responsable si se aparta el test"
+    ],
+    "explanation": "Apartar un test puede ser correcto si queda apuntado. Dejar el rojo nunca lo es."
+  }
+]

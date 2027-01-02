@@ -1,0 +1,52 @@
+[
+  {
+    "id": "una-imagen-por-commit-1",
+    "type": "quiz",
+    "prompt": "¿Qué dice la etiqueta «latest» de una imagen?",
+    "options": [
+      "Que es la última que se publicó",
+      "Que ha pasado todos los tests",
+      "Nada: es la que se usa si no escribes otra",
+      "Que es la versión que está en producción"
+    ],
+    "answer": 2,
+    "explanation": "Es un nombre como otro y apunta a lo que alguien haya puesto. Para saber qué hay desplegado hace falta uno que no se mueva."
+  },
+  {
+    "id": "una-imagen-por-commit-2",
+    "type": "quiz",
+    "prompt": "El trabajo que sube la imagen a ghcr.io falla con «denied». Usa GITHUB_TOKEN. ¿Qué pruebas primero?",
+    "options": [
+      "Crear una clave personal con todos los permisos",
+      "Poner «permissions: write-all» al principio del fichero",
+      "Hacer pública la imagen desde la web de GitHub",
+      "Añadir «packages: write» a los permisos de ese trabajo"
+    ],
+    "answer": 3,
+    "explanation": "Es el permiso que falta casi siempre, y solo lo recibe quien lo necesita."
+  },
+  {
+    "id": "una-imagen-por-commit-3",
+    "type": "quiz",
+    "prompt": "¿Cómo debería llegar a producción la imagen que se probó en el entorno de pruebas?",
+    "options": [
+      "Volviéndola a construir desde el mismo commit",
+      "Usando la misma imagen, con otra configuración",
+      "Construyéndola con el perfil de producción activado",
+      "Copiando el jar a una imagen nueva y más segura"
+    ],
+    "answer": 1,
+    "explanation": "Es lo que has probado. Lo que cambia entre sitios entra al arrancar."
+  },
+  {
+    "id": "una-imagen-por-commit-4",
+    "type": "open-answer",
+    "prompt": "Producción falla desde hace diez minutos. Tus imágenes llevan el commit en el nombre. Describe cómo encuentras la versión anterior y vuelves a ella.",
+    "answer": "Miro qué imagen está en marcha y qué se desplegó antes, en el historial de despliegues o del pipeline: el nombre es el commit. Compruebo que esa imagen sigue en el registro y que la base de datos admite esa versión. Despliego ese nombre con el mismo procedimiento de siempre, compruebo una petición de verdad y que la métrica vuelve, y aviso. Después miro qué cambió entre los dos commits.",
+    "criteria": [
+      "Usa el mismo procedimiento de desplegar, con otro nombre",
+      "Comprueba que ha funcionado, y no solo que ha arrancado"
+    ],
+    "explanation": "No se construye nada con prisa: la pieza que funcionaba ya existe."
+  }
+]

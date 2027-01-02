@@ -1,0 +1,52 @@
+[
+  {
+    "id": "un-pipeline-en-rojo-1",
+    "type": "quiz",
+    "prompt": "En tu ordenador compila. En el pipeline: «No such file or directory: src/Cine.java». El fichero está en Git. ¿Qué miras?",
+    "options": [
+      "Si en Git se llama «cine.java», con otra mayúscula",
+      "Si la caché de dependencias está corrupta",
+      "Si el pipeline usa otra versión de Java",
+      "Si el trabajo tiene permiso para leer el repositorio"
+    ],
+    "answer": 0,
+    "explanation": "Windows y Mac no distinguen mayúsculas en los nombres de fichero; Linux, sí."
+  },
+  {
+    "id": "un-pipeline-en-rojo-2",
+    "type": "quiz",
+    "prompt": "El pipeline falla hoy y ayer pasaba, con el mismo commit. ¿Qué indica?",
+    "options": [
+      "Que alguien ha cambiado el código sin decirlo",
+      "Que hay que borrar la caché y repetirlo sin más",
+      "Que los tests nunca funcionaron de verdad",
+      "Que ha cambiado algo de fuera: una etiqueta, una versión, una web"
+    ],
+    "answer": 3,
+    "explanation": "Si el código es el mismo, lo que cambió es lo que no está clavado. Busca etiquetas que se mueven y versiones abiertas."
+  },
+  {
+    "id": "un-pipeline-en-rojo-3",
+    "type": "quiz",
+    "prompt": "¿Cuál es la forma más rápida de ver si olvidaste subir un fichero?",
+    "options": [
+      "Volver a ejecutar el pipeline con más detalle",
+      "Clonar el repositorio en otra carpeta y construir ahí",
+      "Comparar a mano la lista de ficheros en la web",
+      "Borrar la carpeta target y compilar otra vez"
+    ],
+    "answer": 1,
+    "explanation": "Un clon limpio es lo que ve el pipeline. En tu carpeta de siempre, el fichero está y todo parece bien."
+  },
+  {
+    "id": "un-pipeline-en-rojo-4",
+    "type": "open-answer",
+    "prompt": "Un test falla en el pipeline una de cada cinco veces. Alguien propone repetirlo hasta tres veces de forma automática. ¿Qué opinas?",
+    "answer": "Quita la molestia y esconde el motivo. Puede ser un test mal escrito, que depende del tiempo o del orden, o un fallo de verdad que también les pasa a los clientes una de cada cinco veces. Guardaría los informes de cada fallo, lo repetiría muchas veces en local y en un contenedor en UTC, y buscaría qué cambia. Mientras tanto se aparta con dueño y fecha, no se maquilla.",
+    "criteria": [
+      "Señala que puede ocultar un fallo real",
+      "Propone cómo encontrar la causa, no solo cómo quitar el rojo"
+    ],
+    "explanation": "Repetir puede ser un parche temporal si queda apuntado. Como solución, convierte el verde en suerte."
+  }
+]

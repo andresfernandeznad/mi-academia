@@ -1,0 +1,51 @@
+[
+  {
+    "id": "del-commit-al-usuario-1",
+    "type": "quiz",
+    "prompt": "Un equipo construye la aplicación una vez para probarla y otra para producción, desde el mismo commit. ¿Cuál es el riesgo?",
+    "options": [
+      "Que el repositorio guarda dos versiones del código",
+      "Que lo publicado no es exactamente lo que se probó",
+      "Que los tests se ejecutan dos veces y tardan más",
+      "Ninguno, porque el commit es el mismo en los dos casos"
+    ],
+    "answer": 1,
+    "explanation": "Entre una construcción y otra puede haber cambiado una biblioteca, la imagen base o la herramienta. Se construye una vez y se mueve esa pieza."
+  },
+  {
+    "id": "del-commit-al-usuario-2",
+    "type": "quiz",
+    "prompt": "¿Qué tienen en común, según los estudios, los equipos que menos rompen al publicar?",
+    "options": [
+      "Publican cambios pequeños y a menudo",
+      "Publican una vez al mes, con una fase larga de pruebas",
+      "Publican de madrugada, cuando hay menos gente",
+      "Piden la firma de un responsable para cada cambio"
+    ],
+    "answer": 0,
+    "explanation": "Un cambio pequeño se entiende, se revisa y se deshace con facilidad. Juntar tres meses de cambios hace que nadie sepa cuál falló."
+  },
+  {
+    "id": "del-commit-al-usuario-3",
+    "type": "design-decision",
+    "prompt": "El cine quiere anunciar el mapa de butacas el jueves a las 12. El código estará terminado el lunes. ¿Qué propones?",
+    "options": [
+      "Esperar y desplegarlo el jueves a las 11:55, con todo el equipo preparado por si acaso",
+      "Desplegarlo el lunes y avisar a la gente de que no lo use hasta el jueves",
+      "Desplegarlo apagado el lunes, probarlo en producción con cuentas del equipo y encenderlo el jueves"
+    ],
+    "answer": 2,
+    "explanation": "Separar desplegar de estrenar quita el riesgo técnico del momento importante. El jueves solo se cambia un interruptor, y apagarlo es igual de fácil."
+  },
+  {
+    "id": "del-commit-al-usuario-4",
+    "type": "open-answer",
+    "prompt": "Te incorporas a un equipo que despliega copiando un jar al servidor a mano. Solo puedes cambiar una cosa este mes. ¿Cuál, y por qué esa?",
+    "answer": "Que cada versión quede guardada con un nombre que diga de qué commit sale, construida por una máquina y no en un portátil. Con eso se sabe qué hay en producción, lo que se probó es lo que se publica y se puede volver a la anterior cambiando el nombre. Automatizar el despliegue entero vendrá después, y será más fácil con esa base.",
+    "criteria": [
+      "Elige algo concreto y lo justifica por el riesgo que quita",
+      "Menciona poder volver atrás o saber qué versión está en marcha"
+    ],
+    "explanation": "También vale empezar por ensayar la vuelta atrás. Lo que importa es que la elección quite un riesgo real y no sea «automatizarlo todo»."
+  }
+]

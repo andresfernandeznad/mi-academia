@@ -1,0 +1,52 @@
+[
+  {
+    "id": "mirar-dentro-de-la-jvm-1",
+    "type": "quiz",
+    "prompt": "La memoria de un servicio baja tras cada recolección, pero cada día se queda un poco más arriba. ¿Qué es lo más probable?",
+    "options": [
+      "Que el recolector necesita otra configuración",
+      "Que hay más visitas los últimos días de la semana",
+      "Que algo guarda objetos y no los suelta nunca",
+      "Que el contenedor tiene el límite demasiado bajo"
+    ],
+    "answer": 2,
+    "explanation": "Ese suelo es lo que sigue vivo después de limpiar. Si solo sube, alguien los retiene: una lista, un mapa, una caché sin tope."
+  },
+  {
+    "id": "mirar-dentro-de-la-jvm-2",
+    "type": "quiz",
+    "prompt": "Sacas un histograma de clases y arriba están byte[] y String. ¿Qué haces?",
+    "options": [
+      "Buscar la primera clase de tu programa y ver si crece",
+      "Reducir el uso de textos en todo el programa",
+      "Activar la compresión de cadenas de la JVM",
+      "Descartar la fuga, porque son clases de Java"
+    ],
+    "answer": 0,
+    "explanation": "Casi todo lleva textos dentro. Lo que orienta es tu clase, y compararla con otro histograma posterior."
+  },
+  {
+    "id": "mirar-dentro-de-la-jvm-3",
+    "type": "quiz",
+    "prompt": "Cada pantalla del vestíbulo que se conecta se apunta en una lista de «a quién aviso» de un componente único. Al desconectarse, nadie la borra. ¿Qué enseñará el segundo histograma?",
+    "options": [
+      "Más objetos de la clase de las pantallas que en el primero",
+      "Los mismos objetos, porque el recolector los quita al cerrar",
+      "Menos objetos, porque cada conexión sustituye a otra anterior",
+      "Solo más textos, porque la lista no ocupa memoria de Java"
+    ],
+    "answer": 0,
+    "explanation": "El componente único vive siempre y su lista las sigue señalando: para el recolector están en uso. Hay que quitarlas al desconectar."
+  },
+  {
+    "id": "mirar-dentro-de-la-jvm-4",
+    "type": "open-answer",
+    "prompt": "Un servicio se reinicia cada dos días y el equipo propone reiniciarlo cada noche. ¿Qué propones tú?",
+    "answer": "Como parche de unos días puede valer, pero apuntado. Para la causa, miro la gráfica de memoria: si el suelo sube, es una fuga. Saco un histograma de clases, espero unas horas o meto carga, saco otro y miro qué clase mía ha crecido. Con un volcado, quién la retiene. Lo reproduzco en local con poca memoria para que tarde minutos, lo arreglo y repito la misma carga para comprobar que ya no crece.",
+    "criteria": [
+      "Compara dos momentos para ver qué crece",
+      "Comprueba el arreglo con la misma carga"
+    ],
+    "explanation": "Reiniciar de noche funciona hasta el día en que hay el doble de visitas y cae a las ocho de la tarde."
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "logs-que-se-buscan-1",
+    "type": "find-the-bug",
+    "prompt": "¿Qué línea hará que un fallo salga dos veces en los logs, y la primera sin decir dónde?",
+    "code": "Ticket sell(Sale sale) {\n  try {\n    return seats.reserve(sale.seat());\n  } catch (SeatsException e) {\n    log.error(\"Error: \" + e.getMessage());\n    throw new SaleException(\"No se pudo reservar\", e);\n  }\n}",
+    "answer": 5,
+    "explanation": "Se registra y además se lanza, así que quien la reciba la registrará también. Y solo guarda el mensaje, sin la traza. Aquí basta con lanzar: la causa ya va dentro."
+  },
+  {
+    "id": "logs-que-se-buscan-2",
+    "type": "quiz",
+    "prompt": "Alguien intenta comprar una butaca ya vendida y recibe un 409. ¿Con qué nivel lo registras?",
+    "options": [
+      "ERROR, porque la compra no se ha completado",
+      "WARN, porque puede ser un fallo de la pantalla",
+      "INFO, porque es un resultado normal del negocio",
+      "No se registra nada, porque no ha cambiado ningún dato"
+    ],
+    "answer": 2,
+    "explanation": "El programa ha hecho lo que debía. Si cada «no» sale en rojo, el rojo deja de significar algo."
+  },
+  {
+    "id": "logs-que-se-buscan-3",
+    "type": "quiz",
+    "prompt": "El correo de confirmación se envía con @Async y su línea no lleva traceId. ¿Por qué?",
+    "options": [
+      "Porque el número va pegado al hilo, y ese es otro",
+      "Porque los correos no forman parte de una traza",
+      "Porque @Async desactiva el registro de Spring",
+      "Porque la petición ya ha terminado cuando se envía"
+    ],
+    "answer": 0,
+    "explanation": "Hay que pedir que el contexto acompañe a la tarea: spring.task.execution.propagate-context."
+  },
+  {
+    "id": "logs-que-se-buscan-4",
+    "type": "open-answer",
+    "prompt": "Un agente ha añadido «log.info(\"Nueva compra: \" + sale)» para «facilitar el diagnóstico». ¿Qué le pides que cambie y por qué?",
+    "answer": "Que no escriba el objeto entero: su toString enseña todos los campos, entre ellos el nombre, el correo y lo que se añada mañana. Que sea un hecho con campos: un mensaje fijo, como Ticket sold, y addKeyValue con el identificador de la venta y el número de butacas. Así no hay datos personales, se puede buscar por el identificador y se puede contar.",
+    "criteria": [
+      "Detecta que se cuelan datos personales, ahora o en el futuro",
+      "Propone campos con el identificador en vez del texto"
+    ],
+    "explanation": "Es el fallo más frecuente en logs, y no se ve en una revisión rápida porque la línea parece inocente."
+  }
+]

@@ -26,7 +26,7 @@
       "modules": [
         { "id": "angular-moderno", "title": "Angular moderno", "hours": 15 },
         { "id": "tests", "title": "Tests de verdad", "hours": 32 },
-        { "id": "observabilidad-despliegue", "title": "Observabilidad y despliegue", "hours": 15 },
+        { "id": "observabilidad-despliegue", "title": "Observabilidad y despliegue", "hours": 45 },
         { "id": "nube-infraestructura", "title": "Nube e infraestructura", "hours": 15 }
       ]
     },

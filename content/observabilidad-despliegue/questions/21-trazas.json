@@ -1,0 +1,52 @@
+[
+  {
+    "id": "trazas-1",
+    "type": "quiz",
+    "prompt": "En una traza de 1,2 s ves 300 tramos de SQL iguales, de 3 ms, uno detrás de otro. ¿Qué es?",
+    "options": [
+      "Una consulta lenta a la que le falta un índice",
+      "Una consulta que se repite por cada elemento de una lista",
+      "Un pool de conexiones demasiado pequeño para la carga",
+      "Un error del instrumento, que apunta cada tramo varias veces"
+    ],
+    "answer": 1,
+    "explanation": "Cada una es rápida y juntas no. Se arregla pidiéndolo todo en una, no acelerando cada una."
+  },
+  {
+    "id": "trazas-2",
+    "type": "quiz",
+    "prompt": "Tu API llama a otro programa. En el panel salen dos trazas sueltas en vez de una. ¿Qué falta?",
+    "options": [
+      "Que los dos programas usen el mismo lenguaje",
+      "Que el otro programa tenga el reloj en hora",
+      "Que el muestreo sea del 100 % en los dos",
+      "Que la llamada lleve la cabecera traceparent"
+    ],
+    "answer": 3,
+    "explanation": "La cabecera lleva el número de la traza. En Spring la pone el cliente que construye el RestClient.Builder inyectado, y no uno hecho a mano."
+  },
+  {
+    "id": "trazas-3",
+    "type": "quiz",
+    "prompt": "El tramo de tu API dura 900 ms. Dentro hay un tramo de SQL de 20 ms que empieza a los 850. ¿Qué hay antes?",
+    "options": [
+      "La consulta, que empezó mucho antes de lo que dice",
+      "El viaje por la red hasta el navegador de la persona",
+      "Trabajo o espera de tu programa, sin instrumentar",
+      "Nada: un tramo dura siempre más que sus hijos"
+    ],
+    "answer": 2,
+    "explanation": "Son 850 ms de tu programa. Puede ser cálculo, un bloqueo o la espera de una conexión. Se confirma con métricas o con un volcado de hilos."
+  },
+  {
+    "id": "trazas-4",
+    "type": "open-answer",
+    "prompt": "Explica cuándo mirarías una métrica, cuándo una traza y cuándo un log, con un mismo problema de ejemplo.",
+    "answer": "Las compras van lentas. La métrica me dice que es verdad, desde qué hora y a cuánta gente afecta: el p95 pasó de 300 ms a 4 s a las 20:10. Con una traza de esa hora veo dónde se va el tiempo: 3,8 s en la llamada a la pasarela de pago. Con el traceId busco los logs y leo por qué: la pasarela contestó 503 y se reintentó dos veces.",
+    "criteria": [
+      "Da a cada una un papel distinto: cuánto, dónde, por qué",
+      "Las une en un solo recorrido"
+    ],
+    "explanation": "Empezar por los logs cuando no sabes ni la hora es leer un libro para encontrar una errata."
+  }
+]

@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type {
   ContentIndex,
@@ -158,6 +158,13 @@ export function compileContent(contentDir: string, repoDir = join(contentDir, '.
     if (!Array.isArray(meta.lessons) || meta.lessons.length === 0) {
       errors.push(`${moduleFile}: lessons must be a non-empty array of file slugs`);
       return summary;
+    }
+
+    const lessonsDir = join(contentDir, entry.id, 'lessons');
+    for (const file of existsSync(lessonsDir) ? readdirSync(lessonsDir) : []) {
+      if (file.endsWith('.md') && !meta.lessons.includes(file.slice(0, -3))) {
+        errors.push(`${entry.id}/lessons/${file}: not listed in ${moduleFile}, so nobody would see it`);
+      }
     }
 
     for (const slug of meta.lessons as string[]) {

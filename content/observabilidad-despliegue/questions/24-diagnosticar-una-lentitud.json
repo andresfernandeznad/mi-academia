@@ -1,0 +1,51 @@
+[
+  {
+    "id": "diagnosticar-una-lentitud-1",
+    "type": "quiz",
+    "prompt": "La web va lenta y la CPU del servidor está al 8 %. ¿Qué te dice?",
+    "options": [
+      "Que el programa está esperando algo",
+      "Que el servidor necesita más núcleos",
+      "Que el problema está en el navegador",
+      "Que la medida de la CPU está mal tomada"
+    ],
+    "answer": 0,
+    "explanation": "No trabaja: espera. Una consulta, otro servicio o un turno. Las trazas y las colas dicen cuál."
+  },
+  {
+    "id": "diagnosticar-una-lentitud-2",
+    "type": "quiz",
+    "prompt": "Un pool de 10 conexiones. Cada petición retiene una durante 2 segundos. ¿Cuántas peticiones por segundo caben?",
+    "options": [
+      "20",
+      "5",
+      "10",
+      "200"
+    ],
+    "answer": 1,
+    "explanation": "10 conexiones entre 2 segundos son 5 por segundo. Antes de ampliar el pool, mira qué se hace en esos 2 segundos."
+  },
+  {
+    "id": "diagnosticar-una-lentitud-3",
+    "type": "design-decision",
+    "prompt": "De golpe va lento todo, también páginas que no tienen nada que ver entre sí. Hay hilos esperando conexión. ¿Qué haces?",
+    "options": [
+      "Subir el pool a 200, que es lo más rápido, y mirar mañana con calma",
+      "Añadir una caché delante de las páginas más visitadas para aliviar la base de datos",
+      "Buscar qué operación retiene las conexiones tanto tiempo, con una traza de ahora"
+    ],
+    "answer": 2,
+    "explanation": "Una operación se queda con los turnos de todas. Ampliar el pool mueve la cola a la base de datos, y la caché tapa el síntoma en unas páginas."
+  },
+  {
+    "id": "diagnosticar-una-lentitud-4",
+    "type": "open-answer",
+    "prompt": "«Desde el lunes, buscar películas va lento». Describe cómo pasas de esa frase a una causa demostrada.",
+    "answer": "Compruebo el dato: el p95 de la ruta de búsqueda y a qué hora cambió. Miro qué pasó el lunes: un despliegue, más gente, más películas. Comparo una traza lenta con una de antes y veo dónde está la diferencia. Hago una hipótesis, por ejemplo una consulta que se repite por cada resultado, y la provoco en mi ordenador con una carga fija. Cambio solo eso, repito la misma carga y apunto el antes y el después.",
+    "criteria": [
+      "Convierte la queja en una medida con una hora",
+      "Comprueba la hipótesis con una prueba antes y después, igual en los dos casos"
+    ],
+    "explanation": "El orden evita el error de siempre: arreglar lo primero que se ve feo."
+  }
+]

@@ -1,0 +1,52 @@
+[
+  {
+    "id": "la-web-en-produccion-1",
+    "type": "quiz",
+    "prompt": "La web de Angular funciona si entras por la portada, pero al recargar en /pases/7 sale un 404 del servidor. ¿Qué falta?",
+    "options": [
+      "Declarar la ruta /pases/:id también en el backend",
+      "Entregar index.html cuando no existe un fichero con ese nombre",
+      "Volver a compilar con las rutas incluidas en el build",
+      "Activar CORS para las rutas internas"
+    ],
+    "answer": 1,
+    "explanation": "Esa ruta solo la conoce Angular. El servidor entrega index.html y la aplicación decide qué pantalla toca. Para /api no se hace."
+  },
+  {
+    "id": "la-web-en-produccion-2",
+    "type": "quiz",
+    "prompt": "¿Qué caché le pones a index.html?",
+    "options": [
+      "Un año e immutable, como al resto de ficheros",
+      "Ninguna: no-store, para que nunca se guarde nada",
+      "no-cache: se guarda, pero se pregunta antes de usarlo",
+      "Una hora, que es un término medio razonable"
+    ],
+    "answer": 2,
+    "explanation": "Es el que dice qué ficheros tocan. Si se usa uno viejo, pide ficheros que ya no existen. Los demás llevan huella en el nombre y pueden guardarse un año."
+  },
+  {
+    "id": "la-web-en-produccion-3",
+    "type": "quiz",
+    "prompt": "Un compañero mete la clave de un servicio de mapas de pago en una variable de entorno al construir la web, «para que no esté en el código». ¿Sirve?",
+    "options": [
+      "No: acaba dentro del JavaScript que descarga cualquiera",
+      "Sí: las variables de entorno no salen del servidor",
+      "Sí, mientras el repositorio sea privado",
+      "No, porque Angular no admite variables de entorno"
+    ],
+    "answer": 0,
+    "explanation": "Todo lo que usa la web viaja al navegador. Si la clave tiene que ser secreta, la llamada la hace tu backend; si no puede serlo, se limita por dominio."
+  },
+  {
+    "id": "la-web-en-produccion-4",
+    "type": "open-answer",
+    "prompt": "Tras cada despliegue, unas pocas personas ven la web en blanco hasta que recargan. ¿Qué puede estar pasando y cómo lo compruebas?",
+    "answer": "Su navegador usa un index.html guardado que pide ficheros de la versión anterior, y esos ya no están en el servidor. Lo compruebo mirando las cabeceras Cache-Control de index.html y de los .js, y en los logs, si hay 404 de ficheros con huella antigua después de desplegar. Se arregla con no-cache en index.html y dejando un tiempo los ficheros anteriores.",
+    "criteria": [
+      "Relaciona el index.html viejo con ficheros que ya no existen",
+      "Dice una comprobación concreta: cabeceras, red del navegador o 404 en los logs"
+    ],
+    "explanation": "Que solo pase a algunas personas y justo tras desplegar señala a la caché, no al código."
+  }
+]

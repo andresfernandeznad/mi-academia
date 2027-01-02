@@ -42,6 +42,7 @@ Además del plan original:
 - **Nivel profesional en 0.1 Java** (2 de enero de 2027): 17 lecciones más (trazas, depurador, refactor, Maven, dinero, logs, código antiguo) y el taller «La factura que no cuadra», sobre un programa heredado con siete fallos y un corrector propio. Las tareas que cubre están en [TAREAS.md](TAREAS.md).
 - **Talleres:** un módulo puede tener, además del proyecto, una práctica sobre código que ya existe (`workshop` en `module.json`), y un proyecto puede ir a mitad de módulo (`after`).
 - **Módulo 2.2, Tests de verdad:** 23 lecciones, proyecto sobre un programa heredado en el que los tests los escribe quien estudia y el corrector mete 82 fallos, uno a uno, para ver si los notan, y un reto con una suite que da siempre la razón.
+- **Módulo 2.3, Observabilidad y despliegue:** 30 lecciones, proyecto sobre un programa heredado que se lleva a contenedores, se publica y se observa, con cuatro averías que diagnosticar, y un reto con un sistema pequeño que no arranca. El corrector arranca los contenedores de quien estudia y los pone a prueba: los para a mitad de una reserva, les quita la base de datos y mezcla dos versiones.
 - **Tus datos** (A4 y A5): exportar el progreso, recuperarlo en otro navegador y borrarlo, desde «Cuenta», y una página que explica qué se guarda y dónde.
 - **Licencia abierta** (A5), elegida por Andrés el 2 de enero de 2027: MIT para el código y CC BY 4.0 para el contenido.
 - **Tests de extremo a extremo** (A6): lección, repaso, sin conexión, copia de seguridad y cambio de cuenta. Si fallan, no se publica.

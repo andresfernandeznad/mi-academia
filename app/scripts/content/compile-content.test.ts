@@ -130,6 +130,14 @@ describe('compileContent', () => {
     assert.ok(errors.some((e) => e.includes('02-tipos.md')));
   });
 
+  it('reports a lesson on disk that module.json does not list', () => {
+    write('curso-0-java/lessons/03-olvidada.md', lesson('olvidada'));
+
+    const { errors } = compileContent(dir);
+
+    assert.ok(errors.some((e) => e.includes('03-olvidada.md') && e.includes('module.json')));
+  });
+
   it('reports a lesson without its questions file', () => {
     rmSync(join(dir, 'curso-0-java/questions/02-tipos.json'));
 
@@ -296,7 +304,7 @@ Ejecuta \`mvn test\`.
   });
 
   it('reports a lesson called "proyecto", the address of the project page', () => {
-    write('curso-0-java/module.json', JSON.stringify({ id: 'curso-0-java', lessons: ['01-proyecto'] }));
+    write('curso-0-java/module.json', JSON.stringify({ id: 'curso-0-java', lessons: ['01-java-hoy', '02-tipos', '01-proyecto'] }));
     write('curso-0-java/lessons/01-proyecto.md', lesson('proyecto'));
     write('curso-0-java/questions/01-proyecto.json', questions('proyecto'));
 

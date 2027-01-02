@@ -1,0 +1,52 @@
+[
+  {
+    "id": "linux-de-guardia-1",
+    "type": "quiz",
+    "prompt": "«curl http://10.0.0.4:8080» contesta «Connection refused» al instante. ¿Qué sabes?",
+    "options": [
+      "Que el nombre del servidor no existe en el DNS",
+      "Que el programa está colgado y no le da tiempo a contestar",
+      "Que el proxy de delante ha rechazado la petición con un 502",
+      "Que se llega a la máquina y nadie escucha en ese puerto"
+    ],
+    "answer": 3,
+    "explanation": "Rechazar es una respuesta: la máquina está. Si estuviera colgado, se quedaría esperando."
+  },
+  {
+    "id": "linux-de-guardia-2",
+    "type": "quiz",
+    "prompt": "Un programa acaba con el código 137 y nadie ha ejecutado «kill». ¿Qué es lo primero que miras?",
+    "options": [
+      "Si el sistema lo mató por falta de memoria",
+      "Si el puerto estaba ocupado por otro programa",
+      "Si el disco estaba lleno al escribir los logs",
+      "Si el código fuente tiene un «exit(137)»"
+    ],
+    "answer": 0,
+    "explanation": "137 es 128 + 9: SIGKILL. Cuando no lo ha mandado una persona, suele ser el sistema quitando de en medio al que más memoria usa."
+  },
+  {
+    "id": "linux-de-guardia-3",
+    "type": "quiz",
+    "prompt": "«ss -ltnp» enseña tu programa en 127.0.0.1:8080. Desde otra máquina no se llega. ¿Por qué?",
+    "options": [
+      "Porque el puerto 8080 necesita permisos de root",
+      "Porque solo escucha conexiones de la propia máquina",
+      "Porque falta abrir el puerto también en UDP",
+      "Porque el programa todavía está arrancando"
+    ],
+    "answer": 1,
+    "explanation": "127.0.0.1 es «yo mismo». Para que entren desde fuera tiene que escuchar en 0.0.0.0 o en la dirección de la red."
+  },
+  {
+    "id": "linux-de-guardia-4",
+    "type": "open-answer",
+    "prompt": "La web no responde y alguien te pide que la reinicies ya. ¿Qué haces en el primer minuto, antes de reiniciar?",
+    "answer": "Aviso de que lo estoy mirando y guardo lo que se pierde al reiniciar: si el proceso está en marcha, qué memoria y CPU usa, si escucha y contesta, los últimos logs y, si es Java, un volcado de hilos. Son unos segundos. Después reinicio, si no hay algo mejor como volver a la versión anterior, y apunto la hora.",
+    "criteria": [
+      "Guarda alguna prueba concreta antes de reiniciar",
+      "No se niega a reiniciar ni lo retrasa mucho: el servicio importa"
+    ],
+    "explanation": "Reiniciar sin mirar quita el síntoma y la posibilidad de saber la causa. Negarse a reiniciar tampoco ayuda a quien espera."
+  }
+]

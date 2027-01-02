@@ -1,0 +1,47 @@
+[
+  {
+    "id": "cambiar-tablas-sin-parar-1",
+    "type": "find-the-bug",
+    "prompt": "La versión anterior sigue en marcha mientras se aplica esta migración. ¿Qué línea hace que deje de poder insertar?",
+    "code": "alter table members add column email_ok boolean;\nupdate members set email_ok = false;\ncreate index members_email on members (email);\nalter table members alter column email_ok set not null;",
+    "answer": 4,
+    "explanation": "La versión anterior no conoce la columna y la deja vacía: cada alta falla. El not null se pone cuando ya no queda ninguna versión que la ignore, o con un valor por defecto."
+  },
+  {
+    "id": "cambiar-tablas-sin-parar-2",
+    "type": "quiz",
+    "prompt": "Has añadido una columna y rellenado las filas antiguas. La versión anterior sigue en marcha diez minutos más. ¿Qué filas pueden quedar mal?",
+    "options": [
+      "Las que inserte la versión anterior en esos diez minutos",
+      "Las que ya existían antes de la migración",
+      "Las que inserte la versión nueva en esos diez minutos",
+      "Ninguna, porque la migración termina antes de desplegar"
+    ],
+    "answer": 0,
+    "explanation": "No sabe que la columna existe. O el código nuevo tolera el vacío, o un trigger lo rellena."
+  },
+  {
+    "id": "cambiar-tablas-sin-parar-3",
+    "type": "quiz",
+    "prompt": "Añadir una columna es instantáneo. Aun así, al hacerlo, la web se para dos minutos. ¿Qué ha pasado?",
+    "options": [
+      "PostgreSQL ha reescrito la tabla entera por la columna",
+      "Flyway bloquea la base de datos mientras hay migraciones",
+      "El ALTER esperaba a una consulta larga, y el resto detrás de él",
+      "La versión nueva ha agotado las conexiones al arrancar"
+    ],
+    "answer": 2,
+    "explanation": "Pide la tabla para él solo y se pone en la cola; todo lo que llega después espera también. Con lock_timeout se rinde pronto y se reintenta."
+  },
+  {
+    "id": "cambiar-tablas-sin-parar-4",
+    "type": "open-answer",
+    "prompt": "Hay que cambiar la columna «price» de euros con decimales a céntimos en un entero, sin parar. Describe los despliegues.",
+    "answer": "Primero, una columna nueva price_cents, que admite vacío, y una versión que escribe en las dos; lo que inserte la versión anterior lo rellena un trigger. Segundo, relleno las filas antiguas por tandas, compruebo que cuadran y la versión siguiente lee ya de price_cents. Tercero, cuando no queda ninguna versión que use price y ha pasado un tiempo prudente, dejo de escribirla, pongo el not null y la borro. Entre el primero y el tercero siempre puedo volver atrás.",
+    "criteria": [
+      "Separa añadir, trasladar y borrar en despliegues distintos",
+      "Cubre las filas que escribe la versión anterior"
+    ],
+    "explanation": "Cambiar el tipo en su sitio parece un paso y son dos problemas: bloquea la tabla y rompe a la versión que está en marcha."
+  }
+]
