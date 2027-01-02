@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, input, linkedSignal, output } from '@angular/core';
 import { OpenAnswerQuestion } from '../content/content.model';
-import { Grade } from './grading';
+import { Result } from './grading';
 
 /**
  * Write first, then compare. The text is not stored or sent anywhere: what matters is having to
@@ -57,7 +57,7 @@ import { Grade } from './grading';
 })
 export class OpenAnswerCard {
   readonly question = input.required<OpenAnswerQuestion>();
-  readonly graded = output<Grade>();
+  readonly graded = output<Result>();
 
   // All three start again when a different question is bound.
   protected readonly text = linkedSignal({ source: this.question, computation: () => '' });
@@ -78,6 +78,10 @@ export class OpenAnswerCard {
 
   protected finish(): void {
     this.step.set('done');
-    this.graded.emit(this.met().size === 0 ? 'incorrect' : 'self-assessed');
+    const met = this.met().size;
+    this.graded.emit({
+      grade: met === 0 ? 'incorrect' : 'self-assessed',
+      full: met === this.question().criteria.length,
+    });
   }
 }

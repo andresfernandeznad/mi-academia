@@ -28,6 +28,7 @@ La app no tiene backend propio: todo es estático salvo la copia del progreso en
   - `<módulo>/<lección>.json`: el HTML de la lección y sus preguntas;
   - `<módulo>/proyecto.json`: el enunciado del proyecto, a partir de su README en `proyectos/`;
   - `competencias.json`: las habilidades de la tabla de `docs/SECTOR.md`;
+  - `guias.json`: los documentos de `docs/` que también se leen en la app, en `/guia` ([`compile-guides.ts`](../app/scripts/content/compile-guides.ts)). No hay una segunda copia, y el build falla si desaparece un apartado que se usa;
   - `questions.json`: todas las preguntas con su origen, para el repaso.
 - El Markdown se convierte a HTML **en el build** con `marked`: la app no carga ningún parser.
 - Los scripts son TypeScript que Node 24 ejecuta directamente (type stripping), con tests en `node:test`. El modelo de datos compartido está en [`content.model.ts`](../app/src/app/content/content.model.ts).
@@ -39,13 +40,14 @@ Angular 22: componentes standalone, signals, sin Zone.js y `OnPush`. Cada págin
 | Carpeta | Responsabilidad |
 | --- | --- |
 | `content/` | `ContentService`: carga el JSON compilado con `httpResource`, con URLs relativas al `base href` |
-| `features/` | Páginas (contenedores): roadmap, módulo, lección, ejercicios (`/ejercicios`), guía de un ejercicio (`/m/<módulo>/proyecto`), mapa de competencias (`/competencias`), repaso (`/repaso`) y cuenta (`/cuenta`) |
+| `features/` | Páginas (contenedores): roadmap, módulo, lección, ejercicios (`/ejercicios`), guía de un ejercicio (`/m/<módulo>/proyecto`), diagnóstico (`/m/<módulo>/diagnostico`), mapa de competencias (`/competencias`), plan (`/plan`), guía (`/guia`), repaso (`/repaso`) y cuenta (`/cuenta`) |
 | `quiz/` | Corrección pura (`grading.ts`), tarjeta de pregunta y bloque de preguntas de la lección (presentacionales) |
 | `progress/` | Progreso por lección derivado de las tarjetas (`progress.ts`, puro) y `ProgressService` |
 | `study-days/` | Racha y semana puras (`study-days.ts`), `StudyDaysService` y el puerto `StudyDaysRepository` con sus adaptadores |
 | `project-status/` | `ProjectStatusService`: si los tests del proyecto de un módulo han pasado alguna vez. `ProjectFeedbackService`: qué cumple y qué falla el último push |
 | `exercises/` | Objetivos marcados a mano (`ObjectivesService`), avance de cada ejercicio y el aviso de «fuera de la app» |
 | `skills/` | Qué habilidades están demostradas (`skills.ts`, puro) y la salida elegida (`StudyPathService`) |
+| `today/` | Qué toca hoy (`plan.ts`, puro), el ritmo elegido (`StudyPlanService`) y el recordatorio `.ics` (`reminder.ts`, puro) |
 | `account/` | De quién es el progreso que se ve (`ActiveAccount`) y cómo se une el guardado sin cuenta (`UnclaimedProgressService`) |
 | `storage/` | Apertura de la base IndexedDB de cada cuenta y sus versiones |
 | `review/` | Leitner puro (`leitner.ts`), `ReviewService` y el puerto `ReviewRepository` con sus adaptadores (IndexedDB y memoria) |
@@ -75,8 +77,15 @@ Así se cambia el almacenamiento sin tocar la lógica, y los tests no dependen d
 
 - **No se guarda, se deriva.** Una lección está completada cuando todas sus preguntas tienen tarjeta de repaso, porque la primera respuesta en la lección es la que crea la tarjeta.
 - El build añade `questionIds` a cada lección de `index.json`, así que el roadmap calcula el progreso sin cargar `questions.json`.
-- «Continuar» lleva a la primera lección no completada, en el orden del roadmap.
+- La siguiente lección es la primera no completada, en el orden del roadmap y dentro de la salida elegida.
 - No hay tabla ni sincronización nuevas: el progreso viaja con `review_cards`.
+
+### Hoy y diagnóstico
+
+- «Hoy» ordena repaso, proyecto listo y lecciones, y solo añade lo que cabe en los minutos elegidos. El repaso va primero porque caduca; el proyecto se propone con 30 minutos o más.
+- **El tiempo gastado se estima** con las preguntas respondidas hoy (medio minuto por repaso; lectura más 3 minutos por lección). No hay cronómetro. El tiempo de proyecto no se ve, porque ocurre fuera de la app.
+- En el diagnóstico, **solo un acierto completo crea tarjeta**. Si se falla una pregunta, se salta el resto de esa lección y queda pendiente. Así no hace falta guardar nada nuevo: la lección está completada por la misma regla de siempre.
+- El recordatorio es un fichero de calendario y no una notificación push, que necesitaría un servidor.
 
 ### Días de estudio
 

@@ -51,6 +51,12 @@ describe('pathSkills', () => {
     expect(product.helpful).toEqual([]);
   });
 
+  it('joins both exits, with the most demanding level of each skill', () => {
+    const both = pathSkills([frontend, python], modules, 'both', evidence([]));
+    expect(both.core.map((s) => s.id)).toEqual(['frontend', 'python']);
+    expect(both.core[0].modules.length).toBe(2);
+  });
+
   it('shows where to learn a helpful skill even if its modules belong to another path', () => {
     const { helpful } = pathSkills([python], modules, 'full-stack', evidence([]));
     expect(helpful[0].modules.map((m) => m.module.id)).toEqual(['python']);

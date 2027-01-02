@@ -3,6 +3,12 @@ import { ChangeIssue, ChoiceQuestion, ReviewChangeQuestion } from '../content/co
 /** Design decisions have no single right answer, so the learner grades them in the review. */
 export type Grade = 'correct' | 'incorrect' | 'self-assessed';
 
+/** `full`: everything right, also in the types that the learner grades. It is what the diagnosis asks for. */
+export interface Result {
+  grade: Grade;
+  full: boolean;
+}
+
 /**
  * @param choice option index for quiz and design-decision; 1-based line number for find-the-bug.
  */

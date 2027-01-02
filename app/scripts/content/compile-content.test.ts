@@ -267,7 +267,7 @@ Ejecuta \`mvn test\`.
     write('curso-0-java/questions/01-proyecto.json', questions('proyecto'));
 
     assert.deepEqual(compileContent(dir).errors, [
-      'curso-0-java/lessons/01-proyecto.md: id "proyecto" is reserved for the project page',
+      'curso-0-java/lessons/01-proyecto.md: id "proyecto" is reserved for a page of the module',
     ]);
   });
 

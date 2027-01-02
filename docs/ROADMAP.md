@@ -36,6 +36,7 @@ Además del plan original:
 - **Respuestas abiertas y revisión de cambios** (C1 y C2): escribes y comparas con una respuesta modelo, o revisas un diff y la app separa fallos encontrados, omitidos y falsas alarmas. Lo que escribes no se guarda.
 - **Tus datos** (A4 y A5): exportar el progreso, recuperarlo en otro navegador y borrarlo, desde «Cuenta», y una página que explica qué se guarda y dónde.
 - **Tests de extremo a extremo** (A6): lección, repaso, sin conexión, copia de seguridad y cambio de cuenta. Si fallan, no se publica.
+- **Saber qué estudiar cada día** (hito B): «Hoy» propone repaso, lecciones o proyecto según tus minutos. Hay diagnóstico por módulo, bienvenida, guía dentro de la app (`/guia`) y «Tu plan» (`/plan`), con salida, días por semana y recordatorio para el calendario.
 
 **Congelación de features:** terminó el 22 de noviembre de 2026, con el periodo de prueba.
 
@@ -76,7 +77,7 @@ Todo lo que falta, con su orden y su criterio de terminado, está en [PLAN.md](P
 | --- | --- | --- |
 | La sincronización usa los relojes de cada dispositivo («gana la última escritura»); se observaron unos 30 s de desfase | Un conflicto entre dos dispositivos con segundos de diferencia puede resolverse mal | Asignar `updated_at` en el servidor con un trigger y un contador de versión |
 | Los fragmentos de código de las lecciones 02 a 11 usan nombres en español; la regla dice código en inglés | Inconsistencia con el proyecto CLI (en inglés) | Decidir la convención y, si toca, pasarlos al inglés |
-| Los objetivos marcados a mano solo se guardan en el dispositivo | En otro dispositivo aparecen sin marcar | Sincronizarlos con Supabase (tabla nueva) e incluirlos en la exportación (A4) |
+| Los objetivos marcados a mano, la salida y el ritmo solo se guardan en el dispositivo | En otro dispositivo hay que elegirlos otra vez, o importar la copia | Sincronizarlos con Supabase (tabla nueva) |
 | La descarga de `review_cards` no pagina y la API de Supabase devuelve [1.000 filas como máximo](https://supabase.com/docs/reference/javascript/select) por defecto; con los 25 módulos habrá unas 975 tarjetas | Por encima de 1.000, un dispositivo nuevo no recibiría todo el progreso | Paginar la lectura antes de acercarse a esa cifra |
 | Sin test del login real ni del aviso de versión | Un cambio de GitHub o de Supabase en el login no se detectaría hasta usarlo | Revisarlos a mano al tocarlos |
 | Maven 3.8.6 en local | Avisos con JDK 25 | Actualizar a Maven 3.9 |

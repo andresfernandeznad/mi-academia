@@ -33,6 +33,9 @@ import { ProjectStatusService } from '../../project-status/project-status.servic
             <p class="meta"><span class="passed"><span aria-hidden="true">✓</span> Superado</span></p>
           }
         }
+        @if (done.done < done.total) {
+          <a class="diagnosis" [routerLink]="['/m', module.id, 'diagnostico']">¿Ya sabes algo de esto? Haz el diagnóstico →</a>
+        }
         <ol class="rows">
           @for (lesson of module.lessons; track lesson.id; let i = $index) {
             @let completed = progress.isCompleted(lesson);

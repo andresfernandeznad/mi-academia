@@ -1,3 +1,4 @@
+import { StudyPlan, isStudyPlan } from '../today/study-plan.service';
 import { StudyPath } from '../content/content.model';
 import { CardState, INTERVALS } from '../review/leitner';
 
@@ -12,6 +13,8 @@ export interface Backup {
   objectives: Record<string, string[]>;
   repos: Record<string, string>;
   path: StudyPath;
+  /** Missing in the first copies. */
+  plan?: StudyPlan;
 }
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
@@ -44,7 +47,7 @@ export function parseBackup(text: string): Backup | undefined {
     return undefined;
   }
   if (!isRecord(data) || data['app'] !== 'mi-academia' || data['version'] !== 1) return undefined;
-  const { cards, days, objectives, repos, path, exportedAt } = data;
+  const { cards, days, objectives, repos, path, plan, exportedAt } = data;
   const valid =
     typeof exportedAt === 'string' &&
     Array.isArray(cards) &&
@@ -55,6 +58,7 @@ export function parseBackup(text: string): Backup | undefined {
     Object.values(objectives).every(isStrings) &&
     isRecord(repos) &&
     isStrings(Object.values(repos)) &&
-    ['full-stack', 'product', 'fde'].includes(path as string);
+    ['full-stack', 'product', 'fde', 'both'].includes(path as string) &&
+    (plan === undefined || isStudyPlan(plan));
   return valid ? (data as unknown as Backup) : undefined;
 }

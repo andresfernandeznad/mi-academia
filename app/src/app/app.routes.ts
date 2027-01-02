@@ -3,10 +3,14 @@ import { Routes } from '@angular/router';
 export const routes: Routes = [
   { path: '', loadComponent: () => import('./features/roadmap/roadmap.page').then((m) => m.RoadmapPage) },
   { path: 'm/:moduleId', loadComponent: () => import('./features/module/module.page').then((m) => m.ModulePage) },
-  // Before the lesson route: "proyecto" is a reserved lesson id (compile-content.ts).
+  // Before the lesson route: these are reserved lesson ids (compile-content.ts).
   {
     path: 'm/:moduleId/proyecto',
     loadComponent: () => import('./features/project/project.page').then((m) => m.ProjectPage),
+  },
+  {
+    path: 'm/:moduleId/diagnostico',
+    loadComponent: () => import('./features/diagnosis/diagnosis.page').then((m) => m.DiagnosisPage),
   },
   {
     path: 'm/:moduleId/:lessonId',
@@ -20,6 +24,9 @@ export const routes: Routes = [
     path: 'competencias',
     loadComponent: () => import('./features/skills/skills.page').then((m) => m.SkillsPage),
   },
+  { path: 'plan', loadComponent: () => import('./features/plan/plan.page').then((m) => m.PlanPage) },
+  { path: 'guia', loadComponent: () => import('./features/guide/guide.page').then((m) => m.GuidePage) },
+  { path: 'guia/:guideId', loadComponent: () => import('./features/guide/guide.page').then((m) => m.GuidePage) },
   { path: 'repaso', loadComponent: () => import('./features/review/review.page').then((m) => m.ReviewPage) },
   { path: 'cuenta', loadComponent: () => import('./features/account/account.page').then((m) => m.AccountPage) },
   { path: 'privacidad', loadComponent: () => import('./features/privacy/privacy.page').then((m) => m.PrivacyPage) },

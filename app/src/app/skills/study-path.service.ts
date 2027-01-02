@@ -8,9 +8,10 @@ export const STUDY_PATHS: readonly { id: StudyPath; title: string }[] = [
   { id: 'full-stack', title: 'Full stack con IA' },
   { id: 'product', title: 'Product engineer' },
   { id: 'fde', title: 'Forward deployed engineer' },
+  { id: 'both', title: 'Las dos salidas' },
 ];
 
-/** What the learner wants to become. Kept on this device and apart for each account. */
+/** What the learner wants to become: everything until they choose. Kept on this device and apart for each account. */
 @Injectable({ providedIn: 'root' })
 export class StudyPathService {
   private readonly key = [STUDY_PATH_STORAGE_KEY, inject(ActiveAccount).current?.key].filter(Boolean).join(':');
@@ -29,9 +30,9 @@ export class StudyPathService {
   private read(): StudyPath {
     try {
       const stored = localStorage.getItem(this.key);
-      return STUDY_PATHS.find((path) => path.id === stored)?.id ?? 'full-stack';
+      return STUDY_PATHS.find((path) => path.id === stored)?.id ?? 'both';
     } catch {
-      return 'full-stack';
+      return 'both';
     }
   }
 }

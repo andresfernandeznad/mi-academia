@@ -1,4 +1,4 @@
-import { ContentIndex, LessonSummary, ModuleSummary } from '../content/content.model';
+import { LessonSummary, ModuleSummary } from '../content/content.model';
 
 /**
  * Lesson progress is derived, never stored: a lesson is completed once every one of its questions
@@ -24,9 +24,9 @@ export function moduleProgress(module: ModuleSummary, answered: ReadonlySet<stri
   return { done, total: module.lessons.length };
 }
 
-/** First lesson not yet completed, in roadmap order. */
-export function nextLesson(index: ContentIndex, answered: ReadonlySet<string>): LessonRef | undefined {
-  for (const module of index.phases.flatMap((phase) => phase.modules)) {
+/** First lesson not yet completed of these modules, in order. */
+export function nextLesson(modules: readonly ModuleSummary[], answered: ReadonlySet<string>): LessonRef | undefined {
+  for (const module of modules) {
     const lesson = module.lessons.find((l) => !isLessonCompleted(l, answered));
     if (lesson) return { module, lesson };
   }
