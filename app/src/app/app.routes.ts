@@ -16,6 +16,10 @@ export const routes: Routes = [
     path: 'ejercicios',
     loadComponent: () => import('./features/exercises/exercises.page').then((m) => m.ExercisesPage),
   },
+  {
+    path: 'competencias',
+    loadComponent: () => import('./features/skills/skills.page').then((m) => m.SkillsPage),
+  },
   { path: 'repaso', loadComponent: () => import('./features/review/review.page').then((m) => m.ReviewPage) },
   { path: 'cuenta', loadComponent: () => import('./features/account/account.page').then((m) => m.AccountPage) },
   { path: '**', redirectTo: '' },

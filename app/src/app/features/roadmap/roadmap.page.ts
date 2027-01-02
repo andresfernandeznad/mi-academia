@@ -52,6 +52,13 @@ import { StudyDaysService } from '../../study-days/study-days.service';
             <span aria-hidden="true">→</span>
           </a>
         }
+        <a class="exercises" routerLink="/competencias">
+          <span>
+            Mapa de competencias
+            <span class="sub meta">Qué puedes demostrar y qué te falta</span>
+          </span>
+          <span aria-hidden="true">→</span>
+        </a>
 
         @for (phase of index.phases; track phase.id; let p = $index) {
           <section>

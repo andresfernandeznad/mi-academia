@@ -54,18 +54,18 @@
       "title": "5. Producto",
       "modules": [
         { "id": "descubrir-que-construir", "title": "Descubrir qué construir", "hours": 15 },
-        { "id": "ux-accesibilidad", "title": "UX y accesibilidad", "hours": 10 },
-        { "id": "metricas-experimentos", "title": "Métricas y experimentos", "hours": 15 },
-        { "id": "react-desde-angular", "title": "React para quien viene de Angular", "hours": 10 }
+        { "id": "ux-accesibilidad", "title": "UX y accesibilidad", "hours": 10, "track": "product" },
+        { "id": "metricas-experimentos", "title": "Métricas y experimentos", "hours": 15, "track": "product" },
+        { "id": "react-desde-angular", "title": "React para quien viene de Angular", "hours": 10, "track": "product" }
       ]
     },
     {
       "id": "clientes",
       "title": "6. Trabajo con clientes (forward deployed)",
       "modules": [
-        { "id": "python-ia-datos", "title": "Python para IA y datos", "hours": 15 },
-        { "id": "integrar-sistemas-cliente", "title": "Integrar sistemas de un cliente", "hours": 15 },
-        { "id": "despliegue-con-cliente", "title": "Llevar un despliegue con un cliente", "hours": 15 }
+        { "id": "python-ia-datos", "title": "Python para IA y datos", "hours": 15, "track": "fde" },
+        { "id": "integrar-sistemas-cliente", "title": "Integrar sistemas de un cliente", "hours": 15, "track": "fde" },
+        { "id": "despliegue-con-cliente", "title": "Llevar un despliegue con un cliente", "hours": 15, "track": "fde" }
       ]
     }
   ]
