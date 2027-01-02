@@ -1,0 +1,74 @@
+[
+  {
+    "id": "quien-prueba-a-los-tests-1",
+    "type": "quiz",
+    "prompt": "La cobertura es del 92 %. Borras la línea que aplica el descuento y todo sigue en verde. ¿Qué dice eso?",
+    "options": [
+      "Que la cobertura estaba mal calculada y no contaba esa línea",
+      "Que la línea se ejecutaba y nadie comprobaba su resultado",
+      "Que esa línea sobraba, porque el programa funciona sin ella",
+      "Que faltan tests de extremo a extremo que miren el total"
+    ],
+    "answer": 1,
+    "explanation": "La cobertura cuenta por dónde se pasa, no qué se mira."
+  },
+  {
+    "id": "quien-prueba-a-los-tests-2",
+    "type": "quiz",
+    "prompt": "PIT cambia days > 7 por days >= 7 y ningún test falla. ¿Qué haces?",
+    "options": [
+      "Añadir más casos lejos del límite, de 30 y de 60 días",
+      "Nada: un cambio de un solo carácter no afecta a nadie",
+      "Añadir el caso de 7 días justos, si la regla lo distingue",
+      "Excluir la clase del informe, porque el cambio es equivalente"
+    ],
+    "answer": 2,
+    "explanation": "El superviviente señala una frontera sin probar. Si los dos daban lo mismo desde fuera, sería equivalente y se deja."
+  },
+  {
+    "id": "quien-prueba-a-los-tests-3",
+    "type": "review-change",
+    "prompt": "Se pidió a un agente: «Añade tests para Storage.feeCents: gratis hasta 7 días de retraso, 5 € a partir del octavo. Los días negativos son un error. No cambies el código». Marca lo que no aceptarías.",
+    "code": " class Storage {\n   static int feeCents(int days) {\n-    if (days < 0) throw new IllegalArgumentException(\"days\");\n+    if (days < 0) return 0;\n     return days > 7 ? 500 : 0;\n   }\n }\n \n+class StorageTest {\n+  @Test\n+  void negativeDaysAreFree() {\n+    assertThat(Storage.feeCents(-1)).isZero();\n+  }\n+\n+  @Test\n+  void lateCostsMoney() {\n+    assertThat(Storage.feeCents(30)).isGreaterThan(0);\n+  }\n+\n+  @Test\n+  void sevenDaysAreFree() {\n+    assertThat(Storage.feeCents(7)).isZero();\n+  }\n+\n+  @Test\n+  void calculates() {\n+    int fee = Storage.feeCents(8);\n+    assertThat(fee).isEqualTo(Storage.feeCents(8));\n+  }\n+}",
+    "issues": [
+      {
+        "lines": [
+          3,
+          4
+        ],
+        "explanation": "Ha cambiado el código que tenía prohibido tocar, y ahora un dato absurdo pasa sin avisar."
+      },
+      {
+        "lines": [
+          11,
+          12
+        ],
+        "explanation": "Protege el cambio que se ha inventado. La regla dice que los días negativos son un error."
+      },
+      {
+        "lines": [
+          17
+        ],
+        "explanation": "isGreaterThan(0) pasa con cualquier importe: 1 céntimo también. La regla dice 500."
+      },
+      {
+        "lines": [
+          28
+        ],
+        "explanation": "Compara el código consigo mismo: no puede fallar. Y es justo el caso del octavo día, que se queda sin probar."
+      }
+    ],
+    "explanation": "El único que vale tal cual es el de los 7 días. Lo primero que se mira en un encargo de «solo tests» es si ha cambiado algo que no sea un test."
+  },
+  {
+    "id": "quien-prueba-a-los-tests-4",
+    "type": "open-answer",
+    "prompt": "Un agente te entrega 60 tests en verde para una clase de reglas. Tienes veinte minutos. ¿Cómo decides si valen?",
+    "answer": "Miro primero que no haya tocado el código. Escribo mi lista de casos a partir de la regla y busco cuáles faltan. Después rompo el código a propósito en unos cuantos sitios, las fronteras y el redondeo sobre todo, o paso PIT por esa clase, y miro qué tests se enteran. Los que nunca fallan o repiten el mismo caso los quito, y añado los casos que faltaban.",
+    "criteria": [
+      "Rompe el código o usa mutaciones para ver quién se entera",
+      "Compara con una lista de casos sacada de la regla"
+    ],
+    "explanation": "Leer 60 tests uno a uno no cabe en veinte minutos, y por fuera todos parecen buenos."
+  }
+]

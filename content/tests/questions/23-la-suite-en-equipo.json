@@ -1,0 +1,52 @@
+[
+  {
+    "id": "la-suite-en-equipo-1",
+    "type": "quiz",
+    "prompt": "La suite tarda 25 minutos. ¿Qué miras antes de comprar máquinas más rápidas?",
+    "options": [
+      "La cobertura, para quitar los tests que pasan por donde ya pasa otro",
+      "El número de líneas de cada test, para empezar por los más largos",
+      "Si hay una versión más nueva de JUnit que los ejecute en paralelo",
+      "Cuánto tarda cada clase y cuántas veces arranca Spring"
+    ],
+    "answer": 3,
+    "explanation": "El tiempo suele estar en pocos sitios: arranques repetidos, esperas fijas y casos que podrían probarse más abajo."
+  },
+  {
+    "id": "la-suite-en-equipo-2",
+    "type": "quiz",
+    "prompt": "En una revisión ves que un test que ya existía ha pasado de esperar 500 a esperar 450. ¿Qué significa?",
+    "options": [
+      "Que se ha corregido un test que estaba equivocado, sin más",
+      "Que ha cambiado una regla, y hay que saber quién lo pidió",
+      "Que el test era inestable y se le ha dado un margen mayor",
+      "Nada, si el resto de la suite sigue en verde con el cambio"
+    ],
+    "answer": 1,
+    "explanation": "Puede ser lo que pedía la tarea o el rastro de un fallo que se ha tapado. El verde no distingue una cosa de la otra."
+  },
+  {
+    "id": "la-suite-en-equipo-3",
+    "type": "design-decision",
+    "prompt": "Un test falla una de cada quince veces. El equipo publica tres veces al día. ¿Qué acuerdas?",
+    "options": [
+      "Que se repita automáticamente hasta tres veces y solo cuente si falla en las tres",
+      "Borrarlo ya: un test que miente hace más daño que no tenerlo, y nadie lo echará de menos",
+      "Apartarlo hoy, con una tarea, una persona y una fecha, y anotar qué deja sin probar",
+      "Dejarlo como está: una de cada quince es poco, y repetir la ejecución cuesta un clic"
+    ],
+    "answer": 2,
+    "explanation": "Con treinta publicaciones, el equipo vería un rojo falso cada semana y aprendería a no mirarlos. Apartarlo sin dueño ni fecha sería borrarlo sin decirlo."
+  },
+  {
+    "id": "la-suite-en-equipo-4",
+    "type": "open-answer",
+    "prompt": "Un fallo llega a los clientes: las facturas de febrero salieron sin descuento. Ya está arreglado. ¿Qué queda por hacer con los tests?",
+    "answer": "Un test que reproduzca el fallo, en el nivel más bajo donde se vea, y comprobar que falla con el código de antes. Después, preguntarse por qué no lo encontró nadie: si faltaba el caso de febrero, si había un test que no comprobaba el importe, o si estaba apartado. Con esa respuesta, mirar si hay otros sitios con el mismo hueco.",
+    "criteria": [
+      "Añade un test que falla con el código anterior",
+      "Busca por qué la suite no lo encontró"
+    ],
+    "explanation": "El test evita que vuelva ese fallo. La pregunta evita los parecidos."
+  }
+]

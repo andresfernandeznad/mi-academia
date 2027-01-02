@@ -34,6 +34,7 @@ Antes de proponer cambios, lee:
 - **Despliegue:** GitHub Actions ejecuta los tests, compila con el `base-href` del repositorio y publica en GitHub Pages en cada push a `main`.
 - **Keep-alive:** `keepalive.yml` consulta Supabase tres veces al día para que el plan gratuito no se pause (misma URL y clave publicable que la app, sin secretos).
 - **Proyecto de práctica de la web (2.1):** Angular 22 y Playwright con axe, en `frontend/` de `helpdesk-ia-base`, contra una API de mentira en Node con las reglas de la de 1.5.
+- **Proyecto de práctica de tests (2.2):** Spring Boot, Angular y Playwright en `compensations/` de `helpdesk-ia-base`, con tres fallos puestos a propósito. El corrector mete fallos uno a uno (`2-2/faults.json`, en `grader`).
 - **Proyectos de práctica (Java):** Java 25, Maven, JUnit 6 (Jupiter, mismo API que JUnit 5) + AssertJ. Están aparte, también el del Curso 0: `helpdesk-ia-base` tiene la plantilla (`main`), con el tutor en `AGENTS.md`, y los tests originales (`grader`), y cada persona trabaja en su `helpdesk-ia`. Nunca subas la solución a `helpdesk-ia-base`.
 
 ## Estructura del repositorio
@@ -66,7 +67,7 @@ Las reglas completas están en `docs/CONTENIDO.md`, y el validador las aplica en
 
 MVP completo y publicado en <https://andresfernandeznad.github.io/mi-academia/>.
 
-Criterio de éxito cumplido: Andrés la usó al menos 5 días por semana durante 3 semanas (del 2 al 22 de noviembre de 2026). Publicados: 0.1, 0.2, 1.1, 1.2, 1.3, 1.4, 1.5 y 2.1. El orden de lo que falta está en `docs/PLAN.md`.
+Criterio de éxito cumplido: Andrés la usó al menos 5 días por semana durante 3 semanas (del 2 al 22 de noviembre de 2026). Publicados: 0.1, 0.2, 1.1, 1.2, 1.3, 1.4, 1.5, 2.1 y 2.2. El orden de lo que falta está en `docs/PLAN.md`.
 
 ## Comandos (en `app/`)
 

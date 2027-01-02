@@ -1,0 +1,47 @@
+[
+  {
+    "id": "de-extremo-a-extremo-1",
+    "type": "quiz",
+    "prompt": "¿Cuál de estos merece ser un viaje de extremo a extremo en el taller?",
+    "options": [
+      "Que el recargo por retraso redondee bien, también cuando acaba en medio céntimo",
+      "Que el presupuesto de una bici con dos piezas iguales sume las dos",
+      "Que se registra una reparación, se cobra y sigue cobrada al volver a abrir",
+      "Que un teléfono sin prefijo da un error junto a su campo y no borra lo escrito"
+    ],
+    "answer": 2,
+    "explanation": "Es un camino completo que pararía el negocio. Los demás son reglas, y se prueban mucho más barato abajo."
+  },
+  {
+    "id": "de-extremo-a-extremo-2",
+    "type": "quiz",
+    "prompt": "¿Para qué sirve recargar la página antes de la última comprobación?",
+    "options": [
+      "Para dar tiempo al servidor a terminar de guardar antes de mirar",
+      "Para saber que se guardó, y no lo enseña solo la memoria de la pantalla",
+      "Para borrar las cookies y comprobar que la sesión sigue abierta",
+      "Para que la traza empiece otra vez y sea más fácil de leer"
+    ],
+    "answer": 1,
+    "explanation": "La pantalla puede pintar «Entregada» aunque el servidor no lo guardara."
+  },
+  {
+    "id": "de-extremo-a-extremo-3",
+    "type": "find-the-bug",
+    "prompt": "La primera vez pasa. La segunda, sobre la misma base de datos, falla porque encuentra dos filas. ¿Qué línea lo causa?",
+    "code": "test('a repair is delivered', async ({ page, request }) => {\n  const bike = 'Roja';\n  await request.post('/api/repairs', { data: { bike } });\n  await page.goto('/repairs');\n  const row = page.getByRole('listitem').filter({ hasText: bike });\n  await row.getByRole('button', { name: 'Entregar' }).click();\n  await expect(row).toContainText('Entregada');\n});",
+    "answer": 2,
+    "explanation": "El nombre se repite. Con un texto irrepetible, cada ejecución encuentra la suya. Poner .first() haría que pasara pulsando la bici de otra vez."
+  },
+  {
+    "id": "de-extremo-a-extremo-4",
+    "type": "open-answer",
+    "prompt": "Un viaje falla en la integración continua y en tu ordenador no. ¿Qué haces antes de cambiar el test?",
+    "answer": "Descargo la traza de esa ejecución y la abro: veo en qué paso se paró, cómo estaba la página y qué contestó cada petición. Comparo con lo que pasa en mi ordenador: datos que ya había, la zona horaria, la velocidad. Intento repetirlo con esa diferencia. Solo cuando sé la causa decido si falla el test o la aplicación.",
+    "criteria": [
+      "Mira la traza o lo que quedó guardado de esa ejecución",
+      "Busca la causa antes de cambiar nada"
+    ],
+    "explanation": "Subir el tiempo de espera es adivinar. La traza ya tiene la respuesta casi siempre."
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "un-test-que-se-lee-1",
+    "type": "find-the-bug",
+    "prompt": "Este test lleva un año en verde. Alguien rompió el descuento y no avisó. ¿Qué línea no hace lo que parece?",
+    "code": "@Test\nvoid membersPayLess() {\n  Quote quote = new Quote(member, List.of(item(\"Revisión\", 4000)));\n  int total = quote.totalCents();\n  assertThat(total == 3600);\n}",
+    "answer": 5,
+    "explanation": "Falta la comprobación: assertThat recibe un verdadero o falso y nadie le pregunta nada. Lo correcto es assertThat(total).isEqualTo(3600), que además enseña el número si falla."
+  },
+  {
+    "id": "un-test-que-se-lee-2",
+    "type": "quiz",
+    "prompt": "¿Qué problema tiene assertThat(total).isEqualTo(price * 90 / 100)?",
+    "options": [
+      "Ninguno: así el test sirve para cualquier precio que se ponga",
+      "Repite la fórmula del código: si está mal, lo está en los dos sitios",
+      "Que AssertJ no admite operaciones dentro de isEqualTo y no compila",
+      "Que redondea distinto de como lo haría la base de datos"
+    ],
+    "answer": 1,
+    "explanation": "El resultado esperado tiene que venir de otra parte: de la regla, calculado a mano. Si copias la cuenta, compruebas que el código es igual a sí mismo."
+  },
+  {
+    "id": "un-test-que-se-lee-3",
+    "type": "quiz",
+    "prompt": "¿Cuál de estos nombres ayuda más el día que el test falla?",
+    "options": [
+      "testTotalOfQuoteNumberTwo",
+      "theQuoteWorksAsExpectedByAll",
+      "shouldCallCalculatorTwice",
+      "aQuoteWithoutPartsHasNoShipping"
+    ],
+    "answer": 3,
+    "explanation": "Dice la regla que se ha roto. Los dos primeros no dicen nada, y el tercero habla de cómo está hecho por dentro."
+  },
+  {
+    "id": "un-test-que-se-lee-4",
+    "type": "open-answer",
+    "prompt": "Un test llamado «fullFlow» registra una bici, la repara, cobra y la entrega, con doce comprobaciones. Falla la tercera. ¿Qué problemas le ves y qué harías?",
+    "answer": "Al fallar la tercera, las nueve siguientes no se ejecutan, así que no sé si solo está mal eso. El nombre no dice qué regla se ha roto, y cualquier cambio en cualquiera de los cuatro pasos lo tira. Lo partiría en un test por regla, cada uno con lo justo para llegar a su situación, y quizá dejaría un solo viaje completo, corto, para saber que las piezas están conectadas.",
+    "criteria": [
+      "Dice que un fallo tapa los siguientes o que no se sabe qué regla falló",
+      "Propone un test por regla, con su propia preparación"
+    ],
+    "explanation": "Una razón para fallar por test: así la lista de rojos ya es el diagnóstico."
+  }
+]

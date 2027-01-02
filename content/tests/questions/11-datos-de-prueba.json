@@ -1,0 +1,47 @@
+[
+  {
+    "id": "datos-de-prueba-1",
+    "type": "find-the-bug",
+    "prompt": "Este test comprueba que una socia paga un 10 % menos. Pasa, pero nadie entiende de dónde sale el 3600. ¿Qué línea esconde lo importante?",
+    "code": "@Test\nvoid membersPayLess() {\n  Customer customer = aCustomer().save();\n  Repair repair = aRepair().costing(4000).of(customer).save();\n  assertThat(quotes.totalOf(repair)).isEqualTo(3600);\n}",
+    "answer": 3,
+    "explanation": "Que sea socia es lo que decide el resultado, y está dentro de aCustomer(). Tiene que verse: aCustomer().member().save()."
+  },
+  {
+    "id": "datos-de-prueba-2",
+    "type": "quiz",
+    "prompt": "Los tests usan una base de datos compartida que no puedes vaciar. ¿Qué comprobación aguanta?",
+    "options": [
+      "Que la lista tiene exactamente un elemento, el que acabo de crear",
+      "Que la primera de la lista es la mía, porque es la más reciente",
+      "Que la lista contiene la bici de nombre irrepetible que he creado",
+      "Que hay una fila más que las que conté antes de empezar"
+    ],
+    "answer": 2,
+    "explanation": "Las demás dependen de lo que hagan otros. Contar «una más» también falla si otro test inserta a la vez."
+  },
+  {
+    "id": "datos-de-prueba-3",
+    "type": "quiz",
+    "prompt": "¿Por qué conviene limpiar antes de cada test y no después?",
+    "options": [
+      "Porque borrar tablas vacías es mucho más rápido que borrar las llenas",
+      "Porque así se parte de un sitio conocido, aunque el anterior se rompiera",
+      "Porque después del test la conexión con la base de datos ya está cerrada",
+      "Porque Spring deshace lo que se borra cuando el test ha terminado"
+    ],
+    "answer": 1,
+    "explanation": "Además, al fallar, puedes abrir la base de datos y ver lo que había."
+  },
+  {
+    "id": "datos-de-prueba-4",
+    "type": "open-answer",
+    "prompt": "Para encontrar un fallo raro, alguien propone copiar los datos de producción al entorno de tests. ¿Qué problemas le ves y qué propones?",
+    "answer": "Son datos de personas: nombres, teléfonos y direcciones acabarían en los ordenadores del equipo, en registros y en copias sin control, y nadie dio permiso para eso. Además, el test dependería de unas filas que no se entienden. Propongo averiguar qué tiene de especial la fila que falla y crear una inventada con esa característica. Si hiciera falta la forma real de los datos, una copia con los datos personales sustituidos.",
+    "criteria": [
+      "Señala el problema de los datos personales",
+      "Propone crear un caso pequeño con lo que provoca el fallo"
+    ],
+    "explanation": "Casi siempre basta una fila inventada, y además dice por qué fallaba."
+  }
+]

@@ -37,3 +37,26 @@ Auditado el 2 de enero de 2027. «Proyecto» es la CLI de tickets y «taller», 
 | Explicar un diagnóstico y revisar el cambio de otro | 16, 17 y 28; revisar, lección 9 de 0.2 | Taller, «Explica el cambio»; la revisión, en 0.2 |
 
 No se practica aquí: los comodines de los genéricos, las expresiones regulares, `git bisect` y Gradle (solo preguntas), los conflictos de Git (0.2), Mockito (2.2), los logs de un servidor (2.3) y varios hilos a la vez (1.4).
+
+## 2.2 Tests de verdad
+
+El proyecto es `compensations`; «tu HelpDesk IA» son los tres objetivos que se hacen sobre los módulos 1.3, 1.5 y 2.1.
+
+| Tarea de trabajo | Se enseña | Se practica |
+| --- | --- | --- |
+| Escribir los tests de una regla de negocio a partir de su texto, con sus fronteras, redondeos y fechas | `un-test-que-se-lee`, `elegir-los-casos` | Proyecto: «Las reglas del dinero». Reto |
+| Decidir en qué nivel se prueba un cambio, y justificarlo | `la-piramide`, `dobles`, `spring-por-partes` | Proyecto: un objetivo por nivel y la tabla del portfolio |
+| Probar consultas y restricciones contra PostgreSQL | `una-base-de-datos-de-verdad`, `datos-de-prueba` | Proyecto: «El SQL, contra PostgreSQL» |
+| Probar código con JPA sin falsos verdes | `jpa-en-los-tests` | Tu HelpDesk IA: «Lo que guarda tu JPA» |
+| Probar quién no puede hacer algo | `probar-los-permisos` | Tu HelpDesk IA: «Los permisos» |
+| Probar la integración con un servicio ajeno que tarda, falla o repite | `servicios-de-fuera` | Proyecto: «El programa de otra empresa» |
+| Probar una ruta de la API, también lo que contesta cuando algo está mal (400, 404, 409) | `spring-por-partes` | Proyecto: «Un acuerdo para los dos lados» |
+| Evitar que la API y quien la usa se separen | `contratos` | Proyecto: «Un acuerdo para los dos lados» |
+| Probar una pantalla de Angular: datos, errores, envíos, rutas y formularios | `probar-un-componente`, `probar-las-peticiones`, `rutas-y-formularios` | Proyecto: «La pantalla en cada momento». Tu HelpDesk IA: «Las rutas y el formulario», con la configuración desde cero |
+| Escribir y mantener un viaje en el navegador | `de-extremo-a-extremo`, `mantener-los-viajes` | Proyecto: «Un viaje completo» |
+| Cambiar código heredado sin tests, y encontrar sus fallos | `codigo-que-se-deja-probar`, `codigo-sin-tests` | Proyecto: «Tres fallos heredados». Reto |
+| Averiguar por qué falla un test, también si es a veces, o qué cambio lo rompió | `tests-que-fallan-a-veces`, `diagnosticar-un-rojo` | Proyecto: «El test que falla a veces» y «El cambio que lo rompió». Reto |
+| Poner la suite en integración continua y leer sus fallos | `la-suite-en-equipo` | Proyecto: «La suite se ejecuta sola» |
+| Encargar tests a un agente, y revisar los de otra persona | `quien-prueba-a-los-tests`, `la-suite-en-equipo` | Proyecto: «Un fichero que se abre bien», «Mira qué se te escapa» y «Revisa al agente» |
+
+**Fuera:** carga y rendimiento, y publicar desde la integración continua, en 2.3. Herramientas de contratos entre equipos (Pact, Spring Cloud Contract): se explica cuándo compensan y no se practican, porque con un repositorio basta un fichero compartido. Comparar capturas de pantalla y probar en varios navegadores no se enseña.

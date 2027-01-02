@@ -1,0 +1,51 @@
+[
+  {
+    "id": "contratos-1",
+    "type": "quiz",
+    "prompt": "La API y la pantalla tienen tests en verde, pero la pantalla pide «ready» y la API manda «readyAt». ¿Cómo pudo pasar?",
+    "options": [
+      "Cada lado probó contra su propia copia del JSON",
+      "Faltaban tests de unidad",
+      "La cobertura era baja",
+      "El navegador guardó una versión antigua"
+    ],
+    "answer": 0,
+    "explanation": "Dos copias se separan sin que nadie lo note. El contrato es un solo fichero que comprueban los dos lados."
+  },
+  {
+    "id": "contratos-2",
+    "type": "quiz",
+    "prompt": "Cambias un nombre en el fichero del contrato y solo falla el test de la API. ¿Qué significa?",
+    "options": [
+      "Que todo está bien: el contrato lo decide la API",
+      "Que la pantalla no está usando ese fichero en sus tests",
+      "Que hay que borrar el test de la API",
+      "Que la pantalla no usa ese campo, seguro"
+    ],
+    "answer": 1,
+    "explanation": "Puede que tampoco use el campo, pero hay que mirarlo. Lo habitual es un JSON escrito a mano en el test de la pantalla."
+  },
+  {
+    "id": "contratos-3",
+    "type": "design-decision",
+    "prompt": "Una empresa tiene una API y seis equipos que la usan, cada uno en su repositorio. Quieren quitar un campo sin romper a nadie. ¿Qué les ayuda más?",
+    "options": [
+      "Que cada equipo escriba lo que usa y la API compruebe esos acuerdos antes de publicar, como con Pact",
+      "Un documento compartido con todos los campos, que cada equipo revisa y firma antes de cada publicación",
+      "Un test de extremo a extremo con los siete programas en marcha, que se ejecute todas las noches"
+    ],
+    "answer": 0,
+    "explanation": "La pregunta es «¿quién usa este campo?», y la contestan los acuerdos de quien consume. El documento se queda viejo, y montar los siete es lento y frágil."
+  },
+  {
+    "id": "contratos-4",
+    "type": "open-answer",
+    "prompt": "Un agente ha añadido un campo obligatorio a la petición de crear una reparación. Ha cambiado la API, el contrato y la web, y todo está en verde. Hay una aplicación móvil publicada. ¿Lo unes?",
+    "answer": "No tal como está. La aplicación móvil que la gente ya tiene instalada no manda ese campo, y la API empezaría a rechazar sus peticiones. Que todo esté en verde solo dice que lo de este repositorio es coherente. Haría el campo opcional, con un valor por defecto, y lo volvería obligatorio cuando ya nadie use las versiones antiguas. Y añadiría el contrato de la aplicación móvil a los que comprueba la API.",
+    "criteria": [
+      "Ve que las versiones instaladas dejan de funcionar",
+      "Propone un cambio compatible o por fases"
+    ],
+    "explanation": "Cambiar a la vez el contrato y los dos lados deja todo en verde. Hay que mirar quién más usa esa API."
+  }
+]

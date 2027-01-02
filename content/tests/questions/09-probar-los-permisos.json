@@ -1,0 +1,51 @@
+[
+  {
+    "id": "probar-los-permisos-1",
+    "type": "quiz",
+    "prompt": "La aplicación usa cookies y protección CSRF. Este test lleva meses en verde, y un mecánico puede cambiar precios. El test hace put(\"/prices/7\").with(user(\"eva\").roles(\"MECHANIC\")) y espera un 403. ¿Por qué pasa?",
+    "options": [
+      "Porque los papeles no se tienen en cuenta en una rodaja web",
+      "Porque el 403 lo da la falta del token CSRF, y no el permiso",
+      "Porque @WebMvcTest contesta 403 a cualquier petición que cambie datos",
+      "Porque el precio 7 no existe y Spring lo esconde con un 403"
+    ],
+    "answer": 1,
+    "explanation": "Lo paró otra puerta. En los tests de permisos se manda siempre csrf(), y la falta de token se prueba aparte con alguien que sí tiene permiso."
+  },
+  {
+    "id": "probar-los-permisos-2",
+    "type": "quiz",
+    "prompt": "«Cada cliente ve solo sus bicis.» ¿Qué test lo demuestra?",
+    "options": [
+      "Uno que entra como cliente, pide su bici y comprueba todos sus campos",
+      "Uno que pide la bici sin haber entrado y espera un 401, sin cuerpo",
+      "Una rodaja web con el servicio sustituido por un doble que solo da la suya",
+      "Uno con dos clientes guardados, en el que uno pide la bici del otro"
+    ],
+    "answer": 3,
+    "explanation": "El permiso depende de la fila. Con un doble, la respuesta la decides tú; y con un solo cliente, una consulta que olvida filtrar parece correcta."
+  },
+  {
+    "id": "probar-los-permisos-3",
+    "type": "design-decision",
+    "prompt": "Heredas 30 rutas sin un solo test de permisos. Hay tiempo para una tarde. ¿Por dónde empiezas?",
+    "options": [
+      "Por la tabla de quién puede qué, y un test del «no» donde se cambian datos o se ven los de otros",
+      "Por un test del «sí» en cada una de las 30 rutas, para asegurar que nadie pierde lo que ya podía hacer",
+      "Por un test que abra la aplicación entera, entre con cada papel y recorra los menús que le aparecen"
+    ],
+    "answer": 0,
+    "explanation": "El «sí» lo prueba la gente cada día sin querer. El «no» solo lo mira un test, y duele más donde se cambia algo o se ven datos ajenos."
+  },
+  {
+    "id": "probar-los-permisos-4",
+    "type": "open-answer",
+    "prompt": "Un compañero propone addFilters = false en todos los tests de controladores: «la seguridad ya la probó Spring». ¿Qué le contestas?",
+    "answer": "Spring ha probado que su seguridad funciona, pero no que mis reglas sean las correctas ni que estén puestas en mis rutas. Si apago los filtros, puedo dejar una ruta abierta y todos los tests seguirán en verde. Además, es fácil decir quién llama con user(...), así que apenas cuesta dejarlos encendidos.",
+    "criteria": [
+      "Distingue la biblioteca de las reglas propias",
+      "Dice que una ruta abierta por error no se notaría"
+    ],
+    "explanation": "Se prueba tu configuración, no la biblioteca."
+  }
+]

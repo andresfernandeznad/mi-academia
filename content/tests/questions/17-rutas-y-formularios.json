@@ -1,0 +1,48 @@
+[
+  {
+    "id": "rutas-y-formularios-1",
+    "type": "quiz",
+    "prompt": "El guard tiene cinco tests y todos pasan. Aun así, cualquiera abre /prices sin entrar. ¿Qué ha pasado?",
+    "options": [
+      "El guard no está puesto en esa ruta, y los tests lo llaman como una función",
+      "Los guards no se ejecutan en los tests, y por eso nunca han comprobado nada",
+      "El guard se ejecuta después de pintar la pantalla, y los tests no esperan",
+      "La sesión de los tests es distinta de la que usa la aplicación al arrancar"
+    ],
+    "answer": 0,
+    "explanation": "Navegando con las rutas de la aplicación se prueba que está puesto. Y el servidor tiene que protegerlo igualmente."
+  },
+  {
+    "id": "rutas-y-formularios-2",
+    "type": "quiz",
+    "prompt": "¿Dónde pruebas que «si la reparación es urgente, hace falta un teléfono»?",
+    "options": [
+      "En un test de extremo a extremo por cada combinación de los dos campos",
+      "La regla, sin pintar nada; y un caso en el componente para ver el mensaje",
+      "Solo en el servidor, que es quien protege los datos y tiene la última palabra",
+      "En un test del router, al salir de la pantalla con el formulario a medias"
+    ],
+    "answer": 1,
+    "explanation": "La regla y sus combinaciones, en lo barato. En la pantalla basta con saber que el mensaje aparece junto a su campo. El servidor también la comprueba, con sus propios tests."
+  },
+  {
+    "id": "rutas-y-formularios-3",
+    "type": "find-the-bug",
+    "prompt": "Este test quiere comprobar que, con errores, no se envía nada. Pasaría también si se enviara. ¿Qué línea falla?",
+    "code": "it('does not send an empty form', async () => {\n  const fixture = TestBed.createComponent(NewRepair);\n  await fixture.whenStable();\n  fixture.nativeElement.querySelector('form').dispatchEvent(new Event('submit'));\n  expect(fixture.nativeElement.textContent).toContain('Nueva reparación');\n});",
+    "answer": 5,
+    "explanation": "El título está siempre. Lo que hay que comprobar es http.expectNone('/api/repairs'), y que aparece el mensaje del campo que falta."
+  },
+  {
+    "id": "rutas-y-formularios-4",
+    "type": "open-answer",
+    "prompt": "Alguien guarda un enlace a /repairs/7, la sesión caduca y vuelve a abrirlo. Describe qué debería pasar y cómo lo probarías en Angular, sin un navegador.",
+    "answer": "Debería ir a la pantalla de entrada recordando /repairs/7, y al entrar volver allí. En el test uso las rutas de la aplicación con RouterTestingHarness y una sesión sin nadie dentro. Navego a /repairs/7 y compruebo que se pinta la entrada y que la dirección guarda a dónde iba. Después relleno la entrada, contesto la petición con la persona y compruebo que la dirección es /repairs/7 y que se ve la reparación.",
+    "criteria": [
+      "Comprueba que se recuerda el destino",
+      "Comprueba la vuelta después de entrar",
+      "Usa las rutas de verdad"
+    ],
+    "explanation": "Casi todos prueban la ida. La vuelta es la que se rompe."
+  }
+]

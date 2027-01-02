@@ -1,0 +1,51 @@
+[
+  {
+    "id": "para-que-sirve-un-test-1",
+    "type": "quiz",
+    "prompt": "Terminas un test, lo ejecutas y sale en verde a la primera. ¿Qué haces antes de darlo por bueno?",
+    "options": [
+      "Ejecutarlo varias veces seguidas, por si acaso",
+      "Mirar que la cobertura haya subido",
+      "Romper el código a propósito y ver que se pone en rojo",
+      "Nada: un test en verde ya está terminado"
+    ],
+    "answer": 2,
+    "explanation": "Un test que no comprueba nada también sale en verde. Solo sabes que sirve cuando lo has visto fallar por lo que tiene que fallar."
+  },
+  {
+    "id": "para-que-sirve-un-test-2",
+    "type": "quiz",
+    "prompt": "Un proyecto tiene un 100 % de cobertura. ¿Qué sabes con seguridad?",
+    "options": [
+      "Que todas las líneas se ejecutan en algún test",
+      "Que todas las reglas están comprobadas",
+      "Que no hay código muerto en producción",
+      "Que un fallo nuevo pondría algún test en rojo"
+    ],
+    "answer": 0,
+    "explanation": "La cobertura cuenta líneas ejecutadas. No sabe si alguien miró el resultado, ni si falta código para un caso que nadie pensó."
+  },
+  {
+    "id": "para-que-sirve-un-test-3",
+    "type": "design-decision",
+    "prompt": "Tienes una tarde para empezar a poner tests en una aplicación de facturas que no tiene ninguno. ¿Por dónde vas?",
+    "options": [
+      "Por las clases más fáciles, para ver avances pronto",
+      "Por el cálculo del IVA y del total, que ya dio un disgusto",
+      "Por los métodos que devuelven un campo, para subir la cobertura"
+    ],
+    "answer": 1,
+    "explanation": "Se empieza por lo que hace daño y por lo que ya falló: es donde un test se paga solo. Lo fácil sube el porcentaje y protege poco."
+  },
+  {
+    "id": "para-que-sirve-un-test-4",
+    "type": "open-answer",
+    "prompt": "Un compañero dice: «Ya lo he probado a mano y funciona; el test es perder el tiempo». ¿Qué le contestas, sin decirle que siempre hay que tener tests?",
+    "answer": "Que hoy funciona, y el test no es para hoy. Es para el día en que otro cambio, hecho por otra persona, lo rompa sin querer: nadie va a repetir a mano todas las pruebas de toda la aplicación después de cada cambio. Ese aviso vale más cuanto más daño haga el fallo y más tiempo vaya a vivir el código. Si es algo de usar y tirar o no hace daño, puede que tenga razón.",
+    "criteria": [
+      "Explica que el valor está en detectar que un cambio futuro lo rompe",
+      "Reconoce que depende del daño o de cuánto vaya a durar el código"
+    ],
+    "explanation": "Un test es una inversión: se razona por lo que ahorra, no por obligación."
+  }
+]

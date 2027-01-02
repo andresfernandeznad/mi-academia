@@ -1,0 +1,47 @@
+[
+  {
+    "id": "probar-un-componente-1",
+    "type": "find-the-bug",
+    "prompt": "Este test pasa aunque el botón no haga nada en la pantalla. ¿Qué línea hay que cambiar?",
+    "code": "it('delivers the bike', async () => {\n  const fixture = TestBed.createComponent(RepairCard);\n  fixture.componentRef.setInput('repair', { bike: 'Roja', ready: true });\n  await fixture.whenStable();\n  fixture.componentInstance.deliver();\n  await fixture.whenStable();\n  expect(fixture.nativeElement.textContent).toContain('Entregada');\n});",
+    "answer": 5,
+    "explanation": "Llama al método y se salta el botón. Con querySelector('button').click() se comprueba también que el (click) está conectado."
+  },
+  {
+    "id": "probar-un-componente-2",
+    "type": "quiz",
+    "prompt": "Después de pulsar un botón, el test mira el texto y todavía es el de antes. ¿Qué falta?",
+    "options": [
+      "Crear el componente otra vez, con los datos nuevos",
+      "await fixture.whenStable(), para que Angular pinte",
+      "Un setTimeout de un segundo antes de mirar el texto",
+      "Llamar a ngOnInit para que lea los datos de nuevo"
+    ],
+    "answer": 1,
+    "explanation": "El cambio ya está en el signal, pero no en el HTML. whenStable espera a que lo esté, ni más ni menos."
+  },
+  {
+    "id": "probar-un-componente-3",
+    "type": "quiz",
+    "prompt": "¿Qué no puede decirte un test de componente con un DOM simulado?",
+    "options": [
+      "Que falta el texto de error",
+      "Que el botón está desactivado mientras se envía",
+      "Que en el móvil otro elemento tapa el botón",
+      "Que la lista vacía dice «No hay bicis»"
+    ],
+    "answer": 2,
+    "explanation": "No hay tamaños ni posiciones. Eso se ve en un navegador."
+  },
+  {
+    "id": "probar-un-componente-4",
+    "type": "open-answer",
+    "prompt": "Un componente calcula el total con IVA en la plantilla, con una expresión larga, y el test crea el componente 14 veces para probar los casos. ¿Qué cambiarías?",
+    "answer": "Sacaría el cálculo a una función y probaría los 14 casos con una tabla, sin Angular: es más rápido y cada caso se lee. En el componente dejaría uno o dos tests que comprueben que el total se pinta con los datos correctos, porque la plantilla también puede equivocarse al llamar a la función.",
+    "criteria": [
+      "Separa el cálculo y lo prueba sin componente",
+      "Conserva algún test que mire el HTML"
+    ],
+    "explanation": "Lo que se olvida es la segunda parte: la función puede estar bien y recibir los datos al revés."
+  }
+]
