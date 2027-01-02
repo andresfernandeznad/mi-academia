@@ -18,6 +18,7 @@ Antes de proponer cambios, lee:
 - **El temario no se limita al proyecto práctico.** Si un tema es interesante o indispensable de aprender, se añade al roadmap aunque HelpDesk IA no lo use.
 - **Todo ejercicio práctico tiene una idea de negocio o una finalidad real** y termina en algo presentable en un portfolio. Sin excepciones, tampoco para los futuros. Lleva una guía con objetivos que se van completando.
 - **Cada objetivo de un ejercicio dice qué se hace a mano y con qué apoyo:** solo la documentación oficial, con el enlace concreto, o una guía de la academia. También dice qué se hace con un agente. El formato está en `docs/CONTENIDO.md` y el build lo exige.
+- **Todo lo que se añade al roadmap lo valida un subagente** antes de darlo por terminado. Dice si con esas lecciones, preguntas, ejercicio y fuentes se aprende lo que la app promete. Si concluye que no, se corrige y se valida otra vez. Cómo se hace: «Validación de lo que se añade al roadmap» en `docs/CONTENIDO.md`.
 - **Si algo se hace fuera de la app, la app lo dice:** qué abrir, cómo hacerlo y qué se aprende con ello.
 - **El backend no se da por sabido.** Las lecciones parten de los fundamentos y explican el porqué. En los proyectos, la parte a mano va siempre antes que la parte con agente.
 - **Cada lección cita fuentes oficiales y libres** (documentación oficial, RFC, repos open source). Nunca copiar contenido de cursos de pago ni de vídeos.

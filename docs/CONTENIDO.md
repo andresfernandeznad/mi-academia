@@ -157,3 +157,26 @@ Las opciones se **barajan** al mostrarlas, así que da igual en qué posición p
 1. Crea `content/<id>/module.json` con el mismo `id` que tiene en `roadmap.json`.
 2. Añade las lecciones y sus preguntas.
 3. Si tiene proyecto práctico, créalo en `proyectos/<id>-<nombre>/` con su guía (ver «Ejercicio práctico»), tests en rojo y una solución de referencia **fuera del repo** que demuestre que los tests se pueden cumplir.
+4. Pasa la validación de la sección siguiente.
+
+## Validación de lo que se añade al roadmap
+
+Cada vez que se añade algo al roadmap (un módulo, lecciones, un ejercicio o una entrada del plan), **un subagente que no lo ha escrito** hace una vuelta nueva de validación y verificación. Responde a una pregunta: **¿quien complete esto sabrá hacer lo que la plataforma promete?**
+
+**Qué recibe:** lo añadido, lo que promete el módulo en [DISENO.md](DISENO.md) y [SECTOR.md](SECTOR.md), y el perfil de entrada de [PLAN.md](PLAN.md). No recibe las conclusiones de quien lo escribió.
+
+**Qué comprueba:**
+
+1. **Promesa.** Cada cosa que se promete aprender se explica en una lección, se pregunta y se practica en el ejercicio. Lista lo que falte en alguna de las tres.
+2. **Lecciones.** Las afirmaciones técnicas coinciden con su fuente oficial, abierta de nuevo, y se entienden con el perfil de entrada, sin dar el backend por sabido.
+3. **Preguntas.** La respuesta marcada es la correcta, las demás no lo son, y miden comprensión y no memoria.
+4. **Ejercicio.** Se puede terminar con las lecciones y el apoyo que indica cada objetivo, y deja claro qué va a mano.
+5. **Encaje.** No depende de algo que se enseña después ni repite otro módulo.
+
+**Qué entrega:** «Se cumple» o «No se cumple», con las pruebas de cada punto y los huecos con su fichero. Tiene que poder decir que no, y lo que no haya podido comprobar lo dice.
+
+- Si no se cumple, se corrige y **se valida otra vez** hasta que se cumpla. Mientras tanto no está terminado.
+- Una entrada del plan sin lecciones se valida con lo que hay: objetivos, encaje y huecos. La vuelta completa se hace al escribir el contenido.
+- El veredicto y lo que se corrigió van en la descripción del PR.
+
+Es una revisión del contenido, no una garantía: que alguien ha aprendido lo demuestran su proyecto y el reto a los 30 días.

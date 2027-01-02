@@ -135,6 +135,7 @@ El temario pasa a **25 módulos y unas 400 horas**, repartidas en un tronco com�
 - lecciones y preguntas verificadas contra sus fuentes, con al menos una respuesta abierta por lección y una revisión de cambios por módulo;
 - proyecto en dos partes, con finalidad real, objetivos y salida al portfolio, y una solución de referencia probada fuera del repositorio;
 - reto a los 30 días;
+- validación de un subagente con veredicto «Se cumple» ([cómo se hace](CONTENIDO.md#validación-de-lo-que-se-añade-al-roadmap));
 - revisión de una persona, no solo de la IA que lo escribió.
 
 **Ritmo:** se prepara **un módulo por delante** del que se estudia. Escribir los 25 de golpe los dejaría anticuados y sin aprender de los anteriores.
