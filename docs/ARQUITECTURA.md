@@ -30,7 +30,8 @@ La app no tiene backend propio: todo es estático salvo la copia del progreso en
   - `competencias.json`: las habilidades de la tabla de `docs/SECTOR.md`;
   - `guias.json`: los documentos de `docs/` que también se leen en la app, en `/guia` ([`compile-guides.ts`](../app/scripts/content/compile-guides.ts)). No hay una segunda copia, y el build falla si desaparece un apartado que se usa;
   - `questions.json`: todas las preguntas con su origen, para el repaso.
-- El Markdown se convierte a HTML **en el build** con `marked`: la app no carga ningún parser.
+  - `busqueda.json`: el texto de cada lección y ejercicio. Los retos no entran, para no verlos antes de tiempo.
+- El Markdown se convierte a HTML **en el build** con `marked`, y el código se colorea ahí con `highlight.js` ([`markdown.ts`](../app/scripts/content/markdown.ts)): la app no carga ningún parser.
 - Los scripts son TypeScript que Node 24 ejecuta directamente (type stripping), con tests en `node:test`. El modelo de datos compartido está en [`content.model.ts`](../app/src/app/content/content.model.ts).
 
 ## La app
@@ -49,6 +50,7 @@ Angular 22: componentes standalone, signals, sin Zone.js y `OnPush`. Cada págin
 | `skills/` | Qué habilidades están demostradas (`skills.ts`, puro) y la salida elegida (`StudyPathService`) |
 | `today/` | Qué toca hoy (`plan.ts`, puro), el ritmo elegido (`StudyPlanService`) y el recordatorio `.ics` (`reminder.ts`, puro) |
 | `evidence/` | Entregas (`DeliveriesService`) y qué demuestra cada módulo (`evidence.ts`, puro) |
+| `search/`, `stats/`, `report/` | Buscador, qué reforzar y aviso de errores |
 | `ask/` | El texto para la IA de cada persona |
 | `account/` | De quién es el progreso que se ve (`ActiveAccount`) y cómo se une el guardado sin cuenta (`UnclaimedProgressService`) |
 | `storage/` | Apertura de la base IndexedDB de cada cuenta y sus versiones |
@@ -122,6 +124,12 @@ Así se cambia el almacenamiento sin tocar la lógica, y los tests no dependen d
 - Proyecto y reto comparten página (`features/project/`) y formato de guía. El progreso se guarda con la clave del módulo o con `<módulo>/reto`.
 - Las entregas se guardan en `localStorage`, por cuenta, y van en la copia de seguridad.
 - El botón «Preguntar a tu IA» solo copia texto: la app no llama a ninguna API.
+
+### Buscar y reforzar
+
+- El buscador recorre el texto en el navegador (`search.ts`, puro): con unos cientos de lecciones no hace falta un índice ni una librería. Ignora tildes y mayúsculas, y de las palabras largas solo compara el principio, para encontrar otras terminaciones.
+- «Qué reforzar» solo muestra datos que llevan a una acción. Una tarjeta guarda su caja, no su historial, así que no hay gráficas de evolución.
+- Las issues que se abren desde la app llevan el id del contenido y la página, nunca datos de quien estudia.
 
 ### Resultado del último push
 

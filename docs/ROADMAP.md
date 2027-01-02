@@ -40,6 +40,7 @@ Además del plan original:
 - **Saber qué estudiar cada día** (hito B): «Hoy» propone repaso, lecciones o proyecto según tus minutos. Hay diagnóstico por módulo, bienvenida, guía dentro de la app (`/guia`) y «Tu plan» (`/plan`), con salida, días por semana y recordatorio para el calendario.
 - **Preguntar a tu propia IA** (C5): copia un texto con la lección o el ejercicio y la orden de guiar sin dar la solución.
 - **Reto a los 30 días y entregas** (C6): un ejercicio corto sin ayuda un mes después de superar cada módulo. Los módulos sin tests se cierran con una entrega pública, que el mapa distingue como «valorado por ti».
+- **Mantenerlo vivo** (E1 a E5): avisar de un error con una issue rellenada, comprobación mensual de enlaces y lecciones antiguas, «Qué reforzar» (`/reforzar`), buscador sin conexión (`/buscar`) y código con colores.
 
 **Congelación de features:** terminó el 22 de noviembre de 2026, con el periodo de prueba.
 

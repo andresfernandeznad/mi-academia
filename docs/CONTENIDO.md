@@ -195,6 +195,13 @@ Las opciones se **barajan** al mostrarlas, así que da igual en qué posición p
 3. Si tiene proyecto práctico, créalo en `proyectos/<id>-<nombre>/` con su guía (ver «Ejercicio práctico»), tests en rojo y una solución de referencia **fuera del repo** que demuestre que los tests se pueden cumplir.
 4. Pasa la validación de la sección siguiente.
 
+## Mantener el contenido al día
+
+El día 1 de cada mes, [`check-content.yml`](../.github/workflows/check-content.yml) abre todos los enlaces y busca lecciones sin revisar en 180 días. Lo que encuentra va a una sola issue, «Contenido por revisar», que se actualiza o se cierra sola. A mano: `npm run check:content` en `app/`.
+
+- **Enlace roto** (404, 410 o dominio que no existe): busca la página nueva en la misma fuente oficial. Los sitios que no dejan entrar a un script van aparte, como no comprobados.
+- **Lección caducada:** vuelve a comprobarla contra sus fuentes y añade `reviewed: 2027-07-01` a su frontmatter, con la fecha del día. Sin ese campo cuenta el día en que se escribió. Corregir una errata no es revisarla.
+
 ## Validación de lo que se añade al roadmap
 
 Cada vez que se añade algo al roadmap (un módulo, lecciones, un ejercicio o una entrada del plan), **un subagente que no lo ha escrito** hace una vuelta nueva de validación y verificación. Responde a una pregunta: **¿quien complete esto sabrá hacer lo que la plataforma promete?**

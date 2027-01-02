@@ -1,5 +1,5 @@
-import { marked } from 'marked';
 import type { Guide } from '../../src/app/content/content.model.ts';
+import { toHtml } from './markdown.ts';
 
 interface GuideEntry extends Omit<Guide, 'html'> {
   file: string;
@@ -59,5 +59,5 @@ export function compileGuide(entry: GuideEntry, source: string): { guide?: Guide
     })
     // The app has no anchors inside a page: the text stays and the link goes.
     .replace(/\[([^\]]+)\]\(#[^)]*\)/g, '$1');
-  return { guide: { ...guide, html: marked.parse(markdown.trim(), { async: false }) }, errors: [] };
+  return { guide: { ...guide, html: toHtml(markdown.trim()) }, errors: [] };
 }

@@ -209,3 +209,13 @@ export interface Guide {
   summary: string;
   html: string;
 }
+
+/** A page that can be searched. Compiled to /content/busqueda.json. */
+export interface SearchEntry {
+  /** Relative to <base href>. */
+  path: string;
+  title: string;
+  module: string;
+  /** Plain text of the page. */
+  text: string;
+}

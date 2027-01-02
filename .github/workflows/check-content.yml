@@ -1,0 +1,49 @@
+name: Check content
+
+# Once a month: broken links and lessons without a review in six months. What it finds goes to a
+# single issue, which is updated instead of opening another one. See docs/CONTENIDO.md.
+on:
+  schedule:
+    - cron: '23 7 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # The age of a lesson comes from its history.
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+
+      - name: Check links and dates
+        working-directory: app
+        run: |
+          npm ci --ignore-scripts
+          npm run -s check:content > "$RUNNER_TEMP/report.md"
+          cat "$RUNNER_TEMP/report.md" >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Update the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TITLE: Contenido por revisar
+        run: |
+          number=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --author 'github-actions[bot]' --search "in:title \"$TITLE\"" --json number --jq '.[0].number // empty')
+          if [ -s "$RUNNER_TEMP/report.md" ]; then
+            if [ -n "$number" ]; then
+              gh issue edit "$number" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/report.md"
+            else
+              gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body-file "$RUNNER_TEMP/report.md"
+            fi
+          elif [ -n "$number" ]; then
+            gh issue close "$number" --repo "$GITHUB_REPOSITORY" --comment 'Todo corregido en la última comprobación.'
+          fi

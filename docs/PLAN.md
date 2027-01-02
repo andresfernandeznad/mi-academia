@@ -118,7 +118,7 @@ El temario pasa a **25 módulos y unas 405 horas**, repartidas en un tronco com�
 | --- | --- | --- |
 | 1 | 0.1 Java esencial | Hecho |
 | 2 | 1.1 HTTP y APIs | Lecciones y proyecto publicados, con una guía de Spring Boot de 5 lecciones antes del proyecto; faltan las respuestas abiertas (C1) de las 15 primeras lecciones y la revisión de cambios (C2) |
-| 3 | **0.2 Desarrollar con agentes** (nuevo) | 15 lecciones escritas, con una práctica guiada sobre la CLI del Curso 0; faltan las respuestas abiertas (C1), y la revisión de cambios (C2). Caduca antes que el resto: revisarlo en marzo de 2027 |
+| 3 | **0.2 Desarrollar con agentes** (nuevo) | 15 lecciones escritas, con una práctica guiada sobre la CLI del Curso 0; faltan las respuestas abiertas (C1) y la revisión de cambios (C2). Caduca antes que el resto: revisarlo en marzo de 2027 |
 | 4 | 1.2 Bases de datos, **1.3 Spring Boot y persistencia** (nuevo), 1.4 Concurrencia, 1.5 Seguridad web | Pendiente; el siguiente es 1.2 |
 | 5 | 2.1 Angular, 2.2 Tests, 2.3 Observabilidad y despliegue, **2.4 Nube e infraestructura** (nuevo) | Pendiente |
 | 6 | **5.1 Descubrir qué construir** (nuevo) | Pendiente; se adelanta para decidir con usuarios qué hace la IA de la fase 4 |
@@ -143,11 +143,11 @@ El temario pasa a **25 módulos y unas 405 horas**, repartidas en un tronco com�
 
 | Id | Qué | Tamaño | Hecho cuando |
 | --- | --- | --- | --- |
-| E1 | **Avisar de un error** desde la lección o la pregunta, con una issue ya rellenada | S | La issue incluye el id del contenido |
-| E2 | **Caducidad del contenido:** fecha de revisión por lección y comprobación mensual de enlaces | M | Un enlace roto o una lección sin revisar en 6 meses aparece en una lista |
-| E3 | **Estadísticas para decidir:** qué fallas más y qué módulo reforzar | M | Cada dato lleva a una acción |
-| E4 | **Búsqueda** en las lecciones, también sin conexión | M | Encuentra por título y contenido |
-| E5 | **Resaltado de sintaxis** en el build | S | No añade JavaScript a la app |
+| E1 | **Hecho.** **Avisar de un error** desde la lección o la pregunta, con una issue ya rellenada | S | La issue incluye el id del contenido |
+| E2 | **Hecho.** **Caducidad del contenido:** fecha de revisión por lección y comprobación mensual de enlaces | M | Un enlace roto o una lección sin revisar en 6 meses aparece en una lista |
+| E3 | **Hecho.** **Estadísticas para decidir:** qué fallas más y qué módulo reforzar | M | Cada dato lleva a una acción |
+| E4 | **Hecho.** **Búsqueda** en las lecciones, también sin conexión | M | Encuentra por título y contenido |
+| E5 | **Hecho** en lecciones y guías; el código de las preguntas sigue sin color. **Resaltado de sintaxis** en el build | S | No añade JavaScript a la app |
 | E6 | **Revisión trimestral del temario** con ofertas y fuentes actuales | S | [SECTOR.md](SECTOR.md) tiene fecha nueva y queda anotado qué se añade, qué se quita y por qué |
 
 ### Hito F. Demostrar lo que sabes hacer

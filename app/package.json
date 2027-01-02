@@ -11,6 +11,7 @@
     "prestart": "npm run content",
     "prebuild": "npm run content",
     "test:content": "node --test \"scripts/**/*.test.ts\"",
+    "check:content": "node scripts/check-content.ts",
     "typecheck:scripts": "tsc -p scripts && tsc -p e2e",
     "test:all": "npm run test:content && ng test --watch=false",
     "e2e": "playwright test"
@@ -39,6 +40,7 @@
     "@playwright/test": "1.63.0",
     "@types/node": "^24.19.2",
     "fake-indexeddb": "6.2.6",
+    "highlight.js": "11.13.0",
     "jsdom": "^30.0.0",
     "marked": "18.1.1",
     "prettier": "^3.8.1",
