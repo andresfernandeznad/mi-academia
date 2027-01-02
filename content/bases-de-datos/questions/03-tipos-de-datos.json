@@ -1,0 +1,48 @@
+[
+  {
+    "id": "tipos-de-datos-1",
+    "type": "quiz",
+    "prompt": "La tabla tiene visitas con técnico 7, con técnico 9 y sin técnico (NULL). ¿Cuáles devuelve «WHERE technician_id <> 7»?",
+    "options": [
+      "Las del 9 y las sin técnico",
+      "Solo las del 9",
+      "Las del 7 y las del 9",
+      "Ninguna visita"
+    ],
+    "answer": 1,
+    "explanation": "NULL <> 7 no es verdadero ni falso: es NULL, y WHERE solo deja pasar lo verdadero. Para incluirlas, usa IS DISTINCT FROM."
+  },
+  {
+    "id": "tipos-de-datos-2",
+    "type": "find-the-bug",
+    "prompt": "Este informe de octubre, en hora de Madrid, siempre da menos visitas de las reales. ¿En qué línea está el fallo?",
+    "code": "SET TIME ZONE 'Europe/Madrid';\nSELECT count(*)\nFROM visits\nWHERE starts_at >= '2026-10-01'\n  AND starts_at <= '2026-10-31';",
+    "answer": 5,
+    "explanation": "«2026-10-31» es ese día a las 00:00, así que se pierde casi todo el día 31. El límite correcto es «< '2026-11-01'»."
+  },
+  {
+    "id": "tipos-de-datos-3",
+    "type": "quiz",
+    "prompt": "Guardas en una columna timestamptz un aviso que entra a las 10:00 desde Canarias. ¿Qué sabrás al leerlo dentro de un año?",
+    "options": [
+      "El instante exacto y que venía de Canarias",
+      "Las 10:00, sin saber de dónde",
+      "El instante exacto, pero no de qué zona venía",
+      "Nada fiable si cambia la zona del servidor"
+    ],
+    "answer": 2,
+    "explanation": "timestamptz convierte a UTC y no conserva la zona original. Si necesitas saber que era Canarias, guárdalo en otra columna."
+  },
+  {
+    "id": "tipos-de-datos-4",
+    "type": "open-answer",
+    "prompt": "Una IA propone «amount float8» para los importes y «status varchar(255)» para el estado. ¿Qué cambias y cómo lo justificas?",
+    "answer": "El importe pasa a numeric(10,2), porque float8 es aproximado y al sumar muchos importes aparecen diferencias de céntimos. El estado pasa a text con una restricción CHECK que liste los valores permitidos. El 255 no significa nada en PostgreSQL y deja entrar cualquier texto.",
+    "criteria": [
+      "Cambia el importe a numeric y dice que float8 no es exacto",
+      "Limita el estado a una lista de valores permitidos",
+      "Explica que el 255 no aporta ninguna protección útil"
+    ],
+    "explanation": "Se suele corregir el importe y olvidar el estado. Un límite de longitud no es una regla de negocio."
+  }
+]

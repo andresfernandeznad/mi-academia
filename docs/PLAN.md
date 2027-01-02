@@ -35,7 +35,7 @@ Comprobado en el código el 30 de diciembre de 2026, incluidos los PR 1, 2 y 3, 
 | ~~«Superado» del Curso 0 consulta siempre el repositorio de Andrés~~ | A cualquier otra persona | A3, hecho |
 | No hay bienvenida, ni explicación del método, ni prueba de nivel | A quien llega nuevo | B1, B2, B7 |
 | Las lecciones ya escritas solo tienen preguntas de elegir: la app ya admite respuestas abiertas y revisar un cambio | A todos | C1, C2 |
-| Solo hay contenido para 3 módulos y proyecto para 2 | A todos | C3, D |
+| Solo hay contenido para 4 de los 25 módulos | A todos | C3, D |
 
 ## El método que la app tiene que apoyar
 
@@ -97,11 +97,11 @@ Sin esto no se debe invitar a nadie más.
 | C3 | **Empezado: módulo 1.1.** **Repositorio `helpdesk-ia`** (Spring Boot + Angular) con el proyecto de cada módulo, sus tests y su workflow | L | Otra persona lo copia, resuelve un módulo y la app se lo marca como superado |
 | C4 | **Guía de ejercicio en dos partes:** a mano y con un agente. **Hecho:** la guía con finalidad, objetivos, resultado del último push y portfolio, en todos los módulos con ejercicio. **Falta:** las dos partes en un mismo módulo | M | El módulo 1.1 tiene sus dos partes y se siguen sin leer el repositorio entero |
 | C5 | **Hecho.** **Preguntar a tu propia IA:** botón que copia un prompt con la lección y la orden de guiar sin dar la solución | S | Funciona con cualquier asistente y la app no llama a ninguna API |
-| C6 | **Hecho en la app,** con los retos de 0.1, 0.2 y 1.1; cada módulo nuevo trae el suyo. **Reto a los 30 días:** ejercicio corto sin ayuda, distinto del original, que propone la pantalla «Hoy» | M | La página del módulo muestra si está superado, demostrado o por reforzar |
+| C6 | **Hecho en la app,** con los retos de 0.1, 0.2, 1.1 y 1.2; cada módulo nuevo trae el suyo. **Reto a los 30 días:** ejercicio corto sin ayuda, distinto del original, que propone la pantalla «Hoy» | M | La página del módulo muestra si está superado, demostrado o por reforzar |
 
 **Regla de todos los ejercicios, también los de los retos (C6):** parten de una idea de negocio o de una finalidad real, tienen una guía con objetivos y terminan en algo presentable en un portfolio. Cuando hay que salir de la app, se dice qué abrir, cómo hacerlo y qué se aprende. Cada objetivo indica si va a mano, con la documentación oficial o con una guía de la academia, o con un agente. El formato está en [CONTENIDO.md](CONTENIDO.md) y el build lo exige.
 
-**Cómo se copia `helpdesk-ia` (A3 y C3).** Decidido el 30 de diciembre de 2026: cada persona, también Andrés, crea su `helpdesk-ia` desde la plantilla [`helpdesk-ia-base`](https://github.com/andresfernandeznad/helpdesk-ia-base). Se descartó el fork porque sus commits no cuentan en el perfil de GitHub y porque la solución de Andrés quedaría junto a los enunciados. La rama `grader` de la base guarda los tests originales y el workflow que corrige cada copia. Falta probarlo con una copia resuelta y decidir cómo se traen los módulos nuevos (al preparar el 1.2).
+**Cómo se copia `helpdesk-ia` (A3 y C3).** Decidido el 30 de diciembre de 2026: cada persona, también Andrés, crea su `helpdesk-ia` desde la plantilla [`helpdesk-ia-base`](https://github.com/andresfernandeznad/helpdesk-ia-base). Se descartó el fork porque sus commits no cuentan en el perfil de GitHub y porque la solución de Andrés quedaría junto a los enunciados. La rama `grader` de la base guarda los tests originales y el workflow que corrige cada copia. Los módulos nuevos se traen con `git fetch` de la base y `git checkout base/main -- <carpetas del módulo>`: cada módulo va en ficheros propios, así que no toca lo que ya está escrito. Falta probar la corrección con una copia resuelta.
 
 ### Hito D. Contenido completo
 
@@ -119,7 +119,7 @@ El temario pasa a **25 módulos y unas 405 horas**, repartidas en un tronco com�
 | 1 | 0.1 Java esencial | Hecho |
 | 2 | 1.1 HTTP y APIs | Lecciones y proyecto publicados, con una guía de Spring Boot de 5 lecciones antes del proyecto; faltan las respuestas abiertas (C1) de las 15 primeras lecciones y la revisión de cambios (C2) |
 | 3 | **0.2 Desarrollar con agentes** (nuevo) | 15 lecciones escritas, con una práctica guiada sobre la CLI del Curso 0; faltan las respuestas abiertas (C1) y la revisión de cambios (C2). Caduca antes que el resto: revisarlo en marzo de 2027 |
-| 4 | 1.2 Bases de datos, **1.3 Spring Boot y persistencia** (nuevo), 1.4 Concurrencia, 1.5 Seguridad web | Pendiente; el siguiente es 1.2 |
+| 4 | 1.2 Bases de datos, **1.3 Spring Boot y persistencia** (nuevo), 1.4 Concurrencia, 1.5 Seguridad web | 1.2 publicado: 15 lecciones, proyecto y reto. El resto, pendiente; el siguiente es 1.3 |
 | 5 | 2.1 Angular, 2.2 Tests, 2.3 Observabilidad y despliegue, **2.4 Nube e infraestructura** (nuevo) | Pendiente |
 | 6 | **5.1 Descubrir qué construir** (nuevo) | Pendiente; se adelanta para decidir con usuarios qué hace la IA de la fase 4 |
 | 7 | 3.1 Arquitectura, 3.2 Mensajería, 3.3 Más allá de REST | Pendiente |
@@ -137,7 +137,7 @@ El temario pasa a **25 módulos y unas 405 horas**, repartidas en un tronco com�
 - validación de un subagente con veredicto «Se cumple» ([cómo se hace](CONTENIDO.md#validación-de-lo-que-se-añade-al-roadmap));
 - revisión de una persona, no solo de la IA que lo escribió.
 
-**Ritmo:** se prepara **un módulo por delante** del que se estudia. Escribir los 25 de golpe los dejaría anticuados y sin aprender de los anteriores.
+**Ritmo:** se escriben todos los módulos seguidos, en este orden, y cada uno se publica cuando está terminado y validado (pedido por Andrés el 2 de enero de 2027; antes se preparaba solo uno por delante). El riesgo es que los últimos envejezcan antes de estudiarse: por eso cada uno se revisa contra sus fuentes antes de empezarlo (E2 y E6).
 
 ### Hito E. Mantenerlo vivo
 
@@ -173,7 +173,7 @@ Son **funciones de la plataforma, no temario**: no añaden módulos ni horas de 
 | **Invitar a otra persona** | Hitos A y B, C3, C4 y las fases 0 y 1 con contenido |
 | **Completa** | Hitos A a D y F, y la comprobación con otra persona. El hito E no termina: es mantenimiento |
 
-**Siguientes pasos, en orden:** confirmar la sincronización (A1), probar el proyecto de HTTP con una copia resuelta (C3), escribir 1.2 y 1.3 con sus proyectos, y después F1 y F2. El resto sigue el orden de los hitos, con F3 a F5 a continuación de las tareas en las que se apoyan.
+**Siguientes pasos, en orden:** confirmar la sincronización (A1), probar el proyecto de HTTP con una copia resuelta (C3), escribir 1.3 y los módulos siguientes con sus proyectos, y después F1 y F2. El resto sigue el orden de los hitos, con F3 a F5 a continuación de las tareas en las que se apoyan.
 
 ## Decisiones pendientes
 

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "indices-a-medida-1",
+    "type": "quiz",
+    "prompt": "Tienes «CREATE INDEX ON invoices (customer_id) WHERE paid_at IS NULL». ¿Qué consulta puede usarlo?",
+    "options": [
+      "WHERE customer_id = 7",
+      "WHERE customer_id = 7 AND paid_at IS NULL",
+      "WHERE customer_id = 7 AND amount > 100",
+      "WHERE paid_at IS NOT NULL"
+    ],
+    "answer": 1,
+    "explanation": "El índice no contiene las facturas pagadas. Solo sirve si la consulta garantiza que no las necesita."
+  },
+  {
+    "id": "indices-a-medida-2",
+    "type": "find-the-bug",
+    "prompt": "Al pasar de página, algunas facturas que vencen el mismo día no aparecen nunca. ¿Qué línea falla?",
+    "code": "SELECT id, due_date, amount\nFROM invoices\nWHERE customer_id = $1\n  AND paid_at IS NULL\n  AND due_date > $2\nORDER BY due_date, id\nLIMIT 20;",
+    "answer": 5,
+    "explanation": "Si la página termina en mitad de un día, «> $2» salta el resto de ese día. Hay que comparar las dos columnas: (due_date, id) > ($2, $3)."
+  },
+  {
+    "id": "indices-a-medida-3",
+    "type": "design-decision",
+    "prompt": "La tabla invoices recibe escrituras todo el día y necesitas un índice nuevo. ¿Cómo lo creas?",
+    "options": [
+      "CREATE INDEX, junto a otros cambios en la misma migración",
+      "CREATE INDEX a mano, sin migración, para no bloquear el despliegue",
+      "CREATE INDEX CONCURRENTLY, en una migración propia fuera de una transacción"
+    ],
+    "answer": 2,
+    "explanation": "El normal bloquea las escrituras mientras se construye. Con Flyway hace falta además flyway.postgresql.transactional.lock=false. Con una tabla pequeña o con una parada prevista, el normal es más simple y suficiente."
+  },
+  {
+    "id": "indices-a-medida-4",
+    "type": "open-answer",
+    "prompt": "Explica por qué un índice parcial sobre las facturas pendientes puede ser mejor que uno completo, y qué pierdes.",
+    "answer": "Solo guarda las pocas facturas pendientes, así que es pequeño, se mantiene con menos trabajo y no hay que descartar las pagadas al leer. Pierdo que sirva para otras consultas: si busco facturas pagadas, o no indico que están pendientes, PostgreSQL no puede usarlo.",
+    "criteria": [
+      "Dice que contiene menos filas",
+      "Explica un beneficio al leer o al escribir",
+      "Dice que la consulta tiene que incluir la misma condición"
+    ],
+    "explanation": "El beneficio depende de la proporción. Si la mitad de las facturas están pendientes, la diferencia es pequeña."
+  }
+]

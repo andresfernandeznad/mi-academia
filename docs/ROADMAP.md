@@ -34,6 +34,7 @@ Además del plan original:
 - **Mapa de competencias** (F1), en `/competencias`: qué pide el sector, qué has demostrado con un proyecto superado y qué falta para full stack, product engineer o FDE.
 - **Tutor en tu agente de código** (F2): el `AGENTS.md` de `helpdesk-ia-base` pregunta y da pistas en lo que va a mano, sin dar la solución.
 - **Respuestas abiertas y revisión de cambios** (C1 y C2): escribes y comparas con una respuesta modelo, o revisas un diff y la app separa fallos encontrados, omitidos y falsas alarmas. Lo que escribes no se guarda.
+- **Módulo 1.2, Bases de datos:** 15 lecciones, proyecto corregido contra un PostgreSQL de verdad y reto a los 30 días.
 - **Tus datos** (A4 y A5): exportar el progreso, recuperarlo en otro navegador y borrarlo, desde «Cuenta», y una página que explica qué se guarda y dónde.
 - **Licencia abierta** (A5), elegida por Andrés el 2 de enero de 2027: MIT para el código y CC BY 4.0 para el contenido.
 - **Tests de extremo a extremo** (A6): lección, repaso, sin conexión, copia de seguridad y cambio de cuenta. Si fallan, no se publica.

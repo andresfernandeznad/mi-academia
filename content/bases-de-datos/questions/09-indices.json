@@ -1,0 +1,47 @@
+[
+  {
+    "id": "indices-1",
+    "type": "quiz",
+    "prompt": "Tienes un índice sobre (town, starts_at). ¿Qué consulta lo aprovecha mejor?",
+    "options": [
+      "starts_at >= '2026-10-01', en todos los pueblos",
+      "upper(town) = 'ROBLEDAL'",
+      "town = 'Robledal' ORDER BY starts_at DESC LIMIT 20",
+      "town <> 'Robledal'"
+    ],
+    "answer": 2,
+    "explanation": "Va directo al pueblo y lee las 20 últimas ya ordenadas. Las demás no fijan la primera columna, o le aplican una función que el índice no conoce."
+  },
+  {
+    "id": "indices-2",
+    "type": "find-the-bug",
+    "prompt": "Hay un índice sobre starts_at, pero la consulta lee toda la tabla. ¿Qué línea lo impide?",
+    "code": "SELECT id, address\nFROM visits\nWHERE date(starts_at) = '2026-10-05'\nORDER BY starts_at\nLIMIT 50;",
+    "answer": 3,
+    "explanation": "El índice guarda starts_at, no date(starts_at). Como rango sí lo usa: starts_at >= '2026-10-05' AND starts_at < '2026-10-06'."
+  },
+  {
+    "id": "indices-3",
+    "type": "design-decision",
+    "prompt": "Una IA propone cinco índices nuevos en una tabla que recibe miles de filas por hora. ¿Qué haces?",
+    "options": [
+      "Crearlos todos, porque aquí se lee mucho más de lo que se escribe",
+      "Pedir la consulta que usa cada uno y comparar su plan antes y después",
+      "No crear ninguno, porque cada índice ralentiza las escrituras"
+    ],
+    "answer": 1,
+    "explanation": "Cada índice encarece las escrituras y ocupa disco. Se justifica con una consulta real y un plan que mejora, no por la columna que aparece en un WHERE."
+  },
+  {
+    "id": "indices-4",
+    "type": "open-answer",
+    "prompt": "Creas un índice sobre «town» y PostgreSQL no lo usa para buscar las visitas de Villanueva, que son el 70 % de la tabla. ¿Está mal? Explícalo.",
+    "answer": "No. Con el 70 % de las filas, ir y venir entre el índice y la tabla cuesta más que leer la tabla entera de seguido. El mismo índice sí puede servir para un pueblo pequeño. Si lo que necesito son las 20 últimas de Villanueva, hace falta un índice que también tenga el orden.",
+    "criteria": [
+      "Dice que leer la tabla entera puede ser más barato",
+      "Lo relaciona con la proporción de filas que cumplen la condición",
+      "Reconoce que el índice puede servir con otro valor o para otra consulta"
+    ],
+    "explanation": "El planificador no «ignora» tu índice: lo compara y pierde. Forzarlo daría una consulta más lenta."
+  }
+]

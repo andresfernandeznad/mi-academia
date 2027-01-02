@@ -1,0 +1,35 @@
+[
+  {
+    "id": "repartir-trabajo-1",
+    "type": "quiz",
+    "prompt": "Cuatro procesos reparten una cola con «FOR UPDATE», sin SKIP LOCKED. ¿Qué se observa?",
+    "options": [
+      "Algunos mensajes se envían dos veces",
+      "No hay duplicados, pero todos esperan al primero",
+      "PostgreSQL da un error de interbloqueo",
+      "Cada proceso coge uno distinto sin esperar"
+    ],
+    "answer": 1,
+    "explanation": "Es seguro, pero los cuatro quieren la misma fila y hacen cola. SKIP LOCKED les permite pasar a la siguiente libre."
+  },
+  {
+    "id": "repartir-trabajo-2",
+    "type": "find-the-bug",
+    "prompt": "Dos traspasos simultáneos, de A a B y de B a A, terminan a veces con el error 40P01. ¿Qué línea decide el orden de los bloqueos y hay que corregir?",
+    "code": "void move(Connection tx, long from, long to, int units) {\n  // Locks both vans before touching them\n  for (long van : List.of(from, to)) {\n    lock(tx, \"SELECT 1 FROM vans WHERE id = ? FOR UPDATE\", van);\n  }\n  subtract(tx, from, units);\n  add(tx, to, units);\n}",
+    "answer": 3,
+    "explanation": "Uno bloquea A y después B; el otro, B y después A. Recorriendo los identificadores ordenados, los dos empiezan por la misma y el segundo solo espera."
+  },
+  {
+    "id": "repartir-trabajo-3",
+    "type": "open-answer",
+    "prompt": "¿Por qué «elegir una fila con SELECT y marcarla después con UPDATE» reparte dos veces el mismo trabajo? Di dos formas de arreglarlo.",
+    "answer": "Entre las dos órdenes, otro proceso hace el mismo SELECT y elige la misma fila. Se arregla bloqueándola al elegir, con FOR UPDATE SKIP LOCKED en la misma transacción. O haciendo que el UPDATE compruebe que sigue libre, con «AND worker_id IS NULL», y mirando si ha cambiado una fila.",
+    "criteria": [
+      "Describe el hueco entre las dos órdenes",
+      "Da una solución con bloqueo",
+      "Da otra que compruebe en el UPDATE que sigue libre, o lo haga todo en una orden"
+    ],
+    "explanation": "Es el mismo fallo que la actualización perdida, con otra forma: decidir con un dato leído antes."
+  }
+]

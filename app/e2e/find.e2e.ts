@@ -9,7 +9,7 @@ test('finds a lesson by its text, without accents', async ({ page }) => {
   await page.getByLabel('En las lecciones y los ejercicios').fill('idempotencia reintentar');
   await expect(page.getByText(/\d+ resultado/)).toBeVisible();
   await page.locator('ul.rows a').first().click();
-  await expect(page.locator('h1')).toBeVisible();
+  await expect(page.locator('article')).toBeVisible();
   await page.goBack();
   await expect(page.getByLabel('En las lecciones y los ejercicios')).toHaveValue('idempotencia reintentar');
 });

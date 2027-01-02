@@ -1,0 +1,47 @@
+[
+  {
+    "id": "modelar-tablas-1",
+    "type": "quiz",
+    "prompt": "Una visita puede necesitar varias piezas, y cada tipo de pieza se usa en muchas visitas, en cantidades distintas. ¿Dónde guardas la cantidad?",
+    "options": [
+      "En una tabla intermedia, con la visita y la pieza",
+      "En la tabla de piezas",
+      "En la tabla de visitas, en una columna por pieza",
+      "En la tabla de técnicos, que son quienes las usan"
+    ],
+    "answer": 0,
+    "explanation": "La cantidad no describe la pieza ni la visita, sino la unión de las dos. Es una relación de muchos a muchos, y su tabla intermedia puede tener datos propios."
+  },
+  {
+    "id": "modelar-tablas-2",
+    "type": "find-the-bug",
+    "prompt": "Un técnico cambia de teléfono a menudo. ¿Qué línea hará que haya varios teléfonos distintos para la misma persona?",
+    "code": "CREATE TABLE visits (\n  id               bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n  technician_id    bigint NOT NULL REFERENCES technicians,\n  technician_phone text NOT NULL,\n  address          text NOT NULL,\n  starts_at        timestamptz NOT NULL\n);",
+    "answer": 4,
+    "explanation": "El teléfono describe al técnico. Copiado en cada visita, cambiarlo obliga a corregir todas las filas, y basta con olvidar una para tener dos versiones."
+  },
+  {
+    "id": "modelar-tablas-3",
+    "type": "design-decision",
+    "prompt": "Una factura muestra el precio de cada pieza. El catálogo de precios cambia cada año. ¿Qué haces?",
+    "options": [
+      "Guardar solo la pieza y leer siempre el precio del catálogo",
+      "No permitir que cambie el catálogo",
+      "Copiar en la línea de factura el precio de ese día"
+    ],
+    "answer": 2,
+    "explanation": "La factura cuenta lo que se cobró entonces. Si el catálogo cambia, la copia no debe cambiar. No es un dato repetido: es un dato distinto."
+  },
+  {
+    "id": "modelar-tablas-4",
+    "type": "open-answer",
+    "prompt": "El operador quiere saber cuándo se reprogramó cada visita y quién lo pidió. Hoy hay una columna «rescheduled_at». ¿Qué cambiarías y por qué?",
+    "answer": "Crearía una tabla con una fila por reprogramación: la visita, la fecha anterior, la nueva, quién lo pidió y cuándo. Una sola columna solo recuerda la última vez, y cada cambio borra el anterior. Con una fila por hecho se puede contar cuántas veces ocurrió y quién lo pide más.",
+    "criteria": [
+      "Propone una tabla aparte con una fila por cada reprogramación",
+      "Esa tabla apunta a la visita",
+      "Explica que una columna solo conserva el último cambio"
+    ],
+    "explanation": "La pista es la palabra «cuándo» aplicada a algo que se repite. Lo que ocurre varias veces es una tabla, no una columna."
+  }
+]
