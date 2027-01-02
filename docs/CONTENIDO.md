@@ -43,7 +43,7 @@ sources:
 
 Criterios de redacción, del [diseño](DISENO.md):
 - **Por qué importa:** 2 o 3 frases con un problema real de negocio, a ser posible de HelpDesk IA.
-- **Idea central:** la explicación, con un fragmento de código corto o una tabla como máximo.
+- **Idea central:** la explicación, con un fragmento de código corto o una tabla como máximo. Las guías para seguir en el ordenador pueden llevar los fragmentos que hagan falta, y marcan cada parte como «A mano, con la guía de la academia» o «A mano, con la documentación oficial».
 - **Error típico:** cómo falla en la práctica, **incluido cómo lo suele fallar una IA**.
 - **Fuentes:** las mismas URLs del frontmatter, con un texto descriptivo.
 - **Tono:** español con «tú», frases cortas, sin relleno.

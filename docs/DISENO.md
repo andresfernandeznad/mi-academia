@@ -29,7 +29,7 @@ La decisión clave es **quedarte en Java para la parte de IA** en lugar de cambi
 
 ## Temario del roadmap 1
 
-Son 7 fases (de la 0 a la 6), con 25 módulos y unas 400 horas estimadas. El **tronco común** son las fases 0 a 4 y el módulo 5.1: unas 320 horas, entre 9 y 12 meses a 6–8 horas por semana. El resto de la fase 5 es la salida a product engineer (35 horas) y la fase 6, la salida a FDE (45 horas). El proyecto vivo es **HelpDesk IA**, que gestiona averías y reclamaciones de un operador local de internet. Cada módulo le añade una pieza.
+Son 7 fases (de la 0 a la 6), con 25 módulos y unas 405 horas estimadas. El **tronco común** son las fases 0 a 4 y el módulo 5.1: unas 325 horas, entre 9 y 12 meses a 6–8 horas por semana. El resto de la fase 5 es la salida a product engineer (35 horas) y la fase 6, la salida a FDE (45 horas). El proyecto vivo es **HelpDesk IA**, que gestiona averías y reclamaciones de un operador local de internet. Cada módulo le añade una pieza.
 
 | Fase | Módulo | Qué aprendes | Qué añade a HelpDesk IA | Horas aprox. | Fuente principal |
 | --- | --- | --- | --- | --- | --- |
@@ -37,7 +37,7 @@ Son 7 fases (de la 0 a la 6), con 25 módulos y unas 400 horas estimadas. El **t
 | 0. Arranque | 0.2 Desarrollar con agentes | Dar contexto, especificar, dividir el trabajo, verificar, revisar cambios y saber cuándo no delegar | Instrucciones del repositorio y primera ampliación hecha con un agente | 15 | [Claude Code: buenas prácticas](https://code.claude.com/docs/en/best-practices) |
 | 1. Fundamentos | 1.1 HTTP y APIs a fondo | Métodos, códigos, caché, idempotencia, REST bien hecho, consumo de APIs, operaciones largas, versiones de HTTP | API de tickets en Spring Boot con contrato OpenAPI | 15 | [MDN HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP) |
 | 1. Fundamentos | 1.2 Bases de datos | Modelado, índices, transacciones, niveles de aislamiento | Esquema PostgreSQL y migraciones | 20 | [PostgreSQL docs](https://www.postgresql.org/docs/current/) |
-| 1. Fundamentos | 1.3 Spring Boot y persistencia | Inyección de dependencias, configuración, capas, validación, `@Transactional`, JPA y Hibernate: ciclo de vida de una entidad, relaciones, N+1, bloqueo optimista y cuándo usar SQL directo | Los avisos pasan de la memoria a PostgreSQL | 15 | [Spring Boot](https://docs.spring.io/spring-boot/reference/index.html) y [Spring Data JPA](https://docs.spring.io/spring-data/jpa/reference/index.html) |
+| 1. Fundamentos | 1.3 Spring Boot y persistencia | Repaso breve de inyección, capas y validación (ya vistas en la guía de 1.1); configuración, perfiles y secretos; JPA y Hibernate: ciclo de vida de una entidad, entidad frente a DTO, relaciones, ver el SQL que genera y detectar un N+1, *open-in-view*, consultas con filtros y paginación, bloqueo optimista y cuándo usar SQL directo; `@Transactional` y sus trampas; migraciones al arrancar; errores de `UNIQUE`; un primer test contra PostgreSQL real, con lo mínimo para arrancarlo (la estrategia de tests es de 2.2 y Docker, de 2.3) | Los avisos pasan de la memoria a PostgreSQL | 20 | [Spring Boot](https://docs.spring.io/spring-boot/reference/index.html) y [Spring Data JPA](https://docs.spring.io/spring-data/jpa/reference/index.html) |
 | 1. Fundamentos | 1.4 Concurrencia y JVM | Hilos, virtual threads, java.util.concurrent, memoria y GC | Servicio de asignación concurrente | 15 | [dev.java](https://dev.java/learn/) |
 | 1. Fundamentos | 1.5 Seguridad web | OWASP Top 10 y API Security Top 10, CORS, Spring Security, OAuth2/OIDC | Login y roles | 15 | [OWASP Top 10](https://owasp.org/www-project-top-ten/) |
 | 2. Full stack actual | 2.1 Angular moderno | Signals, standalone, change detection sin Zone.js | Frontend de tickets | 15 | [angular.dev](https://angular.dev) |
@@ -82,7 +82,7 @@ Proyecto de cierre: una CLI que lee un CSV de tickets, los valida y saca estadí
 
 ## Formato de una lección
 
-Cada lección dura entre 5 y 10 minutos, se lee cómoda en el móvil y termina con 3 preguntas. Un módulo tiene entre 8 y 15 lecciones y un proyecto de ordenador.
+Cada lección dura entre 5 y 10 minutos, se lee cómoda en el móvil y termina con 3 preguntas. Un módulo tiene entre 8 y 15 lecciones y un proyecto de ordenador. Si el proyecto necesita una herramienta que aún no se ha enseñado, puede añadir una guía corta para hacer en el ordenador, como la de Spring Boot en 1.1.
 
 1. **Por qué importa** (2–3 frases): un problema real de negocio que este concepto resuelve.
 2. **Idea central**: la explicación, con un diagrama o un fragmento de código corto como máximo.

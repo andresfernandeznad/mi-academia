@@ -6,7 +6,7 @@ Plataforma personal de aprendizaje: una PWA para estudiar en el móvil y practic
 
 ## Qué hace
 
-- **Roadmap** con 7 fases y 25 módulos. Tienen lecciones *Java esencial* (12), *Desarrollar con agentes* (15) y *HTTP y APIs a fondo* (15).
+- **Roadmap** con 7 fases y 25 módulos. Tienen lecciones *Java esencial* (12), *Desarrollar con agentes* (15) y *HTTP y APIs a fondo* (20).
 - **Lector de lecciones** pensado para el móvil, con modo claro, noche o según el sistema.
 - **Preguntas al final de cada lección**, con corrección inmediata: test, encuentra el fallo y decisión de diseño.
 - **Repaso espaciado diario** con el sistema Leitner: las preguntas vuelven según cómo te fueron.

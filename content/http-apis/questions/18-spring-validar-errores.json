@@ -1,0 +1,35 @@
+[
+  {
+    "id": "spring-validar-errores-1",
+    "type": "find-the-bug",
+    "prompt": "NewOutage tiene @NotBlank en town, pero la API acepta municipios vacíos. ¿En qué línea falta algo?",
+    "code": "@PostMapping\nResponseEntity<Outage> schedule(\n        @RequestBody NewOutage request) {\n    var outage = service.schedule(request.town(), request.date());\n    return ResponseEntity.created(uriOf(outage)).body(outage);\n}",
+    "answer": 3,
+    "explanation": "Falta @Valid junto a @RequestBody. Sin él, las reglas están escritas pero nadie las comprueba."
+  },
+  {
+    "id": "spring-validar-errores-2",
+    "type": "quiz",
+    "prompt": "Llega un JSON que no cumple las reglas y el parámetro lleva @Valid. ¿Qué pasa con el cuerpo de tu método?",
+    "options": [
+      "No llega a ejecutarse",
+      "Se ejecuta con los campos inválidos a null",
+      "Se ejecuta y después se valida",
+      "Se ejecuta dentro de un try/catch de Spring"
+    ],
+    "answer": 0,
+    "explanation": "Spring valida antes de llamarte y lanza una excepción. Por defecto el cliente recibe un 400."
+  },
+  {
+    "id": "spring-validar-errores-3",
+    "type": "design-decision",
+    "prompt": "Tres controladores pueden no encontrar lo que buscan. ¿Cómo devuelves el 404?",
+    "options": [
+      "Un try/catch en cada método",
+      "Una excepción propia y un único @RestControllerAdvice que la traduce",
+      "Un @ExceptionHandler(Exception.class) que devuelve el mensaje"
+    ],
+    "answer": 1,
+    "explanation": "Así el formato se decide en un solo sitio. Repetir el try/catch acaba en tres formatos, y capturar Exception enseña detalles internos y mezcla errores distintos."
+  }
+]

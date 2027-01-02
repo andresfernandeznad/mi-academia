@@ -29,6 +29,8 @@ El operador es un supuesto, pero el problema es real. La [Ley 10/2025](https://w
 
 ## Cómo empezar
 
+**¿Es tu primera API con Spring Boot?** Haz antes la [guía de Spring Boot](https://andresfernandeznad.github.io/mi-academia/m/http-apis/spring-primera-ruta), las lecciones 16 a 20 del módulo. Son unas 2 horas y media con otro problema, y te enseñan las piezas que usarás aquí.
+
 **1. Crea tu repositorio.** Abre [helpdesk-ia-base](https://github.com/andresfernandeznad/helpdesk-ia-base) y pulsa **Use this template** → **Create a new repository**. Llámalo `helpdesk-ia` y déjalo **público**: si no, la app no puede leer el resultado.
 
 **2. Descárgalo y crea la rama del módulo.** Cambia `TU-USUARIO` por el tuyo:
@@ -77,13 +79,17 @@ En lo que va a mano, una IA puede aclararte un concepto, pero no darte el códig
 ### Los comprueban los tests
 
 - [ ] **Registrar y seguir un aviso.** Un cliente avisa y encuentra su caso con la clave que recibe. Tests: `RegisterTicketTest`. Lecciones 2, 3 y 4.
+  - **A mano, con la guía de la academia:** las partes [1](https://andresfernandeznad.github.io/mi-academia/m/http-apis/spring-primera-ruta) y [2](https://andresfernandeznad.github.io/mi-academia/m/http-apis/spring-servicio) de la guía de Spring Boot, que crean y consultan otro recurso. El `404` lleva ya el formato de error del contrato ([parte 3](https://andresfernandeznad.github.io/mi-academia/m/http-apis/spring-validar-errores)) y las respuestas, un `ETag` ([lección 6](https://andresfernandeznad.github.io/mi-academia/m/http-apis/etag-condicionales)).
   - **A mano, con la documentación oficial:** [controladores de Spring MVC](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller.html) y [`ResponseEntity`](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-methods/responseentity.html).
 - [ ] **Errores que dicen qué corregir.** Cada error sigue el contrato y nombra los campos que están mal. Tests: `ExplainErrorsTest`. Lecciones 3 y 9.
+  - **A mano, con la guía de la academia:** la [parte 3](https://andresfernandeznad.github.io/mi-academia/m/http-apis/spring-validar-errores) de la guía de Spring Boot: qué método nombra los campos y por qué un valor desconocido falla antes de validarse.
   - **A mano, con la documentación oficial:** [validación](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-validation.html) y [respuestas de error](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-rest-exceptions.html) en Spring MVC.
 - [ ] **Corregir solo una parte.** Atención cambia un dato y el resto queda igual; si algo está mal, no cambia nada. Tests: `CorrectTicketTest`. Lección 7.
+  - **A mano, con la guía de la academia:** la [parte 4](https://andresfernandeznad.github.io/mi-academia/m/http-apis/spring-cambios) de la guía de Spring Boot, para leer un cambio parcial.
   - **A mano, con la documentación oficial:** [RFC 7396](https://www.rfc-editor.org/rfc/rfc7396.html), que define JSON Merge Patch en pocas páginas y con ejemplos.
 - [ ] **Editar a la vez sin perder nada.** Quien guarda sobre datos viejos recibe un aviso en lugar de borrar el trabajo de otra persona. Tests: `ConcurrentEditTest`.
-  - **A mano, con la guía de la academia:** la [lección 6](https://andresfernandeznad.github.io/mi-academia/m/http-apis/etag-condicionales). Su «Error típico» usa SQL; aquí la comprobación atómica la haces en memoria.
+  - **A mano, con la guía de la academia:** la [lección 6](https://andresfernandeznad.github.io/mi-academia/m/http-apis/etag-condicionales). Su «Error típico» usa SQL; aquí la comprobación atómica la haces en memoria, con lo que viste en la [parte 4](https://andresfernandeznad.github.io/mi-academia/m/http-apis/spring-cambios) de la guía de Spring Boot.
+  - **A mano, con la documentación oficial:** [HTTP Caching](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-caching.html) en Spring MVC, para el `304`.
 - [ ] **Reintentar sin duplicar.** Pulsar «Enviar» diez veces a la vez crea un solo aviso. Tests: `SafeRetryTest`.
   - **A mano, con la guía de la academia:** la [lección 8](https://andresfernandeznad.github.io/mi-academia/m/http-apis/idempotency-key) para las reglas. Como aún no hay base de datos, mira además qué métodos de [`ConcurrentHashMap`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html) son atómicos.
 - [ ] **Tests propios del listado.** Parte 2. Están escritos antes de delegar, fuera del paquete `grading`.
@@ -110,7 +116,7 @@ En lo que va a mano, una IA puede aclararte un concepto, pero no darte el códig
 
 El contrato manda. Si un test falla y no entiendes por qué, busca en `contract/openapi.yaml` la respuesta que esperaba.
 
-Los avisos se guardan **en memoria** y se pierden al reiniciar. Es a propósito: la base de datos llega en el módulo siguiente. Aun así, tu código atiende muchas peticiones a la vez, y varios tests lo comprueban.
+Los avisos se guardan **en memoria** y se pierden al reiniciar. Es a propósito: los pasarás a una base de datos en el módulo 1.3. Aun así, tu código atiende muchas peticiones a la vez, y varios tests lo comprueban.
 
 Tampoco hay usuarios ni pantallas todavía.
 
@@ -118,7 +124,7 @@ Tampoco hay usuarios ni pantallas todavía.
 
 **El encargo:** «Quiero ver lo pendiente de cada municipio, lo más reciente primero, sin que se me escape ninguno mientras entran avisos nuevos».
 
-1. **Instrucciones.** Escribe un `AGENTS.md` corto: comandos, reglas y trampas de tu proyecto.
+1. **Instrucciones.** Tu copia trae un `AGENTS.md`. Completa su sección «Mi proyecto»: comandos, reglas y trampas.
 2. **Contrato.** Añade tú `GET /tickets` a `contract/openapi.yaml` y sube `info.version`. La tabla de abajo es lo mínimo; el resto lo decides tú.
 3. **Tests.** Escribe los tuyos, a mano, y míralos fallar.
 4. **Construcción.** Encárgaselo al agente en una sesión limpia, sin permiso para tocar los tests ni el contrato.

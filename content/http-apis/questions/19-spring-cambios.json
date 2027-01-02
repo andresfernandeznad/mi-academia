@@ -1,0 +1,35 @@
+[
+  {
+    "id": "spring-cambios-1",
+    "type": "quiz",
+    "prompt": "Llega {\"note\": null} a tu PATCH, leído como JsonNode. ¿Qué devuelve changes.get(\"note\")?",
+    "options": [
+      "null de Java, igual que si el campo no viniera",
+      "Un nodo cuyo isNull() es true",
+      "Una cadena con el texto \"null\"",
+      "Una excepción, porque null no es un valor"
+    ],
+    "answer": 1,
+    "explanation": "El campo está y su valor es null: el cliente pide borrarlo. El null de Java solo aparece cuando el campo no viene, y eso significa «no lo toques»."
+  },
+  {
+    "id": "spring-cambios-2",
+    "type": "find-the-bug",
+    "prompt": "Hay que impedir que se cambie un corte cancelado. A veces se cuela un cambio justo cuando otra persona lo cancela. ¿En qué línea se guarda sin volver a comprobarlo?",
+    "code": "Outage changeNote(String id, String note) {\n    Outage current = outages.get(id);\n    if (current.cancelled()) {\n        throw new OutageCancelledException(id);\n    }\n    outages.put(id, current.withNote(note));\n    return outages.get(id);\n}",
+    "answer": 6,
+    "explanation": "Entre leer el corte y el put puede entrar la cancelación, y el put la borra. La comprobación y el guardado tienen que ir juntos, dentro de compute."
+  },
+  {
+    "id": "spring-cambios-3",
+    "type": "design-decision",
+    "prompt": "Dos personas envían a la vez el mismo corte y solo puede quedar uno. Los datos están en memoria. ¿Cómo lo resuelves?",
+    "options": [
+      "Buscar si existe y, si no, hacer put",
+      "Marcar como synchronized todo el método",
+      "Reservar municipio y fecha con putIfAbsent"
+    ],
+    "answer": 2,
+    "explanation": "putIfAbsent comprueba y guarda en una sola operación, y te dice si llegaste segundo. synchronized también es correcto, pero hace esperar a todos los cortes, no solo a los iguales. Buscar antes deja un hueco entre los dos pasos."
+  }
+]

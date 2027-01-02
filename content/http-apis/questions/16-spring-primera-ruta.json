@@ -1,0 +1,36 @@
+[
+  {
+    "id": "spring-primera-ruta-1",
+    "type": "quiz",
+    "prompt": "La aplicación está en dev.miacademia.helpdesk y tu controlador en dev.miacademia.outages. Arranca sin errores, pero la ruta responde 404. ¿Por qué?",
+    "options": [
+      "Falta un fichero con la lista de rutas",
+      "Spring solo busca componentes en el paquete de la aplicación y los de dentro",
+      "El método tiene que ser public",
+      "Hay que reiniciar Maven con clean"
+    ],
+    "answer": 1,
+    "explanation": "@SpringBootApplication busca componentes desde su propio paquete hacia dentro. Un controlador fuera no se registra, y por eso no hay ruta ni error. Basta con moverlo."
+  },
+  {
+    "id": "spring-primera-ruta-2",
+    "type": "quiz",
+    "prompt": "Solo tienes un @GetMapping en /outages y envías un POST a esa dirección. ¿Qué responde Spring?",
+    "options": [
+      "404 Not Found",
+      "500 Internal Server Error",
+      "405 Method Not Allowed",
+      "200 con el cuerpo vacío"
+    ],
+    "answer": 2,
+    "explanation": "La ruta existe, pero no para ese método. Spring responde 405 y añade Allow: GET, que dice cuáles admite."
+  },
+  {
+    "id": "spring-primera-ruta-3",
+    "type": "find-the-bug",
+    "prompt": "Esta clase debería devolver la lista como JSON, pero Spring no la atiende como controlador. ¿Qué línea hay que cambiar?",
+    "code": "@Component\n@RequestMapping(\"/outages\")\nclass OutageController {\n    @GetMapping\n    List<Outage> findAll() {\n        return List.of();\n    }\n}",
+    "answer": 1,
+    "explanation": "@Component registra un objeto cualquiera. Con @RestController, Spring busca rutas en la clase y convierte en JSON lo que devuelven sus métodos."
+  }
+]
