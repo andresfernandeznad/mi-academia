@@ -1,0 +1,202 @@
+[
+  {
+    "path": "full-stack",
+    "title": "Full stack con IA",
+    "summary": "Defiendes cómo está hecho tu proyecto y qué pasa cuando algo falla.",
+    "rounds": [
+      {
+        "title": "Tu proyecto",
+        "minutes": 10,
+        "ask": "Pídeme que explique el proyecto en dos minutos. Después elige una decisión técnica mía y pregunta qué alternativa descarté y qué tendría que cambiar para elegirla.",
+        "criteria": [
+          {
+            "text": "Expliqué el problema antes que la tecnología.",
+            "module": "desarrollar-con-agentes"
+          },
+          {
+            "text": "Di una alternativa real y cuándo la elegiría.",
+            "module": "arquitectura-dominio"
+          },
+          {
+            "text": "Dije qué venía dado y qué hice yo.",
+            "module": "desarrollar-con-agentes"
+          }
+        ]
+      },
+      {
+        "title": "Cuando algo falla",
+        "minutes": 15,
+        "ask": "Describe un fallo que pueda ocurrir en mi proyecto: un corte a medias, dos ejecuciones a la vez o un dato que no se espera. Pregunta qué ve el usuario, qué queda guardado y cómo me enteraría.",
+        "criteria": [
+          {
+            "text": "Conté paso a paso qué ocurre desde la entrada hasta el resultado.",
+            "module": "http-apis"
+          },
+          {
+            "text": "Supe qué quedaba guardado en cada caso.",
+            "module": "bases-de-datos"
+          },
+          {
+            "text": "Expliqué qué pasa si se ejecuta dos veces, o dos a la vez.",
+            "module": "concurrencia-jvm"
+          },
+          {
+            "text": "Dije con qué dato me enteraría del fallo.",
+            "module": "observabilidad-despliegue"
+          }
+        ]
+      },
+      {
+        "title": "Diez veces más uso",
+        "minutes": 15,
+        "ask": "Dime que el uso o los datos se multiplican por diez. Pregunta qué se rompe primero, cómo lo mediría y qué no cambiaría todavía.",
+        "criteria": [
+          {
+            "text": "Di una estimación, o dije cómo lo mediría, antes de proponer un cambio.",
+            "module": "escalabilidad-mensajeria"
+          },
+          {
+            "text": "Dije qué se rompe primero y por qué.",
+            "module": "bases-de-datos"
+          },
+          {
+            "text": "Dije qué dejaría como está.",
+            "module": "arquitectura-dominio"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "path": "product",
+    "title": "Product engineer",
+    "summary": "Defiendes por qué construiste eso y cómo sabes que sirve.",
+    "rounds": [
+      {
+        "title": "El problema",
+        "minutes": 10,
+        "ask": "Pregunta quién tiene el problema que resuelve mi proyecto, cómo lo resuelve hoy y cómo lo sé. Si doy una opinión como si fuera un dato, pregunta de dónde sale.",
+        "criteria": [
+          {
+            "text": "Distinguí lo que sé de lo que supongo.",
+            "module": "descubrir-que-construir"
+          },
+          {
+            "text": "Describí qué hace hoy esa persona sin mi producto.",
+            "module": "descubrir-que-construir"
+          },
+          {
+            "text": "Dije que el caso es un supuesto cuando lo es.",
+            "module": "descubrir-que-construir"
+          }
+        ]
+      },
+      {
+        "title": "Qué dejar fuera",
+        "minutes": 10,
+        "ask": "Propón tres funciones para el proyecto y dime que solo hay una semana. Pide que elija una y que defienda por qué las otras no.",
+        "criteria": [
+          {
+            "text": "Elegí por el efecto en el usuario, no por lo interesante de hacer.",
+            "module": "descubrir-que-construir"
+          },
+          {
+            "text": "Propuse una versión más pequeña que ya sirve.",
+            "module": "descubrir-que-construir"
+          },
+          {
+            "text": "Dije que no a algo y expliqué el coste.",
+            "module": "descubrir-que-construir"
+          }
+        ]
+      },
+      {
+        "title": "¿Ha funcionado?",
+        "minutes": 15,
+        "ask": "Pregunta cómo sabría al cabo de un mes si la función elegida ha servido. Después dame un resultado ambiguo y pregunta qué decido. Por último, pregunta a quién deja fuera el producto.",
+        "criteria": [
+          {
+            "text": "Di una medida de resultado, no de uso.",
+            "module": "metricas-experimentos"
+          },
+          {
+            "text": "Dije algo que vigilaría por si empeora.",
+            "module": "metricas-experimentos"
+          },
+          {
+            "text": "Con datos ambiguos, dije qué falta saber antes de decidir.",
+            "module": "metricas-experimentos"
+          },
+          {
+            "text": "Nombré a alguien que no puede usarlo bien y qué cambiaría.",
+            "module": "ux-accesibilidad"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "path": "fde",
+    "title": "Forward deployed engineer",
+    "summary": "Defiendes cómo lo llevarías a un cliente que no es como esperabas.",
+    "rounds": [
+      {
+        "title": "Primera reunión",
+        "minutes": 15,
+        "ask": "Haz de cliente que pide una solución concreta sin explicar el problema. Responde solo a lo que pregunte y no me ayudes. Al final, pídeme un resumen de lo acordado.",
+        "criteria": [
+          {
+            "text": "Pregunté por un caso real antes de hablar de la solución.",
+            "module": "descubrir-que-construir"
+          },
+          {
+            "text": "Averigüé qué pasa si el sistema se equivoca.",
+            "module": "descubrir-que-construir"
+          },
+          {
+            "text": "Cerré con un siguiente paso, una persona y una fecha.",
+            "module": "despliegue-con-cliente"
+          }
+        ]
+      },
+      {
+        "title": "Sus sistemas",
+        "minutes": 15,
+        "ask": "Dime que los datos del cliente están en un programa antiguo sin API, con errores, y que su equipo técnico no quiere dar acceso. Pregunta cómo lo integro con mi proyecto.",
+        "criteria": [
+          {
+            "text": "Propuse una vía que no depende de que el programa cambie.",
+            "module": "integrar-sistemas-cliente"
+          },
+          {
+            "text": "Dije qué haría con los datos incorrectos.",
+            "module": "integrar-sistemas-cliente"
+          },
+          {
+            "text": "Pedí el acceso mínimo y expliqué para qué.",
+            "module": "seguridad-web"
+          }
+        ]
+      },
+      {
+        "title": "Una mala noticia",
+        "minutes": 10,
+        "ask": "Ponme en situación: faltan dos días para la entrega y una parte no va a llegar. Después haz de cliente que todavía no lo sabe, pregunta cómo va todo y espera a que yo te lo cuente. Cuando lo haga, pide explicaciones.",
+        "criteria": [
+          {
+            "text": "Di la mala noticia al principio y sin rodeos.",
+            "module": "despliegue-con-cliente"
+          },
+          {
+            "text": "Ofrecí opciones con su coste.",
+            "module": "despliegue-con-cliente"
+          },
+          {
+            "text": "Dije qué podía asegurar y qué no.",
+            "module": "despliegue-con-cliente"
+          }
+        ]
+      }
+    ]
+  }
+]

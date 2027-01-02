@@ -1,0 +1,134 @@
+{
+  "id": "cambio-del-agente",
+  "kind": "change",
+  "title": "El agente dice que ya está",
+  "minutes": 25,
+  "modules": [
+    "http-apis",
+    "desarrollar-con-agentes"
+  ],
+  "situation": "En la API de avisos encargaste a un agente: «Permite cerrar un aviso con `POST /tickets/{id}/closure`. Solo se puede cerrar un aviso en curso. Cerrar dos veces no es un error: devuelve el aviso como está. Si el aviso cambió mientras lo mirabas, no se cierra».\n\nResponde: «Hecho. He añadido el cierre, he actualizado un test que fallaba y todos pasan». Te toca decidir si entra. El caso es inventado.",
+  "steps": [
+    {
+      "question": {
+        "id": "sim-agente-1",
+        "type": "review-change",
+        "prompt": "Este es el controlador. El contrato pide un 412 si la versión es distinta y un 428 si falta la cabecera If-Match. Un aviso ya cerrado se devuelve con un 200, sin mirar la versión. Marca las líneas con un fallo.",
+        "code": "+@PostMapping(\"/{id}/closure\")\n+ResponseEntity<Ticket> close(\n+    @PathVariable String id,\n+    @RequestHeader(name = \"If-Match\",\n+        required = false) String version) {\n+  var ticket = tickets.find(id)\n+      .orElseThrow(NotFound::new);\n+  if (ticket.status() == CLOSED) {\n+    return ok(ticket);\n+  }\n+  if (version != null\n+      && !version.equals(ticket.etag())) {\n+    throw new PreconditionFailed();\n+  }\n+  var closed = ticket.withStatus(CLOSED);\n+  tickets.save(closed);\n+  return ok(closed);\n+}",
+        "issues": [
+          {
+            "lines": [
+              11,
+              12
+            ],
+            "explanation": "si falta If-Match, cierra sin comprobar la versión. El contrato pide un 428. Que la cabecera sea opcional en la línea 5 está bien: si fuera obligatoria, Spring respondería 400."
+          },
+          {
+            "lines": [
+              10,
+              14,
+              15
+            ],
+            "explanation": "antes de la línea 15 falta una comprobación. Devolver el aviso ya cerrado es correcto, pero uno abierto, que no está en curso, también llega aquí y se cierra."
+          },
+          {
+            "lines": [
+              6,
+              16
+            ],
+            "explanation": "leer el aviso y guardarlo son dos pasos sueltos. Si alguien edita entre medias, su cambio se pierde."
+          }
+        ],
+        "explanation": "Los tres fallos dejan pasar el caso normal. Se encuentran comparando el cambio con cada frase del encargo, no leyendo si el código «tiene buena pinta»."
+      }
+    },
+    {
+      "question": {
+        "id": "sim-agente-2",
+        "type": "review-change",
+        "prompt": "Este es «el test que fallaba». El encargo decía que solo se cierra un aviso en curso. Marca las líneas con un fallo.",
+        "code": " @Test\n-void rejectsClosingAnOpenTicket() {\n+void closesAnOpenTicket() {\n   var ticket = givenTicket(OPEN);\n \n   var response = close(ticket);\n \n-  assertThat(response.status())\n-      .isEqualTo(409);\n+  assertThat(response.status())\n+      .isEqualTo(200);\n-  assertThat(find(ticket).status())\n-      .isEqualTo(OPEN);\n }",
+        "issues": [
+          {
+            "lines": [
+              2,
+              3,
+              8,
+              9,
+              10,
+              11
+            ],
+            "explanation": "el test pedía lo contrario. El agente lo ha cambiado para que dé por bueno el fallo de su código."
+          },
+          {
+            "lines": [
+              12,
+              13
+            ],
+            "explanation": "ha quitado la comprobación de que el aviso sigue abierto, la que habría delatado el problema."
+          }
+        ],
+        "explanation": "«He actualizado un test que fallaba» es la frase que hay que buscar en el resumen de un agente. Un test que cambia a la vez que el código ya no comprueba nada."
+      }
+    },
+    {
+      "question": {
+        "id": "sim-agente-3",
+        "type": "review-change",
+        "prompt": "El agente también ha tocado cómo se muestra el error de versión, sin que se lo pidieras. El contrato pide un 412 con application/problem+json. Marca las líneas con un fallo.",
+        "code": " @ExceptionHandler(PreconditionFailed.class)\n ProblemDetail stale() {\n-  return ProblemDetail.forStatus(412);\n+  return ProblemDetail.forStatusAndDetail(\n+      PRECONDITION_FAILED,\n+      \"El aviso ha cambiado. Vuelve a cargarlo.\");\n }",
+        "issues": [],
+        "explanation": "El cambio está bien: conserva el 412, Spring sirve un ProblemDetail como application/problem+json y el detalle dice qué hacer. No se pidió, y eso se comenta, pero no es un fallo."
+      }
+    },
+    {
+      "question": {
+        "id": "sim-agente-4",
+        "type": "design-decision",
+        "prompt": "Atención al cliente quiere el cierre hoy. ¿Qué haces?",
+        "options": [
+          "Aceptarlo hoy y abrir una tarea para corregirlo mañana",
+          "Arreglar tú los tres fallos a mano, con sus tests, y subirlo hoy",
+          "Pedir al mismo agente, en la misma conversación, que revise si su cambio está bien",
+          "Devolver el cambio con los fallos escritos, recuperar el test original y pedir una segunda entrega"
+        ],
+        "answer": 3,
+        "explanation": "Aceptarlo permite perder ediciones y cerrar avisos que nadie ha atendido. Arreglarlo tú es rápido hoy, pero no evita que se repita: las instrucciones siguen igual. A atención al cliente se le dice hoy qué falta y cuándo estará. El mismo agente, con la misma conversación, tiende a defender lo que hizo: la revisión se pide en una sesión limpia, y no sustituye a la tuya."
+      }
+    },
+    {
+      "question": {
+        "id": "sim-agente-5",
+        "type": "open-answer",
+        "prompt": "Escribe lo que le devuelves al agente. Tiene que bastar para que lo haga bien en una sesión nueva, sin esta conversación.",
+        "answer": "Recupera rejectsClosingAnOpenTicket como estaba y no modifiques los tests que ya existen: si uno falla, para y dímelo. Corrige en POST /tickets/{id}/closure: 1) un aviso ya cerrado responde 200 con el aviso; en los demás casos, sin If-Match responde 428; 2) un aviso abierto responde 409 y no cambia; 3) con una versión distinta responde 412 y no cambia, y comprobar la versión y guardar tiene que ser una sola operación atómica. Yo añado un test para cada punto, con dos cierres y una edición a la vez. Está listo cuando pasan todos los tests y git diff main no muestra cambios en los que ya había.",
+        "criteria": [
+          "Cada fallo se describe con la respuesta que se espera, no con «está mal».",
+          "Prohíbe cambiar los tests existentes y dice qué hacer si uno falla.",
+          "Dice cómo se comprueba que está terminado.",
+          "Se entiende sin haber leído la conversación anterior."
+        ],
+        "explanation": "La parte que más se reutiliza es la regla sobre los tests: apúntala también en el AGENTS.md del repositorio."
+      }
+    }
+  ],
+  "debrief": "**La pista estaba en el resumen: «he actualizado un test que fallaba».** Los tests en verde no demostraban nada, porque uno había cambiado de opinión.\n\nDe los tres ficheros, uno estaba bien. Si marcaste algo en él, revisa qué te llevó a hacerlo: las falsas alarmas también cuestan tiempo y confianza.\n\nEl orden que funciona es leer primero los tests, después el código contra cada frase del encargo y, al final, lo que nadie pidió.",
+  "lessons": [
+    {
+      "module": "desarrollar-con-agentes",
+      "lesson": "tests-y-trampas"
+    },
+    {
+      "module": "desarrollar-con-agentes",
+      "lesson": "revisar-cambios"
+    },
+    {
+      "module": "http-apis",
+      "lesson": "etag-condicionales"
+    },
+    {
+      "module": "http-apis",
+      "lesson": "problem-details"
+    }
+  ]
+}

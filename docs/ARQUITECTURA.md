@@ -30,6 +30,7 @@ La app no tiene backend propio: todo es estático salvo la copia del progreso en
   - `competencias.json`: las habilidades de la tabla de `docs/SECTOR.md`;
   - `guias.json`: los documentos de `docs/` que también se leen en la app, en `/guia` ([`compile-guides.ts`](../app/scripts/content/compile-guides.ts)). No hay una segunda copia, y el build falla si desaparece un apartado que se usa;
   - `questions.json`: todas las preguntas con su origen, para el repaso.
+  - `simulacros.json` y `entrevistas.json`, a partir de `content/simulacros/` y `content/entrevistas.json` ([`compile-practice.ts`](../app/scripts/content/compile-practice.ts)). Sus preguntas usan el formato de las lecciones, pero no entran en el repaso;
   - `busqueda.json`: el texto de cada lección y ejercicio. Los retos no entran, para no verlos antes de tiempo.
 - El Markdown se convierte a HTML **en el build** con `marked`, y el código se colorea ahí con `highlight.js` ([`markdown.ts`](../app/scripts/content/markdown.ts)): la app no carga ningún parser.
 - Los scripts son TypeScript que Node 24 ejecuta directamente (type stripping), con tests en `node:test`. El modelo de datos compartido está en [`content.model.ts`](../app/src/app/content/content.model.ts).
@@ -41,7 +42,7 @@ Angular 22: componentes standalone, signals, sin Zone.js y `OnPush`. Cada págin
 | Carpeta | Responsabilidad |
 | --- | --- |
 | `content/` | `ContentService`: carga el JSON compilado con `httpResource`, con URLs relativas al `base href` |
-| `features/` | Páginas (contenedores): roadmap, módulo, lección, ejercicios (`/ejercicios`), guía de un ejercicio (`/m/<módulo>/proyecto`), diagnóstico (`/m/<módulo>/diagnostico`), mapa de competencias (`/competencias`), plan (`/plan`), guía (`/guia`), repaso (`/repaso`) y cuenta (`/cuenta`) |
+| `features/` | Páginas (contenedores): roadmap, módulo, lección, ejercicios (`/ejercicios`), guía de un ejercicio (`/m/<módulo>/proyecto`), diagnóstico (`/m/<módulo>/diagnostico`), mapa de competencias (`/competencias`), plan (`/plan`), guía (`/guia`), práctica (`/practica`, `/simulacros/<id>`, `/portfolio` y `/entrevistas`), repaso (`/repaso`) y cuenta (`/cuenta`) |
 | `quiz/` | Corrección pura (`grading.ts`), tarjeta de pregunta y bloque de preguntas de la lección (presentacionales) |
 | `progress/` | Progreso por lección derivado de las tarjetas (`progress.ts`, puro) y `ProgressService` |
 | `study-days/` | Racha y semana puras (`study-days.ts`), `StudyDaysService` y el puerto `StudyDaysRepository` con sus adaptadores |
@@ -51,6 +52,8 @@ Angular 22: componentes standalone, signals, sin Zone.js y `OnPush`. Cada págin
 | `today/` | Qué toca hoy (`plan.ts`, puro), el ritmo elegido (`StudyPlanService`) y el recordatorio `.ics` (`reminder.ts`, puro) |
 | `evidence/` | Entregas (`DeliveriesService`) y qué demuestra cada módulo (`evidence.ts`, puro) |
 | `search/`, `stats/`, `report/` | Buscador, qué reforzar y aviso de errores |
+| `portfolio/` | El borrador (`PortfolioService`), la página que se descarga (`portfolio-html.ts`, puro: escapa todo y no carga nada de fuera) y lo que se trae del README (`readme.ts`, puro) |
+| `interview/` | El guion de la entrevista (`interview-prompt.ts`, puro) |
 | `ask/` | El texto para la IA de cada persona |
 | `account/` | De quién es el progreso que se ve (`ActiveAccount`) y cómo se une el guardado sin cuenta (`UnclaimedProgressService`) |
 | `storage/` | Apertura de la base IndexedDB de cada cuenta y sus versiones |

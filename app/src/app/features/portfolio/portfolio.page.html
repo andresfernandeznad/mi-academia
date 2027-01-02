@@ -1,0 +1,122 @@
+<a class="back" routerLink="/practica">← Practicar</a>
+@if (content.index.error()) {
+  <p class="state">No se pudieron cargar tus ejercicios. Comprueba la conexión y recarga la página.</p>
+} @else if (!content.index.hasValue()) {
+  <p class="state">Cargando tus ejercicios…</p>
+} @else {
+  @let draft = portfolio.draft();
+  <div class="sheet">
+    <h1 class="page-title">Tu portfolio</h1>
+    <p class="intro">
+      Una página con lo que has construido y por qué lo hiciste así. Solo incluye lo que elijas, y nada se publica desde aquí:
+      el borrador se queda en este dispositivo.
+    </p>
+
+    @if (exercises().length === 0) {
+      <p>Cuando superes o entregues tu primer proyecto, aparecerá aquí para que lo cuentes.</p>
+      <a class="button primary" routerLink="/ejercicios">Ver los ejercicios</a>
+    } @else {
+      <section>
+        <h2>1. Sobre ti</h2>
+        <label class="field">
+          Nombre que se verá
+          <input autocomplete="name" [value]="draft.name" (input)="portfolio.change({ name: $any($event.target).value })" />
+        </label>
+        <label class="field">
+          A qué te dedicas, en una línea
+          <input [value]="draft.headline" (input)="portfolio.change({ headline: $any($event.target).value })" />
+        </label>
+        <label class="field">
+          Usuario de GitHub
+          <input autocomplete="off" autocapitalize="none" [value]="draft.github" (input)="portfolio.change({ github: $any($event.target).value })" />
+        </label>
+      </section>
+
+      <section>
+        <h2>2. Tus proyectos</h2>
+        <p>Con dos o tres bien contados basta. Escribe los textos tú: son lo que te preguntarán.</p>
+        @for (exercise of exercises(); track exercise.key) {
+          @let entry = portfolio.entry(exercise.key);
+          <div class="exercise">
+            <label class="check">
+              <input type="checkbox" [checked]="!!entry?.included" (change)="portfolio.changeEntry(exercise.key, { included: !entry?.included })" />
+              {{ exercise.title }}
+            </label>
+            @if (entry?.included) {
+              <label class="field">
+                Enlace al código
+                <input type="url" autocomplete="off" [value]="urlOf(exercise)" (input)="write(exercise.key, 'url', $event)" />
+              </label>
+              <div>
+                <button type="button" class="button" [disabled]="readme()?.state === 'asking'" (click)="bring(exercise)">Traer textos de mi README</button>
+                <p class="note" role="status">
+                  @if (readme()?.key === exercise.key) {
+                    @switch (readme()!.state) {
+                      @case ('asking') { Leyendo tu README… }
+                      @case ('done') { Hecho. Es un borrador: corrígelo y quita lo que sobre. }
+                      @case ('empty') { Ese README no tiene texto que traer. }
+                      @default { No se ha podido leer. El enlace tiene que ser público, de GitHub, y abrir la carpeta donde está tu README. }
+                    }
+                  } @else {
+                    Rellena solo lo que esté vacío. Si tu README está en una carpeta, pon arriba el enlace a esa carpeta.
+                  }
+                </p>
+              </div>
+              <label class="field">
+                Qué problema resuelve y para quién
+                <textarea rows="3" [value]="entry!.problem" (input)="write(exercise.key, 'problem', $event)"></textarea>
+              </label>
+              <label class="field">
+                Qué decidiste y qué alternativa descartaste
+                <textarea rows="4" [value]="entry!.decision" (input)="write(exercise.key, 'decision', $event)"></textarea>
+              </label>
+              <label class="field">
+                Qué escribiste a mano y qué hizo un agente
+                <textarea rows="3" [value]="entry!.authorship" (input)="write(exercise.key, 'authorship', $event)"></textarea>
+              </label>
+              <p class="note">Se añadirá: «{{ exercise.proof.text }}».</p>
+            }
+          </div>
+        }
+      </section>
+
+      <section>
+        <h2>3. Revisa cómo queda</h2>
+        @if (included().length === 0) {
+          <p>Elige al menos un proyecto.</p>
+        } @else if (missing().length > 0) {
+          <p>Falta {{ missing().join(', ') }}.</p>
+        } @else if (!seen()) {
+          <button type="button" class="button primary" (click)="seen.set(true)">Ver la página</button>
+        } @else {
+          <iframe title="Vista previa de tu portfolio" sandbox="" [srcdoc]="preview()"></iframe>
+          <p>Comprueba que no hay datos de tu empresa, de clientes ni nada que no quieras hacer público.</p>
+          <button type="button" class="button primary" (click)="download()">Descargar index.html</button>
+        }
+      </section>
+
+      @if (seen() && missing().length === 0 && included().length > 0) {
+        <section>
+          <h2>4. Publícala tú, gratis</h2>
+          <p>Se hace a mano, en la web de GitHub. Son unos 5 minutos.</p>
+          <ol>
+            <li>
+              <a href="https://github.com/new?name=portfolio&visibility=public">Crea un repositorio público</a> que se llame
+              <code>portfolio</code>.
+            </li>
+            <li>Pulsa «uploading an existing file», sube el <code>index.html</code> que has descargado y confirma con «Commit changes».</li>
+            <li>En <strong>Settings → Pages</strong>, elige «Deploy from a branch», la rama <code>main</code> y la carpeta <code>/ (root)</code>, y guarda.</li>
+            <li>
+              En unos minutos estará en
+              <code>https://{{ draft.github.trim().toLowerCase() || 'tu-usuario' }}.github.io/portfolio/</code>. Ábrelo en el móvil antes de enviarlo.
+            </li>
+          </ol>
+          <p class="note">
+            Para actualizarla, descarga el fichero otra vez y súbelo con el mismo nombre. Si algo no coincide, manda la
+            <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site">documentación de GitHub Pages</a>.
+          </p>
+        </section>
+      }
+    }
+  </div>
+}

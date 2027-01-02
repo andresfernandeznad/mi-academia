@@ -13,8 +13,8 @@ import { RouterLink } from '@angular/router';
         <h2>Sin cuenta</h2>
         <p>
           Todo se queda en tu navegador: qué preguntas has respondido y cuándo toca repasarlas, los días que has estudiado,
-          los objetivos que marcas, tu repositorio de prácticas, la salida que eliges y el tema. No hay anuncios, cookies de
-          seguimiento ni analítica. Lo que escribes en las respuestas abiertas no se guarda.
+          los objetivos que marcas, tus entregas, tu repositorio de prácticas, el borrador de tu portfolio, la salida que eliges y el tema. No hay anuncios, cookies de
+          seguimiento ni analítica. Lo que escribes en las respuestas abiertas y en los simulacros no se guarda.
         </p>
         <h2>Si entras con GitHub</h2>
         <p>
@@ -32,7 +32,7 @@ import { RouterLink } from '@angular/router';
         </p>
         <h2>Lo que ven otros servicios</h2>
         <p>
-          La app está publicada en GitHub Pages y pregunta a GitHub por el resultado de tus tests. Por eso GitHub recibe tu
+          La app está publicada en GitHub Pages y pregunta a GitHub por el resultado de tus tests y, si lo pides, por tu README. Por eso GitHub recibe tu
           dirección IP, como con cualquier web, según su
           <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">política de privacidad</a>.
         </p>
