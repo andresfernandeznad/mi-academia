@@ -20,6 +20,7 @@ Antes de proponer cambios, lee:
 - **Todo ejercicio práctico tiene una idea de negocio o una finalidad real** y termina en algo presentable en un portfolio. Sin excepciones, tampoco para los futuros. Lleva una guía con objetivos que se van completando.
 - **Cada objetivo de un ejercicio dice qué se hace a mano y con qué apoyo:** solo la documentación oficial, con el enlace concreto, o una guía de la academia. También dice qué se hace con un agente. El formato está en `docs/CONTENIDO.md` y el build lo exige.
 - **Todo lo que se añade al roadmap lo valida un subagente** antes de darlo por terminado. Dice si con esas lecciones, preguntas, ejercicio y fuentes se aprende lo que la app promete. Si concluye que no, se corrige y se valida otra vez. Cómo se hace: «Validación de lo que se añade al roadmap» en `docs/CONTENIDO.md`.
+- **Cada módulo da nivel para trabajar.** Con su teoría y su práctica, quien lo completa resuelve las tareas habituales de ese tema en un trabajo: en código que ya existe, depurando lo que falla y revisando lo de otros. La cantidad de temario no tiene límite: si hace falta uno extenso, se escribe. Se tiene en cuenta al crear un módulo y al auditarlo: «Nivel profesional» en `docs/CONTENIDO.md`.
 - **Si algo se hace fuera de la app, la app lo dice:** qué abrir, cómo hacerlo y qué se aprende con ello.
 - **El backend no se da por sabido.** Las lecciones parten de los fundamentos y explican el porqué. En los proyectos, la parte a mano va siempre antes que la parte con agente.
 - **Cada lección cita fuentes oficiales y libres** (documentación oficial, RFC, repos open source). Nunca copiar contenido de cursos de pago ni de vídeos.
@@ -45,7 +46,7 @@ content/                  roadmap.json y un directorio por módulo (module.json,
 proyectos/                Guías de los proyectos de práctica; su código y sus tests están en helpdesk-ia-base
 supabase/migrations/      SQL de tablas y políticas RLS
 .github/workflows/        deploy.yml, keepalive.yml
-docs/                     DISENO, PLAN, SECTOR, ARQUITECTURA, CONTENIDO, ROADMAP, SUPABASE
+docs/                     DISENO, PLAN, SECTOR, TAREAS, ARQUITECTURA, CONTENIDO, ROADMAP, SUPABASE
 ```
 
 ## Formato del contenido
