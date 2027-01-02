@@ -1,6 +1,6 @@
 {
   "id": "http-apis",
-  "description": "HTTP como contrato entre sistemas: métodos, códigos, caché, concurrencia, errores, reintentos y evolución de una API. La base para construir la API de tickets de HelpDesk IA y para juzgar la que genere una IA.",
+  "description": "HTTP como contrato entre sistemas: métodos, códigos, caché, concurrencia, errores, reintentos y evolución de una API. Y el trabajo de cada día con ellas: diagnosticar por qué falla una petición, entrar en una API ajena, conectar servicios que se caen y cambiar sin romper a quien ya la usa.",
   "project": {
     "brief": "proyectos/http-apis-tickets/README.md",
     "time": "unas 9 h",
@@ -9,7 +9,8 @@
       "workflow": "modulo-1-1.yml",
       "branch": "modulo-1-1",
       "grader": "andresfernandeznad/helpdesk-ia-base"
-    }
+    },
+    "after": "20-spring-probar"
   },
   "challenge": {
     "brief": "proyectos/http-apis-tickets/RETO.md",
@@ -35,6 +36,27 @@
     "17-spring-servicio",
     "18-spring-validar-errores",
     "19-spring-cambios",
-    "20-spring-probar"
-  ]
+    "20-spring-probar",
+    "21-diagnosticar-peticion",
+    "22-spring-por-que-4xx",
+    "23-api-de-otro",
+    "24-registro-de-peticiones",
+    "25-json-sin-sorpresas",
+    "26-cliente-rest",
+    "27-fallos-de-otra-api",
+    "28-probar-un-cliente",
+    "29-cliente-desde-contrato",
+    "30-contrato-y-codigo",
+    "31-ficheros-http"
+  ],
+  "workshop": {
+    "brief": "proyectos/http-apis-tickets/TALLER.md",
+    "time": "16–20 h",
+    "tests": {
+      "repo": "helpdesk-ia",
+      "workflow": "taller-http.yml",
+      "branch": "taller-http",
+      "grader": "andresfernandeznad/helpdesk-ia-base"
+    }
+  }
 }

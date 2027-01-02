@@ -1,0 +1,61 @@
+[
+  {
+    "id": "fallos-de-otra-api-1",
+    "type": "quiz",
+    "prompt": "El proveedor responde 401 porque tu clave ha caducado. ¿Qué respondes a tu cliente?",
+    "options": [
+      "401, que es lo que ha ocurrido",
+      "400, porque la petición no es válida",
+      "502, y avisas en tu registro",
+      "200, con un campo que diga el error"
+    ],
+    "answer": 2,
+    "explanation": "Tu cliente no puede arreglarlo iniciando sesión. Es un fallo entre tú y el proveedor, y alguien de tu equipo tiene que enterarse."
+  },
+  {
+    "id": "fallos-de-otra-api-2",
+    "type": "find-the-bug",
+    "prompt": "Tras un corte de red, algunos clientes reciben dos envíos. ¿Qué línea lo causa?",
+    "code": "Shipment ship(Order order) {\n    for (int attempt = 1; ; attempt++) {\n        String key = UUID.randomUUID().toString();\n        try {\n            return carrier.ship(order, key);\n        } catch (ResourceAccessException e) {\n            if (attempt == 3) throw e;\n        }\n    }\n}",
+    "answer": 3,
+    "explanation": "Cada intento lleva otra clave, así que para el transportista son pedidos distintos. La clave se crea una vez y se guarda con el pedido."
+  },
+  {
+    "id": "fallos-de-otra-api-3",
+    "type": "quiz",
+    "prompt": "Recibes un 429 con «Retry-After: 120» mientras una persona espera en la web. ¿Qué haces?",
+    "options": [
+      "Esperar 120 segundos y repetir",
+      "Repetir ya, por si ha terminado",
+      "Responder 503, con Retry-After",
+      "Repetir tres veces con esperas cortas"
+    ],
+    "answer": 2,
+    "explanation": "Nadie espera dos minutos, y mientras tanto ocupas un hilo. Insistir antes de tiempo alarga el castigo."
+  },
+  {
+    "id": "fallos-de-otra-api-4",
+    "type": "design-decision",
+    "prompt": "Al crear un pedido se calcula la ruta con un servicio externo que falla a veces. El pedido tiene sentido sin ruta. ¿Qué haces?",
+    "options": [
+      "Rechazar el pedido con un 503",
+      "Guardar el pedido y calcular la ruta después",
+      "Reintentar hasta que la ruta responda"
+    ],
+    "answer": 1,
+    "explanation": "Lo importante es no perder el pedido. Marca la ruta como pendiente, para que se vea y alguien la complete."
+  },
+  {
+    "id": "fallos-de-otra-api-5",
+    "type": "open-answer",
+    "prompt": "Tu API pide una etiqueta de envío y la conexión se corta antes de recibir respuesta. Explica qué sabes, qué no y qué haces.",
+    "answer": "Sé que envié la petición; no sé si llegó ni si se creó la etiqueta. Si la API admite una clave de idempotencia, repito con la misma clave: si ya existía, me la devuelve. La clave está guardada con el pedido, así que un intento de mañana usa la misma. Si no la admite, consulto por mi referencia antes de crear otra. Limito los intentos y el tiempo total y, si no lo consigo, respondo 504 o 503 y dejo el pedido pendiente.",
+    "criteria": [
+      "Dice que no se sabe si se hizo",
+      "Repite con la misma clave",
+      "La clave es de la operación, no del intento",
+      "Limita intentos y tiempo"
+    ],
+    "explanation": "Si la API no admite clave ni consulta, dilo: es un riesgo que tiene que aceptar alguien."
+  }
+]

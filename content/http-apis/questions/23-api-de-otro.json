@@ -1,0 +1,53 @@
+[
+  {
+    "id": "api-de-otro-1",
+    "type": "quiz",
+    "prompt": "Todos los tests de una API llaman al servicio con «new». ¿Qué fallo NO pueden detectar?",
+    "options": [
+      "Un total mal calculado",
+      "Un duplicado que se guarda",
+      "Un campo del JSON con otro nombre",
+      "Un estado que no cambia"
+    ],
+    "answer": 2,
+    "explanation": "El JSON lo produce la capa web, y esos tests no pasan por ella. Los demás están en la lógica del servicio."
+  },
+  {
+    "id": "api-de-otro-2",
+    "type": "quiz",
+    "prompt": "El contrato dice que una ruta responde 204 y la API responde 200 con cuerpo. ¿Qué haces?",
+    "options": [
+      "Corregir la API, porque manda el contrato",
+      "Averiguar de qué dependen quienes la usan",
+      "Corregir el contrato, porque manda el código",
+      "Responder las dos cosas según el cliente"
+    ],
+    "answer": 1,
+    "explanation": "Cualquiera de los dos puede estar mal. Si alguien lee ese cuerpo, pasar a 204 lo rompe."
+  },
+  {
+    "id": "api-de-otro-3",
+    "type": "design-decision",
+    "prompt": "Te piden añadir «teléfono de contacto» a una API ajena. El código mezcla validación en tres sitios. ¿Cómo lo haces?",
+    "options": [
+      "Ordenar primero la validación y luego añadir el campo",
+      "Seguir el camino de un campo parecido y anotar lo demás",
+      "Añadirlo solo en la respuesta, para tocar lo mínimo"
+    ],
+    "answer": 1,
+    "explanation": "Entregas lo que te han pedido y quien revisa reconoce el patrón. Reordenar es otro cambio, con su riesgo. Solo en la respuesta, nadie podría guardarlo."
+  },
+  {
+    "id": "api-de-otro-4",
+    "type": "open-answer",
+    "prompt": "Primer día con una API heredada que nadie conoce. ¿Qué haces antes de tu primer cambio y qué evidencia tienes al final?",
+    "answer": "La arranco y saco la lista de rutas reales, y la comparo con el contrato. Sigo con el depurador una petición parecida a lo que tengo que cambiar y apunto dónde se valida, se decide y se responde. Miro si los tests pasan por HTTP. Escribo uno o dos que fijen lo que hace hoy esa ruta. Al final tengo una lista de diferencias, el recorrido, unos tests en verde y preguntas concretas para quien la usa.",
+    "criteria": [
+      "Parte de la aplicación en marcha",
+      "Compara contrato y comportamiento",
+      "Fija lo actual con tests por HTTP",
+      "Saca preguntas para quien la usa"
+    ],
+    "explanation": "Entender todo no es el objetivo. Basta con el camino que vas a tocar."
+  }
+]

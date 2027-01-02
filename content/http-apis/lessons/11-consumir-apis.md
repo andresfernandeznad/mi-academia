@@ -46,6 +46,8 @@ Necesita `@EnableResilientMethods`. Con `maxRetries = 2` hay hasta **tres** llam
 
 **4. Decide qué pasa si no responde.** Un ticket sin clasificar es mejor que un ticket sin crear.
 
+Aquí están las decisiones. Cómo se escribe el cliente, qué se responde en cada fallo y cómo se prueba está en las lecciones 26, 27 y 28, y se practica en el taller. En Spring Boot, los tiempos van mejor en la configuración que en `requestFactory`: la 26 explica por qué.
+
 ## Error típico
 
 Reintentar en varias capas. Si el frontend, tu servicio y la librería hacen tres intentos cada uno, un clic puede acabar en 27 llamadas a un servicio que ya estaba saturado. Reintenta en una sola capa.

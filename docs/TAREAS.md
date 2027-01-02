@@ -66,6 +66,35 @@ Auditado el 2 de enero de 2027. «Proyecto» es el de los tickets estancados y �
 
 No se practica aquí: los agentes en la nube y en CI (opcional, porque gastan cuota o dinero), construir un servidor MCP (4.2) y montar un pipeline de CI (2.3).
 
+## 1.1 HTTP y APIs a fondo
+
+Auditado el 2 de enero de 2027. «Proyecto» es la API de avisos y «taller», «Las recogidas que nadie encuentra».
+
+| Tarea en el trabajo | Lección | Práctica |
+| --- | --- | --- |
+| Situar un fallo en el cliente, la red o el servidor | 21 | Taller, los ocho avisos |
+| Averiguar por qué Spring responde un 4xx o un 5xx | 3 y 22 | Taller, avisos 1, 2 y 7 |
+| Entrar en una API ajena y añadirle un campo | 23 | Taller, el mapa y la dirección |
+| Crear rutas desde un contrato | 4, 13, 16 y 17 | Guía de Spring y proyecto |
+| Validar la entrada y decir qué campo falla | 9 y 18 | Proyecto y taller, avisos 2 y 5 |
+| Errores en un formato único, sin detalles internos | 9 y 18 | Proyecto y taller |
+| Listados con filtros y páginas | 10 | Proyecto, parte 2; el SQL, en 1.2 y 1.3 |
+| Evitar ediciones perdidas y envíos duplicados | 6, 8 y 19 | Proyecto y reto |
+| Fechas, números, `null` y campos desconocidos en JSON | 7 y 25 | Taller, avisos 2, 4, 5 y 7 |
+| Integrar una API externa | 11 y 26 | Taller, el transportista |
+| Decidir tiempos, reintentos y qué se responde si falla | 11 y 27 | Taller, «Cuando falla» |
+| Probar una integración sin el servicio real | 28 | Taller, tests propios |
+| Seguir una petición por el registro | 24 | Taller, `X-Request-Id` |
+| Cambiar una API en uso sin romper a nadie | 14 y 30 | Taller, la dirección |
+| Mantener un contrato cierto | 13 y 30 | Taller, el contrato |
+| Generar el cliente desde el contrato | 29 | Taller, la tienda |
+| Subir y descargar ficheros | 31 | Taller, el albarán |
+| Trabajos que no caben en una petición | 12 | Taller, la exportación |
+| Escribir tests por HTTP, también de un fallo | 20 y 23 | Guía, proyecto y taller |
+| Caché y peticiones condicionales | 5 y 6 | Proyecto |
+
+No se practica aquí: CORS (1.5), iniciar sesión y permisos (1.5), *webhooks* (3.2), GraphQL, gRPC y WebSockets (3.3), trazas completas (2.3) y cortacircuitos, del que la lección 27 solo dice qué es.
+
 ## 2.2 Tests de verdad
 
 El proyecto es `compensations`; «tu HelpDesk IA» son los tres objetivos que se hacen sobre los módulos 1.3, 1.5 y 2.1.

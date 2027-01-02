@@ -1,0 +1,54 @@
+[
+  {
+    "id": "spring-por-que-4xx-1",
+    "type": "quiz",
+    "prompt": "Un POST responde 415. ¿Qué miras primero?",
+    "options": [
+      "La cabecera Content-Type de la petición",
+      "La cabecera Accept de la petición",
+      "Las anotaciones @NotBlank del objeto",
+      "Si la ruta del controlador existe"
+    ],
+    "answer": 0,
+    "explanation": "415 dice que no se entiende el formato de lo que envías. Accept tiene que ver con el 406, y la validación viene después de leer el cuerpo."
+  },
+  {
+    "id": "spring-por-que-4xx-2",
+    "type": "quiz",
+    "prompt": "La respuesta es 400 y el punto de ruptura de tu método no salta. ¿Qué conclusión es correcta?",
+    "options": [
+      "El editor no está bien conectado a la aplicación",
+      "La petición ha ido a otra máquina",
+      "El error ocurre al leer o validar los datos",
+      "Otro método del controlador ha contestado"
+    ],
+    "answer": 2,
+    "explanation": "Leer el cuerpo, convertir parámetros y validar ocurre antes de entrar en tu método. El registro dice cuál de los tres."
+  },
+  {
+    "id": "spring-por-que-4xx-3",
+    "type": "quiz",
+    "prompt": "«/pedidos/77» da 404. ¿Cómo sabes si falta la ruta o el pedido?",
+    "options": [
+      "Por el código, que es distinto en cada caso",
+      "Por el cuerpo y por si tu método se ejecuta",
+      "Por la cabecera Allow de la respuesta",
+      "No se puede saber desde fuera"
+    ],
+    "answer": 1,
+    "explanation": "El código es el mismo. Tu 404 lleva el texto que tú escribes, y en el otro caso el método no llega a ejecutarse."
+  },
+  {
+    "id": "spring-por-que-4xx-4",
+    "type": "open-answer",
+    "prompt": "Un compañero lleva una hora cambiando su controlador: su POST a «/facturas/export» responde 405 y el método no se ejecuta. ¿Qué le explicas y cómo lo compruebas?",
+    "answer": "El 405 lo da Spring antes de llegar a su método: la ruta existe, pero no para POST. Cambiar lo de dentro no sirve. Miro la cabecera Allow de la respuesta, que dice qué métodos admite, y el registro en DEBUG, que termina en 405 sin nombrar ningún método suyo. Una causa típica es que otra ruta, como «/facturas/{id}» con GET, sea la que coincide, porque la suya tiene otro nombre o falta @PostMapping. Lo confirmo con la lista de rutas al arrancar.",
+    "criteria": [
+      "Dice que su método no llega a ejecutarse",
+      "Sitúa el fallo al elegir ruta y método",
+      "Usa Allow o el registro para comprobarlo",
+      "Da una causa posible que se pueda verificar"
+    ],
+    "explanation": "Cada código señala un paso. Saber cuál ahorra la hora."
+  }
+]

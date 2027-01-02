@@ -1,0 +1,48 @@
+[
+  {
+    "id": "registro-de-peticiones-1",
+    "type": "find-the-bug",
+    "prompt": "Algunas líneas del registro salen con el identificador de otra petición. ¿Qué línea, cuando lanza una excepción, hace que no se borre?",
+    "code": "protected void doFilterInternal(HttpServletRequest request,\n        HttpServletResponse response, FilterChain chain) throws … {\n    MDC.put(\"visit\", UUID.randomUUID().toString());\n    chain.doFilter(request, response);\n    MDC.remove(\"visit\");\n}",
+    "answer": 4,
+    "explanation": "Si chain.doFilter lanza una excepción, no se llega a borrar y el hilo se reutiliza. Hay que llamarlo dentro de un try y borrar en el finally."
+  },
+  {
+    "id": "registro-de-peticiones-2",
+    "type": "quiz",
+    "prompt": "Recibes un identificador en una cabecera y lo escribes en el registro. ¿Qué compruebas?",
+    "options": [
+      "Que no esté ya en el registro",
+      "Su longitud y sus caracteres",
+      "Que venga de una dirección conocida",
+      "Que tenga formato de número"
+    ],
+    "answer": 1,
+    "explanation": "Es texto de fuera. Sin límite, alguien puede llenar el registro o escribir algo que confunda a quien lo lea."
+  },
+  {
+    "id": "registro-de-peticiones-3",
+    "type": "design-decision",
+    "prompt": "Un cliente envía una fecha mal escrita y respondes 400. ¿Cómo lo registras?",
+    "options": [
+      "ERROR con la traza completa, para no perder nada",
+      "Una línea con la causa, sin traza",
+      "No se registra, porque no es un fallo nuestro"
+    ],
+    "answer": 1,
+    "explanation": "La traza de Spring no ayuda a saber qué envió. Pero sin ninguna línea no podrás contestar cuando pregunten. Y si los 4xx son ERROR, nadie mirará los ERROR de verdad."
+  },
+  {
+    "id": "registro-de-peticiones-4",
+    "type": "open-answer",
+    "prompt": "¿Cómo contestarías a «a las 10:42 me dio error» si tu API devuelve un identificador en cada respuesta? ¿Y qué harías si no lo devuelve?",
+    "answer": "Con identificador, lo pido: sale en la respuesta. Lo busco en el registro y tengo todas sus líneas y, si se envía a otros servicios, también las de allí. Sin él, filtro por la hora, la ruta y el código, y miro si la clave del pedido aparece en alguna línea. Puede que no llegue a saber cuál es. Después añado el filtro, para la próxima.",
+    "criteria": [
+      "Usa el identificador para reunir las líneas",
+      "Sabe que sirve también en otros sistemas",
+      "Tiene un plan sin identificador",
+      "Propone añadirlo"
+    ],
+    "explanation": "El identificador en el mensaje de error que ve la persona ahorra la mitad de la conversación."
+  }
+]

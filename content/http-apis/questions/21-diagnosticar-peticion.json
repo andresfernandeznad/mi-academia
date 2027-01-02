@@ -1,0 +1,53 @@
+[
+  {
+    "id": "diagnosticar-peticion-1",
+    "type": "quiz",
+    "prompt": "Una petición tarda 30 segundos y acaba en 504 con una página HTML. Tu aplicación responde siempre JSON. ¿Quién ha contestado?",
+    "options": [
+      "Tu aplicación, con una excepción sin tratar",
+      "Un proxy que estaba esperando a tu aplicación",
+      "El navegador, que se ha cansado de esperar",
+      "El servidor de DNS, que no conoce el nombre"
+    ],
+    "answer": 1,
+    "explanation": "El formato no es el tuyo y el 504 lo da un intermediario que espera a otro. El siguiente paso es mirar en tu registro si la petición llegó y cuánto tardó."
+  },
+  {
+    "id": "diagnosticar-peticion-2",
+    "type": "quiz",
+    "prompt": "«curl: (7) Failed to connect… Connection refused». ¿Qué descartas ya?",
+    "options": [
+      "Que la aplicación esté apagada",
+      "Que el puerto sea otro",
+      "Que falle tu código al tratarla",
+      "Que apunte a otra máquina"
+    ],
+    "answer": 2,
+    "explanation": "Nadie ha aceptado la conexión, así que tu código no ha recibido nada. Las otras tres siguen siendo posibles."
+  },
+  {
+    "id": "diagnosticar-peticion-3",
+    "type": "design-decision",
+    "prompt": "Funciona con tu curl y falla desde la web. ¿Cuál es el siguiente paso?",
+    "options": [
+      "Copiar la petición del navegador como cURL y comparar",
+      "Añadir registros en el controlador y desplegar",
+      "Permitir todos los orígenes y volver a probar"
+    ],
+    "answer": 0,
+    "explanation": "Ya tienes una que va y otra que no. Comparar cuesta un minuto y señala la diferencia. Desplegar para mirar es lento, y permitir todo es cambiar la seguridad sin saber si era eso."
+  },
+  {
+    "id": "diagnosticar-peticion-4",
+    "type": "open-answer",
+    "prompt": "Te escriben: «desde ayer no se pueden dar de alta clientes, sale un error». Describe tus primeros pasos hasta saber de qué lado está el fallo.",
+    "answer": "Pido el código, la hora, qué datos se enviaban y si falla siempre. Consigo la petición exacta copiándola desde el navegador y quito las credenciales si la comparto. La repito con curl -v: si no conecta, es red o servicio caído; si contesta, miro quién, por la cabecera Server y el formato. Busco esa petición en el registro de la API. Si llegó, el fallo está dentro; si no, delante. Comparo con una petición que funcione cambiando una cosa cada vez. Y miro qué se publicó ayer.",
+    "criteria": [
+      "Consigue la petición real, no una parecida",
+      "Distingue no conectar de recibir un error",
+      "Comprueba si la petición llegó a la aplicación",
+      "Cambia una sola cosa cada vez"
+    ],
+    "explanation": "Se suele olvidar la pregunta más barata: qué cambió ayer."
+  }
+]
