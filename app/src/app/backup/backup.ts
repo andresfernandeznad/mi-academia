@@ -1,5 +1,6 @@
 import { StudyPlan, isStudyPlan } from '../today/study-plan.service';
 import { Delivery, isDelivery } from '../evidence/evidence';
+import { PortfolioDraft, isPortfolioDraft } from '../portfolio/portfolio.service';
 import { StudyPath } from '../content/content.model';
 import { CardState, INTERVALS } from '../review/leitner';
 
@@ -17,6 +18,7 @@ export interface Backup {
   /** Missing in the first copies. */
   plan?: StudyPlan;
   deliveries?: Record<string, Delivery>;
+  portfolio?: PortfolioDraft;
 }
 
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
@@ -49,7 +51,7 @@ export function parseBackup(text: string): Backup | undefined {
     return undefined;
   }
   if (!isRecord(data) || data['app'] !== 'mi-academia' || data['version'] !== 1) return undefined;
-  const { cards, days, objectives, repos, path, plan, deliveries, exportedAt } = data;
+  const { cards, days, objectives, repos, path, plan, deliveries, portfolio, exportedAt } = data;
   const valid =
     typeof exportedAt === 'string' &&
     Array.isArray(cards) &&
@@ -61,6 +63,7 @@ export function parseBackup(text: string): Backup | undefined {
     isRecord(repos) &&
     isStrings(Object.values(repos)) &&
     ['full-stack', 'product', 'fde', 'both'].includes(path as string) &&
+    (portfolio === undefined || isPortfolioDraft(portfolio)) &&
     (plan === undefined || isStudyPlan(plan)) &&
     (deliveries === undefined || (isRecord(deliveries) && Object.values(deliveries).every(isDelivery)));
   return valid ? (data as unknown as Backup) : undefined;

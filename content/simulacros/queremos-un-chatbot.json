@@ -1,0 +1,112 @@
+{
+  "id": "queremos-un-chatbot",
+  "kind": "client",
+  "title": "«Queremos un chatbot»",
+  "minutes": 30,
+  "modules": [
+    "desarrollar-con-agentes"
+  ],
+  "situation": "Una gestoría de 12 personas lleva los impuestos de unos 600 autónomos. Marta, su socia fundadora, te escribe:\n\n> Queremos poner una IA que conteste a los clientes. Un competidor ya tiene un chatbot y nos estamos quedando atrás. ¿Cuánto costaría y para cuándo? Nos gustaría tenerlo antes de la campaña de la renta.\n\nEl caso es inventado. Mañana tienes una llamada de 30 minutos con ella.\n\nTratar con un cliente y medir resultados se enseña en «Descubrir qué construir» y «Métricas y experimentos», que llegarán más adelante. Aquí lo pruebas antes: si te cuesta, sabrás qué mirar cuando lleguen.",
+  "steps": [
+    {
+      "question": {
+        "id": "sim-chatbot-1",
+        "type": "open-answer",
+        "prompt": "Escribe las cuatro preguntas que le harías en la llamada, en orden. Junto a cada una, di qué decisión cambiaría según lo que responda.",
+        "answer": "1. «Cuéntame la última vez que un cliente tuvo que esperar una respuesta: ¿qué preguntaba y qué pasó?». Dice si el problema es contestar o es otro. 2. «¿Cuántas consultas entran, por dónde y cuáles se repiten más?». Decide si compensa automatizar y qué parte. 3. «¿Qué pasa si una respuesta está mal?». Un error en un impuesto decide si hace falta que revise una persona. 4. «¿Qué tendría que ser distinto en julio para que dijeras que ha valido la pena?». Da la medida de éxito y el límite de alcance.",
+        "criteria": [
+          "Al menos una pregunta busca el problema actual con un caso concreto, sin hablar del chatbot.",
+          "Pregunta por cantidades o por frecuencia.",
+          "Pregunta qué pasa cuando la respuesta es errónea.",
+          "Cada pregunta lleva una decisión que depende de ella."
+        ],
+        "explanation": "Preguntar «¿qué funciones quieres en el chatbot?» acepta la solución antes de conocer el problema. Las preguntas sobre hechos ya ocurridos dan mejor información que las hipotéticas."
+      }
+    },
+    {
+      "intro": "**Tras la llamada.** Ella te manda lo que le pediste.",
+      "evidence": [
+        {
+          "title": "Notas de la llamada",
+          "text": "- Entran unas 90 consultas al día, casi todas por correo. Las contestan 3 personas.\n- «Lo que nos mata es que nos preguntan lo mismo una y otra vez».\n- El año pasado un becario contestó mal un plazo. Un cliente pagó un recargo y se fue.\n- No tienen a nadie técnico. Usan un programa de gestión alquilado.\n- Presupuesto: «unos 6.000 € para empezar».\n- La campaña empieza dentro de 10 semanas."
+        },
+        {
+          "title": "Muestra de 200 correos, clasificada a mano",
+          "text": "¿Cómo va lo mío?                                77\n¿Ha llegado mi documento?                       41\nMandan un documento sin preguntar nada          31\nPlazos generales («¿cuándo se presenta...?»)     24\nDuda fiscal de su caso concreto                  19\nOtros                                             8"
+        },
+        {
+          "title": "Lo que ofrece el programa de gestión",
+          "text": "Exporta cada noche un fichero con: NIF, nombre, correo, trámite,\nestado (pendiente de documentos / en revisión / presentado),\ndocumentos recibidos y fecha.\nNo tiene API."
+        }
+      ],
+      "question": {
+        "id": "sim-chatbot-2",
+        "type": "design-decision",
+        "prompt": "¿Qué propones como primera entrega?",
+        "options": [
+          "Un chatbot que responda a todo, con los documentos de la gestoría como fuente",
+          "Un aviso automático al cliente cuando cambia el estado de su trámite, y una página privada donde consultarlo",
+          "Un chatbot solo para dudas fiscales, que es donde más sabe la gestoría",
+          "Un asistente interno que redacte todas las respuestas para que las revisen las tres personas"
+        ],
+        "answer": 1,
+        "explanation": "118 de 200 correos preguntan por el estado o por un documento recibido, y las dos cosas ya están en un fichero cada noche: se contestan sin IA, sin riesgo de inventar y dentro del plazo. Un chatbot para todo falla donde más daño hace, en los 19 casos concretos. El asistente interno es una segunda entrega razonable, pero deja a los clientes escribiendo los mismos correos."
+      }
+    },
+    {
+      "question": {
+        "id": "sim-chatbot-3",
+        "type": "open-answer",
+        "prompt": "Ella pidió un chatbot y tú propones otra cosa. Escribe el correo: qué propones, por qué, qué no incluye, coste y fecha, y qué necesitas de ella. Doce líneas como máximo.",
+        "answer": "Hola, Marta. En los 200 correos que me pasaste, 118 preguntan cómo va su trámite o si ha llegado un documento. Propongo empezar por ahí: el cliente recibe un aviso cuando algo cambia y puede consultarlo en una página privada. Mi objetivo es tenerlo probado antes de la campaña y dentro de los 6.000 €. El viernes te confirmo precio y fecha, cuando haya revisado el fichero. No incluye respuestas a dudas fiscales ni un chatbot: una respuesta equivocada sobre un plazo os costó un cliente, y eso quiero tratarlo aparte y con revisión vuestra. Si en un mes bajan esos correos, vemos el siguiente paso. Para empezar necesito un fichero de ejemplo con datos inventados, permiso para comprobar después uno real en vuestra oficina y una persona que me resuelva dudas una hora por semana. ¿Te encaja que lo veamos el jueves?",
+        "criteria": [
+          "Apoya la propuesta en los datos de ella, no en tu opinión sobre los chatbots.",
+          "Dice con claridad qué no incluye.",
+          "Responde a coste y fecha, o dice cuándo lo hará.",
+          "Pide algo concreto: una persona, un fichero o una fecha.",
+          "No le quita la razón: conecta con lo que le preocupa."
+        ],
+        "explanation": "Un «no» a la solución se acepta mejor cuando es un «sí» al problema. Callar que no habrá chatbot sería peor: se descubriría en la entrega."
+      }
+    },
+    {
+      "question": {
+        "id": "sim-chatbot-4",
+        "type": "open-answer",
+        "prompt": "¿Cómo sabréis al cabo de un mes si ha funcionado? Da una medida principal, su valor de hoy, y algo que vigilarías por si empeora.",
+        "answer": "Principal: correos al día que preguntan por el estado o por un documento. Hoy, unas 53 de 90 (el 59 % de la muestra). Objetivo acordado con ella: menos de 25. Se mide igual que ahora, clasificando una muestra de 200. A vigilar: clientes que reciben un estado equivocado, que tiene que ser cero, y llamadas por teléfono, por si la pregunta solo ha cambiado de sitio.",
+        "criteria": [
+          "La medida es un resultado para la gestoría, no el uso de la herramienta.",
+          "Da el valor de partida, sacado de los datos.",
+          "Vigila un posible daño: un estado erróneo o que la consulta se vaya al teléfono."
+        ],
+        "explanation": "«Visitas a la página» subiría aunque nadie dejara de escribir correos. El valor de partida se apunta antes de empezar: después ya no se puede medir."
+      }
+    },
+    {
+      "question": {
+        "id": "sim-chatbot-5",
+        "type": "open-answer",
+        "prompt": "Nombra los dos mayores riesgos de tu propuesta y qué harías la primera semana para reducirlos.",
+        "answer": "Que una persona vea datos de otra: el fichero lleva NIF y nombre. La primera semana decido cómo se identifica cada cliente, uso solo los datos imprescindibles y pido que lo revise quien lleva la protección de datos de la gestoría. Y que el fichero no sea fiable: que llegue tarde o con estados mal puestos. En la oficina, y con una persona de la gestoría, comparo el de tres noches con 20 expedientes, antes de construir nada encima.",
+        "criteria": [
+          "Uno de los riesgos es el acceso a datos personales de otro cliente.",
+          "El otro puede tumbar el proyecto: el fichero, el plazo o que los clientes no lo usen, por ejemplo.",
+          "Cada riesgo lleva una comprobación en la primera semana, no al final."
+        ],
+        "explanation": "Los riesgos que pueden tumbar el proyecto se prueban primero, aunque no se vea nada en pantalla."
+      }
+    }
+  ],
+  "debrief": "**El cliente pidió una solución y tú tenías que encontrar el problema.** Los datos estaban a una pregunta de distancia: más de la mitad de los correos se contestan con un dato que ya existe.\n\nNo usar IA aquí es una decisión de ingeniería, no una falta de ambición. La IA puede tener su sitio después, en redactar borradores que alguien revisa antes de enviarlos, también los de plazos.\n\nTampoco valía callarse. La propuesta dice en voz alta que no habrá chatbot y por qué.",
+  "lessons": [
+    {
+      "module": "desarrollar-con-agentes",
+      "lesson": "especificar"
+    },
+    {
+      "module": "desarrollar-con-agentes",
+      "lesson": "cuando-no-delegar"
+    }
+  ]
+}

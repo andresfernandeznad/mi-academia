@@ -80,6 +80,13 @@ import { TodayCard } from '../../today/today-card';
           <span aria-hidden="true">→</span>
         </a>
 
+        <a class="exercises" routerLink="/practica">
+          <span>
+            Practicar para el trabajo
+            <span class="sub meta">Simulacros, portfolio y entrevistas</span>
+          </span>
+          <span aria-hidden="true">→</span>
+        </a>
         <a class="exercises" routerLink="/plan">
           <span>
             Tu plan

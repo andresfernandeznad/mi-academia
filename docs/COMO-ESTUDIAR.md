@@ -27,6 +27,16 @@ Abre la app y sigue el plan de «Hoy». Primero va el repaso, porque caduca; des
 
 En «Tu plan» eliges la salida, los días por semana, los minutos y un recordatorio para el calendario.
 
+## Cuando ya tengas proyectos
+
+En «Practicar para el trabajo», en el roadmap:
+
+- **Simulacros:** una caída, un cliente o el cambio de un agente. Se hacen sin ayuda y en una sentada, con los criterios de la app para comparar.
+- **Portfolio:** la app monta la página con lo que eliges. Los textos los escribes tú y la publicas tú, a mano, con la guía que aparece al descargarla.
+- **Entrevistas:** copias un guion, tu asistente pregunta y tú respondes sin mirar el código. Después marcas qué ha salido bien y la app te dice qué módulo repasar.
+
+Nada de esto cuenta como prueba en el mapa de competencias: es práctica.
+
 ## Cómo usar la IA mientras aprendes
 
 - **En lo que va a mano,** pregúntale conceptos, no código. Si te da la solución, aprendes menos.

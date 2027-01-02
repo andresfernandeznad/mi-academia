@@ -35,6 +35,13 @@ export const routes: Routes = [
   { path: 'guia/:guideId', loadComponent: () => import('./features/guide/guide.page').then((m) => m.GuidePage) },
   { path: 'buscar', loadComponent: () => import('./features/search/search.page').then((m) => m.SearchPage) },
   { path: 'reforzar', loadComponent: () => import('./features/stats/stats.page').then((m) => m.StatsPage) },
+  { path: 'practica', loadComponent: () => import('./features/practice/practice.page').then((m) => m.PracticePage) },
+  {
+    path: 'simulacros/:simulationId',
+    loadComponent: () => import('./features/simulation/simulation.page').then((m) => m.SimulationPage),
+  },
+  { path: 'entrevistas', loadComponent: () => import('./features/interview/interview.page').then((m) => m.InterviewPage) },
+  { path: 'portfolio', loadComponent: () => import('./features/portfolio/portfolio.page').then((m) => m.PortfolioPage) },
   { path: 'repaso', loadComponent: () => import('./features/review/review.page').then((m) => m.ReviewPage) },
   { path: 'cuenta', loadComponent: () => import('./features/account/account.page').then((m) => m.AccountPage) },
   { path: 'privacidad', loadComponent: () => import('./features/privacy/privacy.page').then((m) => m.PrivacyPage) },

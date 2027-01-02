@@ -180,6 +180,18 @@ Todos llevan `id`, `type`, `prompt` y `explanation`. `code` es opcional en `quiz
 
 Las opciones se **barajan** al mostrarlas, así que da igual en qué posición pongas la correcta. Aun así, no escribas siempre la correcta primero: cualquiera que lea el JSON aprendería el patrón. Que tampoco se reconozca por ser la más corta o la más larga, ni porque las demás sean absurdas. Y que ninguna pregunta o lección resuelva lo que el ejercicio pide decidir.
 
+## Simulacros y entrevistas
+
+**Simulacro** `content/simulacros/<id>.json`: un caso de trabajo que se resuelve sin ayuda. Lleva `id` (igual que el fichero), `kind` (`incident`, `client` o `change`), `title`, `minutes`, `modules` (los que conviene tener antes), `situation`, `steps`, `debrief` y `lessons` (a dónde volver).
+
+- Cada paso tiene una `question` con el mismo formato que las de las lecciones y, si hace falta, `intro` (qué ha pasado desde el paso anterior) y `evidence` (registros, tablas o notas, con `title` y `text`).
+- Un paso no puede delatar la respuesta de otro: cada uno aparece al responder el anterior.
+- Las pruebas tienen que cuadrar entre sí: horas, totales y porcentajes se recalculan antes de publicar.
+- Si pide algo que todavía no se enseña, lo dice.
+- Lo revisa una persona, además del subagente.
+
+**Entrevistas** `content/entrevistas.json`: un guion por salida, con rondas. `ask` es lo que hace el asistente, y cada criterio se puede comprobar citando una frase y lleva al módulo donde se aprende. Tienen que servir para cualquier proyecto, también una CLI.
+
 ## Antes de dar una lección por buena
 
 1. **Verifica cada afirmación técnica** contra la fuente oficial y, si se puede, **ejecútala**: el Curso 0 se comprobó con JDK 25.

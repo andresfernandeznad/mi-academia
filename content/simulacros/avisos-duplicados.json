@@ -1,0 +1,121 @@
+{
+  "id": "avisos-duplicados",
+  "kind": "incident",
+  "title": "Avisos duplicados un lunes a las diez",
+  "minutes": 30,
+  "modules": [
+    "http-apis"
+  ],
+  "situation": "Trabajas en **HelpDesk IA**, la API donde un operador de internet recibe averías. Son las 10:05 del lunes y estás de guardia. Atención al cliente escribe:\n\n> Nos entran avisos repetidos. Hay clientes con cuatro averías iguales, y otros dicen que la app da error al enviar. El viernes iba bien.\n\nEl caso es inventado. Decide como lo harías de verdad: primero con lo que ves y después con lo que te van contando.",
+  "steps": [
+    {
+      "intro": "En el panel, **p50** es el tiempo que no supera la mitad de las peticiones, y **p95**, el que no supera el 95 %. Los tiempos se miden en la API. Los errores 5xx, en la **pasarela**: el servidor que recibe a los clientes y reenvía cada petición a la API.",
+      "evidence": [
+        {
+          "title": "Panel, últimos 15 minutos",
+          "text": "ruta           peticiones/min  p50     p95     errores 5xx\nGET /tickets   120             40 ms   95 ms   0 %\nPOST /tickets  35              5,6 s   6,3 s   66 %\n\nEl viernes a la misma hora:\nPOST /tickets  12              60 ms   140 ms  0 %"
+        },
+        {
+          "title": "Registro de la pasarela (hora de llegada, estado y duración)",
+          "text": "10:02:11.204 POST /tickets key=7f1c 504 5001ms client=app/3.2 phone=***412\n10:02:17.310 POST /tickets key=b09e 504 5000ms client=app/3.2 phone=***412\n10:02:23.402 POST /tickets key=e44a 504 5002ms client=app/3.2 phone=***412\n10:02:29.518 POST /tickets key=19d3 201 4870ms client=app/3.2 phone=***412"
+        },
+        {
+          "title": "Registro de la API",
+          "text": "10:02:11.209 POST /tickets key=7f1c ticket=T-8812 guardado\n10:02:17.020 POST /tickets key=7f1c ticket=T-8812 201 5811ms\n10:02:17.315 POST /tickets key=b09e ticket=T-8813 guardado\n10:02:23.101 POST /tickets key=b09e ticket=T-8813 201 5786ms\n10:02:23.407 POST /tickets key=e44a ticket=T-8815 guardado\n10:02:29.260 POST /tickets key=e44a ticket=T-8815 201 5853ms\n10:02:29.523 POST /tickets key=19d3 ticket=T-8817 guardado\n10:02:34.386 POST /tickets key=19d3 ticket=T-8817 201 4863ms"
+        },
+        {
+          "title": "Despliegues recientes",
+          "text": "lun 09:38  api 1.14.0  «Enviar un SMS de confirmación al crear un aviso»\nvie 17:10  app 3.2     «Cambios de estilo en el formulario»\nmié 11:02  api 1.13.2  «Corregir una errata en un mensaje de error»"
+        }
+      ],
+      "question": {
+        "id": "sim-avisos-1",
+        "type": "open-answer",
+        "prompt": "Explica qué está pasando, desde que el cliente pulsa «Enviar» hasta que aparecen cuatro avisos. Cita la prueba en la que te apoyas para cada paso y di qué es todavía una sospecha.",
+        "answer": "Crear un aviso tarda ahora unos 5,8 s y la pasarela corta a los 5 s, así que el cliente recibe un 504. La API no se entera: ya había guardado el aviso y termina con 201. La app reintenta, pero con una clave de idempotencia nueva cada vez, así que la API lo toma por otro aviso y lo guarda también. La lentitud coincide con la versión 1.14.0 de las 9:38, que envía un SMS al crear: que el SMS sea la causa es una sospecha fundada, aún sin comprobar.",
+        "criteria": [
+          "Dice que el 504 no significa que el aviso no se haya guardado.",
+          "Relaciona el límite de 5 s de la pasarela con los casi 6 s de la API.",
+          "Ve que cada reintento lleva una clave distinta y que por eso se duplica.",
+          "Señala el despliegue de las 9:38 y lo presenta como sospecha, no como hecho."
+        ],
+        "explanation": "Los tiempos de los dos registros se leen juntos: el mismo key=7f1c es un 504 en la pasarela y un 201 en la API. Mirar solo uno de los dos lleva a una conclusión falsa."
+      }
+    },
+    {
+      "intro": "**10:12.** Un compañero ha mirado la página de estado del proveedor de SMS: «Lentitud en los envíos desde las 9:15». Siguen entrando avisos repetidos.",
+      "question": {
+        "id": "sim-avisos-2",
+        "type": "design-decision",
+        "prompt": "¿Qué haces primero?",
+        "options": [
+          "Subir el límite de la pasarela de 5 a 30 segundos",
+          "Programar ahora el envío de SMS en segundo plano y desplegarlo",
+          "Volver a la versión 1.13.2 de la API",
+          "Borrar los avisos repetidos para que atención pueda trabajar"
+        ],
+        "answer": 2,
+        "explanation": "Volver atrás quita la causa en minutos y solo cuesta quedarse sin SMS, que el viernes no existían. Antes se comprueba que 1.14.0 no cambió la base de datos de una forma que la versión anterior no entienda. Subir el límite deja al cliente esperando y ocupa conexiones del servidor. Programar con prisa en plena incidencia añade riesgo. Borrar sin saber cuáles son copias puede perder una avería real, y siguen entrando."
+      }
+    },
+    {
+      "intro": "**10:21.** La versión anterior ya está en marcha. `POST /tickets` vuelve a 70 ms y no hay errores. Quedan unos 1.500 avisos creados entre las 9:38 y las 10:21, cuando lo normal serían unos 500. Nadie sabe todavía cuáles son copias.",
+      "question": {
+        "id": "sim-avisos-3",
+        "type": "open-answer",
+        "prompt": "Escribe el mensaje para atención al cliente: cinco líneas como máximo, para quien no sabe qué es una API.",
+        "answer": "Desde las 9:38 la app tardaba demasiado en responder al enviar una avería. Daba error, aunque el aviso sí se había guardado, y al reintentar se guardaba otra vez. Está corregido desde las 10:21 y estamos comprobando que no falte ningún aviso. Puede haber repetidos de esa franja: no los cerréis todavía, os pasaremos la lista a las 12:00. Si un cliente pregunta, buscad su teléfono; si no aparece, apuntad la avería a mano. De momento no se envía el SMS de confirmación.",
+        "criteria": [
+          "Dice qué ha pasado y que ya está corregido, sin palabras técnicas.",
+          "Dice qué hacer y qué no hacer con los avisos repetidos.",
+          "Da una hora para la siguiente noticia.",
+          "No promete nada que no se haya comprobado."
+        ],
+        "explanation": "Lo que más se olvida es la instrucción: sin ella, cada persona decide por su cuenta y alguien cierra el aviso que no era."
+      }
+    },
+    {
+      "question": {
+        "id": "sim-avisos-4",
+        "type": "open-answer",
+        "prompt": "La causa inmediata ya no está, pero el fallo puede volver. ¿Qué cambiarías en la API y qué cambiarías en la app? Explica qué evita cada cambio y por qué no basta con uno.",
+        "answer": "En la API, guardar el aviso y responder sin esperar al SMS: el envío se hace después, con su propio límite de tiempo y sus reintentos, y si falla queda apuntado. Así un proveedor lento no frena la creación. En la app, generar la clave de idempotencia una vez por envío del formulario y repetirla en cada reintento: un corte de red dejará de crear copias. Hacen falta los dos: con solo el primero, cualquier otra lentitud vuelve a duplicar; con solo el segundo, el cliente sigue viendo errores.",
+        "criteria": [
+          "Saca el SMS de la petición, o al menos le pone un límite de tiempo corto.",
+          "La misma clave se reutiliza en todos los reintentos de un mismo envío.",
+          "Explica por qué no basta con uno de los dos cambios."
+        ],
+        "explanation": "Hay dos fallos que solo duelen juntos. El de la clave llevaba ahí más tiempo: el lunes solo lo sacó a la luz."
+      }
+    },
+    {
+      "question": {
+        "id": "sim-avisos-5",
+        "type": "open-answer",
+        "prompt": "Atención al cliente avisó 27 minutos después del despliegue. Propón dos medidas: una para enterarse antes y otra para que un fallo así no llegue a todos los clientes.",
+        "answer": "Una alerta sobre lo que nota el cliente: porcentaje de errores y tiempo de POST /tickets en la pasarela, mirada tras cada despliegue. Y una prueba que simule un proveedor de SMS que tarda 10 segundos y compruebe que crear un aviso sigue respondiendo a tiempo. También sirve desplegar primero a una parte de los usuarios.",
+        "criteria": [
+          "Una medida detecta el problema por lo que sufre el cliente, no por la CPU o la memoria.",
+          "Otra lo habría frenado: una prueba con un proveedor lento o un despliegue gradual, por ejemplo.",
+          "Son medidas comprobables, no «tener más cuidado»."
+        ],
+        "explanation": "«Prestar más atención» no es una medida: nadie puede comprobar dentro de un mes si se está haciendo."
+      }
+    }
+  ],
+  "debrief": "**Lo que decide este caso es separar parar el daño de arreglar la causa.** A las 10:05 no hacía falta entenderlo todo: bastaba con ver que empezó con un despliegue y que se podía deshacer.\n\nLa segunda clave es no fiarse de un solo registro. Para la pasarela, tres envíos fallaron. Para la API, los cuatro fueron bien.\n\nLos 1.500 avisos se revisan después: se agrupan por teléfono, dirección y minuto, se propone qué copias cerrar y lo confirma una persona. No se borran.\n\nLas alertas y los despliegues graduales se aprenden en «Observabilidad y despliegue», que llegará más adelante: si el último paso te ha costado, es normal.",
+  "lessons": [
+    {
+      "module": "http-apis",
+      "lesson": "idempotency-key"
+    },
+    {
+      "module": "http-apis",
+      "lesson": "consumir-apis"
+    },
+    {
+      "module": "http-apis",
+      "lesson": "operaciones-largas"
+    }
+  ]
+}
