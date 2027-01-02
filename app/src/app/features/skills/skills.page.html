@@ -1,0 +1,84 @@
+<a class="back" routerLink="/">← Roadmap</a>
+@if (content.index.error() || skills.error()) {
+  <p class="state">No se pudo cargar el mapa. Comprueba la conexión y recarga la página.</p>
+} @else if (groups(); as groups) {
+  <div class="sheet">
+    <h1 class="page-title">Mapa de competencias</h1>
+    <p class="intro">
+      Lo que piden las ofertas y lo que ya puedes demostrar. Solo cuenta un proyecto que ha pasado los tests originales:
+      leer lecciones o marcar objetivos a mano no es una prueba.
+    </p>
+    <fieldset>
+      <legend>¿Qué quieres llegar a ser?</legend>
+      @for (option of paths; track option.id) {
+        <label>
+          <input
+            type="radio"
+            name="path"
+            [value]="option.id"
+            [checked]="path.current() === option.id"
+            (change)="path.choose(option.id)"
+          />
+          {{ option.title }}
+        </label>
+      }
+    </fieldset>
+    <p class="total" role="status">{{ groups.proven }} de {{ groups.total }} habilidades imprescindibles demostradas</p>
+    <span class="bar" aria-hidden="true">
+      <span class="bar-fill" [style.width.%]="groups.total ? (groups.proven / groups.total) * 100 : 0"></span>
+    </span>
+
+    @for (section of groups.sections; track section.title) {
+      <section>
+        <h2>{{ section.title }}</h2>
+        <ul>
+          @for (skill of section.skills; track skill.id) {
+            <li class="skill">
+              <h3>{{ skill.title }}</h3>
+              <p class="meta state">
+                @switch (skill.state) {
+                  @case ('proven') {
+                    <span class="passed"><span aria-hidden="true">✓</span> Demostrada</span>
+                  }
+                  @case ('partial') {
+                    En parte: {{ skill.proven }} de {{ skill.modules.length }} módulos
+                  }
+                  @default {
+                    Pendiente
+                  }
+                }
+              </p>
+              <ul class="modules">
+                @for (row of skill.modules; track row.module.id) {
+                  <li>
+                    <span>{{ row.module.title }}</span>
+                    @switch (row.evidence) {
+                      @case ('proven') {
+                        <a class="proof" [href]="proofUrl(row.module.project!.tests!)">✓ Proyecto superado, ver en GitHub</a>
+                      }
+                      @case ('pending') {
+                        <a [routerLink]="['/m', row.module.id, 'proyecto']">Supera su proyecto →</a>
+                      }
+                      @case ('unproven') {
+                        <span class="meta">Su ejercicio no tiene corrección automática: aún no cuenta</span>
+                      }
+                      @default {
+                        <span class="meta">Próximamente</span>
+                      }
+                    }
+                  </li>
+                }
+              </ul>
+            </li>
+          }
+        </ul>
+      </section>
+    }
+    <p class="intro">
+      Los niveles son una valoración propia a partir de ofertas y estudios del sector, no una medición, y se revisan cada
+      tres meses. Una habilidad queda demostrada cuando todos sus módulos tienen prueba.
+    </p>
+  </div>
+} @else {
+  <p class="state">Cargando el mapa…</p>
+}

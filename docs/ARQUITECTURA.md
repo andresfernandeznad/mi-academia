@@ -27,6 +27,7 @@ La app no tiene backend propio: todo es estático salvo la copia del progreso en
   - `index.json`: el roadmap con el resumen de cada módulo;
   - `<módulo>/<lección>.json`: el HTML de la lección y sus preguntas;
   - `<módulo>/proyecto.json`: el enunciado del proyecto, a partir de su README en `proyectos/`;
+  - `competencias.json`: las habilidades de la tabla de `docs/SECTOR.md`;
   - `questions.json`: todas las preguntas con su origen, para el repaso.
 - El Markdown se convierte a HTML **en el build** con `marked`: la app no carga ningún parser.
 - Los scripts son TypeScript que Node 24 ejecuta directamente (type stripping), con tests en `node:test`. El modelo de datos compartido está en [`content.model.ts`](../app/src/app/content/content.model.ts).
@@ -38,12 +39,13 @@ Angular 22: componentes standalone, signals, sin Zone.js y `OnPush`. Cada págin
 | Carpeta | Responsabilidad |
 | --- | --- |
 | `content/` | `ContentService`: carga el JSON compilado con `httpResource`, con URLs relativas al `base href` |
-| `features/` | Páginas (contenedores): roadmap, módulo, lección, ejercicios (`/ejercicios`), guía de un ejercicio (`/m/<módulo>/proyecto`), repaso (`/repaso`) y cuenta (`/cuenta`) |
+| `features/` | Páginas (contenedores): roadmap, módulo, lección, ejercicios (`/ejercicios`), guía de un ejercicio (`/m/<módulo>/proyecto`), mapa de competencias (`/competencias`), repaso (`/repaso`) y cuenta (`/cuenta`) |
 | `quiz/` | Corrección pura (`grading.ts`), tarjeta de pregunta y bloque de preguntas de la lección (presentacionales) |
 | `progress/` | Progreso por lección derivado de las tarjetas (`progress.ts`, puro) y `ProgressService` |
 | `study-days/` | Racha y semana puras (`study-days.ts`), `StudyDaysService` y el puerto `StudyDaysRepository` con sus adaptadores |
 | `project-status/` | `ProjectStatusService`: si los tests del proyecto de un módulo han pasado alguna vez. `ProjectFeedbackService`: qué cumple y qué falla el último push |
 | `exercises/` | Objetivos marcados a mano (`ObjectivesService`), avance de cada ejercicio y el aviso de «fuera de la app» |
+| `skills/` | Qué habilidades están demostradas (`skills.ts`, puro) y la salida elegida (`StudyPathService`) |
 | `account/` | De quién es el progreso que se ve (`ActiveAccount`) y cómo se une el guardado sin cuenta (`UnclaimedProgressService`) |
 | `storage/` | Apertura de la base IndexedDB de cada cuenta y sus versiones |
 | `review/` | Leitner puro (`leitner.ts`), `ReviewService` y el puerto `ReviewRepository` con sus adaptadores (IndexedDB y memoria) |
@@ -87,12 +89,19 @@ Así se cambia el almacenamiento sin tocar la lógica, y los tests no dependen d
 ### Módulo superado
 
 - Un módulo está superado cuando los tests de su proyecto han pasado **alguna vez** en GitHub Actions, en cualquier rama. No depende de las lecciones, y un push posterior en rojo no lo quita.
-- **HelpDesk IA vive en el repositorio de cada persona** (`tests.grader` en `module.json`). `LearnerRepoService` decide cuál: el que haya indicado o, si no, el de su cuenta de GitHub. Su workflow llama al de la rama `grader` de `helpdesk-ia-base`, que sustituye los tests por los originales. La app lo comprueba en `referenced_workflows` de la API de GitHub: un verde de otro workflow no cuenta. No impide copiar la solución de otra persona; es una ayuda para aprender, no un certificado.
+- **Los proyectos viven en el repositorio de cada persona** (`tests.grader` en `module.json`). `LearnerRepoService` decide cuál: el que haya indicado o, si no, el de su cuenta de GitHub. Su workflow llama al de la rama `grader` de `helpdesk-ia-base`, que sustituye los tests por los originales. La app lo comprueba en `referenced_workflows` de la API de GitHub: un verde de otro workflow no cuenta. No impide copiar la solución de otra persona; es una ayuda para aprender, no un certificado.
 - `module.json` declara el repositorio y el workflow. La app pregunta a la API pública de GitHub si ese workflow tiene ejecuciones correctas, sin token.
 - Solo cuentan las ejecuciones de `push`: una de `pull_request` podría venir del fork de cualquiera.
 - El límite anónimo es de 60 peticiones por hora e IP. Por eso «Superado» se guarda en `localStorage` y no se vuelve a consultar, y lo demás se consulta como mucho cada 10 minutos.
 - Sin conexión, un módulo superado sigue superado y el resto muestra «No se pudo comprobar» en su página. Se reintenta al recuperar la conexión o al volver a la app. Ojo: sin red, el service worker de Angular responde un 504, no un error de red.
 - No se sincroniza con Supabase: cada dispositivo puede preguntar a GitHub.
+
+### Mapa de competencias
+
+- Las habilidades, sus niveles y sus módulos **se leen en el build de la tabla de [SECTOR.md](SECTOR.md)** ([`compile-skills.ts`](../app/scripts/content/compile-skills.ts)). Así la revisión trimestral del sector actualiza también la app. El build falla si un módulo no existe o no aparece en la tabla.
+- `track` en `roadmap.json` marca los módulos que solo son de una salida (`product` o `fde`). Los demás son de todos.
+- Solo cuenta como prueba un proyecto superado. Una habilidad queda demostrada cuando la tienen todos sus módulos de la salida elegida; el mapa no suma lecciones ni objetivos marcados a mano.
+- La salida elegida se guarda en `localStorage`, por cuenta y dispositivo.
 
 ### Resultado del último push
 
@@ -168,7 +177,7 @@ Valores medidos en la auditoría de diseño:
 - **Contenido:** `node:test` sobre el validador y el compilador, con ficheros temporales.
 - **App:** Vitest con jsdom. Las páginas se prueban con `RouterTestingHarness` y `HttpTestingController`. Ojo: si `ContentService` deja una petición pendiente, `whenStable()` no resuelve, así que hay que responder también `index.json`.
 - **Proyectos Java:** JUnit 6 + AssertJ; se entregan con los tests en rojo.
-- **CI:** `deploy.yml` ejecuta `npm run test:all`. Cada proyecto Java tiene su propio workflow (`curso-0-tickets-cli.yml`), con un paso para compilar y otro para los tests. Está en rojo a propósito hasta resolver el ejercicio y no bloquea el despliegue.
+- **CI:** `deploy.yml` ejecuta `npm run test:all`. Los proyectos Java se corrigen en el repositorio de cada persona, con los workflows de la rama `grader` de `helpdesk-ia-base`.
 
 ## Entorno local: trampas conocidas
 

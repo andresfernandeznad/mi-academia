@@ -150,7 +150,7 @@ export interface ParsedBrief {
   objectives: (Omit<Objective, 'html' | 'ways'> & { markdown: string; ways: { kind: WayKind; markdown: string }[] })[];
 }
 
-const slugify = (text: string) =>
+export const slugify = (text: string) =>
   text
     .normalize('NFD')
     .replace(/\p{M}/gu, '')

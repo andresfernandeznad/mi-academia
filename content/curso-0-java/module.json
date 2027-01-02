@@ -5,9 +5,10 @@
     "brief": "proyectos/curso-0-tickets-cli/README.md",
     "time": "3–6 h",
     "tests": {
-      "repo": "andresfernandeznad/mi-academia",
-      "workflow": "curso-0-tickets-cli.yml",
-      "branch": "curso-0"
+      "repo": "helpdesk-ia",
+      "workflow": "curso-0.yml",
+      "branch": "curso-0",
+      "grader": "andresfernandeznad/helpdesk-ia-base"
     }
   },
   "lessons": [

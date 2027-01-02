@@ -32,11 +32,12 @@ En una terminal, desde la carpeta de tu repositorio, parte de la rama con tu sol
 ```bash
 git switch curso-0
 git switch -c tickets-estancados
-cd proyectos/curso-0-tickets-cli
+cd tickets-cli
 mvn test
+cd ..
 ```
 
-Los tests tienen que pasar antes de cambiar nada. Después abre el agente en esa carpeta y sigue los objetivos en orden, con un commit en cada uno.
+Los tests tienen que pasar antes de cambiar nada. Si tu solución está en una copia de `mi-academia`, pásala antes a tu `helpdesk-ia` como explica la guía del Curso 0. Después abre el agente en la raíz del repositorio y sigue los objetivos en orden, con un commit en cada uno.
 
 **Qué haces a mano.** Cada objetivo dice quién lo escribe y con qué apoyo:
 
@@ -50,8 +51,8 @@ En lo que va a mano, una IA puede aclararte un concepto, pero no darte el códig
 
 ### Los compruebas tú
 
-- [ ] **Instrucciones.** Escribe un `AGENTS.md` de menos de 30 líneas: comandos, reglas y trampas. Listo cuando el agente ejecuta los tests sin que se lo expliques.
-  - **A mano, con la documentación oficial:** [AGENTS.md](https://agents.md/) explica qué poner. Escríbelo tú, sin generarlo.
+- [ ] **Instrucciones.** Completa la sección «Mi proyecto» del `AGENTS.md` de la raíz, en menos de 30 líneas: comandos, reglas y trampas. Listo cuando el agente ejecuta los tests sin que se lo expliques.
+  - **A mano, con la documentación oficial:** [AGENTS.md](https://agents.md/) explica qué poner. Escríbelo tú, sin generarlo. El resto del fichero es el tutor: déjalo como está.
 - [ ] **Especificación.** Decide el plazo, si cuentan los cerrados, qué pasa el día exacto del límite, el orden y qué queda fuera. Listo cuando cada decisión tiene un ejemplo.
   - **Con un agente:** pídele que te entreviste para encontrar lo que falta por decidir.
   - **A mano, con la guía de la academia:** las decisiones y sus ejemplos los escribes tú, con la [lección 5](https://andresfernandeznad.github.io/mi-academia/m/desarrollar-con-agentes/especificar).
@@ -72,11 +73,19 @@ En lo que va a mano, una IA puede aclararte un concepto, pero no darte el códig
 
 ## Para tu portfolio
 
-Amplía el repositorio público en el que publicaste la CLI y añade a su README:
+Añade al README de `tickets-cli`:
 
 1. **La petición original y tu especificación**, con las decisiones que tomaste.
 2. **Una demo** del informe con tickets estancados. Usa datos inventados.
 3. **Cómo trabajaste con el agente:** qué hizo él, qué decidiste tú y qué tuviste que corregir.
 4. **Qué habría evitado cada corrección** y la línea que añadiste por ello a `AGENTS.md`.
+
+Súbelo y une tu rama a `main`:
+
+```bash
+git switch main
+git merge tickets-estancados
+git push
+```
 
 Saber explicar el cambio sin mirar el código vale más que el código.

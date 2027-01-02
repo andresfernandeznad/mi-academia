@@ -31,6 +31,8 @@ El operador es un supuesto, pero el problema es real. La [Ley 10/2025](https://w
 
 **1. Crea tu repositorio.** Abre [helpdesk-ia-base](https://github.com/andresfernandeznad/helpdesk-ia-base) y pulsa **Use this template** → **Create a new repository**. Llámalo `helpdesk-ia` y déjalo **público**: si no, la app no puede leer el resultado.
 
+Si ya lo creaste para el Curso 0, usa el mismo, sin volver a clonarlo. En la raíz del repositorio, ejecuta `git switch main`, `git pull` y `git switch -c modulo-1-1`, y pasa al paso 3.
+
 **2. Descárgalo y crea la rama del módulo.** Cambia `TU-USUARIO` por el tuyo:
 
 ```bash
@@ -57,12 +59,14 @@ mvn test -Dtest=RegisterTicketTest
 **6. Sube tu trabajo** cuando quieras, aunque queden tests en rojo:
 
 ```bash
-git add .
+git add -A
 git commit -m "feat: register tickets"
 git push -u origin modulo-1-1
 ```
 
 Cada push a `modulo-1-1` pide la corrección en GitHub, con los tests originales y no con los de tu copia. En esta página, indica cuál es tu repositorio y verás qué objetivos cumples y qué falla.
+
+**Tu agente, como tutor.** Tu repositorio trae un `AGENTS.md` que convierte a tu agente de código en un tutor: en lo que va a mano pregunta y da pistas, sin escribir la solución. Ábrelo en la raíz del repositorio y dile en qué objetivo estás. Son instrucciones, no un candado: si te da la solución, páralo.
 
 **Qué haces a mano.** Cada objetivo dice quién lo escribe y con qué apoyo:
 
@@ -118,7 +122,7 @@ Tampoco hay usuarios ni pantallas todavía.
 
 **El encargo:** «Quiero ver lo pendiente de cada municipio, lo más reciente primero, sin que se me escape ninguno mientras entran avisos nuevos».
 
-1. **Instrucciones.** Escribe un `AGENTS.md` corto: comandos, reglas y trampas de tu proyecto.
+1. **Instrucciones.** Completa la sección «Mi proyecto» de tu `AGENTS.md`: comandos, reglas y trampas. Lo demás del fichero es el tutor: déjalo como está.
 2. **Contrato.** Añade tú `GET /tickets` a `contract/openapi.yaml` y sube `info.version`. La tabla de abajo es lo mínimo; el resto lo decides tú.
 3. **Tests.** Escribe los tuyos, a mano, y míralos fallar.
 4. **Construcción.** Encárgaselo al agente en una sesión limpia, sin permiso para tocar los tests ni el contrato.

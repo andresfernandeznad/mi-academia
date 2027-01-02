@@ -14,6 +14,8 @@ content/
 ```
 
 - Un módulo que aparece en `roadmap.json` sin carpeta se muestra como «Próximamente».
+- `track` en un módulo de `roadmap.json` es opcional: `"product"` o `"fde"` si solo es de esa salida.
+- Todo módulo tiene que aparecer en la tabla «Qué pide el sector y dónde se aprende» de [SECTOR.md](SECTOR.md): de ahí sale el mapa de competencias.
 - El `id` de `module.json` tiene que coincidir con el nombre de la carpeta.
 - `project` en `module.json` es opcional: el ejercicio práctico del módulo. Está explicado en «Ejercicio práctico».
 - `lessons` en `module.json` lista los nombres de fichero sin extensión, en orden: `"01-java-hoy"`.
@@ -72,7 +74,7 @@ El README del ejercicio es la **única** copia de la guía: se lee en GitHub y e
 "project": {
   "brief": "proyectos/curso-0-tickets-cli/README.md",
   "time": "3–6 h",
-  "tests": { "repo": "propietario/nombre", "workflow": "curso-0-tickets-cli.yml", "branch": "curso-0" }
+  "tests": { "repo": "helpdesk-ia", "workflow": "curso-0.yml", "branch": "curso-0", "grader": "andresfernandeznad/helpdesk-ia-base" }
 }
 ```
 
@@ -126,7 +128,9 @@ El build exige un título `# …` en la primera línea, enlaces `https` (los rel
 - Alterna los dos apoyos dentro de un ejercicio: si todo lleva guía, no se practica resolver algo solo con la documentación.
 - «Cómo empezar» termina con el párrafo «Qué haces a mano», que explica las etiquetas. Cópialo de otro ejercicio.
 
-**Corrección automática.** El workflow tiene un paso `Compile` y un paso `Objetivo: <título>` por cada objetivo con tests; el build comprueba que coinciden si el workflow está en este repositorio. Todos se ejecutan aunque falle uno anterior. [`report-test-failures.py`](../.github/scripts/report-test-failures.py) publica cada test fallido como anotación, y la app la muestra junto a su objetivo. Usa [`curso-0-tickets-cli.yml`](../.github/workflows/curso-0-tickets-cli.yml) como plantilla.
+**Corrección automática.** El workflow tiene un paso `Compile` y un paso `Objetivo: <título>` por cada objetivo con tests; el build comprueba que coinciden si el workflow está en este repositorio. Todos se ejecutan aunque falle uno anterior. `report-test-failures.py`, en la rama [`grader`](https://github.com/andresfernandeznad/helpdesk-ia-base/tree/grader) de `helpdesk-ia-base`, publica cada test fallido como anotación, y la app la muestra junto a su objetivo. Usa `grade-curso-0.yml`, de esa misma rama, como plantilla.
+
+**Tutor.** El `AGENTS.md` de `helpdesk-ia-base` hace que el agente de código de cada persona guíe en lo que va a mano sin dar la solución. Lee las etiquetas de la guía. Al añadir un ejercicio, agrega a su tabla la rama, la carpeta y la dirección de la guía.
 
 Ninguna lección puede tener el id `proyecto`, porque es la dirección de esta página.
 

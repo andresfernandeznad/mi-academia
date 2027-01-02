@@ -121,10 +121,15 @@ export interface ProjectBrief {
   htmlAfter: string;
 }
 
+/** What the learner wants to become. Both exits include the whole full stack trunk. */
+export type StudyPath = 'full-stack' | 'product' | 'fde';
+
 export interface ModuleSummary {
   id: string;
   title: string;
   hours: number;
+  /** Only for the modules of an exit; the rest are for everybody. */
+  track?: Exclude<StudyPath, 'full-stack'>;
   /** False when the module is planned in the roadmap but has no content yet. */
   available: boolean;
   description?: string;
@@ -150,4 +155,16 @@ export type ReviewQuestion = Question & {
 export interface ContentIndex {
   title: string;
   phases: Phase[];
+}
+
+/** How much a path needs a skill. */
+export type SkillLevel = 'core' | 'helpful' | 'none';
+
+/** One row of the table of docs/SECTOR.md. Compiled to /content/competencias.json. */
+export interface Skill {
+  id: string;
+  title: string;
+  levels: Record<StudyPath, SkillLevel>;
+  /** Ids of the modules where it is learnt and proved. */
+  modules: string[];
 }

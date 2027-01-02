@@ -21,6 +21,7 @@ La empresa es un supuesto, pero el problema es real: casi todo cambio de sistema
 
 ## Qué necesitas
 
+- Una cuenta de [GitHub](https://github.com/).
 - [Git](https://git-scm.com/downloads) y tu editor de siempre.
 - [JDK 25](https://adoptium.net/temurin/releases/?version=25).
 - [Maven](https://maven.apache.org/download.cgi) 3.8.6 o superior.
@@ -29,29 +30,32 @@ Comprueba que Maven usa el JDK 25: `mvn -version` debe decir `Java version: 25`.
 
 ## Cómo empezar
 
-**1. Descarga el código y crea una rama.** En una terminal:
+**1. Crea tu repositorio.** Abre [helpdesk-ia-base](https://github.com/andresfernandeznad/helpdesk-ia-base) y pulsa **Use this template** → **Create a new repository**. Llámalo `helpdesk-ia` y déjalo **público**: si no, la app no puede leer el resultado. Lo usarás en todos los módulos. Si ya lo tienes y trae la carpeta `tickets-cli`, no lo crees otra vez ni lo vuelvas a clonar: entra en él y empieza en `git switch -c curso-0`.
+
+**2. Descárgalo y crea la rama del ejercicio.** Cambia `TU-USUARIO` por el tuyo:
 
 ```bash
-git clone https://github.com/andresfernandeznad/mi-academia.git
-cd mi-academia/proyectos/curso-0-tickets-cli
+git clone https://github.com/TU-USUARIO/helpdesk-ia.git
+cd helpdesk-ia
 git switch -c curso-0
+cd tickets-cli
 ```
 
-Si ya tenías el repositorio, entra en él, ejecuta `git switch main` y `git pull`, y crea la rama desde ahí.
+Si habías empezado este ejercicio en una copia de `mi-academia`, copia tu carpeta `src/main` sobre la de `tickets-cli`.
 
-**2. Ejecuta los tests.** Tienen que fallar: es el punto de partida.
+**3. Ejecuta los tests.** Tienen que fallar: es el punto de partida.
 
 ```bash
 mvn test
 ```
 
-**3. Programa objetivo a objetivo.** Empieza por `Priority.parse` y sigue el orden de los objetivos. Para ejecutar solo los tests de una clase:
+**4. Programa objetivo a objetivo.** Empieza por `Priority.parse` y sigue el orden de los objetivos. Para ejecutar solo los tests de una clase:
 
 ```bash
 mvn test -Dtest=PriorityTest
 ```
 
-**4. Guarda y sube tu trabajo.** Puedes hacerlo tantas veces como quieras, aunque queden tests en rojo:
+**5. Guarda y sube tu trabajo.** Puedes hacerlo tantas veces como quieras, aunque queden tests en rojo:
 
 ```bash
 git add .
@@ -59,13 +63,13 @@ git commit -m "feat: parse ticket priority"
 git push -u origin curso-0
 ```
 
-Cada push ejecuta los tests en GitHub. La app lee el resultado de la rama `curso-0` y te dice qué objetivos cumples, qué falla y por dónde seguir. Cuando pasan todos, marca el módulo como «Superado».
+Cada push a `curso-0` pide la corrección en GitHub, con los tests originales y no con los de tu copia. En esta página, indica cuál es tu repositorio y verás qué objetivos cumples, qué falla y por dónde seguir. Cuando pasan todos, el módulo queda «Superado».
 
-Si el repositorio no es tuyo, haz antes un fork y clona el tuyo. La app todavía solo comprueba los tests del repositorio original.
+**Tu agente, como tutor.** Tu repositorio trae un `AGENTS.md` que convierte a tu agente de código en un tutor: en lo que va a mano pregunta y da pistas, sin escribir la solución. Ábrelo en la raíz del repositorio y dile en qué objetivo estás. Son instrucciones, no un candado: si te da la solución, páralo.
 
 **Qué haces a mano.** Cada objetivo dice quién lo escribe y con qué apoyo:
 
-- **A mano, con la documentación oficial:** escribes tú, consultando solo los enlaces que se indican. Así aprendes a resolverlo sin una guía.
+- **A mano, con la documentación oficial:** escribes tú, consultando solo los enlaces que se indican. Si se cita una lección, léela antes, no mientras escribes. Así aprendes a resolverlo sin una guía.
 - **A mano, con la guía de la academia:** escribes tú, siguiendo la lección o la sección que se indica.
 
 En este ejercicio todo va a mano. En lo que va a mano, una IA puede aclararte un concepto, pero no darte el código.
@@ -80,6 +84,7 @@ En este ejercicio todo va a mano. En lo que va a mano, una IA puede aclararte un
   - **A mano, con la documentación oficial:** los constructores compactos en [JEP 395: Records](https://openjdk.org/jeps/395).
 - [ ] **Importar sin detenerse.** `TicketImporter` separa los tickets válidos de los errores, e `ImportResult` no se puede modificar. Tests: `TicketImporterTest`.
   - **A mano, con la guía de la academia:** la sección «Reglas del importador» dice qué hacer en cada caso. Para el cómo, la [lección 4](https://andresfernandeznad.github.io/mi-academia/m/curso-0-java/records-e-inmutabilidad), la [lección 7](https://andresfernandeznad.github.io/mi-academia/m/curso-0-java/colecciones), la [lección 10](https://andresfernandeznad.github.io/mi-academia/m/curso-0-java/excepciones) y la [lección 11](https://andresfernandeznad.github.io/mi-academia/m/curso-0-java/fechas).
+  - **A mano, con la documentación oficial:** la fecha, con [`LocalDate.parse`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/LocalDate.html#parse(java.lang.CharSequence)). Mira qué lanza cuando el texto no es una fecha.
 - [ ] **Contar el trabajo.** `TicketStats` cuenta por estado y por prioridad. Tests: `TicketStatsTest`. Lecciones 7 y 9.
   - **A mano, con la documentación oficial:** [`Collectors`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Collectors.html), en especial `groupingBy` y `counting`, y [`EnumMap`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/EnumMap.html).
 - [ ] **Informe para la oficina.** `Report` escribe el texto que leerá quien corrija la hoja. Tests: `ReportTest`. Lección 2.
@@ -91,7 +96,7 @@ En este ejercicio todo va a mano. En lo que va a mano, una IA puede aclararte un
   - **A mano, con la guía de la academia:** las secciones «El formato» y «Reglas del importador». Inventa tú los errores: pensarlos es el ejercicio.
 - [ ] **Explícalo sin mirar el código.** En dos minutos y en voz alta: por qué una línea inválida no detiene la importación y dónde se valida cada dato.
   - **A mano, con la guía de la academia:** repasa antes la [lección 4](https://andresfernandeznad.github.io/mi-academia/m/curso-0-java/records-e-inmutabilidad) y la [lección 10](https://andresfernandeznad.github.io/mi-academia/m/curso-0-java/excepciones). Después, ciérralo todo.
-- [ ] **Publícalo en tu portfolio.** Un repositorio público con tu propio README.
+- [ ] **Publícalo en tu portfolio.** La CLI, explicada en un README tuyo.
   - **A mano, con la guía de la academia:** sigue la sección «Para tu portfolio». El texto lo escribes tú: es lo que tendrás que defender.
 
 ## El formato
@@ -150,12 +155,20 @@ Escribe tú la primera versión. Si después le pides a una IA que la revise, co
 
 ## Para tu portfolio
 
-Cuando pasen los tests, copia esta carpeta a un repositorio público tuyo y sustituye este README por uno propio con:
+Cuando pasen los tests, escribe un `README.md` en la carpeta `tickets-cli` de tu repositorio con:
 
 1. **El problema** en dos frases: quién lo tiene y qué le cuesta.
 2. **Una demo:** un CSV con errores y el informe que produce.
 3. **Dos decisiones** y la alternativa que descartaste. Por ejemplo, por qué los errores se acumulan en lugar de lanzar una excepción.
 4. **Qué hiciste tú y qué venía dado:** el esqueleto y los tests eran parte del ejercicio, y la empresa es un supuesto.
 5. **Qué harías después** si alguien lo fuera a usar cada semana.
+
+Súbelo y une tu rama a `main`, que es lo primero que ve quien entra en tu repositorio:
+
+```bash
+git switch main
+git merge curso-0
+git push
+```
 
 Usa solo datos inventados: nunca incidencias reales de clientes.
