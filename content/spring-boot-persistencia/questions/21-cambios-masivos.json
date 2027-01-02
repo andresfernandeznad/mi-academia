@@ -1,0 +1,49 @@
+[
+  {
+    "id": "cambios-masivos-1",
+    "type": "find-the-bug",
+    "prompt": "El método devuelve 120 y en la tabla hay 120 visitas canceladas, pero la respuesta dice que esta sigue `PLANNED`. ¿Qué línea devuelve el valor viejo?",
+    "code": "@Transactional\npublic VisitResponse cancelDay(UUID shownId, LocalDate day) {\n    Visit shown = visits.findById(shownId).orElseThrow();\n    visits.cancelAll(day);\n    return VisitResponse.of(shown);\n}\n\ninterface VisitRepository extends JpaRepository<Visit, UUID> {\n    @Modifying @Query(\"update Visit v set v.status = CANCELLED where v.day = :day\")\n    int cancelAll(LocalDate day);\n}",
+    "answer": 5,
+    "explanation": "`shown` se cargó antes del `UPDATE` masivo y conserva el valor viejo. Hay que volver a buscarla después, con `clearAutomatically = true` para que `findById` no devuelva el mismo objeto de memoria."
+  },
+  {
+    "id": "cambios-masivos-2",
+    "type": "quiz",
+    "prompt": "Tras un `UPDATE` masivo que cambia la hora de 300 visitas, una persona que tenía una abierta la guarda y borra la hora nueva sin ningún aviso. `Visit` tiene `@Version`. ¿Por qué no ha saltado?",
+    "options": [
+      "La versión solo protege entidades cargadas en la misma transacción",
+      "El cambio masivo no subió la versión",
+      "`@Version` no funciona con consultas que llevan `@Query`",
+      "Falta `clearAutomatically`, que avisa a las demás sesiones"
+    ],
+    "answer": 1,
+    "explanation": "`@Version` compara números: si el masivo no lo sube, para JPA nadie ha tocado la fila. Hay que añadir `version = version + 1`. `clearAutomatically` solo afecta a los objetos de tu propia transacción."
+  },
+  {
+    "id": "cambios-masivos-3",
+    "type": "design-decision",
+    "prompt": "Hay que importar 50.000 clientes de un fichero. Si una línea está mal, el negocio quiere que entren las demás y recibir la lista de rechazadas. ¿Cómo lo organizas?",
+    "options": [
+      "Todo en una transacción; las líneas malas se capturan dentro y se apuntan",
+      "Validar antes todas las líneas y meter las buenas en bloques de mil, una transacción por bloque",
+      "Una transacción por línea, para que un error no afecte a ninguna otra, y apuntar cada rechazo al momento"
+    ],
+    "answer": 1,
+    "explanation": "Validar antes separa lo que está mal escrito. Los bloques evitan una transacción enorme y 50.000 confirmaciones. Dentro de una sola transacción, un error de PostgreSQL la invalida entera aunque captures la excepción. Una por línea funciona, y es la más lenta. Si el negocio pidiera todo o nada, la respuesta cambiaría: una sola."
+  },
+  {
+    "id": "cambios-masivos-4",
+    "type": "open-answer",
+    "prompt": "Un proceso mensual borra las visitas canceladas de hace más de dos años con un bucle. Ahora son 400.000 y tarda cuatro horas. ¿Qué propones y qué comprobarías antes?",
+    "answer": "Un borrado directo por bloques: una sentencia que borre unos miles por `id` y se repita hasta que devuelva 0, con una transacción por bloque. Así no bloquea todas las filas durante horas y, si se corta, sigue donde estaba. Antes compruebo qué tablas apuntan a las visitas, porque las cascadas de JPA no se ejecutarán: borro primero los hijos o miro si la clave foránea lo hace. Miro que haya índice en esas claves, que es lo que suele hacerlo lento, y lo pruebo sobre una copia con datos.",
+    "criteria": [
+      "Sustituye el bucle por sentencias que afectan a muchas filas",
+      "Lo divide en bloques y se puede repetir",
+      "Se ocupa de los hijos",
+      "Comprueba los índices de las claves foráneas",
+      "Lo prueba con datos parecidos a los reales"
+    ],
+    "explanation": "Cada fila borrada obliga a buscar en las tablas que la referencian. Sin índice ahí, el borrado recorre la tabla hija entera por cada fila: por eso a veces el `DELETE` directo tampoco es rápido."
+  }
+]

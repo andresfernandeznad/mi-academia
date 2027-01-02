@@ -1,0 +1,37 @@
+[
+  {
+    "id": "mapeo-heredado-1",
+    "type": "find-the-bug",
+    "prompt": "El mes pasado, todas las visitas canceladas pasaron a verse como «en curso», sin que nadie tocara los datos. En ese despliegue se añadió un estado. ¿Qué línea lo provocó?",
+    "code": "public enum VisitStatus {\n    PLANNED,\n    ON_HOLD,     // new\n    IN_PROGRESS,\n    CANCELLED\n}\n\n@Entity\nclass Visit {\n    @Enumerated\n    private VisitStatus status;\n}",
+    "answer": 3,
+    "explanation": "Sin `EnumType.STRING`, se guarda la posición. Las canceladas tenían un 2, y al meter `ON_HOLD` en medio, el 2 pasó a ser `IN_PROGRESS`. El nuevo tenía que ir al final. El mapeo de la línea 10 es el que hace posible el fallo; cambiarlo exige migrar los datos."
+  },
+  {
+    "id": "mapeo-heredado-2",
+    "type": "quiz",
+    "prompt": "Una tarea ejecuta `update visits set status = 'DONE' where …` con `JdbcClient`. La entidad tiene `@LastModifiedDate`, y el informe de cambios del día no enseña esas visitas. ¿Por qué?",
+    "options": [
+      "El informe lee de una copia de los datos que se actualiza por la noche",
+      "La fecha la pone Spring Data al guardar la entidad, y aquí no se ha guardado ninguna",
+      "`@LastModifiedDate` solo funciona si la entidad tiene también `@Version`",
+      "Falta `clearAutomatically`, y el informe lee objetos antiguos"
+    ],
+    "answer": 1,
+    "explanation": "Es una anotación de Java: PostgreSQL no sabe nada de ella. En el `UPDATE` hay que escribir también la columna de la fecha. Lo mismo pasa con `@Version`."
+  },
+  {
+    "id": "mapeo-heredado-3",
+    "type": "open-answer",
+    "prompt": "Una aplicación lleva cuatro años con `ddl-auto=update` y sin migraciones. Te piden añadir una columna obligatoria y, «ya que estás», poner Flyway. ¿Cómo lo repartes y qué es lo primero que miras?",
+    "answer": "Dos pull requests: primero Flyway, sin ningún cambio en las tablas, y después la columna como la primera migración de verdad. Lo primero que miro es si los entornos tienen el mismo esquema, porque con `update` cada uno puede tener restos distintos. Saco el de producción con `pg_dump --schema-only`, lo guardo como V1, sin las líneas que son de `psql`, y marco las bases existentes con `baseline`. Cambio `ddl-auto` a `validate` y lo pruebo sobre una copia de producción y sobre una base vacía: en las dos tiene que arrancar. La columna va después: añadirla, rellenarla y hacerla obligatoria cuando no queden copias viejas.",
+    "criteria": [
+      "Separa Flyway y la columna",
+      "Parte del esquema de producción, no del suyo",
+      "Usa `baseline` para no ejecutar V1 donde ya existe",
+      "Pasa `ddl-auto` a `validate`",
+      "Lo prueba en una copia y en una base vacía"
+    ],
+    "explanation": "El riesgo está en dar por hecho que el esquema es el que dicen las entidades. Con `update`, las columnas que se quitaron de Java siguen en la tabla, y pueden ser obligatorias."
+  }
+]

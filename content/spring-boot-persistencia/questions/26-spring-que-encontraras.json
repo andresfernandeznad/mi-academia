@@ -1,0 +1,49 @@
+[
+  {
+    "id": "spring-que-encontraras-1",
+    "type": "quiz",
+    "prompt": "Spring Boot 3.3, con tests. Hay que llegar a la 4. ¿Cuál es el primer paso?",
+    "options": [
+      "Cambiar la versión del `<parent>` a la 4 y arreglar lo que no compile",
+      "Subir a la última 3.x y quitar todo lo que salga como obsoleto",
+      "Cambiar los `import` de Jackson, que es lo que más ficheros toca",
+      "Crear un proyecto nuevo con la 4 y pasar las clases una a una"
+    ],
+    "answer": 1,
+    "explanation": "En la última 3.x todo sigue funcionando y el compilador señala lo que va a desaparecer. Se avanza con la aplicación en marcha. Saltar directamente junta todos los errores en un proyecto que no compila."
+  },
+  {
+    "id": "spring-que-encontraras-2",
+    "type": "find-the-bug",
+    "prompt": "Al activar el log de depuración, la pantalla de visitas termina en `StackOverflowError`. `Technician` también lleva `@Data` y tiene una lista de `Visit`. ¿Qué línea lo provoca?",
+    "code": "@Entity\n@Table(name = \"visits\")\n@Data\npublic class Visit {\n    @Id\n    private UUID id;\n    @ManyToOne(fetch = FetchType.LAZY)\n    private Technician technician;\n}",
+    "answer": 3,
+    "explanation": "`@Data` genera un `toString` con el técnico, y el del técnico incluye sus visitas. Se llaman uno a otro sin fin. Con `@Getter` y un `toString` que solo lleve el `id`, no pasa. `LAZY` no lo evita: el `toString` carga la relación."
+  },
+  {
+    "id": "spring-que-encontraras-3",
+    "type": "design-decision",
+    "prompt": "Tu primera tarea es añadir un campo a una pantalla. El servicio que tocas tiene `@Autowired` en seis campos, nombres confusos y ningún test. ¿Qué entregas?",
+    "options": [
+      "El campo, con un test de lo que añades, y nada más",
+      "El campo y, en otro pull request, el paso a constructor de ese servicio",
+      "Un solo pull request con el servicio ya limpio, sus tests nuevos y el campo que pedían"
+    ],
+    "answer": 1,
+    "explanation": "Separados, cada uno se revisa en minutos y se puede deshacer solo. Entregar solo el campo también es correcto, sobre todo la primera semana. Juntos, quien revisa no distingue lo que cambia el comportamiento de lo que no."
+  },
+  {
+    "id": "spring-que-encontraras-4",
+    "type": "open-answer",
+    "prompt": "En una entrevista te preguntan: «tenemos un monolito con Spring Boot 2.7, Lombok por todas partes y tests con H2. ¿Qué harías en tus primeros tres meses?». Contesta en un minuto.",
+    "answer": "Primero, entregar cosas pequeñas para conocerlo, siguiendo su estilo. Lo que más me preocupa es la versión: la 2.7 no recibe parches gratuitos, así que propondría un plan para subir, por pasos. Antes, una red: tests de las rutas más usadas contra la misma base de datos que producción, con Testcontainers, porque H2 puede dar por bueno lo que allí falla. Con eso, la 3 y después la 4, en cambios pequeños. Lombok no corre prisa: solo miraría `@Data` en las entidades, que da fallos de verdad. Y preguntaría qué les duele a ellos, porque igual lo urgente es otra cosa.",
+    "criteria": [
+      "Empieza por conocer el proyecto y entregar",
+      "Prioriza por riesgo: la versión sin soporte",
+      "Pone tests antes de subir de versión",
+      "Distingue lo que es gusto de lo que causa fallos",
+      "Pregunta por las prioridades del equipo"
+    ],
+    "explanation": "No hay una lista correcta. Se valora que ordenes por riesgo y que no quieras reescribirlo todo."
+  }
+]
