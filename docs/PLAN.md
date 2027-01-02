@@ -104,18 +104,18 @@ Sin esto no se debe invitar a nadie más.
 
 ### Hito D. Contenido completo
 
-El temario pasa a **25 módulos y unas 405 horas**, repartidas en un tronco común y dos salidas. El detalle está en [DISENO.md](DISENO.md). Las horas son estimaciones y bajan con lo que se salte en el diagnóstico.
+El temario pasa a **25 módulos y unas 424 horas**, repartidas en un tronco común y dos salidas. El detalle está en [DISENO.md](DISENO.md). Las horas son estimaciones y bajan con lo que se salte en el diagnóstico.
 
 | Camino | Módulos | Horas | A 6–8 h por semana |
 | --- | --- | --- | --- |
-| Tronco común: full stack con IA | Fases 0 a 4 y 5.1 | 325 | 9–12 meses |
-| Tronco + product engineer | + 5.2, 5.3 y 5.4 | 360 | 10–14 meses |
-| Tronco + FDE | + 6.1, 6.2 y 6.3 | 370 | 11–14 meses |
-| Todo | Los 25 | 405 | 12–15 meses |
+| Tronco común: full stack con IA | Fases 0 a 4 y 5.1 | 344 | 10–13 meses |
+| Tronco + product engineer | + 5.2, 5.3 y 5.4 | 379 | 10–14 meses |
+| Tronco + FDE | + 6.1, 6.2 y 6.3 | 389 | 11–14 meses |
+| Todo | Los 25 | 424 | 12–16 meses |
 
 | Orden | Módulos | Estado |
 | --- | --- | --- |
-| 1 | 0.1 Java esencial | Lecciones, preguntas abiertas, revisión de un cambio y proyecto publicados. Su parte con agente es el ejercicio de 0.2 |
+| 1 | 0.1 Java esencial | 29 lecciones, proyecto, taller sobre código heredado y reto publicados. Su parte con agente es el ejercicio de 0.2 |
 | 2 | 1.1 HTTP y APIs | Lecciones y proyecto publicados, con una guía de Spring Boot de 5 lecciones antes del proyecto |
 | 3 | **0.2 Desarrollar con agentes** (nuevo) | 15 lecciones escritas, con una práctica guiada sobre la CLI del Curso 0. Caduca antes que el resto: revisarlo en marzo de 2027 |
 | 4 | 1.2 Bases de datos, **1.3 Spring Boot y persistencia** (nuevo), 1.4 Concurrencia, 1.5 Seguridad web | Publicados: 15 lecciones, proyecto y reto cada uno |

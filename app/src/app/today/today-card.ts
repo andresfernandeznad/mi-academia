@@ -1,10 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { EvidenceService } from '../evidence/evidence.service';
+import { ExerciseKind, ModuleSummary } from '../content/content.model';
+import { exerciseKey, exerciseOf } from '../exercises/exercise-key';
 import { ExerciseProgressService } from '../exercises/exercise-progress.service';
 import { ProgressService } from '../progress/progress.service';
 import { ReviewService } from '../review/review.service';
-import { Step, planToday, spentToday } from './plan';
+import { PendingExercise, Step, planToday, spentToday } from './plan';
 import { MINUTES, StudyPlanService } from './study-plan.service';
 
 /** What to do today, in the minutes that the learner has. Only the first step is a filled button. */
@@ -70,19 +72,28 @@ export class TodayCard {
       modules: this.progress.modules(),
       isLessonDone: (lesson) => this.progress.isCompleted(lesson),
       challengeDue: (module) => !!this.evidence.of(module).challenge?.due,
-      pendingProject: (module) =>
-        // Delivered: what the learner did not tick after that is no longer pending.
-        this.evidence.of(module).proof ? undefined : module.project && this.exercises.of(module.id, module.project).next?.title,
+      // Delivered: what the learner did not tick after that is no longer pending.
+      pendingExercises: (module) => [
+        ...(this.evidence.of(module).proof ? [] : this.pending(module, 'proyecto')),
+        ...this.pending(module, 'taller'),
+      ],
     }),
   );
+
+  private pending(module: ModuleSummary, kind: ExerciseKind): PendingExercise[] {
+    const exercise = exerciseOf(module, kind);
+    const next = exercise && this.exercises.of(exerciseKey(module.id, kind), exercise).next;
+    return next ? [{ kind, objective: next.title, after: exercise.after }] : [];
+  }
 
   protected link(step: Step): string[] {
     if (step.kind === 'review') return ['/repaso'];
     if (step.kind === 'lesson') return ['/m', step.module.id, step.lesson.id];
-    return ['/m', step.module.id, step.kind === 'challenge' ? 'reto' : 'proyecto'];
+    return ['/m', step.module.id, step.kind === 'challenge' ? 'reto' : step.exercise];
   }
 
   protected label(step: Step): string {
+    if (step.kind === 'project' && step.exercise === 'taller') return 'Taller, en el ordenador';
     return { review: 'Repaso', lesson: 'Lección', challenge: 'Reto sin ayuda, en el ordenador', project: 'Proyecto, en el ordenador' }[
       step.kind
     ];

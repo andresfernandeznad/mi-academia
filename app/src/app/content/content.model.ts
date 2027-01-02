@@ -77,6 +77,8 @@ export interface OutsideTask {
   learn: string;
   /** True when it is the project of the module, which has its own page. */
   project?: boolean;
+  /** True when it is its workshop. */
+  workshop?: boolean;
 }
 
 export interface Lesson extends Omit<LessonSummary, 'questionIds'> {
@@ -134,10 +136,15 @@ export interface ProjectSummary {
   /** Absent when nothing is graded automatically. */
   tests?: ProjectRef;
   objectives: ObjectiveSummary[];
+  /** How many lessons of the module come before it. Absent: all of them. */
+  after?: number;
 }
 
-/** The practice project of a module, or the short exercise without help of 30 days later. Also its address. */
-export type ExerciseKind = 'proyecto' | 'reto';
+/**
+ * The practice project of a module, its workshop on code that somebody else wrote, or the short
+ * exercise without help of 30 days later. Also its address.
+ */
+export type ExerciseKind = 'proyecto' | 'taller' | 'reto';
 
 /** Compiled to /content/<module>/<kind>.json from the guide of the exercise. */
 export interface ProjectBrief {
@@ -166,6 +173,8 @@ export interface ModuleSummary {
   description?: string;
   /** Absent when the module has no practice project yet. */
   project?: ProjectSummary;
+  /** Existing code to understand, fix and change. It does not prove the module: that is the project. */
+  workshop?: ProjectSummary;
   /** Graded by the learner, so without tests. */
   challenge?: ProjectSummary;
   lessons: LessonSummary[];

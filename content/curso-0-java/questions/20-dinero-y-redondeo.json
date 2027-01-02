@@ -1,0 +1,48 @@
+[
+  {
+    "id": "dinero-y-redondeo-1",
+    "type": "quiz",
+    "prompt": "¿Qué hace este código con un precio de 10.00 y tres entradas?",
+    "code": "BigDecimal total = BigDecimal.ZERO;\nfor (Entrada e : entradas) {\n    total.add(e.precio());\n}\nreturn total;",
+    "options": [
+      "Devuelve 30.00, porque add suma en el mismo objeto",
+      "Devuelve 0, porque add no cambia el objeto",
+      "Lanza ArithmeticException, porque falta el redondeo",
+      "Devuelve 30.0000000004, porque acumula el error"
+    ],
+    "answer": 1,
+    "explanation": "BigDecimal es inmutable: add devuelve otro objeto y aquí se pierde. Falta «total = total.add(...)»."
+  },
+  {
+    "id": "dinero-y-redondeo-2",
+    "type": "find-the-bug",
+    "prompt": "Un importe sale con un céntimo de diferencia de vez en cuando. ¿En qué línea entra el error?",
+    "code": "BigDecimal importe(String precio, String kilos) {\n    double p = Double.parseDouble(precio);\n    double k = Double.parseDouble(kilos);\n    BigDecimal total = BigDecimal.valueOf(p * k);\n    return total.setScale(2, RoundingMode.HALF_UP);\n}",
+    "answer": 4,
+    "explanation": "La multiplicación se hace con double antes de crear el BigDecimal. Las líneas 2 y 3 también sobran: lo correcto es crear dos BigDecimal desde el texto y multiplicarlos."
+  },
+  {
+    "id": "dinero-y-redondeo-3",
+    "type": "design-decision",
+    "prompt": "Una factura tiene 20 líneas con tres decimales y nadie ha dicho cuándo se redondea. ¿Qué haces?",
+    "options": [
+      "Redondear cada línea, porque es lo que se ve impreso",
+      "Redondear solo el total, porque pierde menos decimales",
+      "Preguntar qué dice el contrato y escribir un test con ese caso"
+    ],
+    "answer": 2,
+    "explanation": "Las dos cuentas son válidas y dan totales distintos. Es una regla del negocio: se pregunta, se escribe y se fija con un test."
+  },
+  {
+    "id": "dinero-y-redondeo-4",
+    "type": "open-answer",
+    "prompt": "Un compañero guarda los precios en double: «Total, solo enseñamos dos decimales». ¿Qué le explicas?",
+    "answer": "Que double no puede guardar exactos casi ningún precio y que el error se acumula al sumar y multiplicar. Al redondear al final, un valor que debía quedar en medio céntimo puede caer al otro lado y salir un céntimo mal. Le propongo BigDecimal creado desde texto, o céntimos en long si solo suma, y un test con un caso que hoy falla.",
+    "criteria": [
+      "Explica que double guarda una aproximación",
+      "Dice por qué redondear al final no lo arregla",
+      "Propone BigDecimal desde texto o céntimos en long"
+    ],
+    "explanation": "El céntimo no aparece en todas las facturas, y por eso cuesta tanto encontrarlo."
+  }
+]

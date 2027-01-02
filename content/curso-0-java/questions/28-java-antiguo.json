@@ -1,0 +1,74 @@
+[
+  {
+    "id": "java-antiguo-1",
+    "type": "quiz",
+    "prompt": "Tienes un «java.util.Date» y necesitas el día en que ocurrió. ¿Qué dato te falta?",
+    "options": [
+      "El idioma en que se va a mostrar",
+      "El patrón con el que se escribió",
+      "La zona horaria en la que contar el día",
+      "La versión de Java que lo creó"
+    ],
+    "answer": 2,
+    "explanation": "Date es un instante. El mismo instante es martes en Madrid y lunes en Bogotá: sin zona no hay día."
+  },
+  {
+    "id": "java-antiguo-2",
+    "type": "quiz",
+    "prompt": "Hay que subir una aplicación de Java 11 a Java 25. ¿Qué haces primero?",
+    "options": [
+      "Tener tests en verde y revisar las librerías",
+      "Cambiar release a 25 y arreglar lo que falle",
+      "Convertir las clases de datos en records",
+      "Sustituir Date por java.time en todo el código"
+    ],
+    "answer": 0,
+    "explanation": "Sin tests no sabrás qué se ha roto, y las librerías antiguas son lo que más falla con un JDK nuevo. El estilo va al final."
+  },
+  {
+    "id": "java-antiguo-3",
+    "type": "design-decision",
+    "prompt": "Te piden cambiar una regla en una clase de 2013 con tipos crudos y Date. No tiene tests. ¿Cuánto modernizas?",
+    "options": [
+      "Lo que toca la regla, con tests antes, y el resto lo dejas",
+      "La clase entera, aprovechando que ya la has abierto",
+      "Nada: la regla con el mismo estilo antiguo y sin tests"
+    ],
+    "answer": 0,
+    "explanation": "Así el cambio se puede revisar y esa parte mejora. Modernizarla entera sin red mezcla la regla con cien cambios. No tocar nada deja el mismo problema a quien venga después."
+  },
+  {
+    "id": "java-antiguo-4",
+    "type": "open-answer",
+    "prompt": "Un agente ha cambiado en un servicio todos los «SimpleDateFormat» por «DateTimeFormatter». Los tests pasan. ¿Qué miras antes de aprobarlo?",
+    "answer": "Miro qué pasa con fechas mal escritas, porque cada uno las trata a su manera: un 31 de febrero pasaba a marzo, y ahora puede quedarse en el 28 o dar un error. Compruebo qué zona usa al convertir, que antes era la del servidor, y que los patrones significan lo mismo. Si no hay tests con una fecha no válida y otra cerca de medianoche, los pido.",
+    "criteria": [
+      "Busca diferencias de comportamiento, no solo de estilo",
+      "Piensa en fechas no válidas",
+      "Comprueba la zona horaria",
+      "Pide tests para esos casos"
+    ],
+    "explanation": "Que los tests pasen solo dice que no comprueban lo que ha cambiado."
+  },
+  {
+    "id": "java-antiguo-5",
+    "type": "review-change",
+    "prompt": "Se encargó pasar la clase Abono a java.time y a un record «sin cambiar lo que hace». Un abono sirve hasta el final de su último día en España. Las líneas con «-» son el código antiguo. Marca lo que cambia el comportamiento.",
+    "code": "-public class Abono {\n-    private static final ZoneId MADRID = ZoneId.of(\"Europe/Madrid\");\n-    private final String socio;\n-    private final Date fin;\n-    public boolean vigente(Date ahora) {\n-        return !dia(ahora).isAfter(dia(fin));\n-    }\n-    private static LocalDate dia(Date fecha) {\n-        return fecha.toInstant().atZone(MADRID).toLocalDate();\n-    }\n-    public String getSocio() { return socio; }\n-}\n+public record Abono(String socio, LocalDate fin) {\n+    public boolean vigente(Instant ahora) {\n+        LocalDate hoy = ahora.atZone(ZoneId.systemDefault()).toLocalDate();\n+        return hoy.isBefore(fin);\n+    }\n+}",
+    "issues": [
+      {
+        "lines": [
+          15
+        ],
+        "explanation": "Antes el día se contaba en Madrid y ahora, en la zona del servidor. En uno en UTC, la primera hora del día en España, o las dos primeras en verano, todavía es el día anterior."
+      },
+      {
+        "lines": [
+          16
+        ],
+        "explanation": "«No posterior» incluía el último día y «anterior» lo excluye: el abono caduca un día antes. Lo correcto es !hoy.isAfter(fin)."
+      }
+    ],
+    "explanation": "Guardar el fin como LocalDate está bien: es una fecha del calendario. Los dos fallos se ven con un test del último día y otro poco después de medianoche."
+  }
+]

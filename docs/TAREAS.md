@@ -5,3 +5,35 @@ Qué sabe hacer en un empleo quien termina cada módulo, dónde se enseña y dó
 Una tarea está cubierta cuando tiene lección **y** práctica en el ordenador. Las que no lo están se dicen, con el sitio donde se aprenderán.
 
 Los módulos que aún no aparecen aquí no se han auditado con esta regla.
+
+
+## 0.1 Java esencial
+
+Auditado el 2 de enero de 2027. «Proyecto» es la CLI de tickets y «taller», «La factura que no cuadra».
+
+| Tarea en el trabajo | Lección | Práctica |
+| --- | --- | --- |
+| Leer una traza y llegar a la causa | 13 | Taller, avisos 1 y 2 |
+| Encontrar con el depurador por qué un resultado está mal | 14 | Taller, avisos 3 y 4 |
+| Convertir un aviso en un test que falla y arreglarlo | 16 | Taller, los siete avisos |
+| Entender un programa de otro antes de tocarlo | 15 | Taller, «El mapa» |
+| Refactorizar código antiguo sin cambiar lo que hace | 17 | Taller, «El refactor» |
+| Añadir una función a un programa que ya existe | 15 y 17 | Taller, contrato `ANUAL` |
+| Escribir tests con límites, ficheros y reloj | 12, 24 y 25 | Proyecto y taller |
+| Modelar datos y estados con record, enum o sealed | 4 y 5 | Proyecto y taller |
+| Escribir una clase que cumple sus reglas, con su `equals` | 3 y 21 | Taller, avisos y refactor |
+| Recibir colaboradores para poder probar | 3 y 24 | Taller, «El refactor» |
+| Ordenar, agrupar, indexar y sumar colecciones | 7, 9 y 22 | Proyecto, taller (aviso 6 y función nueva) y reto |
+| Evitar y arreglar un `null` | 2, 8 y 13 | Taller, aviso 1 |
+| Capturar, envolver y cerrar sin perder la causa | 10 | Proyecto y taller, aviso 2 |
+| Registrar lo necesario para diagnosticar | 26 | Taller, «Deja rastro» |
+| Fechas, zonas y convivir con `Date` | 11 y 28 | Taller, aviso 5 y refactor |
+| Calcular dinero y redondear | 20 | Taller, aviso 7 |
+| Leer ficheros de otros: codificación y líneas malas | 27 | Proyecto y taller, aviso 2 |
+| Dependencias, conflictos y un build que falla | 18 y 19 | Taller, «El build roto» |
+| Escribir y leer genéricos propios | 6 y 23 | Taller, lectores de ficheros |
+| Trabajar en un proyecto de varios módulos, con padre y wrapper | 29 | Taller, «Varios módulos» |
+| Actualizar código antiguo a un Java actual | 28 | Taller, refactor y build roto |
+| Explicar un diagnóstico y revisar el cambio de otro | 16, 17 y 28; revisar, lección 9 de 0.2 | Taller, «Explica el cambio»; la revisión, en 0.2 |
+
+No se practica aquí: los comodines de los genéricos, las expresiones regulares, `git bisect` y Gradle (solo preguntas), los conflictos de Git (0.2), Mockito (2.2), los logs de un servidor (2.3) y varios hilos a la vez (1.4).

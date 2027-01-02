@@ -1,0 +1,48 @@
+[
+  {
+    "id": "escribir-genericos-1",
+    "type": "quiz",
+    "prompt": "¿Por qué no compila «static T primero(List<T> lista)»?",
+    "options": [
+      "Falta declarar el parámetro: <T> antes del tipo devuelto",
+      "Un método static no puede ser genérico",
+      "Falta el límite: T extends Object",
+      "List<T> necesita un comodín en los parámetros"
+    ],
+    "answer": 0,
+    "explanation": "Sin <T> delante, el compilador cree que T es una clase y no la encuentra. Los métodos static sí pueden ser genéricos."
+  },
+  {
+    "id": "escribir-genericos-2",
+    "type": "find-the-bug",
+    "prompt": "Esta firma no deja llamar a «compareTo». ¿En qué línea hay que arreglarlo?",
+    "code": "static <T> T menor(List<T> valores) {\n    T menor = valores.getFirst();\n    for (T valor : valores) {\n        if (valor.compareTo(menor) < 0) menor = valor;\n    }\n    return menor;\n}",
+    "answer": 1,
+    "explanation": "El error sale en la 4, pero la causa está en la firma: T puede ser cualquier cosa. Con <T extends Comparable<T>> solo se aceptan tipos que se pueden comparar."
+  },
+  {
+    "id": "escribir-genericos-3",
+    "type": "quiz",
+    "prompt": "Con «Map<Estado, List<Aviso>> porEstado», ¿qué devuelve «porEstado.get(Estado.ABIERTO)»?",
+    "options": [
+      "Un Object que hay que convertir con un cast",
+      "Una List<Aviso>, o null si no está la clave",
+      "Un Optional<List<Aviso>>, vacío si no está",
+      "Un Aviso, el primero de ese estado"
+    ],
+    "answer": 1,
+    "explanation": "El segundo parámetro de tipo es el del valor. get devuelve ese tipo, y null si la clave no existe."
+  },
+  {
+    "id": "escribir-genericos-4",
+    "type": "open-answer",
+    "prompt": "Encuentras tres métodos iguales, leerSocios, leerPagos y leerCuotas. Solo cambia la clase que crean con cada línea. ¿Cómo los unes y cuándo no lo harías?",
+    "answer": "Un método genérico <T> que recibe el fichero y una Function<String, T> que convierte una línea, y devuelve List<T>. Cada uso le pasa su conversión. No lo haría si los métodos solo se parecen por casualidad, por ejemplo si uno va a saltarse líneas y otro va a parar al primer error: acabaría con un método lleno de parámetros.",
+    "criteria": [
+      "Declara un parámetro de tipo",
+      "Pasa la parte que cambia como función",
+      "Dice cuándo no compensa unirlos"
+    ],
+    "explanation": "El genérico pone el tipo; la función, el comportamiento que cambia."
+  }
+]

@@ -12,7 +12,8 @@ const module = (id: string, lessons: string[], project = false): ModuleSummary =
 });
 const java = module('java', ['a', 'b', 'c'], true);
 const http = module('http', ['d', 'e']);
-const base = { minutes: 30, spent: 0, due: 0, modules: [java, http], isLessonDone: () => false, pendingProject: () => 'Importar', challengeDue: () => false };
+const project = (m: ModuleSummary) => (m.id === 'java' ? [{ kind: 'proyecto' as const, objective: 'Importar' }] : []);
+const base = { minutes: 30, spent: 0, due: 0, modules: [java, http], isLessonDone: () => false, pendingExercises: project, challengeDue: () => false };
 
 describe('planToday', () => {
   it('reviews first, then as many lessons as fit', () => {
@@ -33,6 +34,19 @@ describe('planToday', () => {
     expect(planToday({ ...done, minutes: 15 })[0]).toMatchObject({ kind: 'lesson', lesson: { id: 'd' } });
   });
 
+  it('starts a project as soon as the lessons it needs are done', () => {
+    const done = { ...base, minutes: 60, isLessonDone: (l: { id: string }) => l.id === 'a' };
+    const after = (lessons: number) => (m: ModuleSummary) => project(m).map((exercise) => ({ ...exercise, after: lessons }));
+    expect(planToday({ ...done, pendingExercises: after(1) })).toMatchObject([{ kind: 'project', exercise: 'proyecto' }]);
+    expect(planToday({ ...done, pendingExercises: after(2) })[0].kind).toBe('lesson');
+  });
+
+  it('goes on with the workshop when the project is finished', () => {
+    const workshop = (m: ModuleSummary) => (m.id === 'java' ? [{ kind: 'taller' as const, objective: 'Haz el mapa' }] : []);
+    const done = { ...base, minutes: 60, isLessonDone: (l: { id: string }) => ['a', 'b', 'c'].includes(l.id) };
+    expect(planToday({ ...done, pendingExercises: workshop })).toMatchObject([{ kind: 'project', exercise: 'taller', objective: 'Haz el mapa' }]);
+  });
+
   it('gives way to a challenge whose day has come, if there is time for it', () => {
     const due = { ...base, challengeDue: (m: ModuleSummary) => m.id === 'java' };
     expect(planToday({ ...due, due: 10, minutes: 60 }).map((s) => s.kind)).toEqual(['review', 'challenge']);
@@ -45,7 +59,7 @@ describe('planToday', () => {
   });
 
   it('ends when everything is done', () => {
-    expect(planToday({ ...base, isLessonDone: () => true, pendingProject: () => undefined })).toEqual([]);
+    expect(planToday({ ...base, isLessonDone: () => true, pendingExercises: () => [] })).toEqual([]);
   });
 });
 

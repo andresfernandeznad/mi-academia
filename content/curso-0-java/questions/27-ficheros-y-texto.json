@@ -1,0 +1,50 @@
+[
+  {
+    "id": "ficheros-y-texto-1",
+    "type": "quiz",
+    "prompt": "En pantalla sale «MarÃ­a» y en el fichero original, abierto con otro editor, pone «María». ¿Qué ha pasado?",
+    "options": [
+      "El fichero está en windows-1252 y se ha leído como UTF-8",
+      "El fichero está en UTF-8 y se ha leído como windows-1252",
+      "El fichero está dañado y ha perdido bytes al copiarse",
+      "La fuente de la pantalla no tiene esa letra"
+    ],
+    "answer": 1,
+    "explanation": "En UTF-8 la í son dos bytes. Leídos de uno en uno con windows-1252 salen dos caracteres. Al contrario saldría �."
+  },
+  {
+    "id": "ficheros-y-texto-2",
+    "type": "find-the-bug",
+    "prompt": "Un proceso que recorre miles de ficheros acaba con «Too many open files». ¿Qué línea lo provoca?",
+    "code": "long contarErrores(List<Path> ficheros) throws IOException {\n    long total = 0;\n    for (Path fichero : ficheros) {\n        total += Files.lines(fichero)\n                .filter(l -> l.contains(\"ERROR\")).count();\n    }\n    return total;\n}",
+    "answer": 4,
+    "explanation": "Files.lines deja abierto el fichero hasta que se cierra el stream. Hace falta un try-with-resources dentro del bucle."
+  },
+  {
+    "id": "ficheros-y-texto-3",
+    "type": "quiz",
+    "prompt": "Con el patrón «\\d{5}» y el texto «CP 28013 Madrid», ¿qué devuelve «matches()»?",
+    "options": [
+      "true, porque hay cinco cifras seguidas",
+      "false, porque exige que encaje todo el texto",
+      "El texto 28013, que es lo que ha encontrado",
+      "Lanza una excepción, porque no hay grupos"
+    ],
+    "answer": 1,
+    "explanation": "matches() compara el texto entero. Para buscar dentro está find(), y group() da lo encontrado."
+  },
+  {
+    "id": "ficheros-y-texto-4",
+    "type": "open-answer",
+    "prompt": "Un proveedor nuevo te va a mandar un fichero diario de productos. ¿Qué le preguntas y qué compruebas al leerlo?",
+    "answer": "Le pregunto codificación, separador, si hay cabecera y comillas, formato de fechas y decimales, y tamaño. Al leerlo compruebo que la cabecera es la esperada, quito el BOM si viene y trato las líneas malas por separado, con su número. Si el fichero puede ser grande, lo leo línea a línea. Si los textos pueden llevar el separador, uso una librería de CSV.",
+    "criteria": [
+      "Pregunta codificación y separador",
+      "Pregunta por fechas o decimales",
+      "Comprueba la cabecera o la primera línea",
+      "Decide qué hacer con las líneas malas",
+      "Piensa en el tamaño o en los separadores dentro de un campo"
+    ],
+    "explanation": "Un fichero es un contrato entre dos programas. Lo que no está escrito se descubre el día que falla."
+  }
+]

@@ -5,7 +5,7 @@ import { ExerciseKind, ProjectRef, WayKind } from '../../content/content.model';
 import { AskAi } from '../../ask/ask-ai';
 import { ContentService } from '../../content/content.service';
 import { DeliveryForm } from '../../evidence/delivery-form';
-import { exerciseKey } from '../../exercises/exercise-key';
+import { exerciseKey, exerciseOf } from '../../exercises/exercise-key';
 import { ExerciseProgressService } from '../../exercises/exercise-progress.service';
 import { ObjectivesService } from '../../exercises/objectives.service';
 import { ProjectFeedbackService } from '../../project-status/project-feedback.service';
@@ -22,7 +22,7 @@ import { ProjectStatusService } from '../../project-status/project-status.servic
 export class ProjectPage {
   /** Bound from the :moduleId route param. */
   readonly moduleId = input.required<string>();
-  /** From the route data: the same page shows the project and the challenge. */
+  /** From the route data: the same page shows the project, the workshop and the challenge. */
   readonly kind = input.required<ExerciseKind>();
 
   private readonly content = inject(ContentService);
@@ -35,7 +35,7 @@ export class ProjectPage {
   protected readonly module = this.content.module(this.moduleId);
   protected readonly brief = this.content.projectBrief(this.moduleId, this.kind);
   // hasValue() first: reading the module throws when the content could not be loaded.
-  protected readonly project = computed(() => (this.content.index.hasValue() ? this.module()?.[this.kind() === 'reto' ? 'challenge' : 'project'] : undefined));
+  protected readonly project = computed(() => (this.content.index.hasValue() ? exerciseOf(this.module(), this.kind()) : undefined));
   private readonly key = computed(() => exerciseKey(this.moduleId(), this.kind()));
   /** What the learner's assistant needs to know: the guide with its objectives and how each one is done. */
   protected readonly fullHtml = computed(() => {
@@ -53,6 +53,11 @@ export class ProjectPage {
     const tests = this.project()?.tests;
     return tests && this.repos.resolve(tests);
   });
+  protected readonly kindLabels: Record<ExerciseKind, string> = {
+    proyecto: 'Ejercicio práctico',
+    taller: 'Taller con código existente',
+    reto: 'Reto sin ayuda',
+  };
   private readonly wayLabels: Record<WayKind, string> = {
     docs: 'A mano, con la documentación oficial:',
     guide: 'A mano, con la guía de la academia:',

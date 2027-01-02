@@ -3,6 +3,8 @@ import { CardState } from '../review/leitner';
 import { ReviewCardRow, fromRow, toRow } from './review-card-row';
 import { SupabaseClientProvider } from './supabase-client';
 
+const PAGE_SIZE = 1000;
+
 /** Port: the server-side copy of review progress. */
 // The factory runs at injection time, after this module (and SupabaseReviewStore below) is evaluated.
 @Injectable({ providedIn: 'root', useFactory: () => inject(SupabaseReviewStore) })
@@ -20,10 +22,21 @@ export class SupabaseReviewStore extends RemoteReviewStore {
 
   async fetchAll(userId: string): Promise<CardState[]> {
     const client = await this.requireClient();
-    // RLS alone would return the rows of whoever is signed in now, which another tab may have changed.
-    const { data, error } = await client.from('review_cards').select('question_id, box, due, updated_at').eq('user_id', userId);
-    if (error) throw error;
-    return (data as Omit<ReviewCardRow, 'user_id'>[]).map(fromRow);
+    const rows: Omit<ReviewCardRow, 'user_id'>[] = [];
+    // The API returns at most 1,000 rows per request, so a long history comes in pages.
+    for (let page: typeof rows | undefined; page === undefined || page.length === PAGE_SIZE; ) {
+      const { data, error } = await client
+        .from('review_cards')
+        .select('question_id, box, due, updated_at')
+        // RLS alone would return the rows of whoever is signed in now, which another tab may have changed.
+        .eq('user_id', userId)
+        .order('question_id')
+        .range(rows.length, rows.length + PAGE_SIZE - 1);
+      if (error) throw error;
+      page = data as typeof rows;
+      rows.push(...page);
+    }
+    return rows.map(fromRow);
   }
 
   async upsert(userId: string, cards: CardState[]): Promise<void> {

@@ -1,0 +1,48 @@
+[
+  {
+    "id": "refactorizar-con-red-1",
+    "type": "quiz",
+    "prompt": "Escribes tests de caracterización y ves que, con un pedido vacío, el programa cobra 2 euros de envío. ¿Qué pones en el test?",
+    "options": [
+      "0 euros, que es lo que tendría sentido",
+      "Nada: ese caso se deja fuera del test",
+      "2 euros, y lo anotas para preguntarlo",
+      "Un test desactivado hasta que se decida"
+    ],
+    "answer": 2,
+    "explanation": "La red fija lo que hace hoy. Así sabes que tu refactor no lo cambia. Si es un fallo, se arregla después, en su propio commit."
+  },
+  {
+    "id": "refactorizar-con-red-2",
+    "type": "find-the-bug",
+    "prompt": "Este cambio se ha presentado como «refactor: extraer método». El original era «if (pedido.importe() >= 50) envio = 0;». ¿Qué línea cambia el comportamiento?",
+    "code": "private BigDecimal envio(Pedido pedido) {\n    if (esGratis(pedido)) return CERO;\n    return TARIFA;\n}\nprivate boolean esGratis(Pedido pedido) {\n    return pedido.importe() > 50;\n}",
+    "answer": 6,
+    "explanation": "Con 50 euros justos antes era gratis y ahora no. Un test con el valor del límite lo habría detectado."
+  },
+  {
+    "id": "refactorizar-con-red-3",
+    "type": "design-decision",
+    "prompt": "Tienes que añadir un tipo de cliente a un método largo, sin tests, lleno de «if». La tarea es para mañana. ¿Qué haces?",
+    "options": [
+      "Tests de lo que hace hoy, extraer la parte que cambia y añadir el caso",
+      "Añadir otro «if» donde encaje y probarlo a mano con un cliente",
+      "Rediseñar el método entero con clases por tipo antes de añadirlo"
+    ],
+    "answer": 0,
+    "explanation": "La red de lo que vas a tocar cuesta poco y permite ordenar solo ese trozo. El «if» suelto deja el riesgo sin medir, y el rediseño entero no cabe en la tarea ni se puede revisar."
+  },
+  {
+    "id": "refactorizar-con-red-4",
+    "type": "open-answer",
+    "prompt": "Un compañero te enseña un pull request de 400 líneas: «He refactorizado el módulo y de paso he corregido dos fallos». ¿Qué le pides y por qué?",
+    "answer": "Que lo separe: los refactors en commits donde no cambia ningún resultado, y cada arreglo en el suyo con su test. Mezclados, si una salida cambia no puedo saber si es el arreglo o un error del refactor. También le pregunto qué tests había antes de empezar, porque sin ellos nada demuestra que el resto siga igual.",
+    "criteria": [
+      "Pide separar refactor y arreglos",
+      "Explica que mezclados no se distingue un cambio buscado de uno accidental",
+      "Pide un test por arreglo",
+      "Pregunta por la red que había antes del refactor"
+    ],
+    "explanation": "Separarlo no es burocracia: hace que cada parte se pueda comprobar."
+  }
+]

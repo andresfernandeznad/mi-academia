@@ -1,6 +1,6 @@
 {
   "id": "curso-0-java",
-  "description": "Repaso rápido de Java moderno tomando Java 25 (LTS) como referencia: de lo que ya usas a lo que añadieron las últimas versiones. Se cierra con una CLI que importa tickets desde CSV.",
+  "description": "Java moderno con Java 25 (LTS) como referencia y, sobre todo, el trabajo de cada día: escribirlo, depurarlo, probarlo y cambiar sin miedo el código de otros. Se cierra con una CLI que importa tickets y un taller sobre un programa antiguo que factura mal.",
   "project": {
     "brief": "proyectos/curso-0-tickets-cli/README.md",
     "time": "3–6 h",
@@ -8,6 +8,17 @@
       "repo": "helpdesk-ia",
       "workflow": "curso-0.yml",
       "branch": "curso-0",
+      "grader": "andresfernandeznad/helpdesk-ia-base"
+    },
+    "after": "12-tests"
+  },
+  "workshop": {
+    "brief": "proyectos/curso-0-tickets-cli/TALLER.md",
+    "time": "15–21 h",
+    "tests": {
+      "repo": "helpdesk-ia",
+      "workflow": "taller-java.yml",
+      "branch": "taller-java",
       "grader": "andresfernandeznad/helpdesk-ia-base"
     }
   },
@@ -27,6 +38,23 @@
     "09-streams",
     "10-excepciones",
     "11-fechas",
-    "12-tests"
+    "12-tests",
+    "13-leer-una-traza",
+    "14-depurar-con-el-ide",
+    "15-leer-codigo-ajeno",
+    "16-de-un-aviso-a-un-test",
+    "17-refactorizar-con-red",
+    "18-dependencias-maven",
+    "19-build-roto",
+    "20-dinero-y-redondeo",
+    "21-clases-con-estado",
+    "22-ordenar-y-convertir",
+    "23-escribir-genericos",
+    "24-colaboradores-y-dobles",
+    "25-tests-a-fondo",
+    "26-registrar-lo-que-pasa",
+    "27-ficheros-y-texto",
+    "28-java-antiguo",
+    "29-varios-modulos"
   ]
 }

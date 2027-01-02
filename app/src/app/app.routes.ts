@@ -10,6 +10,11 @@ export const routes: Routes = [
     loadComponent: () => import('./features/project/project.page').then((m) => m.ProjectPage),
   },
   {
+    path: 'm/:moduleId/taller',
+    data: { kind: 'taller' },
+    loadComponent: () => import('./features/project/project.page').then((m) => m.ProjectPage),
+  },
+  {
     path: 'm/:moduleId/reto',
     data: { kind: 'reto' },
     loadComponent: () => import('./features/project/project.page').then((m) => m.ProjectPage),

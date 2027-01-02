@@ -22,6 +22,9 @@ import { OutsideTask } from '../content/content.model';
       @if (task().project) {
         <a class="button" [routerLink]="['/m', moduleId(), 'proyecto']">Abrir la guía del ejercicio →</a>
       }
+      @if (task().workshop) {
+        <a class="button" [routerLink]="['/m', moduleId(), 'taller']">Abrir la guía del taller →</a>
+      }
     </aside>
   `,
 })

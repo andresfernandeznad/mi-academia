@@ -1,0 +1,54 @@
+[
+  {
+    "id": "varios-modulos-1",
+    "type": "quiz",
+    "prompt": "Cambias un cálculo en «catalogo» y ejecutas «mvn -pl pedidos test». Los tests de pedidos siguen viendo el cálculo antiguo. ¿Por qué?",
+    "options": [
+      "Ha usado el .jar de catalogo que había en ~/.m2",
+      "Los tests de pedidos tienen el resultado en caché",
+      "Falta declarar catalogo en la lista de módulos",
+      "El padre fija la versión antigua de catalogo"
+    ],
+    "answer": 0,
+    "explanation": "Con -pl solo se construye ese módulo. Lo que necesita sale del repositorio local, que puede ser antiguo. Con -am se compila antes."
+  },
+  {
+    "id": "varios-modulos-2",
+    "type": "quiz",
+    "prompt": "En un módulo hijo ves una dependencia sin <version>. ¿De dónde sale la versión?",
+    "options": [
+      "Es la última publicada en Maven Central",
+      "Del dependencyManagement del padre o de un BOM",
+      "De lo que haya descargado en ~/.m2",
+      "Del primer módulo que la haya declarado"
+    ],
+    "answer": 1,
+    "explanation": "El padre decide y el hijo la usa. mvn help:effective-pom enseña el resultado. Si nadie la fijara, el build fallaría."
+  },
+  {
+    "id": "varios-modulos-3",
+    "type": "quiz",
+    "prompt": "Un proyecto en Gradle pide la versión 1.8 de una librería directamente y la 3.0 a través de otra. ¿Cuál usa si nadie la fija?",
+    "options": [
+      "La 1.8, porque está más cerca",
+      "Las dos, cada una en su módulo",
+      "La 3.0, porque es la más alta",
+      "Ninguna: el build se detiene"
+    ],
+    "answer": 2,
+    "explanation": "Gradle resuelve con la más alta. Maven habría usado la 1.8, por ser la más cercana. El mismo conflicto da resultados distintos."
+  },
+  {
+    "id": "varios-modulos-4",
+    "type": "open-answer",
+    "prompt": "Primer día en un equipo: clonas un proyecto con ocho módulos y un fichero mvnw. Te toca cambiar uno de ellos. ¿Cómo lo compilas y qué miras antes de tocar?",
+    "answer": "Uso ./mvnw para tener la misma versión que el equipo. Leo el pom raíz: qué módulos hay, qué versiones fija y si tiene perfiles. Ejecuto una vez los tests de todo, para saber que parto de verde. Después trabajo con -pl mi-modulo -am test, y antes de entregar uso -amd o el build completo, para ver si he roto a quien depende de él. Si no descarga algo interno, pregunto por settings.xml.",
+    "criteria": [
+      "Usa el wrapper",
+      "Lee el pom raíz y de quién depende su módulo",
+      "Comprueba que parte de un build en verde",
+      "Comprueba a los módulos que dependen del suyo"
+    ],
+    "explanation": "Un módulo no vive solo: hay que mirar lo que necesita y a quién sirve."
+  }
+]

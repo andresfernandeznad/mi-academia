@@ -1,10 +1,18 @@
-import { LessonSummary, ModuleSummary } from '../content/content.model';
+import { ExerciseKind, LessonSummary, ModuleSummary } from '../content/content.model';
 
 export type Step =
   | { kind: 'review'; count: number; minutes: number }
   | { kind: 'lesson'; module: ModuleSummary; lesson: LessonSummary; minutes: number }
   | { kind: 'challenge'; module: ModuleSummary; minutes: number }
-  | { kind: 'project'; module: ModuleSummary; objective: string; minutes: number };
+  | { kind: 'project'; module: ModuleSummary; exercise: ExerciseKind; objective: string; minutes: number };
+
+/** The project or the workshop of a module, with what comes next in it. */
+export interface PendingExercise {
+  kind: ExerciseKind;
+  objective: string;
+  /** How many lessons of the module it needs. Absent: all of them. */
+  after?: number;
+}
 
 const REVIEW_MINUTES = 0.5;
 /** Answering its questions, on top of the reading time. */
@@ -23,8 +31,8 @@ export interface PlanInput {
   /** Modules of the chosen path, in order. */
   modules: readonly ModuleSummary[];
   isLessonDone: (lesson: LessonSummary) => boolean;
-  /** Title of the next objective of its project; undefined without project or once it is finished. */
-  pendingProject: (module: ModuleSummary) => string | undefined;
+  /** Its exercises with something left to do, in the order in which they are done. */
+  pendingExercises: (module: ModuleSummary) => PendingExercise[];
   /** Whether its 30-day challenge is waiting to be done. */
   challengeDue: (module: ModuleSummary) => boolean;
 }
@@ -47,10 +55,13 @@ export function planToday(input: PlanInput): Step[] {
     add({ kind: 'challenge', module: challenge, minutes: left });
     return steps;
   }
-  const ready = available.find((module) => module.lessons.every(input.isLessonDone) && input.pendingProject(module));
-  if (ready && left >= MIN_PROJECT_MINUTES) {
-    add({ kind: 'project', module: ready, objective: input.pendingProject(ready)!, minutes: left });
-    return steps;
+  if (left >= MIN_PROJECT_MINUTES) {
+    for (const module of available) {
+      const ready = input.pendingExercises(module).find(({ after }) => module.lessons.slice(0, after).every(input.isLessonDone));
+      if (!ready) continue;
+      add({ kind: 'project', module, exercise: ready.kind, objective: ready.objective, minutes: left });
+      return steps;
+    }
   }
 
   for (const module of available) {

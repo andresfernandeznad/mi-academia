@@ -35,6 +35,9 @@ import { ProjectStatusService } from '../../project-status/project-status.servic
         </p>
         @for (module of modules(); track module.id) {
           <app-exercise-card [moduleId]="module.id" [project]="module.project!" [label]="module.title" />
+          @if (module.workshop; as workshop) {
+            <app-exercise-card kind="taller" [moduleId]="module.id" [project]="workshop" [label]="module.title + ' · taller'" />
+          }
         }
       </div>
     } @else {

@@ -35,7 +35,7 @@ const isNonEmptyString = (value: unknown): value is string => typeof value === '
 const isOutsideTask = (value: unknown): value is OutsideTask =>
   isRecord(value) &&
   [value['open'], value['how'], value['learn']].every(isNonEmptyString) &&
-  [undefined, true].includes(value['project'] as undefined);
+  [value['project'], value['workshop']].every((flag) => flag === undefined || flag === true);
 
 /** Parses `lessons/<slug>.md`: YAML frontmatter plus a Markdown body with the mandatory sections. */
 export function parseLesson(slug: string, source: string): { lesson?: ParsedLesson; errors: string[] } {
@@ -79,7 +79,7 @@ export function parseLesson(slug: string, source: string): { lesson?: ParsedLess
     }
   }
   if (outside !== undefined && !isOutsideTask(outside)) {
-    errors.push('outside needs open, how and learn texts, and optionally project: true');
+    errors.push('outside needs open, how and learn texts, and optionally project: true or workshop: true');
   }
   if (reviewed !== undefined && (typeof reviewed !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(reviewed) || Number.isNaN(Date.parse(reviewed)))) {
     errors.push('reviewed must be a date like 2027-01-31');
@@ -113,9 +113,11 @@ export interface ProjectEntry {
   brief: string;
   time: string;
   tests?: ProjectRef;
+  /** Lesson file, without extension, after which it can be started. Without it, after the last one. */
+  after?: string;
 }
 
-/** Validates the optional `project` and `challenge` of `module.json`. */
+/** Validates the optional `project`, `workshop` and `challenge` of `module.json`. */
 export function validateProject(data: unknown, field = 'project'): { project?: ProjectEntry; errors: string[] } {
   if (!isRecord(data)) {
     return { errors: [`${field} must be an object with brief, time and optionally tests`] };

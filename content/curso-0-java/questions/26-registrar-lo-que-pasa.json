@@ -1,0 +1,55 @@
+[
+  {
+    "id": "registrar-lo-que-pasa-1",
+    "type": "quiz",
+    "prompt": "¿Cuál de estas líneas guarda la traza completa de la excepción?",
+    "options": [
+      "log.error(\"Falló {}: {}\", fichero, e.getMessage())",
+      "log.error(\"Falló \" + fichero + \": \" + e)",
+      "log.error(e, \"Falló {}\", fichero)",
+      "log.error(\"Falló {}\", fichero, e)"
+    ],
+    "answer": 3,
+    "explanation": "SLF4J trata la excepción como tal cuando es el último argumento. Con getMessage o concatenando solo queda un texto. La tercera no compila."
+  },
+  {
+    "id": "registrar-lo-que-pasa-2",
+    "type": "quiz",
+    "prompt": "Una importación descarta una línea mal escrita y sigue con las demás. ¿Qué nivel le pones?",
+    "options": [
+      "WARN: es raro, pero ha podido seguir",
+      "ERROR: esa línea no se ha importado",
+      "DEBUG: solo le interesa a quien programa",
+      "INFO: forma parte del proceso normal"
+    ],
+    "answer": 0,
+    "explanation": "El proceso ha terminado, pero alguien querrá saberlo. ERROR se reserva para lo que exige que alguien actúe; si se usa para todo, se deja de mirar."
+  },
+  {
+    "id": "registrar-lo-que-pasa-3",
+    "type": "quiz",
+    "prompt": "Añades slf4j-api y tus mensajes no salen por ningún sitio. Al arrancar ves «Defaulting to no-operation (NOP) logger». ¿Qué pasa?",
+    "options": [
+      "El nivel INFO está desactivado por defecto",
+      "Falta una implementación, como Logback",
+      "El logger tiene que ser static y final",
+      "Hay dos versiones de la API y chocan"
+    ],
+    "answer": 1,
+    "explanation": "La fachada no escribe: necesita debajo una implementación. Sin ella descarta todos los mensajes."
+  },
+  {
+    "id": "registrar-lo-que-pasa-4",
+    "type": "open-answer",
+    "prompt": "Revisa este catch y di qué cambiarías.",
+    "code": "try {\n    banco.cobrar(cuota);\n} catch (Exception e) {\n    log.info(\"Error con \" + cuota.emailDelSocio() + e.getMessage());\n}\nmarcarComoPagada(cuota);",
+    "answer": "Ha perdido la traza, no dice qué cliente ni qué operación, escribe el correo, que es un dato personal, y sigue como si se hubiera cobrado. Decidiría primero si hay que parar o apartar ese cobro. Si lo aparta, log.error(\"No se pudo cobrar la cuota {}\", cuota.id(), e). Si quien llama debe saberlo, lanzaría una excepción con la causa y no registraría aquí.",
+    "criteria": [
+      "Echa en falta la traza y el identificador",
+      "Señala el dato personal",
+      "Dice que el programa no debe seguir como si nada",
+      "No registra y relanza a la vez"
+    ],
+    "explanation": "Un buen log dice qué no se hizo, con qué dato y por qué."
+  }
+]

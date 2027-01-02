@@ -1,0 +1,47 @@
+[
+  {
+    "id": "colaboradores-y-dobles-1",
+    "type": "quiz",
+    "prompt": "¿Cuál de estos colaboradores conviene recibir por el constructor?",
+    "options": [
+      "La lista donde se acumulan los resultados",
+      "El cliente HTTP que consulta los precios",
+      "El StringBuilder con el que se monta un texto",
+      "El record con los datos de una cita"
+    ],
+    "answer": 1,
+    "explanation": "Habla con la red: es lento, puede fallar y no lo controlas. Los otros son parte del cálculo y se crean sin problema."
+  },
+  {
+    "id": "colaboradores-y-dobles-2",
+    "type": "find-the-bug",
+    "prompt": "El test de esta clase pasa por la mañana y falla algunas noches en el servidor. ¿Qué línea lo causa?",
+    "code": "class Descuentos {\n    private final Clock reloj;\n    Descuentos(Clock reloj) { this.reloj = reloj; }\n    boolean esLunes() {\n        var hoy = LocalDate.now();\n        return hoy.getDayOfWeek() == DayOfWeek.MONDAY;\n    }\n}",
+    "answer": 5,
+    "explanation": "Recibe un reloj y no lo usa: LocalDate.now() toma la hora y la zona del servidor. Tiene que ser LocalDate.now(reloj)."
+  },
+  {
+    "id": "colaboradores-y-dobles-3",
+    "type": "design-decision",
+    "prompt": "Un método lee un fichero, calcula las comisiones y manda un correo. Quieres probar el cálculo. ¿Qué haces?",
+    "options": [
+      "Sacar el cálculo a un método que recibe y devuelve datos",
+      "Probarlo todo con un fichero y un servidor de correo de prueba",
+      "Hacer dobles del lector, del cálculo y del correo"
+    ],
+    "answer": 0,
+    "explanation": "El cálculo aislado se prueba con datos y sin dobles. La prueba completa también es útil, pero es lenta y hace falta una, no veinte. Si doblas el cálculo, no lo estás probando."
+  },
+  {
+    "id": "colaboradores-y-dobles-4",
+    "type": "open-answer",
+    "prompt": "Explica a alguien que empieza por qué este constructor es difícil de probar y cómo lo cambiarías: «Informe() { this.bd = new ConexionProduccion(); this.hoy = new Date(); }»",
+    "answer": "Crear un Informe se conecta a producción y coge la fecha de hoy, así que un test toca datos reales y da un resultado distinto cada día. Haría que recibiera un objeto que dé los datos, detrás de una interfaz, y un Clock. En los tests pasaría uno en memoria y un reloj fijo; en producción, los de verdad.",
+    "criteria": [
+      "Señala la conexión real y la fecha variable",
+      "Propone recibirlos por el constructor",
+      "Dice qué se pasa en el test y qué en producción"
+    ],
+    "explanation": "Si una clase es difícil de probar, casi siempre está decidiendo algo que debería recibir."
+  }
+]

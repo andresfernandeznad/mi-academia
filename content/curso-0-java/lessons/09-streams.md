@@ -37,6 +37,8 @@ Map<Estado, Long> porEstado = tickets.stream()
 
 `groupingBy` solo crea claves para los valores que **aparecen**: un estado sin tickets no sale, ni siquiera con `EnumMap`. Si el informe necesita los ceros, tienes que ponerlos tú, recorriendo todos los `Estado.values()`.
 
+Ordenar por varios campos, crear un mapa por identificador y sumar por grupo están en la lección 22.
+
 ## Error típico
 
 Reutilizar un stream: guardarlo en una variable y recorrerlo dos veces lanza `IllegalStateException`, porque un stream se consume una sola vez. Si necesitas dos resultados, crea dos streams desde la colección.

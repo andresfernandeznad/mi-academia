@@ -14,7 +14,7 @@ outside:
 ---
 ## Por qué importa
 
-Un ticket de soporte llega con «en mi máquina funciona». La mitad de las veces el problema no está en el código, sino en qué JDK compiló, cuál ejecuta y qué versión de Java se le pidió a Maven. Saber dónde vive cada pieza te ahorra horas de diagnóstico.
+Un ticket de soporte llega con «en mi máquina funciona». A menudo el problema no está en el código, sino en qué JDK compiló, cuál ejecuta y qué versión de Java se le pidió a Maven. Saber dónde vive cada pieza te ahorra horas de diagnóstico.
 
 ## Idea central
 
@@ -46,6 +46,8 @@ Usar `maven.compiler.source` y `maven.compiler.target` en lugar de `release`. Co
 Las IA que generan `pom.xml` suelen copiar plantillas antiguas con `source`/`target` en `1.8` o versiones viejas de los plugins. Revisa siempre esas líneas.
 
 Otro clásico: `JAVA_HOME` apunta a un JDK y el `java` del `PATH` a otro. Comprueba ambos con `java -version` y `mvn -version`.
+
+De dónde sale cada versión de una librería y qué hacer cuando el build falla lo verás en las lecciones 18 y 19.
 
 ## Fuentes
 

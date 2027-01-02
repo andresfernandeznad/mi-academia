@@ -1,0 +1,48 @@
+[
+  {
+    "id": "clases-con-estado-1",
+    "type": "quiz",
+    "prompt": "Metes un objeto Mesa en un HashSet y después cambias su número, que se usa en hashCode. ¿Qué devuelve «mesas.contains(mesa)»?",
+    "options": [
+      "true, porque es el mismo objeto",
+      "false, casi siempre: la busca en otro sitio",
+      "Lanza ConcurrentModificationException",
+      "true, porque HashSet recalcula al cambiar"
+    ],
+    "answer": 1,
+    "explanation": "El conjunto la guardó según el hashCode antiguo. Al cambiar, la busca donde tocaría ahora y no está. Por eso las claves no deben cambiar."
+  },
+  {
+    "id": "clases-con-estado-2",
+    "type": "find-the-bug",
+    "prompt": "Alguien ha vaciado un pedido sin llamar a ninguno de sus métodos. ¿Qué línea lo permite?",
+    "code": "public final class Pedido {\n    private final List<Linea> lineas = new ArrayList<>();\n    public void anadir(Linea linea) {\n        lineas.add(Objects.requireNonNull(linea));\n    }\n    public List<Linea> lineas() { return lineas; }\n}",
+    "answer": 6,
+    "explanation": "Devuelve la misma lista que guarda por dentro. Quien la recibe puede vaciarla. List.copyOf(lineas) lo evita. El «final» del campo no protege el contenido."
+  },
+  {
+    "id": "clases-con-estado-3",
+    "type": "design-decision",
+    "prompt": "Hay tres formas de pago con pasos distintos y solo comparten el método «cobrar». ¿Cómo lo modelas?",
+    "options": [
+      "Una interfaz con «cobrar» y tres clases",
+      "Una clase abstracta con los pasos de las tres y un «if»",
+      "Una clase con un campo «tipo» y un «switch» en cada método"
+    ],
+    "answer": 0,
+    "explanation": "No comparten código, así que una clase abstracta no aporta nada. El campo «tipo» obliga a tocar todos los métodos con cada forma nueva. Si apareciera código común, siempre se puede extraer."
+  },
+  {
+    "id": "clases-con-estado-4",
+    "type": "open-answer",
+    "prompt": "Revisa esta clase: «public class Aforo { public int maximo; public int dentro; }». Se usa en la puerta de un local. ¿Qué cambiarías?",
+    "answer": "Ahora cualquiera puede poner más personas que el máximo. Haría privados los campos, el máximo final y recibido en el constructor, que comprueba que es positivo. En lugar de dejar cambiar «dentro», ofrecería entrar() y salir(): entrar falla si está lleno y salir, si no hay nadie. Y un método para consultar cuántas plazas quedan.",
+    "criteria": [
+      "Hace privados los campos",
+      "Ofrece acciones en lugar de setters",
+      "Las acciones cumplen la regla del máximo y del cero",
+      "Comprueba el máximo al crear el objeto"
+    ],
+    "explanation": "La clase deja de ser una caja de números: no se puede poner en un estado imposible."
+  }
+]

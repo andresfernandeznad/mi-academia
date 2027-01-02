@@ -24,7 +24,10 @@ export interface CompiledContent {
 }
 
 /** Pages that live at /m/<module>/<id>, next to the lessons. */
-const RESERVED_IDS = ['proyecto', 'diagnostico', 'reto'];
+const RESERVED_IDS = ['proyecto', 'diagnostico', 'taller', 'reto'];
+
+/** Where `module.json` declares each kind of exercise. */
+const FIELDS = { proyecto: 'project', taller: 'workshop', reto: 'challenge' } as const satisfies Record<ExerciseKind, string>;
 
 interface RoadmapModule {
   id: string;
@@ -66,14 +69,16 @@ export function compileContent(contentDir: string, repoDir = join(contentDir, '.
     return { index: { title: '', phases: [] }, lessons, questions: [], briefs, errors };
   }
 
-  const compileProject = (moduleId: string, kind: ExerciseKind, data: unknown): ProjectSummary | undefined => {
+  const compileProject = (moduleId: string, kind: ExerciseKind, data: unknown, slugs: unknown): ProjectSummary | undefined => {
     const moduleFile = `${moduleId}/module.json`;
-    const field = kind === 'reto' ? 'challenge' : 'project';
+    const field = FIELDS[kind];
     const checked = validateProject(data, field);
     errors.push(...checked.errors.map((e) => `${moduleFile}: ${e}`));
     if (!checked.project) return undefined;
 
-    const { brief: briefFile, time, tests } = checked.project;
+    const { brief: briefFile, time, tests, after: slug } = checked.project;
+    const lessonsBefore = slug === undefined || !Array.isArray(slugs) ? undefined : slugs.indexOf(slug) + 1;
+    if (lessonsBefore === 0) errors.push(`${moduleFile}: ${field}.after must be one of its lessons`);
     if (!existsSync(join(repoDir, briefFile))) {
       errors.push(`${briefFile}: file not found (${field}.brief in ${moduleFile})`);
       return undefined;
@@ -102,6 +107,7 @@ export function compileContent(contentDir: string, repoDir = join(contentDir, '.
       title,
       time,
       ...(tests && { tests }),
+      ...(lessonsBefore && { after: lessonsBefore }),
       objectives: objectives.map(({ html: _, ways: __, ...summary }) => summary),
     };
   };
@@ -137,14 +143,17 @@ export function compileContent(contentDir: string, repoDir = join(contentDir, '.
     }
 
     const meta = readJson(moduleFile) as
-      | { id?: string; description?: string; lessons?: unknown; project?: unknown; challenge?: unknown }
+      | { id?: string; description?: string; lessons?: unknown; project?: unknown; workshop?: unknown; challenge?: unknown }
       | undefined;
     if (!meta) return summary;
     if (meta.id !== entry.id) {
       errors.push(`${moduleFile}: id "${String(meta.id)}" must match its folder "${entry.id}"`);
     }
-    const project = meta.project === undefined ? undefined : compileProject(entry.id, 'proyecto', meta.project);
-    const challenge = meta.challenge === undefined ? undefined : compileProject(entry.id, 'reto', meta.challenge);
+    const exercise = (kind: ExerciseKind) =>
+      meta[FIELDS[kind]] === undefined ? undefined : compileProject(entry.id, kind, meta[FIELDS[kind]], meta.lessons);
+    const project = exercise('proyecto');
+    const workshop = exercise('taller');
+    const challenge = exercise('reto');
 
     if (!Array.isArray(meta.lessons) || meta.lessons.length === 0) {
       errors.push(`${moduleFile}: lessons must be a non-empty array of file slugs`);
@@ -166,6 +175,9 @@ export function compileContent(contentDir: string, repoDir = join(contentDir, '.
       }
       if (parsed.lesson?.outside?.project && meta.project === undefined) {
         errors.push(`${lessonFile}: outside.project needs a project in ${moduleFile}`);
+      }
+      if (parsed.lesson?.outside?.workshop && meta.workshop === undefined) {
+        errors.push(`${lessonFile}: outside.workshop needs a workshop in ${moduleFile}`);
       }
 
       const rawQuestions = readJson(questionsFile);
@@ -198,6 +210,7 @@ export function compileContent(contentDir: string, repoDir = join(contentDir, '.
       available: true,
       description: meta.description,
       ...(project && { project }),
+      ...(workshop && { workshop }),
       ...(challenge && { challenge }),
     };
   };

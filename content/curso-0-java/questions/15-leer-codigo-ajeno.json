@@ -1,0 +1,53 @@
+[
+  {
+    "id": "leer-codigo-ajeno-1",
+    "type": "quiz",
+    "prompt": "Encuentras un «if» que descarta los pedidos de menos de 3 euros. ¿Qué te dice por qué está ahí?",
+    "options": [
+      "El nombre del método que lo contiene",
+      "El mensaje del commit que lo añadió",
+      "El último commit que tocó el fichero",
+      "Los usos del método en otras clases"
+    ],
+    "answer": 1,
+    "explanation": "El porqué está en el historial. git blame da el commit de esa línea y git show enseña su mensaje. El último commit del fichero puede ser de otra cosa."
+  },
+  {
+    "id": "leer-codigo-ajeno-2",
+    "type": "quiz",
+    "prompt": "La constante MAX_INTENTOS ya no existe en el código y quieres saber cuándo se quitó. ¿Qué usas?",
+    "options": [
+      "git blame sobre el fichero donde estaba",
+      "git log -S MAX_INTENTOS, con -p",
+      "git log --oneline sobre todo el repositorio",
+      "git diff entre tu rama y main"
+    ],
+    "answer": 1,
+    "explanation": "git blame solo habla de las líneas que existen ahora. git log -S busca los commits en los que cambió el número de veces que aparece un texto."
+  },
+  {
+    "id": "leer-codigo-ajeno-3",
+    "type": "design-decision",
+    "prompt": "Tienes que cambiar un método público que calcula el precio y que tiene 38 usos. ¿Por dónde empiezas?",
+    "options": [
+      "Agrupar los usos por lo que esperan y mirar qué tests los cubren",
+      "Cambiarlo y dejar que los tests digan qué se ha roto",
+      "Copiar el método con otro nombre y usar la copia en lo nuevo"
+    ],
+    "answer": 0,
+    "explanation": "Antes de tocarlo hay que saber qué espera cada uso y cuáles no tienen test. Los tests solo avisan de lo que cubren. La copia evita el riesgo hoy y deja dos reglas de precio que se irán separando."
+  },
+  {
+    "id": "leer-codigo-ajeno-4",
+    "type": "open-answer",
+    "prompt": "Entras en un equipo y te piden cambiar cómo se calcula el plazo de entrega en un programa de 40 clases. ¿Qué haces en la primera hora, antes de escribir código?",
+    "answer": "Lo ejecuto con un pedido de ejemplo y guardo la salida. Sigo ese pedido desde la entrada hasta donde se calcula el plazo y lo anoto. Busco los usos de ese método y los tests que lo cubren. Miro en el historial por qué es así. Termino con una lista de lo que sé y de lo que supongo, y pregunto lo segundo.",
+    "criteria": [
+      "Ejecuta el programa y guarda un resultado de referencia",
+      "Sigue un dato concreto en lugar de leerlo todo",
+      "Busca usos y tests de lo que va a cambiar",
+      "Consulta el historial o pregunta al equipo por el motivo"
+    ],
+    "explanation": "El mapa no tiene que ser completo: basta con el camino que vas a tocar y quién depende de él."
+  }
+]

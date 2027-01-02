@@ -46,6 +46,8 @@ En la práctica, el `try/catch` va **dentro** del bucle, rodea una sola línea y
 
 Igual de dañino es relanzar sin la causa: `throw new IllegalStateException("Falló")` sin la `e` borra justo la información que necesitabas.
 
+Leer la traza que dejan es la lección 13 y qué escribir en el log, la 26.
+
 ## Fuentes
 
 - [dev.java: Exceptions](https://dev.java/learn/language/annotations-exceptions/exceptions/)
