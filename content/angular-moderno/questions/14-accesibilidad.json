@@ -1,0 +1,47 @@
+[
+  {
+    "id": "accesibilidad-1",
+    "type": "find-the-bug",
+    "prompt": "Con el teclado no se puede abrir ninguna reserva de esta lista. ¿En qué línea está el problema?",
+    "code": "<ul>\n  @for (b of bookings(); track b.id) {\n    <li>\n      <span class=\"link\" (click)=\"open(b.id)\">{{ b.court }}, {{ b.start | date: 'HH:mm' }}</span>\n      <button type=\"button\" (click)=\"cancel(b.id)\">Anular</button>\n    </li>\n  }\n</ul>",
+    "answer": 4,
+    "explanation": "Un span no recibe el foco ni responde a Intro, aunque parezca un enlace. Como lleva a otra pantalla, es un <a routerLink>."
+  },
+  {
+    "id": "accesibilidad-2",
+    "type": "quiz",
+    "prompt": "axe no encuentra ningún problema. ¿Qué puedes afirmar?",
+    "options": [
+      "Que la página es accesible",
+      "Que cumple la ley europea",
+      "Que no hay fallos de los que una herramienta sabe ver",
+      "Que funciona bien con cualquier lector de pantalla"
+    ],
+    "answer": 2,
+    "explanation": "Comprueba lo mecánico. No sabe si el orden tiene sentido, si un texto se entiende o si la tarea se puede terminar."
+  },
+  {
+    "id": "accesibilidad-3",
+    "type": "quiz",
+    "prompt": "Un botón solo tiene el icono de una papelera, y hay uno por reserva. ¿Qué nombre le pones?",
+    "options": [
+      "Ninguno: el icono ya se entiende",
+      "aria-label=\"botón\"",
+      "aria-label=\"icono de una papelera de color rojo\"",
+      "aria-label=\"Anular la reserva de las 19:00\""
+    ],
+    "answer": 3,
+    "explanation": "Dice qué hace y sobre qué. Que es un botón ya lo anuncia el elemento, y cómo es el dibujo no ayuda."
+  },
+  {
+    "id": "accesibilidad-4",
+    "type": "open-answer",
+    "prompt": "Una aplicación de una página cambia de pantalla sin recargar. ¿Qué pierde con eso quien usa un lector de pantalla y cómo lo compensas?",
+    "answer": "Con una recarga, el lector anuncia el título de la página nueva y empieza por arriba. Aquí cambia el contenido y nadie dice nada: el foco se queda en un enlace que quizá ya no existe. Pongo un título distinto en cada ruta y, al cambiar, llevo el foco al encabezado principal. Los mensajes que aparecen después, como «guardado», van con role=\"status\" para que se anuncien.",
+    "criteria": [
+      "Explica que el cambio no se anuncia",
+      "Propone un título por pantalla o mover el foco al encabezado"
+    ],
+    "explanation": "Es un problema que crea la propia aplicación: una web de páginas sueltas lo tenía resuelto."
+  }
+]

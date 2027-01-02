@@ -1,0 +1,48 @@
+[
+  {
+    "id": "cuando-se-repinta-1",
+    "type": "find-the-bug",
+    "prompt": "La web del club enseña «Comprobando…» para siempre, aunque la respuesta llega. ¿Qué línea cambia algo sin que Angular se entere?",
+    "code": "export class Status {\n  protected text = 'Comprobando…';\n  private readonly api = inject(ClubApi);\n\n  constructor() {\n    this.api.ping().then((ok) => {\n      this.text = ok ? 'Abierto' : 'Cerrado';\n    });\n  }\n}",
+    "answer": 7,
+    "explanation": "text es un campo normal y una promesa no avisa a nadie. Si text fuera un signal y aquí se hiciera set, la pantalla se actualizaría sola."
+  },
+  {
+    "id": "cuando-se-repinta-2",
+    "type": "quiz",
+    "prompt": "En una aplicación sin zone.js, ¿qué hace que Angular vuelva a mirar una plantilla?",
+    "options": [
+      "Que termine cualquier petición",
+      "Que pase un cierto tiempo",
+      "Que cambie un signal que la plantilla lee",
+      "Que cambie cualquier campo de la clase"
+    ],
+    "answer": 2,
+    "explanation": "También los eventos de la plantilla y los inputs. Una petición o un temporizador, por sí solos, no."
+  },
+  {
+    "id": "cuando-se-repinta-3",
+    "type": "quiz",
+    "prompt": "Un método hace tres «set» seguidos en tres signals que lee la plantilla. ¿Cuántas veces se pinta?",
+    "options": [
+      "Una, cuando el método ha terminado",
+      "Tres, una por cada cambio",
+      "Ninguna hasta que alguien haga clic",
+      "Seis: antes y después de cada cambio"
+    ],
+    "answer": 0,
+    "explanation": "Los avisos se agrupan. Por eso puedes cambiar varias cosas relacionadas sin que se vea un estado a medias."
+  },
+  {
+    "id": "cuando-se-repinta-4",
+    "type": "open-answer",
+    "prompt": "Un compañero arregló «la pantalla no se actualiza» añadiendo detectChanges() en cuatro sitios. Ha aparecido en un quinto. ¿Qué le explicas?",
+    "answer": "detectChanges repinta en ese momento, pero no dice por qué faltaba el aviso, así que cada sitio nuevo que cambie el dato necesita otro. El dato es un campo normal que la plantilla lee. Si lo convierte en un signal, avisa él, lo cambie quien lo cambie, y las cuatro llamadas sobran. Buscaría los campos que se leen en la plantilla y cambian después de crearse.",
+    "criteria": [
+      "Explica que se ha tratado el síntoma",
+      "Propone que el dato sea un signal",
+      "Dice que las llamadas añadidas sobran"
+    ],
+    "explanation": "La pregunta que lo resuelve siempre es la misma: ¿quién avisa de este cambio?"
+  }
+]

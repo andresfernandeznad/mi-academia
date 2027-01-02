@@ -1,0 +1,51 @@
+[
+  {
+    "id": "del-html-a-la-aplicacion-1",
+    "type": "quiz",
+    "prompt": "¿Qué cambia al pasar de tocar el DOM a mano a usar Angular?",
+    "options": [
+      "El navegador deja de usar el DOM",
+      "El servidor envía cada pantalla ya pintada, con sus datos puestos",
+      "El HTML se escribe entero dentro de JavaScript",
+      "Describes la pantalla para unos datos y él actualiza el DOM"
+    ],
+    "answer": 3,
+    "explanation": "El DOM sigue ahí. Lo que cambia es quién se acuerda de actualizarlo cuando cambia un dato."
+  },
+  {
+    "id": "del-html-a-la-aplicacion-2",
+    "type": "design-decision",
+    "prompt": "Un club quiere una web con fotos, horarios y noticias. Casi todo el mundo entra desde un buscador, mira una página y se va. ¿Qué propones?",
+    "options": [
+      "Una aplicación de una página, para que sea moderna",
+      "Páginas que lleguen ya pintadas del servidor",
+      "Una aplicación móvil, que va más rápida"
+    ],
+    "answer": 1,
+    "explanation": "Es contenido y una sola visita: lo que cuenta es que la primera página salga rápido. La aplicación de una página compensa en herramientas que se usan mucho rato."
+  },
+  {
+    "id": "del-html-a-la-aplicacion-3",
+    "type": "quiz",
+    "prompt": "«Validamos en Angular que el precio no sea negativo, así que el servidor puede fiarse». ¿Qué le falta a esa frase?",
+    "options": [
+      "Hay que validarlo también con CSS",
+      "Hay que minificar el código para que nadie pueda leer la regla",
+      "Falta cifrar el precio antes de enviarlo",
+      "Cualquiera puede enviar la petición sin pasar por la pantalla"
+    ],
+    "answer": 3,
+    "explanation": "El código del navegador es de quien lo usa. Validar ahí ayuda a la persona; proteger es cosa del servidor."
+  },
+  {
+    "id": "del-html-a-la-aplicacion-4",
+    "type": "open-answer",
+    "prompt": "En una pantalla se guardan tres cosas: la lista de partidos, cuántos ha ganado el equipo y si va primero. A veces no coinciden. Explica por qué pasa y qué harías.",
+    "answer": "Hay tres copias de la misma información y cada cambio tiene que acordarse de actualizar las tres. Basta con que un sitio olvide una. Guardaría solo la lista de partidos y calcularía lo demás a partir de ella cada vez que cambie. Así no pueden contradecirse. Si va primero depende también de los otros equipos, ese dato lo pediría al servidor.",
+    "criteria": [
+      "Explica que hay datos duplicados que hay que actualizar a la vez",
+      "Propone guardar lo mínimo y calcular el resto"
+    ],
+    "explanation": "Es la idea que sostiene todo el módulo: menos estado, menos maneras de equivocarse."
+  }
+]

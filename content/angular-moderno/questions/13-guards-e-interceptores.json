@@ -1,0 +1,47 @@
+[
+  {
+    "id": "guards-e-interceptores-1",
+    "type": "quiz",
+    "prompt": "¿Para qué sirve un guard, si el servidor ya comprueba los permisos?",
+    "options": [
+      "Para que los datos viajen cifrados",
+      "Para que el servidor tenga menos que comprobar",
+      "Para impedir que alguien pida los datos sin la pantalla",
+      "Para no llevar a nadie a una pantalla que no le va a funcionar"
+    ],
+    "answer": 3,
+    "explanation": "Es comodidad. Quien quiera los datos puede pedirlos sin Angular, y ahí solo está el servidor."
+  },
+  {
+    "id": "guards-e-interceptores-2",
+    "type": "find-the-bug",
+    "prompt": "Quien se equivoca de contraseña lee «Tu sesión ha terminado». ¿Qué línea no distingue los casos?",
+    "code": "export const ended: HttpInterceptorFn = (request, next) => {\n  const membership = inject(Membership);\n  return next(request).pipe(tap({ error: (e) => {\n    if (!(e instanceof HttpErrorResponse)) return;\n    if (e.status === 401) membership.ended();\n  } }));\n};",
+    "answer": 5,
+    "explanation": "También es un 401 el de entrar con una contraseña mala, y el de preguntar quién soy sin haber entrado. Hay que mirar de qué petición viene, o si había alguien dentro."
+  },
+  {
+    "id": "guards-e-interceptores-3",
+    "type": "quiz",
+    "prompt": "Después de entrar, tu web va a donde diga «?next=». ¿Cuál de estos valores saca a la persona a otra web si solo compruebas que empieza por «/»?",
+    "options": [
+      "/pistas?sport=padel",
+      "/acceso",
+      "/../pistas",
+      "//otra.example/acceso"
+    ],
+    "answer": 3,
+    "explanation": "Dos barras significan «otro dominio, con el mismo protocolo». Empieza por «/» y no es una ruta tuya."
+  },
+  {
+    "id": "guards-e-interceptores-4",
+    "type": "open-answer",
+    "prompt": "Una persona sin permiso de gestión abre /cuotas. La web la manda a la entrada, entra bien y vuelve a la entrada, sin fin. ¿Qué está mal y qué debería ver?",
+    "answer": "El guard trata «no tiene permiso» como «no ha entrado». Entrar otra vez no le da el permiso, así que el ciclo se repite. Hay que separar las dos preguntas: si no hay nadie, a la entrada; si hay alguien sin permiso, una página que lo diga, con un enlace a algo que sí pueda usar y sin cerrar su sesión. También quitaría el enlace a cuotas del menú para quien no puede.",
+    "criteria": [
+      "Distingue no haber entrado de no tener permiso",
+      "Propone un mensaje en lugar de la entrada"
+    ],
+    "explanation": "Es la versión en pantalla de la diferencia entre un 401 y un 403."
+  }
+]

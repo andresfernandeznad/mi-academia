@@ -1,0 +1,35 @@
+{
+  "id": "angular-moderno",
+  "description": "La pantalla de una aplicación de verdad con Angular 22: signals, componentes, rutas que se pueden compartir, datos que tardan o no llegan, formularios que ayudan, sesión y roles, accesibilidad y peso.",
+  "project": {
+    "brief": "proyectos/angular-avisos/README.md",
+    "time": "unas 12 h",
+    "tests": {
+      "repo": "helpdesk-ia",
+      "workflow": "modulo-2-1.yml",
+      "branch": "modulo-2-1",
+      "grader": "andresfernandeznad/helpdesk-ia-base"
+    }
+  },
+  "challenge": {
+    "brief": "proyectos/angular-avisos/RETO.md",
+    "time": "2–3 h"
+  },
+  "lessons": [
+    "01-del-html-a-la-aplicacion",
+    "02-componentes",
+    "03-signals",
+    "04-efectos",
+    "05-cuando-se-repinta",
+    "06-servicios-y-estado",
+    "07-rutas",
+    "08-pedir-datos",
+    "09-estados-de-una-pantalla",
+    "10-formularios",
+    "11-guardar-cambios",
+    "12-sesion-en-el-navegador",
+    "13-guards-e-interceptores",
+    "14-accesibilidad",
+    "15-rapido-en-el-movil"
+  ]
+}

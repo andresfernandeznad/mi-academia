@@ -1,0 +1,46 @@
+[
+  {
+    "id": "guardar-cambios-1",
+    "type": "quiz",
+    "prompt": "Pulsas «Comprar» y la conexión se corta sin respuesta. ¿Qué sabes?",
+    "options": [
+      "Que la compra no se ha hecho",
+      "Que se ha hecho, porque salió de tu móvil",
+      "Nada: puede haberse hecho o no",
+      "Que el servidor la deshará al ver el corte"
+    ],
+    "answer": 2,
+    "explanation": "Pudo cortarse a la ida o a la vuelta. Por eso se repite con la misma clave de idempotencia, que vale en los dos casos."
+  },
+  {
+    "id": "guardar-cambios-2",
+    "type": "find-the-bug",
+    "prompt": "La API acepta claves de idempotencia, pero tras un corte aparecen compras duplicadas cuando la persona reintenta. ¿Qué línea lo estropea?",
+    "code": "async buy(order: Order): Promise<void> {\n  this.problem.set('');\n  const headers = { 'Idempotency-Key': crypto.randomUUID() };\n  try {\n    await firstValueFrom(this.http.post('/api/orders', order, { headers }));\n  } catch { this.problem.set('No sabemos si ha llegado. Inténtalo otra vez.'); }\n}",
+    "answer": 3,
+    "explanation": "Crea una clave por cada envío, así que para el servidor el reintento es otra compra. La clave se crea con la operación y se conserva mientras se repite lo mismo."
+  },
+  {
+    "id": "guardar-cambios-3",
+    "type": "design-decision",
+    "prompt": "Al guardar los datos de una pista recibes un 412. ¿Qué haces?",
+    "options": [
+      "Pedir la versión nueva y repetir el cambio sin molestar a la persona",
+      "Enseñar lo que ha cambiado, conservar lo que escribió y que decida",
+      "Decir «Error» y recargar la página entera"
+    ],
+    "answer": 1,
+    "explanation": "Repetir en silencio pisa a la otra persona, que es lo que el 412 quería evitar. Recargar tira el trabajo de esta."
+  },
+  {
+    "id": "guardar-cambios-4",
+    "type": "open-answer",
+    "prompt": "El primer cambio de una ficha se guarda bien. El segundo, hecho justo después por la misma persona, da siempre 412. ¿Qué crees que pasa y cómo lo arreglas?",
+    "answer": "La pantalla sigue enviando en If-Match la versión que leyó al abrir. Después del primer cambio el servidor tiene otra, así que choca consigo misma. Hay que leer el ETag de la respuesta del PATCH y guardarlo para el siguiente, y de paso quedarse con los datos que devuelve. Volver a pedir la ficha también sirve, pero deja un hueco en el que un segundo clic rápido falla igual. Añadiría una prueba que guarde dos veces seguidas.",
+    "criteria": [
+      "Identifica que la versión enviada es la antigua",
+      "Actualiza la versión con la respuesta o volviendo a leer"
+    ],
+    "explanation": "Probar una sola vez nunca lo enseña. «Dos veces seguidas» es una prueba barata que encuentra muchos fallos de estado."
+  }
+]
