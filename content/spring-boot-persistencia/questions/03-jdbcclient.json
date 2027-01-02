@@ -1,0 +1,48 @@
+[
+  {
+    "id": "jdbcclient-1",
+    "type": "quiz",
+    "prompt": "¿Por qué un parámetro como :address protege de la inyección SQL?",
+    "options": [
+      "Porque JdbcClient quita del valor las comillas, los guiones y los puntos y coma",
+      "Porque Spring rechaza los textos que parecen SQL",
+      "Porque el valor viaja aparte y PostgreSQL nunca lo lee como parte de la orden",
+      "Porque solo se admiten números y fechas"
+    ],
+    "answer": 2,
+    "explanation": "No se limpia nada: la orden ya está interpretada cuando llega el valor. Por eso un apellido con apóstrofo funciona sin hacer nada especial."
+  },
+  {
+    "id": "jdbcclient-2",
+    "type": "find-the-bug",
+    "prompt": "El listado admite ordenar por una columna que llega en la URL. Revisión de seguridad lo ha devuelto. ¿Qué línea es?",
+    "code": "List<VisitRow> list(String town, String sort) {\n    return jdbc.sql(\"SELECT id, address, starts_at FROM visits\"\n            + \" WHERE town = :town\"\n            + \" ORDER BY \" + sort)\n            .param(\"town\", town)\n            .query(VisitRow.class)\n            .list();\n}",
+    "answer": 4,
+    "explanation": "«sort» se pega al SQL tal como llega. Un nombre de columna no puede ser un parámetro, así que hay que compararlo con una lista cerrada de columnas permitidas."
+  },
+  {
+    "id": "jdbcclient-3",
+    "type": "quiz",
+    "prompt": "jdbc.sql(\"UPDATE visits SET status = 'DONE' WHERE id = :id\").param(\"id\", id).update() devuelve 0. ¿Qué significa?",
+    "options": [
+      "Que ha ido bien: 0 es el código de éxito",
+      "Que ninguna fila tiene ese identificador",
+      "Que la visita ya estaba en DONE",
+      "Que falta confirmar la transacción"
+    ],
+    "answer": 1,
+    "explanation": "Devuelve las filas tocadas. Si la visita existiera y ya estuviera en DONE, la cuenta sería 1: se escribe aunque el valor sea el mismo."
+  },
+  {
+    "id": "jdbcclient-4",
+    "type": "open-answer",
+    "prompt": "Tienes JPA en el proyecto. ¿Para qué seguirías usando JdbcClient? Da dos casos y explica qué ganas.",
+    "answer": "Para un informe con agregados o ventanas: el resultado no es una entidad, y en SQL lo escribo directamente y lo paso a un record. Y para lo propio de PostgreSQL, como ON CONFLICT o SKIP LOCKED, donde además necesito saber cuántas filas se han tocado. Participa en la misma transacción que JPA, así que se pueden combinar.",
+    "criteria": [
+      "Da un caso de lectura que no devuelve entidades, como un informe",
+      "Da un caso de SQL propio de PostgreSQL o de una escritura masiva",
+      "Explica qué gana: control del SQL o saber las filas afectadas"
+    ],
+    "explanation": "No hay que elegir una herramienta para todo el proyecto. Se elige por consulta."
+  }
+]

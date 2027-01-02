@@ -1,0 +1,48 @@
+[
+  {
+    "id": "ciclo-de-vida-1",
+    "type": "quiz",
+    "prompt": "Dentro de un método @Transactional cargas una visita y llamas a visit.finish(), que cambia un campo. No llamas a save. ¿Se guarda?",
+    "options": [
+      "No, hace falta llamar a save",
+      "Solo si después consultas la misma visita",
+      "No, pero queda pendiente para la próxima transacción",
+      "Sí, Hibernate detecta el cambio antes de confirmar"
+    ],
+    "answer": 3,
+    "explanation": "La visita está gestionada: Hibernate compara sus valores con los que leyó y envía el UPDATE. save no añade nada aquí."
+  },
+  {
+    "id": "ciclo-de-vida-2",
+    "type": "find-the-bug",
+    "prompt": "Desde que se ocultan las direcciones en este resumen, hay visitas que han perdido la suya en la base de datos. ¿Qué línea las borra?",
+    "code": "@Transactional\npublic Summary summary(UUID id, boolean showAddress) {\n    Visit visit = visits.findById(id).orElseThrow();\n    if (!showAddress) {\n        visit.setAddress(\"(oculta)\");\n    }\n    return Summary.of(visit);\n}",
+    "answer": 5,
+    "explanation": "Parece que solo prepara la respuesta, pero la entidad está gestionada y el cambio se guarda al confirmar. La decisión de ocultar va en el Summary, no en la entidad."
+  },
+  {
+    "id": "ciclo-de-vida-3",
+    "type": "quiz",
+    "prompt": "El identificador es un UUID generado por Hibernate. ¿Cuándo sale el INSERT de visits.save(visit) dentro de una transacción?",
+    "options": [
+      "En el momento de llamar a save, en esa línea",
+      "En el flush, normalmente al confirmar",
+      "Cuando alguien lee esa visita",
+      "Al crear el objeto con new"
+    ],
+    "answer": 1,
+    "explanation": "Hibernate ya tiene el identificador, así que puede esperar. Con IDENTITY, en cambio, necesita que la base de datos le dé el número e inserta en el momento."
+  },
+  {
+    "id": "ciclo-de-vida-4",
+    "type": "open-answer",
+    "prompt": "Este método no tiene @Transactional: carga la visita, le cambia la dirección y termina. No se guarda nada, y tampoco hay error. Explica por qué y cómo lo arreglas.",
+    "answer": "findById abre y cierra su propia transacción. Cuando vuelve, la visita está separada: Hibernate ya no la vigila y cambiarla es cambiar un objeto cualquiera. Pongo @Transactional en el método del servicio para que cargar y modificar vayan juntos. Añadir save también guardaría, pero en otra transacción: entre la lectura y la escritura podría colarse otro cambio.",
+    "criteria": [
+      "Dice que la transacción de findById ya ha terminado",
+      "Dice que la entidad está separada o que nadie vigila sus cambios",
+      "Propone una transacción que abarque la lectura y el cambio"
+    ],
+    "explanation": "Lo peligroso es el silencio. Ni excepción ni aviso: solo un cambio que no está."
+  }
+]

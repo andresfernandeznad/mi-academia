@@ -1,0 +1,47 @@
+[
+  {
+    "id": "probar-con-postgres-1",
+    "type": "quiz",
+    "prompt": "Un test con @Transactional guarda dos piezas con el mismo código, que es UNIQUE, usando save. El test pasa, y en producción falla. ¿Por qué?",
+    "options": [
+      "Porque en los tests Hibernate no comprueba las restricciones",
+      "Porque la transacción del test se deshace antes del flush",
+      "Porque Testcontainers crea la base de datos sin las migraciones",
+      "Porque el test usa otra versión de PostgreSQL"
+    ],
+    "answer": 1,
+    "explanation": "Con un identificador UUID, save espera al flush, que suele ocurrir al confirmar. Aquí nunca se confirma, así que PostgreSQL no llega a ver la segunda."
+  },
+  {
+    "id": "probar-con-postgres-2",
+    "type": "design-decision",
+    "prompt": "Quieres probar que dos ediciones sobre la misma versión no se pisan. ¿Contra qué lo pruebas?",
+    "options": [
+      "Contra un repositorio simulado que lanza la excepción",
+      "Contra H2, que arranca más deprisa y también entiende SQL",
+      "Contra un PostgreSQL real, con transacciones que se confirman"
+    ],
+    "answer": 2,
+    "explanation": "Lo que quieres comprobar ocurre en la base de datos. Un repositorio simulado solo demuestra que sabes qué excepción esperas."
+  },
+  {
+    "id": "probar-con-postgres-3",
+    "type": "find-the-bug",
+    "prompt": "Este test pasa solo, pero falla cuando se ejecutan todos. ¿Qué línea depende de los demás?",
+    "code": "@Test\nvoid plannedVisitsAreListed() {\n    UUID id = service.plan(\"Calle Mayor 3\").id();\n\n    List<VisitResponse> planned = service.planned();\n\n    assertThat(planned).extracting(VisitResponse::id).contains(id);\n    assertThat(planned).hasSize(1);\n}",
+    "answer": 8,
+    "explanation": "Las visitas de otros tests también están en la tabla. Comprueba lo que has creado tú, como en la línea anterior, o usa un dato que solo tenga este test."
+  },
+  {
+    "id": "probar-con-postgres-4",
+    "type": "open-answer",
+    "prompt": "Una IA te propone H2 para los tests porque «es más rápido y no necesita Docker». ¿Qué fallos de este módulo se te escaparían? Nombra dos.",
+    "answer": "Los que dependen de PostgreSQL: que una migración use algo que H2 no entiende, como un índice parcial, ON CONFLICT o jsonb, y que dos transacciones se esperen o choquen como en producción. También los tipos y sus códigos de error. El test iría rápido, pero comprobaría otra base de datos.",
+    "criteria": [
+      "Nombra SQL o tipos propios de PostgreSQL",
+      "Nombra el comportamiento con transacciones simultáneas o los errores",
+      "Concluye que se estaría probando otra base de datos"
+    ],
+    "explanation": "La rapidez importa, y se consigue de otra manera: un contenedor compartido entre todos los tests."
+  }
+]

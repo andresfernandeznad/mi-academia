@@ -1,0 +1,19 @@
+{
+  "id": "spring-boot-persistencia",
+  "description": "Conectar una API a PostgreSQL sabiendo qué SQL se ejecuta: configuración y secretos, migraciones al arrancar, JPA desde dentro, transacciones que se aplican de verdad y ediciones y reintentos que aguantan con varios servidores.",
+  "project": {
+    "brief": "proyectos/spring-boot-persistencia-avisos/README.md",
+    "time": "unas 12 h",
+    "tests": {
+      "repo": "helpdesk-ia",
+      "workflow": "modulo-1-3.yml",
+      "branch": "modulo-1-3",
+      "grader": "andresfernandeznad/helpdesk-ia-base"
+    }
+  },
+  "challenge": {
+    "brief": "proyectos/spring-boot-persistencia-avisos/RETO.md",
+    "time": "2–3 h"
+  },
+  "lessons": ["01-configuracion","02-migraciones-al-arrancar","03-jdbcclient","04-entidades","05-repositorios","06-ciclo-de-vida","07-entidad-o-dto","08-transactional","09-trampas-transactional","10-relaciones","11-n-mas-1","12-filtros-y-paginas","13-bloqueo-optimista","14-errores-de-unicidad","15-probar-con-postgres"]
+}

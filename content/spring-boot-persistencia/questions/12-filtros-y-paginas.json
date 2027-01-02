@@ -1,0 +1,47 @@
+[
+  {
+    "id": "filtros-y-paginas-1",
+    "type": "quiz",
+    "prompt": "Ordenas de más nueva a más vieja, por startsAt y después por id, las dos descendentes. ¿Qué condición da la página siguiente a la visita (T, X)?",
+    "options": [
+      "startsAt < T and id < X",
+      "startsAt <= T",
+      "startsAt < T or (startsAt = T and id < X)",
+      "startsAt > T or (startsAt = T and id > X)"
+    ],
+    "answer": 2,
+    "explanation": "Van después las más viejas y, entre las del mismo instante, las de id menor. Con «and» en las dos se pierden visitas; con «<=» se repiten."
+  },
+  {
+    "id": "filtros-y-paginas-2",
+    "type": "find-the-bug",
+    "prompt": "Al quitar todos los filtros de estado, la pantalla sale vacía en vez de mostrar todas las visitas. ¿Qué línea hay que cambiar?",
+    "code": "List<VisitResponse> search(String address, Set<VisitStatus> chosen) {\n    String wanted = address == null || address.isBlank()\n            ? null : address;\n    Set<VisitStatus> statuses = chosen == null\n            ? Set.of() : chosen;\n    return visits.search(wanted, statuses, Limit.of(50))\n            .stream().map(VisitResponse::of).toList();\n}",
+    "answer": 5,
+    "explanation": "«in» con una colección vacía no acepta ninguna fila. Sin filtro hay que pasar todos los estados o no poner esa condición."
+  },
+  {
+    "id": "filtros-y-paginas-3",
+    "type": "design-decision",
+    "prompt": "Hay que cerrar de golpe 80.000 visitas de hace más de un año. ¿Cómo lo haces?",
+    "options": [
+      "Un UPDATE con su WHERE, lanzado con JdbcClient",
+      "Cargarlas con el repositorio y llamar a finish() en cada una",
+      "Cargarlas por páginas de 1.000 y usar saveAll en cada página"
+    ],
+    "answer": 0,
+    "explanation": "El mismo cambio en muchas filas es una sola orden para PostgreSQL. Cargarlas sirve cuando cada una necesita una regla distinta escrita en Java. Si la tabla tiene versión, súbela en el mismo UPDATE."
+  },
+  {
+    "id": "filtros-y-paginas-4",
+    "type": "open-answer",
+    "prompt": "La pantalla muestra visitas nuevas arriba y entran varias por minuto. ¿Por qué Page con número de página da problemas, y qué usarías?",
+    "answer": "El número de página se traduce en saltarse filas desde el principio. Si entran tres visitas mientras leo la página 1, la 2 me repite tres. Además, para saltar 10.000 hay que recorrerlas, y Page lanza un count de la tabla. Usaría la posición de la última que he visto: las siguientes a esa fecha y ese id, con un límite.",
+    "criteria": [
+      "Explica por qué se repiten o se pierden filas",
+      "Menciona el coste de saltar filas o del count",
+      "Propone continuar desde el último elemento visto, con desempate"
+    ],
+    "explanation": "A cambio, no puedes saltar a la página 37. Casi nadie lo necesita; pregúntalo."
+  }
+]

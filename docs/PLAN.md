@@ -34,7 +34,7 @@ Comprobado en el código el 30 de diciembre de 2026 y actualizado el 2 de enero 
 | ~~El progreso del navegador no está separado por cuenta. Si entra otra persona en el mismo dispositivo, se sube a su cuenta el progreso de la anterior~~ | A quien comparta dispositivo | A2, hecho |
 | ~~«Superado» del Curso 0 consulta siempre el repositorio de Andrés~~ | A cualquier otra persona | A3, hecho |
 | No hay bienvenida, ni explicación del método, ni prueba de nivel | A quien llega nuevo | B1, B2, B7 |
-| Solo hay contenido y ejercicio para 4 de los 25 módulos; el de 0.2 no tiene corrección automática | A todos | C3, D |
+| Solo hay contenido y ejercicio para 5 de los 25 módulos; el de 0.2 no tiene corrección automática | A todos | C3, D |
 
 ## El método que la app tiene que apoyar
 
@@ -96,7 +96,7 @@ Sin esto no se debe invitar a nadie más.
 | C3 | **Empezado: módulo 1.1.** **Repositorio `helpdesk-ia`** (Spring Boot + Angular) con el proyecto de cada módulo, sus tests y su workflow | L | Otra persona lo copia, resuelve un módulo y la app se lo marca como superado |
 | C4 | **Guía de ejercicio en dos partes:** a mano y con un agente. **Hecho:** la guía con finalidad, objetivos, resultado del último push y portfolio, en todos los módulos con ejercicio. Las dos partes, en 1.1. **Falta:** comprobar que otra persona las sigue | M | El módulo 1.1 tiene sus dos partes y se siguen sin leer el repositorio entero |
 | C5 | **Hecho.** **Preguntar a tu propia IA:** botón que copia un prompt con la lección y la orden de guiar sin dar la solución | S | Funciona con cualquier asistente y la app no llama a ninguna API |
-| C6 | **Hecho en la app,** con los retos de 0.1, 0.2, 1.1 y 1.2; cada módulo nuevo trae el suyo. **Reto a los 30 días:** ejercicio corto sin ayuda, distinto del original, que propone la pantalla «Hoy» | M | La página del módulo muestra si está superado, demostrado o por reforzar |
+| C6 | **Hecho en la app,** con los retos de 0.1, 0.2, 1.1, 1.2 y 1.3; cada módulo nuevo trae el suyo. **Reto a los 30 días:** ejercicio corto sin ayuda, distinto del original, que propone la pantalla «Hoy» | M | La página del módulo muestra si está superado, demostrado o por reforzar |
 
 **Regla de todos los ejercicios, también los de los retos (C6):** parten de una idea de negocio o de una finalidad real, tienen una guía con objetivos y terminan en algo presentable en un portfolio. Cuando hay que salir de la app, se dice qué abrir, cómo hacerlo y qué se aprende. Cada objetivo indica si va a mano, con la documentación oficial o con una guía de la academia, o con un agente. El formato está en [CONTENIDO.md](CONTENIDO.md) y el build lo exige.
 
@@ -118,7 +118,7 @@ El temario pasa a **25 módulos y unas 405 horas**, repartidas en un tronco com�
 | 1 | 0.1 Java esencial | Lecciones, preguntas abiertas, revisión de un cambio y proyecto publicados. Su parte con agente es el ejercicio de 0.2 |
 | 2 | 1.1 HTTP y APIs | Lecciones y proyecto publicados, con una guía de Spring Boot de 5 lecciones antes del proyecto |
 | 3 | **0.2 Desarrollar con agentes** (nuevo) | 15 lecciones escritas, con una práctica guiada sobre la CLI del Curso 0. Caduca antes que el resto: revisarlo en marzo de 2027 |
-| 4 | 1.2 Bases de datos, **1.3 Spring Boot y persistencia** (nuevo), 1.4 Concurrencia, 1.5 Seguridad web | 1.2 publicado: 15 lecciones, proyecto y reto. El resto, pendiente; el siguiente es 1.3 |
+| 4 | 1.2 Bases de datos, **1.3 Spring Boot y persistencia** (nuevo), 1.4 Concurrencia, 1.5 Seguridad web | 1.2 y 1.3 publicados: 15 lecciones, proyecto y reto cada uno. El resto, pendiente; el siguiente es 1.4 |
 | 5 | 2.1 Angular, 2.2 Tests, 2.3 Observabilidad y despliegue, **2.4 Nube e infraestructura** (nuevo) | Pendiente |
 | 6 | **5.1 Descubrir qué construir** (nuevo) | Pendiente; se adelanta para decidir con usuarios qué hace la IA de la fase 4 |
 | 7 | 3.1 Arquitectura, 3.2 Mensajería, 3.3 Más allá de REST | Pendiente |
@@ -174,7 +174,7 @@ Son **funciones de la plataforma, no temario**: no añaden módulos ni horas de 
 | **Invitar a otra persona** | Hitos A y B, C3, C4 y las fases 0 y 1 con contenido |
 | **Completa** | Hitos A a D y F, y la comprobación con otra persona. El hito E no termina: es mantenimiento |
 
-**Siguientes pasos, en orden:** confirmar la sincronización (A1), probar el proyecto de HTTP con una copia resuelta (C3), escribir 1.3 y los módulos siguientes con sus proyectos, y probar F2 con un segundo agente. El resto sigue el orden de los hitos, con F3 a F5 a continuación de las tareas en las que se apoyan.
+**Siguientes pasos, en orden:** confirmar la sincronización (A1), probar el proyecto de HTTP con una copia resuelta (C3), escribir 1.4 y los módulos siguientes con sus proyectos, y probar F2 con un segundo agente. El resto sigue el orden de los hitos, con F3 a F5 a continuación de las tareas en las que se apoyan.
 
 ## Decisiones pendientes
 

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "entidad-o-dto-1",
+    "type": "quiz",
+    "prompt": "¿Por qué conviene convertir la entidad en DTO dentro del método transaccional del servicio?",
+    "options": [
+      "Porque un record solo se puede crear en una transacción",
+      "Porque así el controlador no necesita validar nada",
+      "Porque ahí todavía se pueden cargar las relaciones que faltan",
+      "Porque después Spring elimina la entidad de la memoria"
+    ],
+    "answer": 2,
+    "explanation": "Fuera de la transacción, tocar una relación LAZY falla. Dentro funciona, y además ves en un solo sitio qué datos necesita esa respuesta."
+  },
+  {
+    "id": "entidad-o-dto-2",
+    "type": "design-decision",
+    "prompt": "La entidad Technician y la respuesta de la API tienen hoy exactamente los mismos cuatro campos. ¿Creas un DTO?",
+    "options": [
+      "No: serían dos clases iguales que mantener, y se acaban desajustando",
+      "Sí: cambian por motivos distintos y la API no debe seguir a la tabla",
+      "No, pero marcaría con @JsonIgnore lo que no se deba ver"
+    ],
+    "answer": 1,
+    "explanation": "El día que añadas un teléfono a la tabla, el DTO evita que salga sin que nadie lo decida. Con @JsonIgnore te proteges solo de lo que recuerdas marcar."
+  },
+  {
+    "id": "entidad-o-dto-3",
+    "type": "find-the-bug",
+    "prompt": "Un cliente ha creado una visita que ya aparece como terminada. ¿Qué línea se lo permite?",
+    "code": "@PostMapping(\"/visits\")\nResponseEntity<VisitResponse> plan(\n        @Valid @RequestBody Visit visit) {\n    var saved = service.plan(visit);\n    var location = URI.create(\"/visits/\" + saved.id());\n    return ResponseEntity.created(location).body(saved);\n}",
+    "answer": 3,
+    "explanation": "Recibe la entidad, así que el cliente puede enviar cualquiera de sus campos, también status. Un DTO de entrada solo tiene los que se pueden enviar."
+  },
+  {
+    "id": "entidad-o-dto-4",
+    "type": "open-answer",
+    "prompt": "Al devolver una entidad Visit como JSON, la petición termina con un error o con una respuesta enorme. ¿Qué está pasando y cuál es el arreglo de fondo?",
+    "answer": "Jackson recorre todos los campos, también las relaciones. Con las que no están cargadas, falla si la transacción ya terminó o lanza consultas. Si la visita apunta al técnico y el técnico a sus visitas, no acaba nunca. El arreglo es no devolver entidades: convertir a un DTO con los campos del contrato dentro del servicio.",
+    "criteria": [
+      "Explica que al generar el JSON se recorren las relaciones",
+      "Menciona el fallo por carga tardía o el bucle entre las dos clases",
+      "Propone un DTO, no ocultar campos con anotaciones"
+    ],
+    "explanation": "Las anotaciones de Jackson en la entidad quitan el síntoma. La API sigue atada a la tabla."
+  }
+]

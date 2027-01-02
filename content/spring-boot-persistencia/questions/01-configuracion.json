@@ -1,0 +1,47 @@
+[
+  {
+    "id": "configuracion-1",
+    "type": "quiz",
+    "prompt": "application.properties dice server.port=8080. Además existe la variable SERVER_PORT=9000 y arrancas con --server.port=7000. ¿En qué puerto escucha?",
+    "options": [
+      "En el 8080, porque está en el código",
+      "En el 9000, porque la variable manda sobre todo",
+      "En el 7000, porque el argumento tiene más prioridad",
+      "En ninguno: falla por tener tres valores"
+    ],
+    "answer": 2,
+    "explanation": "Los argumentos de arranque ganan a las variables de entorno, y estas, al fichero. Así el mismo programa sirve en todos los entornos."
+  },
+  {
+    "id": "configuracion-2",
+    "type": "find-the-bug",
+    "prompt": "En producción alguien olvidó definir el secreto, y la aplicación estuvo semanas usando una contraseña conocida por todos. ¿Qué línea lo permitió?",
+    "code": "spring.application.name=agenda\nspring.datasource.url=${AGENDA_DB_URL}\nspring.datasource.username=${AGENDA_DB_USER:agenda}\nspring.datasource.password=${AGENDA_DB_PASSWORD:agenda123}\nspring.jpa.open-in-view=false",
+    "answer": 4,
+    "explanation": "El valor por defecto convierte un olvido en un arranque silencioso. Un usuario o una dirección por defecto son cómodos en local; una contraseña, no."
+  },
+  {
+    "id": "configuracion-3",
+    "type": "design-decision",
+    "prompt": "Por error has subido la contraseña de la base de datos de producción a un repositorio público. Lo ves cinco minutos después. ¿Qué haces primero?",
+    "options": [
+      "Cambiar la contraseña en la base de datos y en el servidor",
+      "Borrar la línea y subir otro commit cuanto antes",
+      "Poner el repositorio en privado y reescribir el historial"
+    ],
+    "answer": 0,
+    "explanation": "Hay programas que recorren GitHub buscando secretos, así que dala por conocida. Limpiar el historial está bien después, pero no invalida lo que ya se ha copiado."
+  },
+  {
+    "id": "configuracion-4",
+    "type": "open-answer",
+    "prompt": "Un compañero propone un fichero application-prod.properties en Git con la dirección, el usuario y la contraseña de producción: «así no dependemos de variables». ¿Qué le contestas?",
+    "answer": "El perfil está bien para ajustes que no son secretos, como el nivel de log. La contraseña no puede ir en Git: la ve quien tenga acceso al repositorio, queda en el historial y cambiarla obliga a un commit y a desplegar. Que la ponga el servidor con una variable de entorno, y que la aplicación falle si no está.",
+    "criteria": [
+      "Separa los ajustes normales de los secretos",
+      "Dice que en Git la ve cualquiera con acceso y queda en el historial",
+      "Propone que el secreto llegue de fuera, por ejemplo en una variable de entorno"
+    ],
+    "explanation": "Se suele olvidar la parte práctica: las contraseñas se cambian, y hacerlo no debería necesitar una versión nueva."
+  }
+]
