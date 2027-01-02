@@ -17,7 +17,7 @@ interface Allowance {
  */
 @Injectable({ providedIn: 'root' })
 export class DailyLimit {
-  private readonly key = `${databaseName(inject(ActiveAccount).current)}:review-limit`;
+  readonly key = `${databaseName(inject(ActiveAccount).current)}:review-limit`;
   private readonly allowance = signal<Allowance | null>(this.read());
 
   leftOn(day: string): number {

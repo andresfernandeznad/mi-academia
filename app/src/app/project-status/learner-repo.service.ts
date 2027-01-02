@@ -34,13 +34,28 @@ export class LearnerRepoService {
       .replace(/(\.git)?\/*$/, '');
     const repo = LOGIN.test(typed) ? `${typed}/${project.repo}` : typed;
     if (!FULL_NAME.test(repo)) return false;
-    this.chosen.update((all) => ({ ...all, [project.repo]: repo }));
+    this.store({ ...this.chosen(), [project.repo]: repo });
+    return true;
+  }
+
+  /** What is already chosen on this device wins. */
+  merge(other: Record<string, string>): void {
+    const valid = Object.entries(other).filter(([, repo]) => FULL_NAME.test(repo));
+    this.store({ ...Object.fromEntries(valid), ...this.chosen() });
+  }
+
+  private store(repos: Record<string, string>): void {
+    this.chosen.set(repos);
     try {
       localStorage.setItem(this.key, JSON.stringify(this.chosen()));
     } catch {
       // Storage blocked (private mode): the choice lasts for this visit.
     }
-    return true;
+  }
+
+  /** The repositories that the learner chose, by project, for the backup. */
+  all(): Record<string, string> {
+    return this.chosen();
   }
 
   private read(): Record<string, string> {

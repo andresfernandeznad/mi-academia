@@ -24,4 +24,10 @@ export class IndexedDbReviewRepository implements ReviewRepository {
     tx.objectStore(STORE).put(card);
     await committed(tx);
   }
+
+  async clear(): Promise<void> {
+    const tx = (await this.db).transaction(STORE, 'readwrite');
+    tx.objectStore(STORE).clear();
+    await committed(tx);
+  }
 }

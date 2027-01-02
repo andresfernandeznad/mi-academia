@@ -16,6 +16,7 @@ import { IndexedDbStudyDaysRepository } from './indexed-db-study-days.repository
 export abstract class StudyDaysRepository {
   abstract load(): Promise<string[]>;
   abstract add(days: readonly string[]): Promise<void>;
+  abstract clear(): Promise<void>;
 }
 
 /** Keeps days for the current session only; also the test double. */
@@ -33,5 +34,9 @@ export class InMemoryStudyDaysRepository extends StudyDaysRepository {
 
   async add(days: readonly string[]): Promise<void> {
     for (const day of days) this.days.add(day);
+  }
+
+  async clear(): Promise<void> {
+    this.days.clear();
   }
 }

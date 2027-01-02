@@ -7,6 +7,8 @@ import { SupabaseClientProvider } from './supabase-client';
 // The factory runs at injection time, after this module (and SupabaseReviewStore below) is evaluated.
 @Injectable({ providedIn: 'root', useFactory: () => inject(SupabaseReviewStore) })
 export abstract class RemoteReviewStore {
+  /** Fails if anything is left. */
+  abstract deleteAll(userId: string): Promise<void>;
   abstract fetchAll(userId: string): Promise<CardState[]>;
   abstract upsert(userId: string, cards: CardState[]): Promise<void>;
 }
@@ -30,6 +32,14 @@ export class SupabaseReviewStore extends RemoteReviewStore {
     const rows = cards.map((card) => toRow(userId, card));
     const { error } = await client.from('review_cards').upsert(rows, { onConflict: 'user_id,question_id' });
     if (error) throw error;
+  }
+
+  async deleteAll(userId: string): Promise<void> {
+    const client = await this.requireClient();
+    const { error } = await client.from('review_cards').delete().eq('user_id', userId);
+    if (error) throw error;
+    // Without a delete policy, RLS hides the rows from the delete and it "succeeds" on none of them.
+    if ((await this.fetchAll(userId)).length > 0) throw new Error('review_cards still has rows');
   }
 
   private async requireClient() {

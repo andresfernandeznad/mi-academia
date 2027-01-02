@@ -18,6 +18,7 @@ import { CardState } from './leitner';
 export abstract class ReviewRepository {
   abstract load(): Promise<CardState[]>;
   abstract save(card: CardState): Promise<void>;
+  abstract clear(): Promise<void>;
 }
 
 /** Keeps cards for the current session only; also the test double. */
@@ -35,5 +36,9 @@ export class InMemoryReviewRepository extends ReviewRepository {
 
   async save(card: CardState): Promise<void> {
     this.cards.set(card.questionId, card);
+  }
+
+  async clear(): Promise<void> {
+    this.cards.clear();
   }
 }
