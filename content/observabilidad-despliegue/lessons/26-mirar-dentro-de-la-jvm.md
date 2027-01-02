@@ -34,9 +34,9 @@ Un millón de carteles en un cine con doce salas. Saca otro más tarde, **con la
 
 **La forma de la gráfica** de memoria lo dice antes. Dientes de sierra que vuelven al mismo suelo: sano. El suelo sube un poco cada día: una fuga.
 
-**¿Quién los retiene?** Un volcado completo (`GC.heap_dump /tmp/x.hprof`) abierto con una herramienta como VisualVM o Eclipse MAT enseña el camino hasta quien los guarda. Casi siempre es un mapa o una lista `static`, o de un componente único, donde se mete y nunca se saca. Ese fichero contiene los datos de tus clientes: trátalo como tal.
+**¿Quién los retiene?** Un volcado completo (`GC.heap_dump /tmp/x.hprof`, que queda dentro del contenedor observado: se saca con `docker cp`) abierto con una herramienta como VisualVM o Eclipse MAT enseña el camino hasta quien los guarda. Casi siempre es un mapa o una lista `static`, o de un componente único, donde se mete y nunca se saca. Ese fichero contiene los datos de tus clientes: trátalo como tal.
 
-**Una caché sin límite es una fuga con buen nombre.** Necesita un tope de entradas, una caducidad y una **clave** que se repita: si cada petición trae una distinta, solo guardas. Antes de arreglarla, mide si hace falta. A veces lo que guardaba tardaba tres milisegundos.
+**Una caché sin límite es una fuga con buen nombre.** Necesita un tope de entradas, una caducidad y una **clave** con la que se acierte. Antes de arreglarla, mide cuántas veces acierta y cuánto ahorra: no todas hacen falta.
 
 ## Error típico
 

@@ -19,6 +19,7 @@ El operador es un supuesto y los datos son inventados. Las cuatro averías son d
 - Cambiar una tabla mientras la versión anterior sigue en marcha.
 - Ver lo que pasa con logs, métricas y trazas, y avisar cuando importa.
 - Encontrar la causa de una lentitud, un atasco y una fuga de memoria, con pruebas.
+- Saber cuánta gente aguanta un programa, y qué falla en el navegador de los demás.
 - Publicar tu HelpDesk IA en una dirección pública, y poder volver atrás.
 
 ## Qué necesitas
@@ -30,7 +31,7 @@ El operador es un supuesto y los datos son inventados. Las cuatro averías son d
 - Para la dirección pública, una cuenta gratuita en [Render](https://render.com/docs/free) y otra en [Neon](https://neon.com/docs/introduction/plans). Ninguna pide tarjeta: si alguna te la pide, no la des y elige otra.
 - Un agente de código para la parte 2, el que prefieras. Mi Academia no usa ni paga ninguno.
 
-Cuenta con unas 32 horas.
+Cuenta con unas 36 horas.
 
 ## Cómo empezar
 
@@ -136,15 +137,15 @@ Mientras tu `Dockerfile` no exista o no construya, usa uno suyo para poder mirar
 - [ ] **Números que dicen cómo va.** Llegan a `OTEL_EXPORTER_OTLP_ENDPOINT`: el tiempo de las peticiones, con su reparto; las llamadas a `travel`; el pool; la memoria; y un contador `visits.booked` con la etiqueta `result`, que vale `booked` o `busy`. Lecciones 19 y 22.
   - **A mano, con la guía de la academia:** la [lección 22](https://andresfernandeznad.github.io/mi-academia/m/observabilidad-despliegue/opentelemetry-en-spring).
   - **A mano, con la documentación oficial:** [métricas propias](https://docs.spring.io/spring-boot/reference/actuator/metrics.html#actuator.metrics.registering-custom) en Spring Boot.
-- [ ] **Un viaje que cruza los dos programas.** La traza de una reserva sigue la de quien llama, llega hasta `travel` y enseña el SQL. Se guardan todas: con tan poco tráfico no hace falta escoger. Lecciones 21 y 22.
+- [ ] **Un viaje que cruza los dos programas.** La traza de una reserva sigue la de quien llama, llega hasta `travel` y enseña el SQL. Tu `application.yaml` dice que se guarden todas: con tan poco tráfico no hace falta escoger. Lecciones 21 y 22.
   - **A mano, con la documentación oficial:** [trazas](https://docs.spring.io/spring-boot/reference/actuator/tracing.html) y [el cliente HTTP](https://docs.spring.io/spring-boot/reference/io/rest-client.html) en Spring Boot.
-- [ ] **Aviso 1: el listado del lunes.** «Abrir la lista del día tarda una eternidad». Sale lo mismo que antes, en el mismo orden, con cuatro consultas como mucho. Lecciones 21 y 24.
+- [ ] **Aviso 1: el listado del lunes.** «Abrir la lista del día tarda una eternidad». Sale lo mismo que antes, en el mismo orden, y con la misma carga el p95 es al menos diez veces menor. Lecciones 21 y 24.
   - **A mano, con la guía de la academia:** la sección «Los cuatro avisos» y la [lección 24](https://andresfernandeznad.github.io/mi-academia/m/observabilidad-despliegue/diagnosticar-una-lentitud).
-- [ ] **Aviso 2: a las nueve se para todo.** «Cuando empieza la gente a reservar, no se puede ni mirar una visita». Con `travel` sin contestar, lo demás funciona y se reserva con una estimación. Y siguen sin caber dos en el mismo hueco. Lecciones 24 y 25.
+- [ ] **Aviso 2: a las nueve se para todo.** «Cuando empieza la gente a reservar, no se puede ni mirar una visita». Con la misma carga, ver una visita tarda menos de un segundo, y quien reserva recibe respuesta. Y siguen sin caber dos en el mismo hueco. Lecciones 24 y 25.
   - **A mano, con la guía de la academia:** la sección «Los cuatro avisos» y la [lección 25](https://andresfernandeznad.github.io/mi-academia/m/observabilidad-despliegue/llamar-a-otros-sin-caer).
-- [ ] **Aviso 3: se reinicia sola.** «Cada dos días desaparece un minuto, y nadie ha tocado nada». La memoria no crece con las peticiones, y un hueco reservado deja de ofrecerse al momento. Lección 26.
+- [ ] **Aviso 3: se reinicia sola.** «Cada dos días desaparece un minuto, y nadie ha tocado nada». Con dos minutos de carga, la memoria vuelve siempre al mismo suelo, y un hueco reservado deja de ofrecerse al momento. Lección 26.
   - **A mano, con la guía de la academia:** la sección «Los cuatro avisos» y la [lección 26](https://andresfernandeznad.github.io/mi-academia/m/observabilidad-despliegue/mirar-dentro-de-la-jvm).
-- [ ] **Aviso 4: la visita de madrugada.** «La urgencia de las doce y veinte me sale en la lista de ayer. En el ordenador de Marta salía bien». El listado de un día es el de ese día en Madrid, esté donde esté el servidor. Lección 3.
+- [ ] **Aviso 4: la visita de madrugada.** «La urgencia de las doce y veinte me sale en la lista de ayer. En el ordenador de Marta salía bien». Cada visita sale en la lista del día en que la hace el técnico, en el ordenador de Marta y en cualquier servidor. Lección 3.
   - **A mano, con la documentación oficial:** [`ZoneId`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/time/ZoneId.html) en Java.
 
 ### Los compruebas tú
@@ -154,6 +155,9 @@ Mientras tu `Dockerfile` no exista o no construya, usa uno suyo para poder mirar
 - [ ] **El panel y la alerta.** Un panel de Grafana que cabe en una pantalla contesta a si va bien, si lo nota la gente y por qué. Una alerta por un síntoma ha sonado cuando has provocado el aviso 2, y se ha callado sola. El panel está exportado en `oncall/dashboard.json`.
   - **A mano, con la guía de la academia:** la sección «El panel» y las lecciones [20](https://andresfernandeznad.github.io/mi-academia/m/observabilidad-despliegue/preguntar-a-las-metricas) y [23](https://andresfernandeznad.github.io/mi-academia/m/observabilidad-despliegue/objetivos-y-alertas).
   - **A mano, con la documentación oficial:** [reglas de alerta](https://grafana.com/docs/grafana/latest/alerting/alerting-rules/create-grafana-managed-rule/) en Grafana.
+- [ ] **Cuánta gente aguanta.** Has escrito una prueba de carga que contesta a una pregunta del operador, con los avisos ya arreglados: cuántas personas por segundo pueden mirar el listado y reservar antes de que el p95 pase de un segundo. `NOTAS.md` dice el número, qué se llena primero y en qué lo has visto.
+  - **A mano, con la guía de la academia:** la sección «La prueba de carga» y la [lección 30](https://andresfernandeznad.github.io/mi-academia/m/observabilidad-despliegue/cuanta-gente-aguanta).
+  - **A mano, con la documentación oficial:** [escenarios](https://grafana.com/docs/k6/latest/using-k6/scenarios/) en k6.
 - [ ] **La imagen que sale del pipeline.** Has borrado las imágenes de tu ordenador y has arrancado el sistema con las de `ghcr.io`, por su commit. También has visto el pipeline en rojo por un test que has roto a propósito, y que esa vez no se publicó nada.
   - **A mano, con la guía de la academia:** la sección «El pipeline».
 - [ ] **Una copia que se restaura.** Has borrado la base de datos entera y has vuelto a tener tus reservas a partir de una copia. `oncall/NOTAS.md` dice las órdenes y cuánto has tardado.
@@ -167,6 +171,9 @@ Mientras tu `Dockerfile` no exista o no construya, usa uno suyo para poder mirar
 - [ ] **Tu HelpDesk IA, en una dirección pública.** Solo si has hecho el módulo 1.5. Cualquiera puede abrirla, con datos inventados y una cuenta de demostración que no puede hacer daño. Si has hecho también el 2.1, con su pantalla.
   - **A mano, con la guía de la academia:** la sección «Tu HelpDesk IA» y las lecciones [6](https://andresfernandeznad.github.io/mi-academia/m/observabilidad-despliegue/la-web-en-produccion) y [28](https://andresfernandeznad.github.io/mi-academia/m/observabilidad-despliegue/una-direccion-publica).
   - **A mano, con la documentación oficial:** [desplegar una imagen](https://render.com/docs/deploying-an-image) en Render y [conectarse](https://neon.com/docs/connect/connect-from-any-app) en Neon.
+- [ ] **Lo que falla en el navegador de otros.** Solo si has hecho el módulo 2.1. Un error de la pantalla de tu HelpDesk IA llega al log del servidor con su versión y su ruta, una sola vez y sin datos personales. Has provocado uno, has llegado desde el aviso hasta la línea de tu código con el mapa de esa versión, y el mapa no está en la web.
+  - **A mano, con la guía de la academia:** la sección «Tu HelpDesk IA» y la [lección 29](https://andresfernandeznad.github.io/mi-academia/m/observabilidad-despliegue/errores-del-navegador).
+  - **A mano, con la documentación oficial:** [errores sin capturar](https://angular.dev/best-practices/error-handling) en Angular.
 - [ ] **Volver atrás, ensayado.** Con la dirección pública en marcha, has desplegado una versión con un cambio visible y has vuelto a la anterior. `NOTAS.md` dice cuántos minutos, y qué pasaría con una migración en medio. Sin dirección pública, hazlo con Compose y dos etiquetas.
   - **A mano, con la guía de la academia:** la [lección 17](https://andresfernandeznad.github.io/mi-academia/m/observabilidad-despliegue/volver-atras).
 - [ ] **La parte 1 es tuya.** La has escrito sin que una IA te diera el código ni la causa de los avisos.
@@ -189,7 +196,7 @@ docker compose up -d --build --wait
 ```
 
 - Hay un servicio llamado `travel` y otro que publica la API en el 8092. Los puertos se publican solo para tu ordenador (`127.0.0.1`), y el de PostgreSQL mejor no publicarlo.
-- La contraseña de la base de datos viene de `.env`, que Git no ve. `.env.example` sí se sube, con un valor inventado.
+- La contraseña de la base de datos viene de `.env`. Haz que Git no lo vea: la plantilla todavía no lo ignora. `.env.example` sí se sube, con un valor inventado.
 - `visits` tiene `healthcheck`, límite de memoria y se vuelve a levantar si se cae.
 - Arrancar `visits` con 768 MB va holgado. Con 512, mira qué pasa cuando trabaja de verdad.
 - El de la raíz del repositorio también usa el 8092 si dejaste `visits` en marcha fuera: páralo antes.
@@ -211,8 +218,11 @@ Pruébalo como el corrector: guarda la imagen de antes con otro nombre (`docker 
 Las dos imágenes se llaman `ghcr.io/<tu usuario en minúsculas>/helpdesk-ia-visits:<commit>` y `…/helpdesk-ia-travel:<commit>`.
 
 - Se ejecuta con cada `push` a tu rama y con cada `pull_request`. Solo el primero publica.
+- La orden `mvn` que pasa los tests está en `oncall.yml`, a la vista: es donde la busca el corrector.
 - Basta con las órdenes `docker login`, `docker build` y `docker push`. Si usas una acción que no sea de GitHub, con su commit entero.
 - La primera vez, GitHub crea los paquetes **privados**. Ábrelos desde tu perfil, en «Packages», y hazlos públicos en «Package settings».
+
+**Las actualizaciones.** Añade un `.github/dependabot.yml` para Maven, para los Dockerfile y para las acciones, con la [documentación](https://docs.github.com/en/code-security/concepts/supply-chain-security/about-dependabot-version-updates) delante. Cuando llegue la primera propuesta, no la juntes sin más: mira qué cambia, si el pipeline pasa y qué harías si el salto fuera de versión mayor.
 
 Este workflow es tuyo. El otro, `modulo-2-3.yml`, pide la corrección: no lo cambies.
 
@@ -222,6 +232,7 @@ Añade a tu `compose.yaml` un servicio con la imagen `grafana/otel-lgtm` y una v
 
 - Para ver el SQL dentro de las trazas, la dependencia de la lección 22.
 - `travel` ya sabe enviar las suyas: dale la misma variable.
+- Si cambias lo que recibe el constructor de `Travel`, `TravelTest` deja de compilar. Adáptalo sin cambiar lo que comprueba.
 - **El SMS.** `Confirmations` hace como que envía un SMS en otro hilo y tarda un segundo. Su línea de log lleva `visitId`, y nunca el teléfono.
 
 **Los logs, en el mismo panel.** Es opcional y cómodo: así pasas de una traza a sus logs con un clic. Hacen falta tres piezas, con la última versión de la dependencia, que va siempre como `-alpha`:
@@ -269,13 +280,18 @@ Para cada uno, **antes de abrir el código**, crea `oncall/incidents/1-listado.m
 5. **El arreglo,** en su *commit*.
 6. **El mismo dato, después.** La misma orden, con los mismos segundos.
 
-Estas son las reglas del negocio que el arreglo tiene que respetar:
+**Cuando tengas el informe escrito hasta la causa,** abre las reglas que el arreglo tiene que respetar. Antes no: cuentan parte de lo que pasa.
 
-- El listado dice lo mismo que hoy, por hora de inicio.
-- Si `travel` no contesta en **2 segundos** o contesta mal, se reserva igual, contando **30 minutos** de camino. Queda una línea de aviso, no un error para quien reserva. El navegador puede esperar un poco más, pero no siete segundos.
-- Un técnico nunca tiene dos visitas que se pisen, tampoco si veinte personas reservan a la vez. El que no cabe recibe un `409`.
-- Los huecos libres son los de **ahora**: si alguien acaba de reservar uno, ya no sale. Si guardas algo en memoria, que tenga un tope.
-- Un «día» es un día de Madrid. Cambiar la zona del contenedor no cuenta como arreglo.
+<details>
+<summary>Reglas del negocio. Ábrelas con el informe escrito</summary>
+
+- **Aviso 1.** El listado dice lo mismo que hoy, por hora de inicio. El corrector admite cuatro consultas como mucho, haya las visitas que haya.
+- **Aviso 2.** Si `travel` no contesta en **2 segundos** o contesta mal, se reserva igual, contando **30 minutos** de camino. Queda una línea de aviso, no un error para quien reserva. El navegador puede esperar un poco más, pero no siete segundos. Aumentar las conexiones no cuenta como arreglo.
+- **Aviso 2, y siempre.** Un técnico nunca tiene dos visitas que se pisen, tampoco si veinte personas reservan a la vez. El que no cabe recibe un `409`.
+- **Aviso 3.** Los huecos libres son los de **ahora**: si alguien acaba de reservar uno, ya no sale. Si guardas algo en memoria, que tenga un tope.
+- **Aviso 4.** Un «día» es un día de Madrid. Cambiar la zona del contenedor o la de Java al arrancar no cuenta como arreglo.
+
+</details>
 
 Para mirar dentro de Java, la lección 26 tiene la orden. El nombre del contenedor te lo da `docker compose ps`.
 
@@ -285,7 +301,26 @@ Seis gráficas como mucho: reservas por minuto y cómo acaban; peticiones, error
 
 La alerta avisa de algo que la gente nota. En `NOTAS.md`: la regla, por qué ese número y ese tiempo, y qué haría quien la reciba. Pruébala con el aviso 2 **sin** arreglar: recupera un momento la versión de antes, que para eso está su imagen.
 
+Encima de la alerta, escribe también el **objetivo** del que sale (lección 23): qué se mide, cuánto se pide y en qué plazo, y cuántas reservas pueden fallar al mes si lo cumples.
+
 En Grafana, «Export» guarda el panel en un fichero. Sin él, se pierde al borrar el contenedor.
+
+### La prueba de carga
+
+`load.mjs` sirve para provocar los avisos, pero tiene truco: cada persona espera su respuesta antes de pedir otra vez. Aquí escribes la tuya, `oncall/load/gente.js`, con k6, que no hace falta instalar. Desde `oncall`:
+
+```bash
+docker run --rm -i --network oncall_default grafana/k6 run - < load/gente.js
+```
+
+`oncall_default` es la red que crea Compose; `docker network ls` te dice su nombre si has puesto otro. Dentro de ella, la dirección es `http://visits:8092`.
+
+- **Decide el reparto** y escríbelo: cuántos miran el listado por cada uno que reserva. Las reservas, en días y técnicos distintos; un `409` no es un fallo de la prueba.
+- **Fija cuántas peticiones llegan por segundo,** no cuántas personas hay, y pon umbrales para el p95 y los errores.
+- **Súbelo por tramos hasta que no cumpla,** con el panel delante. Anota qué se ha llenado: CPU, conexiones, memoria o la propia herramienta (`dropped_iterations`).
+- **Repítela con una sola cosa cambiada,** por ejemplo el número de conexiones, y di si ha servido.
+
+El número vale para tu ordenador. Lo que enseñas es cómo lo has averiguado.
 
 ### Tu HelpDesk IA
 
@@ -295,13 +330,14 @@ Sobre tu código de los módulos 1.5 y 2.1. Une antes esa rama a `main`, si no l
 
 1. **Un Dockerfile más,** en la raíz de tu proyecto, con una etapa de Node que construye `frontend`, otra de Maven que construye `backend` y la final. Los ficheros de la web van en `src/main/resources/static` antes de empaquetar.
 2. **Las rutas de la pantalla:** si alguien recarga en una, se entrega `index.html`; un `404` de `/api` sigue siendo un `404`. Y la caché de la lección 6.
-3. **Prueba esa imagen en tu ordenador** con `--memory 512m`, que es lo que da el plan gratuito, y cárgala un rato.
+3. **Prueba esa imagen en tu ordenador** con `--memory 512m --cpus 0.1`, que es lo que da el plan gratuito, y cárgala un rato. Arrancar puede costarle minuto y medio: mejor saberlo ahora.
 4. **Publícala** en `ghcr.io` con un trabajo más en tu pipeline, para `linux/amd64`.
 5. **En Neon,** crea un proyecto en una región de Europa y copia los datos de conexión. La URL para Java empieza por `jdbc:postgresql://` y lleva `?sslmode=require`.
 6. **En Render,** un «Web Service» a partir de una imagen existente, con el plan gratuito y una región de Europa. Las variables van en «Environment». Tu programa tiene que escuchar en el puerto de la variable `PORT`.
-7. **Detrás de un proxy:** `server.forward-headers-strategy`, y comprueba en el navegador que la cookie de sesión sale como `Secure`.
+7. **Detrás de un proxy:** dile a Spring que lea sus cabeceras (lección 28), y comprueba en el navegador que la cookie de sesión sale como `Secure`.
 8. **Lo que no puede salir:** usuarios de prueba con contraseña conocida que puedan borrar cosas, datos de personas reales y Actuator. Crea una cuenta de demostración con el papel que menos puede.
-9. **Desplegar desde el pipeline:** Render da una dirección secreta que despliega la imagen que le digas ([*deploy hook*](https://render.com/docs/deploy-hooks)). Va en los secretos de GitHub, y el trabajo termina con una petición de verdad que compruebe que ha salido bien.
+9. **Desplegar desde el pipeline:** Render da una dirección secreta que despliega la imagen que le digas ([*deploy hook*](https://render.com/docs/deploy-hooks)). Va en los secretos de GitHub, y la imagen, en el parámetro `imgURL`. Render contesta en cuanto recibe el encargo, con la versión vieja aún en marcha. Por eso el trabajo pregunta cada pocos segundos hasta que tu programa diga el commit nuevo, con un límite de tiempo, y termina con una petición de verdad.
+10. **Los errores de la pantalla.** Un `ErrorHandler` tuyo los envía a una dirección de la API que también sirve sin haber entrado, con tamaño máximo y límite de intentos. Decide qué pasa con la protección CSRF del módulo 1.5. El mapa se genera sin enlazar y se guarda como artefacto del pipeline, con el commit: comprueba que no está en la imagen. Para probarlo, pon un fallo a propósito en un botón y quítalo después.
 
 Despertar puede llevar más de un minuto. Dilo en la portada de tu repositorio y abre la web antes de enseñarla.
 

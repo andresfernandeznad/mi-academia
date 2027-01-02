@@ -23,7 +23,7 @@
       "Las cookies no caben en la cabecera de la petición"
     ],
     "answer": 1,
-    "explanation": "El proxy quita el candado y pasa http. Con las cabeceras X-Forwarded-* y forward-headers-strategy, el programa sabe que fuera era https."
+    "explanation": "El proxy quita el candado y pasa http. Con las cabeceras X-Forwarded-* y la estrategia de Spring para leerlas, el programa sabe que fuera era https."
   },
   {
     "id": "una-direccion-publica-3",

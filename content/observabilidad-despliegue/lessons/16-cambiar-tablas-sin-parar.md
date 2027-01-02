@@ -5,7 +5,7 @@ minutes: 10
 sources:
   - https://martinfowler.com/bliki/ParallelChange.html
   - https://www.postgresql.org/docs/18/sql-altertable.html
-  - https://documentation.red-gate.com/fd/migrations-271585107.html
+  - https://documentation.red-gate.com/fd/flyway-ignore-migration-patterns-setting-277579002.html
 ---
 ## Por qué importa
 
@@ -40,6 +40,8 @@ create trigger members_split_name before insert on members
   for each row execute function members_split_name();
 ```
 
+Este solo cubre las altas. Si la versión antigua también **modifica** el nombre, lo nuevo se queda atrás: entonces el *trigger* tiene que mirar también los `update`.
+
 Un `not null` en una columna nueva sin valor por defecto impide insertar a la versión antigua. Va en el paso 3.
 
 **Y los bloqueos.** `ALTER TABLE` pide la tabla para él solo. Añadir una columna es instantáneo, pero si hay una consulta larga en marcha, espera; y mientras espera, **todos los demás esperan detrás**. Pon un límite (`set lock_timeout = '3s'`) y vuelve a intentarlo. En tablas grandes, los índices se crean con `create index concurrently` y las filas se rellenan por tandas.
@@ -56,4 +58,4 @@ Una IA te dará el `RENAME COLUMN` en un solo paso, porque es lo que le has pedi
 
 - [Martin Fowler: cambio en paralelo](https://martinfowler.com/bliki/ParallelChange.html)
 - [PostgreSQL: ALTER TABLE](https://www.postgresql.org/docs/18/sql-altertable.html)
-- [Flyway: migraciones](https://documentation.red-gate.com/fd/migrations-271585107.html)
+- [Flyway: qué migraciones desconocidas acepta](https://documentation.red-gate.com/fd/flyway-ignore-migration-patterns-setting-277579002.html)

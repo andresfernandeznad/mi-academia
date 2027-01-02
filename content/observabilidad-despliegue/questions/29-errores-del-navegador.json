@@ -1,0 +1,48 @@
+[
+  {
+    "id": "errores-del-navegador-1",
+    "type": "quiz",
+    "prompt": "El panel del servidor está en verde y las compras desde un móvil concreto han bajado a cero. ¿Qué es lo más probable?",
+    "options": [
+      "Que la página falla antes de llamar al servidor",
+      "Que el servidor contesta despacio a esos móviles",
+      "Que la base de datos ha perdido esas compras",
+      "Que las métricas del servidor llegan con retraso"
+    ],
+    "answer": 0,
+    "explanation": "Si no hay petición, el servidor no tiene nada que contar. Solo lo puede decir la propia página, o una métrica de negocio que baja."
+  },
+  {
+    "id": "errores-del-navegador-2",
+    "type": "find-the-bug",
+    "prompt": "Un error en un temporizador ha mandado 40.000 avisos en una hora, y el servicio de avisos se ha caído. Después, cada aviso fallido ha generado otro. ¿Qué línea provoca esto último?",
+    "code": "handleError(error: unknown): void {\n  console.error(error);\n  const message = String(error);\n  fetch('/api/client-errors', {\n    method: 'POST',\n    keepalive: true,\n    body: JSON.stringify({ message }),\n  }).catch((e) => this.handleError(e));\n}\n",
+    "answer": 8,
+    "explanation": "Si avisar falla, se avisa de ese fallo, que también falla. Ahí el catch no debe hacer nada. Lo de los 40.000 se arregla aparte: una vez cada error, y con un tope."
+  },
+  {
+    "id": "errores-del-navegador-3",
+    "type": "quiz",
+    "prompt": "¿Qué haces con los mapas del código (source maps) de la versión publicada?",
+    "options": [
+      "Publicarlos junto a la web, para que cualquiera pueda depurar",
+      "No generarlos, porque hacen la web más lenta para todos",
+      "Guardarlos con su commit, sin publicarlos",
+      "Generarlos de nuevo desde main cuando haga falta leer un error"
+    ],
+    "answer": 2,
+    "explanation": "Llevan tu código entero, así que no se publican. Y tienen que ser los de esa versión exacta: los de main de hoy señalarían otra línea."
+  },
+  {
+    "id": "errores-del-navegador-4",
+    "type": "open-answer",
+    "prompt": "Llega este aviso: «Cannot read properties of undefined (reading 'row')», ruta /pases/7/butacas, versión 3f9c2ab, 112 veces desde las 18:40. ¿Qué preguntas y en qué orden sigues?",
+    "answer": "Primero, a cuánta gente afecta: 112 avisos pueden ser una persona o cien. Miro si empezó con un despliegue: a las 18:40, ¿qué salió? Si la versión 3f9c2ab es nueva y la anterior no fallaba, vuelvo atrás y luego busco la causa. Para la causa, cargo el mapa de ese commit y obtengo fichero y línea, pido el pase 7 a la API y miro qué dato falta. Lo reproduzco en un test, lo arreglo y compruebo que en la versión nueva el aviso ya no sale.",
+    "criteria": [
+      "Distingue avisos de personas afectadas",
+      "Relaciona el comienzo con una versión y se plantea volver atrás",
+      "Usa el mapa de ese commit para llegar a la línea"
+    ],
+    "explanation": "El mismo orden que en el servidor: a quién afecta, qué cambió, parar el daño y después la causa."
+  }
+]

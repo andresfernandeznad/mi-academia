@@ -5,7 +5,7 @@
     "prompt": "«api» arranca antes de que la base de datos acepte conexiones, y falla una de cada tres veces. ¿Qué línea hay que cambiar?",
     "code": "services:\n  db:\n    image: postgres:18\n    healthcheck:\n      test: [\"CMD-SHELL\", \"pg_isready -h 127.0.0.1\"]\n  api:\n    build: api\n    depends_on:\n      db:\n        condition: service_started",
     "answer": 10,
-    "explanation": "service_started solo espera a que el contenedor exista. Con service_healthy espera a que el healthcheck diga que sí."
+    "explanation": "service_started solo espera a que el contenedor esté en marcha. Con service_healthy espera a que el healthcheck diga que sí."
   },
   {
     "id": "varios-contenedores-2",

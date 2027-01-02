@@ -39,7 +39,7 @@ void sell(…) {
 
 **Las etiquetas** (`channel`) parten un número en varios. Y ahí está el peligro: **cada combinación de valores es una serie distinta**, que se guarda entera y para siempre. `channel` tiene tres valores. `customerId` tiene cien mil, y tumba el sistema de métricas o su factura. Regla: solo etiquetas de las que puedas escribir la lista. Lo que es de una petición concreta va en el log o en la traza.
 
-**La media engaña.** Si 98 personas esperan 0,1 s y dos esperan 10, la media es 0,3 s y parece ir bien. Se mira el **percentil**: un p95 de 2 s significa que 95 de cada 100 tardan 2 s o menos, y que los otros cinco, más.
+**La media engaña.** Si 90 personas esperan 0,1 s y diez esperan 3, la media es 0,39 s y parece ir bien. Se mira el **percentil**: el p95 es 3 s, y dice lo que les pasa a los que peor lo tienen. Un p95 de 2 s significa que 95 de cada 100 tardan 2 s o menos, y que los otros cinco, más.
 
 Un percentil no se puede sumar ni promediar entre servidores. Por eso el programa manda un **histograma** (cuántas tardaron menos de 0,1 s, menos de 0,5…) y el p95 se calcula después. Spring no lo manda sin que lo pidas: `management.metrics.distribution.percentiles-histogram.http.server.requests: true`.
 

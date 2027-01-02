@@ -20,8 +20,10 @@ El programa del cine ya está en un servidor. Entre la persona que escribe la di
 **3. Quien está delante (proxy).** Recibe el `https`, quita el candado y pasa la petición a tu programa por `http`. Tiene una consecuencia que despista: tu programa cree que le hablan por `http` y que todo el mundo viene de la misma IP. Genera enlaces y redirecciones con `http://`, no marca las cookies como seguras y un límite de intentos por IP bloquea a todos a la vez. El proxy cuenta la verdad en cabeceras `X-Forwarded-*`, y Spring las usa si se lo dices:
 
 ```yaml
-server.forward-headers-strategy: framework
+server.request.header.forwarded.strategy: framework
 ```
+
+Antes de Spring Boot 4.2 se llamaba `server.forward-headers-strategy`, y así lo verás en muchos ejemplos.
 
 **Solo si hay un proxy que las pone él.** Si tu programa está expuesto directamente, cualquiera puede mentir en ellas.
 

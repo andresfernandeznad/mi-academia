@@ -28,15 +28,15 @@
   {
     "id": "mirar-dentro-de-la-jvm-3",
     "type": "quiz",
-    "prompt": "Una caché guarda por la dirección completa, que lleva «?t=» con la hora. ¿Qué consigue?",
+    "prompt": "Cada pantalla del vestíbulo que se conecta se apunta en una lista de «a quién aviso» de un componente único. Al desconectarse, nadie la borra. ¿Qué enseñará el segundo histograma?",
     "options": [
-      "Que los datos estén siempre recientes",
-      "Que se guarde todo y no se aproveche nada",
-      "Que cada persona tenga su propia copia",
-      "Que la caché caduque sola cada segundo"
+      "Más objetos de la clase de las pantallas que en el primero",
+      "Los mismos objetos, porque el recolector los quita al cerrar",
+      "Menos objetos, porque cada conexión sustituye a otra anterior",
+      "Solo más textos, porque la lista no ocupa memoria de Java"
     ],
-    "answer": 1,
-    "explanation": "La clave no se repite nunca: cero aciertos y una entrada más en cada petición. Es una fuga."
+    "answer": 0,
+    "explanation": "El componente único vive siempre y su lista las sigue señalando: para el recolector están en uso. Hay que quitarlas al desconectar."
   },
   {
     "id": "mirar-dentro-de-la-jvm-4",

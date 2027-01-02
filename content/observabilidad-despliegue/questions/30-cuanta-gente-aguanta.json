@@ -1,0 +1,53 @@
+[
+  {
+    "id": "cuanta-gente-aguanta-1",
+    "type": "quiz",
+    "prompt": "Una prueba con 20 usuarios que esperan cada respuesta dice: 2 segundos de media y 10 peticiones por segundo. El viernes llegan 30 personas por segundo. ¿Qué sabes?",
+    "options": [
+      "Que irá bien, porque 20 usuarios ya son bastantes",
+      "Que no dará abasto: atiende unas 10 por segundo y llegan 30",
+      "Que tardará 6 segundos, el triple que en la prueba",
+      "Nada, hasta que se repita con 30 usuarios a la vez"
+    ],
+    "answer": 1,
+    "explanation": "Veinte personas que esperan dos segundos hacen diez peticiones por segundo, y nunca más. Si llegan treinta, la cola crece sin parar: no son seis segundos, sino cada vez más."
+  },
+  {
+    "id": "cuanta-gente-aguanta-2",
+    "type": "quiz",
+    "prompt": "Al subir de 200 a 300 peticiones por segundo, el servidor sigue atendiendo 210 y el tiempo pasa de 40 ms a 6 s. ¿Qué haces?",
+    "options": [
+      "Anotar que aguanta 300, porque no ha dado errores",
+      "Poner otro servidor igual y repetir la misma prueba",
+      "Mirar en el panel qué se ha llenado al llegar a 210",
+      "Alargar la prueba hasta que el tiempo vuelva a bajar"
+    ],
+    "answer": 2,
+    "explanation": "El ritmo no sube y el tiempo se dispara: hay un tope en 210. Otro servidor no ayuda si lo que se ha llenado es la base de datos."
+  },
+  {
+    "id": "cuanta-gente-aguanta-3",
+    "type": "design-decision",
+    "prompt": "La prueba del estreno dice que se aguantan 300 compras por minuto, y se esperan 500 durante los primeros diez minutos. Quedan dos días. ¿Qué propones?",
+    "options": [
+      "Una sala de espera que deje pasar a 300 por minuto y diga cuánto falta",
+      "Cambiar la base de datos por otra más rápida antes del viernes",
+      "Más conexiones y más memoria, y repetir la prueba el viernes por la mañana",
+      "Avisar de que puede ir lento y estar todos conectados ese rato"
+    ],
+    "answer": 0,
+    "explanation": "Con dos días, lo que tiene menos riesgo es aceptar el límite y ordenarlo: los que pasan compran bien y los demás saben qué esperar. Subir recursos también es buena idea si ya sabes qué se llena y lo pruebas antes, no esa misma mañana. Cambiar la base de datos en dos días puede costar el estreno."
+  },
+  {
+    "id": "cuanta-gente-aguanta-4",
+    "type": "open-answer",
+    "prompt": "Un compañero entrega: «He lanzado 100 usuarios durante un minuto contra la portada desde mi portátil, con el programa en el mismo portátil. Media de 80 ms. Aguantamos 100 usuarios». ¿Qué le dices?",
+    "answer": "Que es un comienzo, pero no contesta a la pregunta. La portada no es lo que hace la gente: falta buscar y comprar, en su proporción. La media esconde a los que van peor: quiero el p95 y los errores. Cien usuarios que esperan respuesta se frenan solos si el servidor va lento: mejor fijar cuántas peticiones llegan por segundo. En el mismo portátil, la prueba y el programa se quitan la CPU. Y un minuto no enseña las fugas. Le propondría una pregunta concreta, por ejemplo 200 compras por minuto con el p95 por debajo de un segundo.",
+    "criteria": [
+      "Ve que la portada no representa lo que hace la gente",
+      "Pide percentil y errores, no la media",
+      "Explica el ritmo de llegada o que todo corre en el mismo ordenador"
+    ],
+    "explanation": "Casi todas las pruebas de carga que se entregan en un trabajo fallan en una de esas tres cosas."
+  }
+]

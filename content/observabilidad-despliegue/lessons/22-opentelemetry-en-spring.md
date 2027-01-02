@@ -42,16 +42,19 @@ OTEL_EXPORTER_OTLP_ENDPOINT=http://nombre-del-servicio:4318
 
 Spring la entiende desde la versión 4.1. El nombre del programa sale de `spring.application.name`.
 
-**4. Verlo todo mientras aprendes.** Guarda todas las trazas y envía las métricas cada diez segundos, no cada minuto:
+**4. Verlo todo mientras aprendes.** Guarda todas las trazas, en `application.yaml`, y envía las métricas cada diez segundos en vez de cada minuto, con una variable:
+
+```yaml
+management.tracing.sampling.probability: 1
+```
 
 ```text
-MANAGEMENT_TRACING_SAMPLING_PROBABILITY=1
 OTEL_METRIC_EXPORT_INTERVAL=10000
 ```
 
 **Dónde mirar en Grafana:** «Explore», arriba a la izquierda. Con la fuente Prometheus, las métricas. Con Tempo, las trazas: en «Search», elige tu servicio. Pulsa una y verás la cascada.
 
-**Si no llega nada,** ve por orden: ¿dice el log del programa adónde las envía?, ¿hay errores de exportación?, ¿resuelve ese nombre desde su contenedor?, ¿has esperado el intervalo? Sin la variable, el programa funciona igual y no envía trazas.
+**Si no llega nada,** ve por orden: ¿dice el log del programa adónde las envía?, ¿hay errores de exportación?, ¿resuelve ese nombre desde su contenedor?, ¿has esperado el intervalo? Sin la variable, el programa funciona igual y no envía trazas, pero las métricas lo intentan en `localhost:4318` y dejan un error en el log cada vez. Te pasará al arrancarlo fuera de Compose. Se apaga con `management.otlp.metrics.export.enabled: false` en ese arranque.
 
 **Los logs** no se mandan solos por esta vía: Spring los escribe en la salida estándar y necesitan una pieza más. En muchas empresas es la plataforma quien recoge esa salida.
 

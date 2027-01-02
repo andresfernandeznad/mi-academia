@@ -3,7 +3,7 @@
   "description": "Llevar un programa desde tu ordenador hasta quien lo usa, y saber qué le pasa: contenedores, pipeline, despliegues sin cortes, logs, métricas y trazas, y cómo encontrar la causa de una lentitud o una caída.",
   "project": {
     "brief": "proyectos/guardia-visitas/README.md",
-    "time": "unas 32 h",
+    "time": "unas 36 h",
     "tests": {
       "repo": "helpdesk-ia",
       "workflow": "modulo-2-3.yml",

@@ -33,6 +33,8 @@ CMD ["node", "main.js"]
 
 **El orden es la caché.** Docker reutiliza un paso si no ha cambiado él ni lo que copia. Cuando uno cambia, repite ese y todos los siguientes. Por eso se copia primero la lista de dependencias, se instalan, y **después** el código, que cambia cada día. Si copias todo de golpe, cada coma obliga a descargarlo todo.
 
+Ese `dist` funciona solo porque el build lo ha empaquetado todo dentro. Si tu programa carga bibliotecas al ejecutarse, la segunda etapa también necesita `node_modules`, sin las de desarrollo (`npm ci --omit=dev`).
+
 **Dos etapas.** La primera tiene compiladores y herramientas. La segunda parte de cero y solo se lleva el resultado. Pesa menos y hay menos que atacar: si alguien entra, no encuentra un compilador.
 
 **`.dockerignore`** dice qué no se envía a construir. Aquí: `node_modules`, `dist`, `.git`, `.env`. Sin él, un `COPY . .` mete en la imagen tus secretos y lo que compilaste ayer.

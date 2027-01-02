@@ -137,6 +137,9 @@ El proyecto es `oncall`; «tu HelpDesk IA» son los objetivos que se hacen sobre
 | Encontrar la causa de una lentitud o de un atasco, y demostrarla | `diagnosticar-una-lentitud`, `llamar-a-otros-sin-caer` | Proyecto: avisos 1 y 2, con su informe. Reto |
 | Encontrar una fuga de memoria en producción | `mirar-dentro-de-la-jvm` | Proyecto: aviso 3 |
 | Llevar una incidencia y escribir su informe | `llevar-una-incidencia` | Proyecto: «Los informes de los avisos». Reto |
+| Saber si un programa aguantará, y qué se llena primero | `cuanta-gente-aguanta` | Proyecto: «Cuánta gente aguanta» |
+| Enterarse de lo que falla en el navegador de la gente, y llegar a la línea | `errores-del-navegador` | Tu HelpDesk IA: «Lo que falla en el navegador de otros» |
+| Mantener al día bibliotecas, imágenes y acciones | `un-pipeline-seguro` | Proyecto: «El pipeline», con Dependabot |
 | Publicar una aplicación en internet, con HTTPS, y poder recuperar sus datos | `una-direccion-publica` | Tu HelpDesk IA: «En una dirección pública». Proyecto: «Una copia que se restaura» |
 
 **Fuera:** varias copias a la vez, Kubernetes, infraestructura como código, permisos y coste de la nube, en 2.4. Cortacircuitos y mensajes que no se pueden perder, en 3.2. El perfilado de CPU se enseña en 1.4. Administrar servidores Linux a fondo no es habitual en este puesto.
