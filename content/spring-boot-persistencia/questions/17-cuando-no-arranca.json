@@ -1,0 +1,49 @@
+[
+  {
+    "id": "cuando-no-arranca-1",
+    "type": "quiz",
+    "prompt": "Arranca con `Schema validation: wrong column type encountered in column [price] in table [parts]; found [numeric], but expecting [float(53)]`. ¿Qué haces?",
+    "options": [
+      "Una migración que pase la columna a `double precision`, que es lo que pide la entidad",
+      "Cambiar `ddl-auto` a `update`, que ajusta el tipo sin perder datos",
+      "Poner `ddl-auto=none`: las migraciones ya garantizan el esquema",
+      "Cambiar el campo de la entidad a `BigDecimal`, que es lo que corresponde a un precio"
+    ],
+    "answer": 3,
+    "explanation": "El aviso dice que no coinciden, no cuál de los dos está mal. Un precio en `numeric` es correcto: el error es el `double` de la entidad. Cambiar la tabla empeoraría los datos para contentar al código, y `none` solo quita el aviso."
+  },
+  {
+    "id": "cuando-no-arranca-2",
+    "type": "quiz",
+    "prompt": "Añades un segundo cliente de mensajes y deja de arrancar: `required a single bean, but 2 were found: smsSender, emailSender`. Los avisos urgentes van por SMS y los demás, por correo. ¿Qué haces?",
+    "options": [
+      "Decir en cada constructor cuál quiere, con `@Qualifier`",
+      "Marcar `smsSender` con `@Primary` y dejar los constructores como están",
+      "Quitar `@Component` de `emailSender` y crearlo con `new` donde haga falta",
+      "Pedir un `Optional<Sender>`, que admite cualquiera de los dos"
+    ],
+    "answer": 0,
+    "explanation": "Los dos son necesarios y cada clase quiere uno concreto: que lo diga. Con `@Primary`, arranca, y todo lo que no lo aclare saldrá por SMS, también los correos. Es correcto cuando de verdad hay uno por defecto."
+  },
+  {
+    "id": "cuando-no-arranca-3",
+    "type": "find-the-bug",
+    "prompt": "Arranca en los portátiles del equipo, y en el servidor dice que no encuentra un `SmsSender`. El servidor se arranca con el perfil `prod`. ¿En qué línea está el problema?",
+    "code": "@Configuration\npublic class SmsConfiguration {\n\n    @Bean\n    @Profile(\"!prod\")\n    SmsSender sender(SmsSettings settings) {\n        return new HttpSmsSender(settings);\n    }\n}",
+    "answer": 5,
+    "explanation": "`!prod` significa «en todos menos en `prod`». Alguien quiso evitar mensajes reales desde su portátil y lo puso al revés. Mirar qué perfil está activo, que sale en las primeras líneas del log, y buscar `@Profile` en el código lo enseña enseguida. El informe de `--debug` no lo dice."
+  },
+  {
+    "id": "cuando-no-arranca-4",
+    "type": "open-answer",
+    "prompt": "Un compañero lleva una hora con una aplicación que no arranca. Dice: «he puesto `allow-circular-references=true` y ya funciona, ¿lo subo?». ¿Qué le contestas?",
+    "answer": "Que no lo suba así. Le explico que el error avisaba de que dos servicios se necesitan mutuamente, y que esa propiedad no lo arregla: lo esconde, y además deja que uno de los dos exista a medio construir. Le pido ver qué usa cada uno del otro. Casi siempre es una parte pequeña que puede salir a una tercera clase, de la que dependen los dos, o un aviso que puede ser un evento. Si corre prisa, que lo arregle hoy en pequeño y no deje la propiedad puesta.",
+    "criteria": [
+      "Dice claramente que no se sube",
+      "Explica qué avisaba el error",
+      "Propone mirar qué necesita cada clase de la otra",
+      "Da un arreglo: una tercera clase o un evento"
+    ],
+    "explanation": "La respuesta útil no es «está mal», sino qué hacer con ello. Un ciclo casi siempre señala una responsabilidad que no es de ninguna de las dos clases."
+  }
+]

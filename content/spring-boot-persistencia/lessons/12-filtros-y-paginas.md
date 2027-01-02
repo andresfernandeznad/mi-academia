@@ -34,7 +34,7 @@ List<Visit> page(String address, Collection<VisitStatus> statuses,
 - Pide **una fila más** de las que vas a devolver: si llega, hay página siguiente.
 - Un `in` con una colección vacía no devuelve nada. Si no hay filtro de estado, pasa todos los estados.
 
-**Si los filtros son muchos,** esta consulta se vuelve ilegible y a PostgreSQL le cuesta elegir índice. Una [`Specification`](https://docs.spring.io/spring-data/jpa/reference/jpa/specifications.html) construye el `where` con las condiciones que hay de verdad.
+**Si los filtros son muchos,** esta consulta se vuelve ilegible y a PostgreSQL le cuesta elegir índice. Una [`Specification`](https://docs.spring.io/spring-data/jpa/reference/jpa/specifications.html) construye el `where` con las condiciones que hay de verdad: se usa en [Filtros que elige el usuario](https://andresfernandeznad.github.io/mi-academia/m/spring-boot-persistencia/filtros-dinamicos).
 
 **Cuándo usar SQL directo:**
 
@@ -52,7 +52,7 @@ No es JPA **o** SQL. Comprueba cada consulta importante con `EXPLAIN`, la haya e
 
 Devolver `Page<Visit>` con `PageRequest.of(n, 20)` por costumbre. Lanza además un `count` de toda la tabla en casi todas las páginas y salta filas con `OFFSET`: cuanto más lejos, más lento, y se repiten visitas si entran otras mientras tanto.
 
-Cuidado con mezclar en la misma transacción un `UPDATE` masivo y entidades ya cargadas: los objetos conservan los valores viejos.
+Cuidado con mezclar en la misma transacción un `UPDATE` masivo y entidades ya cargadas: los objetos conservan los valores viejos. Está en [Cambiar diez mil filas](https://andresfernandeznad.github.io/mi-academia/m/spring-boot-persistencia/cambios-masivos).
 
 ## Fuentes
 

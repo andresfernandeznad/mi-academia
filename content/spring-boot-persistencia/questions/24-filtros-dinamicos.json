@@ -1,0 +1,50 @@
+[
+  {
+    "id": "filtros-dinamicos-1",
+    "type": "find-the-bug",
+    "prompt": "Coordinación dice que en «del 3 al 5» nunca salen las visitas del día 5, salvo una que hay a medianoche. ¿En qué línea está el error?",
+    "code": "static Specification<Visit> between(LocalDate first, LocalDate last, ZoneId zone) {\n    Instant from = first.atStartOfDay(zone).toInstant();\n    Instant until = last.atStartOfDay(zone).toInstant();\n    return (visit, query, cb) -> cb.and(\n            cb.greaterThanOrEqualTo(visit.get(\"startsAt\"), from),\n            cb.lessThanOrEqualTo(visit.get(\"startsAt\"), until));\n}",
+    "answer": 3,
+    "explanation": "El límite es el comienzo del día 5, así que solo entra lo que empieza justo entonces. Tiene que ser el comienzo del día siguiente y compararse con «menor que». Sumar 24 horas en lugar de un día fallaría en los cambios de hora."
+  },
+  {
+    "id": "filtros-dinamicos-2",
+    "type": "quiz",
+    "prompt": "Ordenas por ciudad y paginas de 20 en 20. Una usuaria ve la misma visita en las páginas 1 y 2, y no encuentra otra. Nadie ha creado ni borrado nada. ¿Por qué?",
+    "options": [
+      "Hay muchas visitas de la misma ciudad y el orden entre ellas no está decidido",
+      "La segunda página se pidió con otro filtro y el `count` no coincidía",
+      "Falta `distinct`, y cada visita sale una vez por cada tarea que tiene",
+      "El índice de la ciudad está anticuado y hay que volver a crearlo"
+    ],
+    "answer": 0,
+    "explanation": "`order by city` no dice nada de los empates, y PostgreSQL puede resolverlos distinto en cada consulta. Con el `id` como segundo criterio, el orden es único. Con `distinct` el orden seguiría sin decidir los empates."
+  },
+  {
+    "id": "filtros-dinamicos-3",
+    "type": "quiz",
+    "prompt": "Llega `?sort=passwordHash`. La aplicación pasa el texto a `Sort.by` y responde 200, sin ese campo en el JSON. ¿Hay algún problema?",
+    "options": [
+      "No: el dato no aparece en la respuesta",
+      "Sí, pero solo de rendimiento: ese campo no tiene índice",
+      "Sí: el orden de los resultados da información del campo oculto",
+      "No, mientras el campo sea de solo lectura en la entidad"
+    ],
+    "answer": 2,
+    "explanation": "Quien puede ordenar por un campo puede comparar: crea un usuario con una contraseña conocida y mira si queda delante o detrás. Repitiéndolo se acota el valor. Por eso la lista de campos es cerrada, además de por el índice."
+  },
+  {
+    "id": "filtros-dinamicos-4",
+    "type": "open-answer",
+    "prompt": "Te piden un buscador con filtros combinables y el total de resultados arriba: «1.240 visitas». La tabla tiene 6 millones de filas. ¿Qué propones?",
+    "answer": "`Specification` con una condición por filtro, orden de una lista cerrada con `id` de desempate y tamaño de página limitado. Sobre el total, pregunto para qué se usa, porque contar exige recorrer todo lo que cumple el filtro en cada búsqueda. Si es para orientarse, propongo «más de 1.000», contando solo hasta mil, o no enseñarlo. Si de verdad hace falta exacto, lo mido con `EXPLAIN ANALYZE` en los filtros más usados antes de prometerlo. También miro qué combinaciones son frecuentes para crear índices para esas y no para todas.",
+    "criteria": [
+      "Filtros combinables con parámetros, no texto concatenado",
+      "Orden cerrado y con desempate",
+      "Cuestiona el coste y la utilidad del total",
+      "Da una alternativa al total exacto",
+      "Piensa en índices a partir del uso real"
+    ],
+    "explanation": "El total parece un detalle de la pantalla y es la parte más cara. Proponer «más de 1.000» suele contentar a todos."
+  }
+]

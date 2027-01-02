@@ -1,0 +1,36 @@
+[
+  {
+    "id": "ajustes-propios-1",
+    "type": "find-the-bug",
+    "prompt": "El servidor manda los SMS a la dirección de pruebas, aunque alguien puso la buena en el fichero. ¿Qué línea del código lo permite?",
+    "code": "@ConfigurationProperties(\"sms\")\n@Validated\nrecord SmsSettings(\n        @DefaultValue(\"http://localhost:9999\") URI endpoint,\n        @NotBlank String apiKey) {\n}\n\n# application-prod.properties\n# sms.enpoint=https://sms.example.com/v1",
+    "answer": 4,
+    "explanation": "El fichero dice `enpoint`, sin la `d`, y no corresponde a `endpoint`. Con `@NotNull` no habría arrancado y se vería en el despliegue. El valor por defecto convierte la errata en SMS que no llegan. La errata es la ocasión; lo que deja que pase es el valor por defecto."
+  },
+  {
+    "id": "ajustes-propios-2",
+    "type": "quiz",
+    "prompt": "El componente se llama `maxPerHour` y el prefijo es `sms`. ¿Con qué variable de entorno lo cambias en un servidor?",
+    "options": [
+      "`MAXPERHOUR`",
+      "`SMSMAXPERHOUR`",
+      "`SMS_MAXPERHOUR`",
+      "`SPRING_SMS_MAXPERHOUR`"
+    ],
+    "answer": 2,
+    "explanation": "El prefijo va delante, el punto pasa a `_` y los guiones desaparecen: `sms.max-per-hour` es `SMS_MAXPERHOUR`. Es la regla que documenta Spring Boot. `SMS_MAX_PER_HOUR` también funciona, y la verás a menudo."
+  },
+  {
+    "id": "ajustes-propios-3",
+    "type": "open-answer",
+    "prompt": "En una revisión ves cinco clases con `@Value(\"${billing.url}\")` y `@Value(\"${billing.token}\")`. Explica en unas líneas qué propones y por qué merece la pena.",
+    "answer": "Un `record BillingSettings` con `@ConfigurationProperties(\"billing\")` y `@Validated`, que pidan las clases que lo usan. Así, si falta el token, la aplicación no arranca y dice cuál falta, en vez de fallar en la primera factura. El nombre se escribe una vez y en los tests se crea con `new`. Si las cinco clases llaman a facturación, seguramente sobran cuatro: bastaría un solo cliente.",
+    "criteria": [
+      "Propone agrupar los ajustes en una clase",
+      "Menciona que el fallo aparece al arrancar",
+      "Da una ventaja más: tests, tipos o un solo sitio",
+      "Explica el motivo, no solo la norma"
+    ],
+    "explanation": "Un comentario de revisión se acepta cuando dice qué se evita. «No uses `@Value`» suena a manía; «así nos enteramos al desplegar» es una razón."
+  }
+]

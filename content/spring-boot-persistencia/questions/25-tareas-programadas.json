@@ -1,0 +1,50 @@
+[
+  {
+    "id": "tareas-programadas-1",
+    "type": "find-the-bug",
+    "prompt": "Con dos copias en marcha, algunos clientes reciben dos recordatorios. ¿Qué línea hay que sustituir?",
+    "code": "@Transactional\npublic int run() {\n    List<Visit> due = visits.findByDayAndRemindedAtIsNull(tomorrow());\n    for (Visit visit : due) {\n        outbox.save(new Reminder(visit.getId()));\n        visit.markReminded(clock.instant());\n    }\n    return due.size();\n}",
+    "answer": 3,
+    "explanation": "Las dos copias leen la misma lista antes de que ninguna confirme. Hay que reclamarlas al leer: un `UPDATE … RETURNING`, o un `SELECT … FOR UPDATE SKIP LOCKED`. Con `@Version` en `Visit`, una de las dos fallaría entera: no se repetiría, pero perderías su trabajo."
+  },
+  {
+    "id": "tareas-programadas-2",
+    "type": "quiz",
+    "prompt": "El proceso caduca presupuestos con `WHERE valid_until = current_date - 1`. El servidor estuvo apagado la noche del martes. ¿Qué pasa con los que vencían el lunes?",
+    "options": [
+      "Nada: el miércoles `current_date - 1` ya los incluye",
+      "Se quedan vigentes para siempre",
+      "Caducan el miércoles, con un día de retraso",
+      "Spring ejecuta al arrancar las tareas que se perdieron"
+    ],
+    "answer": 1,
+    "explanation": "La noche del martes trataba los del lunes, y la del miércoles ya solo mira los del martes. `valid_until < current_date AND status = 'OPEN'` describe lo que falta, sea de cuando sea. Spring no recupera ejecuciones perdidas."
+  },
+  {
+    "id": "tareas-programadas-3",
+    "type": "quiz",
+    "prompt": "Usas `pg_try_advisory_xact_lock` para que solo una copia envíe. Aun así, hoy se ha enviado dos veces. El reloj de una va 3 segundos atrasado y el envío tarda 1. ¿Qué ha pasado?",
+    "options": [
+      "El bloqueo se perdió al confirmar, y lo correcto es uno de sesión",
+      "La segunda empezó cuando la primera ya había terminado y soltado el bloqueo",
+      "`pg_try_advisory_xact_lock` solo funciona entre conexiones de la misma copia",
+      "Los dos recibieron `true` porque preguntaron en el mismo instante"
+    ],
+    "answer": 1,
+    "explanation": "El bloqueo evita que se ejecuten **a la vez**, no que se ejecuten las dos. Lo que evita repetir es una marca en los datos: cada visita avisada lo lleva apuntado, y el `where` la excluye."
+  },
+  {
+    "id": "tareas-programadas-4",
+    "type": "open-answer",
+    "prompt": "Heredas una tarea nocturna que recalcula los totales de los técnicos. Nadie sabe si funciona: no escribe nada en el log y no tiene tests. ¿Qué haces antes de tocar su lógica?",
+    "answer": "Primero la hago visible: que registre cuándo empieza, cuántos técnicos trata, cuánto tarda y si falla. Con dos noches sé si se ejecuta y a qué hora, y miro si la zona es la que esperan. Después la llamo desde un test con una base con datos y un `Clock` fijo, para fijar lo que hace hoy, esté bien o mal. Compruebo qué ocurre si la ejecuto dos veces seguidas y dos a la vez. Y pregunto a quien usa esos totales qué espera encontrar. Solo entonces cambio la lógica.",
+    "criteria": [
+      "Añade registro antes de cambiar nada",
+      "Comprueba que de verdad se ejecuta, y a qué hora",
+      "Escribe tests de lo que hace ahora",
+      "Prueba la repetición y la ejecución simultánea",
+      "Pregunta a quien usa el resultado"
+    ],
+    "explanation": "Una tarea silenciosa puede llevar meses sin funcionar. Saberlo cambia el trabajo: no es lo mismo mejorarla que ponerla en marcha por primera vez."
+  }
+]

@@ -6,7 +6,7 @@ Plataforma personal de aprendizaje: una PWA para estudiar en el móvil y practic
 
 ## Qué hace
 
-- **Roadmap** con 7 fases y 25 módulos. Tienen lecciones *Java esencial* (29), *Desarrollar con agentes* (27), *HTTP y APIs a fondo* (31), *Bases de datos* (25), *Spring Boot y persistencia* (15), *Concurrencia y JVM* (15), *Seguridad web* (15), *Angular moderno* (15), *Tests de verdad* (23), *Observabilidad y despliegue* (30) y *Nube e infraestructura* (31).
+- **Roadmap** con 7 fases y 25 módulos. Tienen lecciones *Java esencial* (29), *Desarrollar con agentes* (27), *HTTP y APIs a fondo* (31), *Bases de datos* (25), *Spring Boot y persistencia* (27), *Concurrencia y JVM* (15), *Seguridad web* (15), *Angular moderno* (15), *Tests de verdad* (23), *Observabilidad y despliegue* (30) y *Nube e infraestructura* (31).
 - **Lector de lecciones** pensado para el móvil, con modo claro, noche o según el sistema.
 - **Preguntas al final de cada lección**, con corrección inmediata: test, encuentra el fallo y decisión de diseño.
 - **Repaso espaciado diario** con el sistema Leitner: las preguntas vuelven según cómo te fueron.

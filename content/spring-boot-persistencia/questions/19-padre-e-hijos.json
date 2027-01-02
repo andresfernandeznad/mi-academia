@@ -1,0 +1,48 @@
+[
+  {
+    "id": "padre-e-hijos-1",
+    "type": "quiz",
+    "prompt": "La pantalla envía la lista completa de tareas y el servicio hace `visit.setTasks(newTasks)`. Con `orphanRemoval`, falla: `A collection with orphan deletion was no longer referenced by the owning entity instance`. ¿Cómo se arregla?",
+    "options": [
+      "Quitar `orphanRemoval`, que es incompatible con recibir una lista nueva",
+      "Cambiar la lista que ya tiene la visita: quitar las que no vienen y añadir las nuevas",
+      "Llamar a `taskRepository.deleteAll()` antes de asignar la nueva",
+      "Anotar la lista con `fetch = EAGER`, para que esté cargada al asignarla"
+    ],
+    "answer": 1,
+    "explanation": "Hibernate vigila la lista que él cargó. Si la cambias por otra, deja de saber qué hijos han salido. Hay que modificar la misma. Quitar `orphanRemoval` elimina el error y deja en la tabla las tareas que ya no están."
+  },
+  {
+    "id": "padre-e-hijos-2",
+    "type": "find-the-bug",
+    "prompt": "En una aplicación con Spring Boot 3.5 (Hibernate 6.6), esto responde en 15 ms con 30 visitas de prueba. En producción, con 200.000, se queda sin memoria. ¿Qué línea lo causa?",
+    "code": "public interface VisitRepository extends JpaRepository<Visit, UUID> {\n\n    @Query(\"\"\"\n            select v from Visit v\n            left join fetch v.tasks\n            where v.status = :status\n            order by v.startsAt\n            \"\"\")\n    List<Visit> page(VisitStatus status, Pageable page);\n}",
+    "answer": 5,
+    "explanation": "Hibernate 6 no sabe cargar una colección y paginar en la misma consulta: trae todas las visitas de ese estado con sus tareas y recorta en memoria. Primero la página de visitas; después, las tareas de esas visitas. Desde Hibernate 7.4 pone el límite en una subconsulta."
+  },
+  {
+    "id": "padre-e-hijos-3",
+    "type": "design-decision",
+    "prompt": "Cada visita guarda fotos: entre 0 y 300, y cada una con su fichero en otro servicio. ¿Cómo las modelas?",
+    "options": [
+      "`@OneToMany` en `Visit` con cascada y `orphanRemoval`, como las tareas",
+      "Solo `@ManyToOne` en `Photo`, y se consultan con su repositorio y un límite",
+      "Una columna `jsonb` en `visits` con la lista de direcciones"
+    ],
+    "answer": 1,
+    "explanation": "Una colección que puede ser grande no conviene tenerla en el padre: cualquiera que la toque carga las 300. Con el repositorio se piden de 20 en 20. Además, borrar una foto exige borrar el fichero, así que una cascada silenciosa no basta. El `jsonb` sería razonable si fueran pocas y nunca se buscaran por separado."
+  },
+  {
+    "id": "padre-e-hijos-4",
+    "type": "open-answer",
+    "prompt": "Un compañero ha arreglado «las tareas borradas que reaparecen» llamando a `taskRepository.delete(task)` justo después de quitarla de la lista. Funciona. ¿Lo aceptas o propones otra cosa?",
+    "answer": "Funciona, pero deja la regla en manos de quien se acuerde: cada sitio que quite una tarea tendrá que borrar también. Propongo `orphanRemoval = true` en la relación, que expresa lo que de verdad pasa: una tarea no existe fuera de su visita. Antes de ponerlo compruebo que ninguna tarea se mueve de una visita a otra, porque salir de la lista la borraría. Y pido un test que la quite, vuelva a leer la visita de la base y mire que no está.",
+    "criteria": [
+      "Reconoce que el arreglo funciona",
+      "Explica el riesgo de repetirlo en cada sitio",
+      "Propone `orphanRemoval` y dice por qué encaja",
+      "Pide un test que lea otra vez de la base de datos"
+    ],
+    "explanation": "Un test que solo mira el objeto en memoria habría pasado siempre: ahí la tarea ya no estaba. Hay que volver a cargarla."
+  }
+]

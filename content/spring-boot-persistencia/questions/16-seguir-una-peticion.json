@@ -1,0 +1,50 @@
+[
+  {
+    "id": "seguir-una-peticion-1",
+    "type": "find-the-bug",
+    "prompt": "Un método que reprograma visitas guarda la primera parte aunque la segunda falle. Solo `move` lleva `@Transactional`. Con un punto de interrupción dentro de `move`, esta es la pila, de la llamada más reciente a la más antigua. ¿Qué línea tendría que llevar delante un `TransactionInterceptor` y no lo lleva?",
+    "code": "VisitService.move(VisitService.java:58)\nVisitService.moveAll(VisitService.java:41)\nVisitService$$SpringCGLIB$$0.moveAll\nVisitController.moveDay(VisitController.java:33)\nDirectMethodHandle$Holder.invokeVirtual\nInvocableHandlerMethod.doInvoke\nDispatcherServlet.doDispatch",
+    "answer": 1,
+    "explanation": "`move` lo llama directamente `moveAll`, de la misma clase, sin pasar por el proxy. Si su `@Transactional` funcionara, entre las dos líneas aparecería `TransactionInterceptor`. La pila demuestra en diez segundos lo que leyendo el código se da por supuesto."
+  },
+  {
+    "id": "seguir-una-peticion-2",
+    "type": "quiz",
+    "prompt": "Una petición falla con una traza de 140 líneas. Empieza por `HttpMessageNotWritableException` y tiene tres `Caused by`. ¿Por dónde la lees?",
+    "options": [
+      "Por la primera línea, que es donde saltó el error y la que da nombre al problema",
+      "Por el último `Caused by`, y luego por la primera línea de vuestro paquete",
+      "Por la línea que más se repite, porque señala el bucle que lo provoca",
+      "Por el `Caused by` de en medio, que une el error de la base con el de la web"
+    ],
+    "answer": 1,
+    "explanation": "La primera excepción es el envoltorio más externo: dice dónde se notó. El último `Caused by` dice qué pasó, y la primera línea propia, quién lo pidió. Las demás líneas son de Spring y de Tomcat."
+  },
+  {
+    "id": "seguir-una-peticion-3",
+    "type": "quiz",
+    "prompt": "Al parar en el depurador y desplegar `visit`, el fallo desaparece: el técnico sale con su nombre. Sin depurador, vuelve a fallar. ¿Qué es lo más probable?",
+    "options": [
+      "El depurador ejecuta una versión compilada antes, sin el último cambio",
+      "Hay dos hilos, y la pausa da tiempo a que el otro termine de escribir",
+      "Al desplegarlo has cargado tú la relación, y el código no la carga",
+      "La transacción se confirma cada vez que el depurador se detiene en una línea"
+    ],
+    "answer": 2,
+    "explanation": "Mostrar un objeto llama a sus métodos, y eso carga la relación `LAZY`. Has cambiado lo que observabas. Mira el log del SQL en lugar de desplegar el objeto."
+  },
+  {
+    "id": "seguir-una-peticion-4",
+    "type": "open-answer",
+    "prompt": "Es tu primer día en una aplicación Spring que no conoces. Te piden averiguar por qué, al cancelar una visita, el hueco no queda libre. ¿Qué haces en las dos primeras horas?",
+    "answer": "Arranco la aplicación en local y reproduzco la queja con una petición, mirando la tabla antes y después. Echo un vistazo al mapa: dependencias, migraciones, propiedades y rutas. Busco la ruta de cancelar, pongo un punto de interrupción en el servicio y la repito. En la pila compruebo si hay transacción; en el log del SQL, qué sentencias salen y con qué valores. Comparo lo que se escribe con lo que debería. Cuando sepa qué sentencia falta o sobra, escribo un test que lo reproduzca antes de cambiar nada.",
+    "criteria": [
+      "Reproduce la queja antes de leer el código",
+      "Sigue una sola petición, no el proyecto entero",
+      "Mira el SQL real y el efecto en la tabla",
+      "Comprueba la transacción en la pila en vez de fiarse de la anotación",
+      "Acaba con un test que falla antes de arreglar"
+    ],
+    "explanation": "El orden importa: reproducir, seguir, comparar y probar. Quien empieza leyendo todo el código llega a la hora de comer con opiniones y sin datos."
+  }
+]

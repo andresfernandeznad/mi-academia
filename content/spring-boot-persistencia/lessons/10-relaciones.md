@@ -46,7 +46,7 @@ Antes de crearla, pregunta si la necesitas. Una lista sin límite que crece cada
 
 ## Error típico
 
-Poner `cascade = CascadeType.ALL` en un `@ManyToOne`. Incluye el borrado: eliminar una visita intenta eliminar también a su técnico. La cascada tiene sentido del padre hacia hijos que no existen sin él, como las líneas de una factura.
+Poner `cascade = CascadeType.ALL` en un `@ManyToOne`. Incluye el borrado: eliminar una visita intenta eliminar también a su técnico. La cascada tiene sentido del padre hacia hijos que no existen sin él, como las líneas de una factura. Ese caso está en [Un padre y sus hijos](https://andresfernandeznad.github.io/mi-academia/m/spring-boot-persistencia/padre-e-hijos).
 
 Las IA suelen generar los dos lados de todas las relaciones, con cascada. Se ve completo y trae bucles, consultas de más y borrados sorpresa. Empieza con un `@ManyToOne(fetch = FetchType.LAZY)` y añade solo lo que uses.
 

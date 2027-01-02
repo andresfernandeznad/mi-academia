@@ -1,0 +1,48 @@
+[
+  {
+    "id": "cambiar-un-campo-en-uso-1",
+    "type": "quiz",
+    "prompt": "Despliegue 1: la migración añade `duration_minutes`, rellena todas las filas y le pone `NOT NULL`. La prueba con una copia de la base de datos va bien. ¿Qué pasará al desplegar?",
+    "options": [
+      "Nada: todas las filas tienen valor y la restricción ya se cumple en la copia",
+      "La versión vieja fallará al crear visitas, porque no envía esa columna",
+      "La versión nueva no arrancará hasta que se apague la vieja",
+      "Las visitas creadas por la versión vieja se guardarán con un 0"
+    ],
+    "answer": 1,
+    "explanation": "La copia de la base de datos no tenía dos versiones escribiendo. La vieja no conoce la columna, la deja nula y PostgreSQL rechaza la fila. `NOT NULL` va en el segundo despliegue, cuando ya no quedan copias viejas."
+  },
+  {
+    "id": "cambiar-un-campo-en-uso-2",
+    "type": "find-the-bug",
+    "prompt": "Tras el segundo despliegue, que ya lee `duration_minutes`, hay 40 visitas sin duración. Todas se crearon la tarde del primer despliegue, mientras convivían las dos versiones. Esta es la migración del segundo. ¿Delante de qué línea falta un paso?",
+    "code": "-- V12: the new code reads duration_minutes\nALTER TABLE visits ADD CONSTRAINT visits_duration_ck\n    CHECK (duration_minutes > 0);",
+    "answer": 2,
+    "explanation": "Falta repetir el relleno al principio. La versión vieja creó esas 40 filas después del primero. El `CHECK` no las detecta: una comparación con nulo no es falsa, así que pasa. Terminar con `SET NOT NULL` habría avisado en el despliegue."
+  },
+  {
+    "id": "cambiar-un-campo-en-uso-3",
+    "type": "design-decision",
+    "prompt": "Un campo del JSON, `phone`, tiene que pasar a ser una lista, `phones`. Lo usan vuestra web y las aplicaciones de tres clientes. ¿Qué haces?",
+    "options": [
+      "Cambiar `phone` a lista y avisar por correo con un mes de antelación",
+      "Añadir `phones`, mantener `phone` con el principal y acordar una fecha para retirarlo",
+      "Crear `/v2/visits` con el cambio y mantener las dos versiones completas hasta que se pasen todos"
+    ],
+    "answer": 1,
+    "explanation": "Añadir no rompe a nadie, y cada cliente se cambia cuando puede. Una versión nueva entera sirve si hay muchos cambios a la vez; para uno, obliga a mantener todo por duplicado. Avisar con un mes no evita que, el día del cambio, fallen los que no llegaron."
+  },
+  {
+    "id": "cambiar-un-campo-en-uso-4",
+    "type": "open-answer",
+    "prompt": "Te piden renombrar `visits.notes` a `visits.public_notes`, porque se ha creado otra columna de notas internas. Un compañero ha preparado `ALTER TABLE … RENAME COLUMN` y el cambio en la entidad. ¿Qué comentas en la revisión?",
+    "answer": "Que el cambio es correcto al final, pero no en un solo despliegue: mientras conviven las dos versiones, la vieja busca `notes` y fallará cualquier lectura de visitas. Tampoco se podría volver atrás. Le propongo ampliar: añadir `public_notes`, rellenarla y escribir en las dos; después, leer de la nueva y repetir el relleno; luego, dejar de usar la vieja; y borrarla en otro despliegue, cuando ya nadie la mencione. También le planteo la opción barata: cambiar solo el nombre en Java con `@Column(name = \"notes\")`. Da la misma claridad en el código y no toca los datos.",
+    "criteria": [
+      "Señala que la versión vieja falla durante el despliegue",
+      "Señala que no se puede volver atrás",
+      "Propone los pasos: ampliar, cambiar, soltar y recortar",
+      "Se pregunta si compensa: el nombre en Java puede cambiar sin tocar la tabla"
+    ],
+    "explanation": "La mejor migración es la que no hace falta. Renombrar en Java cuesta una línea y cero riesgo; la tabla se cambia cuando cambia el dato, no el gusto."
+  }
+]

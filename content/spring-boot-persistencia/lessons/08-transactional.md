@@ -38,7 +38,7 @@ Spring no cambia tu método: pone delante un objeto intermediario, el **proxy**.
 
 `@Transactional(readOnly = true)` es para los métodos que solo leen: Hibernate no busca cambios que guardar. Si modificas una entidad ahí, el cambio **se pierde sin avisar**.
 
-**Mientras dura, ocupas una conexión** de las diez. Si dentro llamas a una web que tarda 20 segundos, bastan diez peticiones para dejar a las demás esperando. Lo lento, fuera.
+**Mientras dura, ocupas una conexión** de las diez. Si dentro llamas a una web que tarda 20 segundos, bastan diez peticiones para dejar a las demás esperando. Lo lento, fuera. Cómo se hace está en [Avisar cuando ya es verdad](https://andresfernandeznad.github.io/mi-academia/m/spring-boot-persistencia/despues-del-commit).
 
 ## Error típico
 

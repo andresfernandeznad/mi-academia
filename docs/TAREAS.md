@@ -123,6 +123,34 @@ Auditado el 2 de enero de 2027. «Proyecto» es la base de avisos y «taller», 
 
 No se practica aquí: el pool de conexiones, las consultas repetidas desde la aplicación y Testcontainers (1.3), paginar con cursor desde una API (1.1 y 1.3), y el servicio gestionado en la nube (2.4). Particionado, réplicas y ajuste de memoria o de *autovacuum* no entran: no son tareas habituales de este puesto.
 
+## 1.3 Spring Boot y persistencia
+
+Auditado el 2 de enero de 2027. «Proyecto» es la API de avisos con PostgreSQL y «taller», «El almacén que nadie mantiene».
+
+| Tarea en el trabajo | Lección | Práctica |
+| --- | --- | --- |
+| Entrar en una aplicación ajena y seguir una petición | 16 | Taller, el mapa |
+| Arreglar una aplicación que no arranca | 17 y 18 | Taller, los tres errores de arranque |
+| Configurar entornos y secretos | 1 y 18 | Proyecto y taller |
+| Añadir entidades, consultas y DTO | 3 a 7 y 10 | Proyecto y reto |
+| Encontrar y quitar consultas de más en un listado | 11 y 19 | Proyecto y taller, incidencia 1 |
+| Corregir una operación que se queda a medias | 8 y 9 | Taller, incidencia 2 |
+| Encontrar un cambio que se guarda sin querer | 6 | Taller, incidencia 3 |
+| Mantener una entidad con sus líneas | 19 | Taller, incidencia 4 |
+| Diagnosticar una aplicación colgada | 20 | Taller, incidencia 5 |
+| Llamar a otro sistema sin perder la coherencia | 23 | Taller, cambio 1 |
+| Buscador con filtros, orden y páginas | 12 y 24 | Proyecto y taller, cambio 2 |
+| Cambiar una columna en uso | 22 | Taller, cambio 3 |
+| Cambiar o importar muchas filas | 21 | Taller, incidencia 2 y cambio 4 |
+| Trabajo programado con varias copias | 25 | Taller, cambio 4 |
+| Ediciones a la vez y duplicados | 13 y 14 | Proyecto y reto |
+| Tests contra PostgreSQL | 15 | Proyecto y taller, tests propios |
+| Revisar un cambio de persistencia | 9, 10, 11 y 19 | Taller, la revisión |
+| Convivir con versiones antiguas y subir de la 3 a la 4 | 26 | Taller, el programa que se quedó atrás |
+| Leer y ampliar entidades heredadas | 27 | Taller, las entidades de otro |
+
+No se practica aquí: el envío garantizado de mensajes (3.2), las métricas del grupo de conexiones (2.3), los usuarios y permisos (1.5) ni los hilos virtuales (1.4). La caché de aplicación se ve en 3.2. La caché de segundo nivel, la herencia de entidades y Spring Batch no entran: se aprenden con la documentación cuando hacen falta.
+
 ## 2.2 Tests de verdad
 
 El proyecto es `compensations`; «tu HelpDesk IA» son los tres objetivos que se hacen sobre los módulos 1.3, 1.5 y 2.1.

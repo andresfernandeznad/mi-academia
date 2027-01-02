@@ -1,0 +1,50 @@
+[
+  {
+    "id": "despues-del-commit-1",
+    "type": "find-the-bug",
+    "prompt": "Con esto, los SMS solo salen si la visita se ha guardado. Pero `sms_sent_at` está siempre vacío, aunque el cliente los recibe. ¿Qué línea está incompleta?",
+    "code": "@Component\nclass SmsOnBooking {\n\n    @TransactionalEventListener\n    public void on(VisitBooked event) {\n        sms.send(event.visitId());\n        Visit visit = visits.findById(event.visitId()).orElseThrow();\n        visit.markSmsSent(clock.instant());\n        visits.save(visit);\n    }\n}",
+    "answer": 4,
+    "explanation": "El método se ejecuta después de confirmar, y los cambios en una entidad, también con `save`, se pierden sin error. Necesita una transacción propia: `@Transactional(propagation = Propagation.REQUIRES_NEW)`. Mejor aún, en un método de otro bean que solo apunte la hora, para no abrirla antes de enviar."
+  },
+  {
+    "id": "despues-del-commit-2",
+    "type": "quiz",
+    "prompt": "Un método `@Transactional` guarda la visita y, en la última línea, manda el SMS. ¿Por qué puede llegar un SMS de una visita que no existe?",
+    "options": [
+      "Porque Spring ejecuta las llamadas HTTP antes que las escrituras",
+      "Porque `save` no comprueba nada si no se llama a `flush`, y el SMS lo adelanta",
+      "Porque el `COMMIT` ocurre después de la última línea, y puede fallar",
+      "Porque el SMS se manda en otro hilo y llega antes que la respuesta"
+    ],
+    "answer": 2,
+    "explanation": "El proxy confirma cuando el método ha terminado. Ahí pueden saltar una restricción, un choque de versiones o un corte de red. Un `flush` antes reduce los casos, pero no los elimina."
+  },
+  {
+    "id": "despues-del-commit-3",
+    "type": "quiz",
+    "prompt": "La reserva se ha confirmado y el servicio de SMS no contesta. ¿Qué debe recibir quien ha reservado?",
+    "options": [
+      "Un 503, para que lo intente más tarde",
+      "Un 201 con la visita, y el aviso queda apuntado como pendiente",
+      "Un 201 con la visita, después de reintentar hasta que el SMS salga",
+      "Un 500, y se borra la visita para que todo quede como antes"
+    ],
+    "answer": 1,
+    "explanation": "La visita existe: un error le haría reservar otra. El aviso es secundario y se puede reintentar más tarde, si queda constancia. Reintentar dentro de la petición la deja esperando."
+  },
+  {
+    "id": "despues-del-commit-4",
+    "type": "open-answer",
+    "prompt": "Al cerrar una visita hay que avisar a facturación, que es otro sistema. Si se pierde un aviso, no se cobra. Un compañero propone `@TransactionalEventListener` con `@Async`. ¿Es suficiente?",
+    "answer": "No para esto. Evita avisar de visitas que no se cerraron y no bloquea la petición, pero entre confirmar y enviar el aviso solo existe en memoria. Si la aplicación se reinicia o facturación está caída, se pierde, y aquí perderlo es dinero. Propongo guardar el aviso como una fila en la misma transacción que cierra la visita, y un proceso que las envíe y las marque. Ese proceso puede enviar alguna dos veces, así que lleva el identificador de la visita para que facturación lo reconozca. Si se quiere empezar por algo más simple, al menos una columna `billed_at` y una revisión diaria de las que faltan.",
+    "criteria": [
+      "Reconoce lo que sí resuelve",
+      "Encuentra el hueco entre confirmar y enviar",
+      "Propone guardarlo en la misma transacción",
+      "Piensa en los duplicados",
+      "Relaciona la solución con lo que cuesta perder un aviso"
+    ],
+    "explanation": "La misma pregunta con un SMS de cortesía tendría otra respuesta. Cuánto te proteges depende de lo que cuesta perderlo."
+  }
+]

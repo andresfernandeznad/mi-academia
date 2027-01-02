@@ -239,6 +239,8 @@ Los tests oficiales de esta parte no vienen en tu copia, para que pienses primer
 
 Los tests no miran *open-in-view*: desactívalo tú al principio, como dice la lección 11. Este proyecto no usa perfiles, `Specification`, cambios masivos ni listas `@OneToMany`. Están en las lecciones porque te los encontrarás en casi cualquier proyecto. Tampoco hay usuarios: quién puede asignar un caso es del módulo de seguridad.
 
+Además, aquí amplías tu propio código. Arrancar una aplicación ajena, averiguar por qué va lenta o se cuelga, cambiar una columna en uso y revisar lo de otros se practican después, en el taller [El almacén que nadie mantiene](https://andresfernandeznad.github.io/mi-academia/m/spring-boot-persistencia/taller).
+
 ## Para tu portfolio
 
 Añade al README de tu repositorio un apartado propio con:
