@@ -47,7 +47,7 @@ Si sale vacío, las causas son dos: el `selector` no encaja con las etiquetas de
 
 ## Error típico
 
-Probar con `port-forward`, ver que va y concluir que el Service está bien. `port-forward` elige un pod y le habla directamente: no usa `targetPort` como lo usa el tráfico real, ni pasa por las reglas de red.
+Probar con `port-forward`, ver que va y concluir que el Service está bien. `port-forward` elige **un** pod y abre un túnel hasta él. Se salta el reparto entre las demás copias, las reglas de red, los nombres del clúster y la puerta de entrada.
 
 Una IA propone pronto reinstalar el DNS del clúster. Antes, los cuatro pasos: se tarda un minuto.
 

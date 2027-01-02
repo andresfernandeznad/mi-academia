@@ -6,7 +6,7 @@
     "options": [
       "El presupuesto tenía que ser de dos copias",
       "Faltaba una sonda de arranque en cada copia",
-      "El Service tarda un minuto en elegir otra copia",
+      "El programa no tenía una cuenta de servicio",
       "Las tres copias estaban en esa máquina"
     ],
     "answer": 3,
@@ -30,10 +30,10 @@
     "type": "quiz",
     "prompt": "«kubectl drain nodo-2» termina bien. ¿Qué falta después del mantenimiento?",
     "options": [
-      "Volver a desplegar los programas",
-      "Borrar y crear otra vez el nodo",
-      "«kubectl uncordon nodo-2», para que vuelva a aceptar pods",
-      "Nada: vuelve solo al encenderse"
+      "«kubectl rollout restart» de cada programa",
+      "«kubectl delete node nodo-2», para que se registre de nuevo",
+      "«kubectl uncordon nodo-2», para que acepte pods",
+      "Nada: vuelve a aceptar pods al encenderse"
     ],
     "answer": 2,
     "explanation": "Vaciar también lo marca como cerrado. Si se olvida, el clúster se queda con una máquina menos sin avisar."

@@ -49,5 +49,16 @@
     ],
     "answer": 1,
     "explanation": "El número del listado orienta; la decisión se toma en la base de datos, con su bloqueo o su restricción. Así el pico de visitas no le llega entero."
+  },
+  {
+    "id": "varias-copias-un-programa-5",
+    "type": "open-answer",
+    "prompt": "Un programa que siempre ha tenido una copia va a pasar a tres el lunes. ¿Qué buscas en su código, y cómo compruebas que no se te ha escapado nada?",
+    "answer": "Busco lo que guarda en su memoria o en su disco: mapas y variables que duran entre peticiones, sesiones, ficheros, contadores y límites, bloqueos de Java y tareas programadas. Para cada cosa decido si puede ser distinta en cada copia, si caduca o si se lleva a un sitio común. Para comprobarlo arranco tres en mi ordenador y hablo con cada una por su dirección: escribo en una y leo en las otras, entro en una y sigo en otra, y miro cuántas veces sale cada tarea. Lo dejo como test.",
+    "criteria": [
+      "Busca estado en memoria, en disco y tareas programadas",
+      "Prueba con varias copias, hablando con cada una por separado"
+    ],
+    "explanation": "Leer el código encuentra lo que sabes buscar. Arrancar tres copias encuentra lo demás."
   }
 ]

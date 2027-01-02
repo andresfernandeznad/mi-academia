@@ -4,7 +4,8 @@ title: "Ordenar sin destruir"
 minutes: 9
 sources:
   - https://opentofu.org/docs/language/modules/develop/refactoring/
-  - https://opentofu.org/docs/cli/import/
+  - https://opentofu.org/docs/language/import/
+  - https://opentofu.org/docs/language/resources/syntax/
 ---
 ## Por qué importa
 
@@ -60,4 +61,5 @@ Una IA que reordena ficheros casi nunca añade los `moved`. Mira el número de `
 ## Fuentes
 
 - [OpenTofu: mover recursos](https://opentofu.org/docs/language/modules/develop/refactoring/)
-- [OpenTofu: importar](https://opentofu.org/docs/cli/import/)
+- [OpenTofu: importar](https://opentofu.org/docs/language/import/)
+- [OpenTofu: quitar sin destruir](https://opentofu.org/docs/language/resources/syntax/)

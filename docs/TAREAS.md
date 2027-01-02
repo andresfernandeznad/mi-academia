@@ -179,19 +179,21 @@ El proyecto es `storm`; «tu HelpDesk IA» es el objetivo que se hace sobre el m
 | Tarea de trabajo | Se enseña | Se practica |
 | --- | --- | --- |
 | Decidir dónde se pone un sistema, y defenderlo con su coste | `que-es-la-nube`, `elegir-donde-va`, `cuanto-cuesta`, `cuando-se-cae-la-region` | Proyecto: «Dónde va y cuánto cuesta». Reto |
-| Averiguar por qué un pod no arranca o un servicio no contesta | `deployment-y-service`, `un-pod-que-no-arranca`, `un-servicio-que-no-contesta` | Proyecto: «Todo en pie», con siete fallos heredados, y «El fallo que no conoces». Reto |
+| Averiguar por qué un pod no arranca o un servicio no contesta | `deployment-y-service`, `un-pod-que-no-arranca`, `un-servicio-que-no-contesta` | Proyecto: «Todo en pie», con ocho fallos heredados, y «El fallo que no conoces». Reto |
 | Poner recursos y sondas con criterio | `cuanto-pide-y-cuanto-puede`, `tres-preguntas-a-cada-pod` | Proyecto: «Todo en pie» y «Cambiar de versión…». Reto |
 | Publicar una versión y volver atrás sin cortar a nadie | `cambiar-de-version-en-marcha` | Proyecto: «Cambiar de versión sin cortar a nadie». Reto |
 | Preparar un programa para varias copias: cachés, ficheros, sesiones y tareas programadas | `varias-copias-un-programa`, `una-sola-vez`, `un-almacen-de-ficheros` | Proyecto: «Varias copias, un solo programa». Tu HelpDesk IA. Reto |
 | Que aguante una máquina menos y una hora punta | `cuando-falta-una-maquina`, `crecer-con-la-gente` | Proyecto: «Se apaga una máquina», «Crece cuando llega la gente» y «El ensayo general». Reto |
 | Guardar datos sin perderlos, y entender lo que da una base de datos gestionada | `datos-dentro-del-cluster`, `una-base-de-datos-gestionada` | Proyecto: «Los datos siguen ahí» y «La nube, descrita» |
 | Cerrar pods, red y secretos, y dar a cada uno solo su permiso en el clúster | `configurar-en-kubernetes`, `cerrado-por-defecto` | Proyecto: «Cerrado por defecto» y «Quien despliega no puede todo». Reto |
-| Mantener varios entornos sin copiar ficheros | `un-sistema-varios-sitios`, `entrar-desde-fuera` | Proyecto: «Un mismo sistema, dos sitios» |
+| Mantener varios entornos sin copiar ficheros | `un-sistema-varios-sitios` | Proyecto: «Un mismo sistema, dos sitios» |
+| Exponer un programa con su nombre y HTTPS, y entender un `404` o un `503` de la puerta | `entrar-desde-fuera` | Proyecto: «La puerta de entrada, con Helm» |
+| Instalar, cambiar y deshacer un programa ajeno con Helm | `un-sistema-varios-sitios` | Proyecto: «La puerta de entrada, con Helm» |
 | Cambiar infraestructura descrita en ficheros sin destruir nada, y adoptar lo hecho a mano | `la-infraestructura-en-ficheros`, `cambiar-sin-destruir`, `el-estado-y-los-modulos` | Proyecto: «Nada se borra por sorpresa» y «La nube, descrita». Reto |
 | Revisar el plan de otra persona o de un agente | `leer-un-plan` | Proyecto: «El cambio de otra persona» y «Una cola, propuesta por un agente» |
-| Dar permisos mínimos y entender un «Access Denied» | `identidad-y-permisos`, `sin-claves-guardadas`, `redes-en-la-nube` | Proyecto: «Solo los permisos que hacen falta» |
+| Dar permisos mínimos y entender un «Access Denied» | `identidad-y-permisos`, `sin-claves-guardadas`, `redes-en-la-nube` | Proyecto: «Solo los permisos que hacen falta» y «Un “Access Denied”, visto y entendido» |
 | Encontrar lo que sobra en una factura | `cuanto-cuesta` | Proyecto: «La factura» |
 | Desplegar en un clúster desde un pipeline | `desplegar-desde-git` | Proyecto: «Un pipeline que lo pone en marcha» |
 | Leer el diagrama de un sistema ajeno | `colas-funciones-y-caches` | Proyecto: «Una cola, propuesta por un agente» |
 
-**Fuera:** una cuenta real de AWS, porque pide tarjeta: la imitación no cobra ni tarda como la de verdad, y la guía lo dice. Montar y actualizar un clúster de producción, mallas de servicios y operadores son de un equipo de plataforma. Argo CD y escribir *charts* de Helm se explican y no se practican. Las colas por dentro, en 3.2. Publicar en una dirección pública ya se hace en 2.3.
+**Fuera:** una cuenta real de AWS, porque pide tarjeta: la imitación no cobra ni tarda como la de verdad, y la guía lo dice. Montar y actualizar un clúster de producción, mallas de servicios y operadores son de un equipo de plataforma. Argo CD y escribir *charts* de Helm para otros se explican y no se practican. Los CronJob, los gestores de secretos y las direcciones firmadas se enseñan, y la guía no los pide. Las colas por dentro, en 3.2. Publicar en una dirección pública ya se hace en 2.3.

@@ -17,10 +17,10 @@
     "type": "quiz",
     "prompt": "Creas tres buckets con «count» y una lista. Quitas el segundo de la lista. ¿Qué dice el plan?",
     "options": [
-      "Solo borrar el segundo",
+      "Borrar el segundo, porque es el que has quitado",
       "Borrar y crear también el tercero, porque cambia su número",
-      "Borrar los tres",
-      "Nada, porque las listas no se siguen"
+      "Borrar los tres y crear dos, porque cambia el total",
+      "Nada, hasta que lo quites también del estado"
     ],
     "answer": 1,
     "explanation": "El tercero pasa a ser el segundo. Con «for_each» y nombres, cada uno tiene una dirección que no depende del orden."

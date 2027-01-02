@@ -21,19 +21,16 @@ Cada copia tiene su reloj. Las tres miran a la vez la misma lista, ven lo mismo 
 **3. Que se repartan el trabajo.** Cada copia **coge** unas cuantas filas, y las demás se las saltan. Es lo que mejor aguanta muchas:
 
 ```sql
-update reminders set taken_at = now()
-where id in (
-  select id from reminders
-  where sent_at is null
-    and (taken_at is null or taken_at < now() - interval '1 minute')
-  order by id limit 20
-  for update skip locked)
-returning id, phone;
+select id from reminders where sent_at is null
+order by id limit 20
+for update skip locked;
 ```
 
-`for update` bloquea las filas elegidas. `skip locked` hace que otra copia no espere: coge las siguientes. Después se envía, **ya fuera de la transacción**, y se marca `sent_at`.
+`for update` bloquea las filas elegidas mientras dura la transacción. `skip locked` hace que otra copia no espere: coge las siguientes.
 
-**¿Y si la copia muere entre coger y enviar?** Para eso está el minuto: pasado ese tiempo, otra puede volver a cogerlas. Tiene que ser bastante más que lo que tarda el envío, o dos copias lo harían a la vez.
+**El bloqueo dura lo que la transacción,** y no conviene tenerla abierta mientras se llama a alguien de fuera (1.4). Por eso, en esa misma transacción se deja escrito que esas filas ya tienen quien se ocupe, se confirma, y se envía después.
+
+**¿Y si la copia muere entre coger y enviar?** La fila diría para siempre que alguien se ocupa. Lo que se escribe tiene que **caducar**: no solo «cogida», sino desde cuándo. Pasado un plazo, otra puede volver a cogerla. Ese plazo tiene que ser bastante más que lo que tarda el envío, o dos copias lo harían a la vez.
 
 **Aquí hay una verdad incómoda.** Enviar y apuntar que has enviado son dos pasos en dos sistemas. Si mueres en medio, al volver no sabes si salió. Hay que elegir:
 

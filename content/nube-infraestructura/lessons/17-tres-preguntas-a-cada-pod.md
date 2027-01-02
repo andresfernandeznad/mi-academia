@@ -16,7 +16,7 @@ En 2.3 separaste *vivo* de *listo*. Kubernetes hace esas preguntas con **sondas*
 
 | Sonda | Pregunta | Si falla |
 | --- | --- | --- |
-| `startupProbe` | ¿Has terminado de arrancar? | Espera. Mientras, no pregunta las otras dos |
+| `startupProbe` | ¿Has terminado de arrancar? | Espera, sin preguntar las otras dos. Si agota sus intentos, lo mata |
 | `readinessProbe` | ¿Te mando gente? | Lo saca del reparto. **No lo mata** |
 | `livenessProbe` | ¿Estás colgado sin remedio? | **Lo mata** y empieza otro |
 

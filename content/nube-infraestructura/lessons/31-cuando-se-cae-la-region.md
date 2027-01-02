@@ -3,7 +3,7 @@ id: cuando-se-cae-la-region
 title: "Cuánto puedes perder y cuánto puedes tardar"
 minutes: 8
 sources:
-  - https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/disaster-recovery-dr-objectives.html
+  - https://docs.aws.amazon.com/wellarchitected/latest/framework/rel_planning_for_recovery_objective_defined_recovery.html
   - https://sre.google/sre-book/data-integrity/
 ---
 ## Por qué importa
@@ -61,5 +61,5 @@ Una IA propone varias nubes a la vez para no depender de una. Triplica el trabaj
 
 ## Fuentes
 
-- [AWS: objetivos de recuperación](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/disaster-recovery-dr-objectives.html)
+- [AWS: objetivos de recuperación](https://docs.aws.amazon.com/wellarchitected/latest/framework/rel_planning_for_recovery_objective_defined_recovery.html)
 - [Google SRE: cuidar de los datos](https://sre.google/sre-book/data-integrity/)

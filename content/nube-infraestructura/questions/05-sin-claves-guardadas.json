@@ -2,15 +2,15 @@
   {
     "id": "sin-claves-guardadas-1",
     "type": "quiz",
-    "prompt": "La confianza de un rol comprueba que el testigo lo firma GitHub y lleva «aud» de AWS, pero no mira el «sub». ¿Quién puede usar ese rol?",
+    "prompt": "La confianza de un rol comprueba que el testigo lo firma GitHub, y del «sub» solo pide que encaje con «repo:*». ¿Quién puede usar ese rol?",
     "options": [
-      "Nadie, porque AWS exige el «sub» siempre",
+      "Nadie, porque «repo:*» no es el nombre de un repositorio",
       "Quien sea administrador de tu organización de GitHub",
       "Solo los repositorios de tu organización",
       "Cualquier repositorio de GitHub, de cualquier persona"
     ],
     "answer": 3,
-    "explanation": "GitHub firma los testigos de todo el mundo. Lo que dice de quién es cada uno es el «sub»."
+    "explanation": "GitHub firma los testigos de todo el mundo, y todos empiezan por «repo:». Mirar el «sub» solo protege si se nombra el repositorio y la rama."
   },
   {
     "id": "sin-claves-guardadas-2",

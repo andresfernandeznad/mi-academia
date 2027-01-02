@@ -3,7 +3,7 @@
   "description": "Poner un sistema en la nube y que aguante el peor día: dónde va y cuánto cuesta, permisos y redes, Kubernetes de la avería al autoescalado, y una infraestructura escrita en ficheros que se cambia sin destruir nada.",
   "project": {
     "brief": "proyectos/tormenta-averias/README.md",
-    "time": "unas 34 h",
+    "time": "unas 36 h",
     "tests": {
       "repo": "helpdesk-ia",
       "workflow": "modulo-2-4.yml",

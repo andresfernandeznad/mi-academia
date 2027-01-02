@@ -39,7 +39,7 @@ AccessDenied: arn:…:role/recetas-app is not authorized to perform: s3:PutObjec
 on resource: arn:aws:s3:::recetas-fotos/12.jpg
 ```
 
-Quién, qué acción y sobre qué. Si los tres son los que esperabas, falta el `Allow`. Si el «quién» no es tu rol, el programa está usando otra identidad, y añadir permisos no servirá.
+Quién, qué acción y sobre qué. Si los tres son los que esperabas, falta el `Allow`. Si el «quién» no es tu rol, el programa está usando otra identidad, y añadir permisos no servirá. Para saber quién eres en una terminal: `aws sts get-caller-identity`. Algunos servicios, como S3, contestan solo «Access Denied»: entonces empieza por esa pregunta.
 
 **Señales de alarma al revisar:** `"*"` en la acción o en el recurso, `AdministratorAccess` en algo que no es una persona, y `iam:PassRole` o `iam:*`, que dejan darse más permisos a uno mismo.
 

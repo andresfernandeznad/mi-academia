@@ -36,7 +36,7 @@ permissions:
 }}
 ```
 
-Con `repo:*`, **cualquiera con una cuenta de GitHub puede desplegar en tu nube**. Con `repo:fogones/*`, cualquier repositorio de la empresa. Y una propuesta de cambio lleva otro `sub` (`…:pull_request`), así que la condición de la rama la deja fuera, que es lo que quieres. En los repositorios creados después del 15 de julio de 2026, el nombre lleva además dos números: `repo:fogones@123456/recetas@456789:ref:refs/heads/main`. Así, quien registre mañana un nombre que dejaste libre no hereda tus permisos.
+Al crear o cambiar el rol, AWS exige que mires el `sub`. Pero mirar no es acertar. Con `repo:*`, **cualquiera con una cuenta de GitHub podría desplegar en tu nube**. Con `repo:fogones/*`, cualquier repositorio de la empresa. Y una propuesta de cambio lleva otro `sub` (`…:pull_request`), así que la condición de la rama la deja fuera, que es lo que quieres. En los repositorios creados, renombrados o transferidos después del 15 de julio de 2026, el nombre lleva además dos números: `repo:fogones@123456/recetas@456789:ref:refs/heads/main`. Así, quien registre mañana un nombre que dejaste libre no hereda tus permisos.
 
 **Los secretos que sí existen** (la contraseña de la base de datos, la clave de un proveedor) van en un **gestor de secretos**. El programa los pide al arrancar con su rol. Así hay un solo sitio donde cambiarlos y un registro de quién los ha leído. Algunos servicios crean su contraseña y la cambian solos, sin que tú la veas: úsalo cuando exista.
 

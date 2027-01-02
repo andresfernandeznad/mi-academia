@@ -17,8 +17,8 @@
     "type": "quiz",
     "prompt": "¿Qué gana un equipo con un programa dentro del clúster que aplica lo que dice Git?",
     "options": [
-      "Que los despliegues no necesitan pruebas",
-      "Que se pueden editar los objetos a mano sin riesgo",
+      "Que un despliegue malo se deshace solo, sin que nadie mire",
+      "Que se puede editar un objeto a mano, y el cambio acaba en Git",
       "Que nadie de fuera necesita entrar, y lo que se aparte de Git se ve",
       "Que la base de datos vuelve atrás con un «revert»"
     ],

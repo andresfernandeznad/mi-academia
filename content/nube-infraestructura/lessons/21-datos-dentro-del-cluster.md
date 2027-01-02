@@ -23,14 +23,14 @@ El disco de un pod muere con él. Para que algo dure, se pide un **volumen**:
 ```yaml
 kind: StatefulSet
 spec:
-  serviceName: recipes-db
+  serviceName: search
   replicas: 1
   template:
     spec:
       containers:
-        - name: postgres
+        - name: search                      # el buscador de recetas
           volumeMounts:
-            - { name: data, mountPath: /var/lib/postgresql }
+            - { name: data, mountPath: /index }
   volumeClaimTemplates:
     - metadata: { name: data }
       spec:
@@ -38,7 +38,7 @@ spec:
         resources: { requests: { storage: 5Gi } }
 ```
 
-Se diferencia en tres cosas: el pod se llama siempre igual (`recipes-db-0`), vuelve con **su** disco, y **nunca hay dos a la vez con el mismo nombre**. Un Deployment, al cambiar de versión, arranca la copia nueva antes de quitar la vieja: dos PostgreSQL sobre los mismos ficheros los corrompen, o el segundo se niega a arrancar.
+Se diferencia en tres cosas: el pod se llama siempre igual (`search-0`), vuelve con **su** disco, y **nunca hay dos a la vez con el mismo nombre**. Un Deployment, al cambiar de versión, arranca la copia nueva antes de quitar la vieja: dos PostgreSQL sobre los mismos ficheros los corrompen, o el segundo se niega a arrancar.
 
 **La carpeta importa.** Cada imagen guarda sus datos en un sitio, que puede cambiar con la versión. Si montas el disco en otra carpeta, todo parece funcionar y los datos siguen muriendo con el pod. La prueba es una sola: escribe algo, borra el pod y mira si sigue.
 

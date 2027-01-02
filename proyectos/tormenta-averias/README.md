@@ -29,12 +29,13 @@ El operador es un supuesto y los datos son inventados. Los fallos que heredas so
 - [Docker](https://docs.docker.com/get-started/get-docker/) en marcha, con 6 GB de memoria para él y 12 GB de disco libres.
 - [kind](https://kind.sigs.k8s.io/docs/user/quick-start/#installation) 0.33 o superior, que hace clústeres dentro de Docker. Con una versión anterior, la imagen de Kubernetes es otra y puede faltar algo.
 - [kubectl](https://kubernetes.io/docs/tasks/tools/) 1.36 o superior, para hablar con ellos.
+- [Helm](https://helm.sh/docs/intro/install/) 4, para instalar un programa ajeno en el clúster.
 - [OpenTofu](https://opentofu.org/docs/intro/install/) 1.10 o superior. Si en tu trabajo usan Terraform, lo que aprendes vale igual.
 - [JDK 25](https://adoptium.net/temurin/releases/?version=25) y [Maven](https://maven.apache.org/install.html) 3.9 o superior.
 - Saber Spring Boot con una base de datos (módulo [1.3](https://andresfernandeznad.github.io/mi-academia/m/spring-boot-persistencia/proyecto)) y contenedores (módulo [2.3](https://andresfernandeznad.github.io/mi-academia/m/observabilidad-despliegue/proyecto)).
 - Un agente de código para la parte 2, el que prefieras. Mi Academia no usa ni paga ninguno.
 
-Cuenta con unas 34 horas.
+Cuenta con unas 36 horas.
 
 ## Cómo empezar
 
@@ -61,7 +62,7 @@ Si Git dice que `base` ya existe, sigue con la línea siguiente.
 | --- | --- |
 | `outages/` | El programa de las averías, con Spring Boot y su `Dockerfile`. Es el tuyo |
 | `k8s/` | Cómo lo dejó quien empezó la mudanza. Es el tuyo, y no funciona |
-| `cloud/` | La nube descrita en OpenTofu. Es el tuyo, menos `rehearsal_override.tf` y `by-hand.py` |
+| `cloud/` | La nube descrita en OpenTofu. Es el tuyo, menos `rehearsal_override.tf` y los dos ficheros `.py` |
 | `world/` | Lo que no es tuyo: quien envía los SMS, una nube prestada para las fotos y un pod con herramientas |
 | `sms/` | El programa de los SMS, en Node. Es de otra empresa: **no lo cambias** |
 | `load/` | Hace de gente que abre la página |
@@ -142,7 +143,7 @@ El corrector construye tu imagen, crea un clúster con **su** copia de `world/` 
 ### Los comprueban los tests
 
 - [ ] **Todo en pie.** Lo heredado arranca, contesta y no se reinicia solo. Lecciones 11 a 17.
-  - **A mano, con la guía de la academia:** la sección «Siete capas» y las lecciones [14](https://andresfernandeznad.github.io/mi-academia/m/nube-infraestructura/un-pod-que-no-arranca) y [15](https://andresfernandeznad.github.io/mi-academia/m/nube-infraestructura/un-servicio-que-no-contesta).
+  - **A mano, con la guía de la academia:** la sección «Ocho capas» y las lecciones [14](https://andresfernandeznad.github.io/mi-academia/m/nube-infraestructura/un-pod-que-no-arranca) y [15](https://andresfernandeznad.github.io/mi-academia/m/nube-infraestructura/un-servicio-que-no-contesta).
   - **A mano, con la documentación oficial:** [depurar pods](https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/) y [depurar un Service](https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/).
 - [ ] **Los datos siguen ahí.** Se borra el pod de la base de datos, vuelve otro y las averías no se han perdido. El programa se recupera sin que nadie lo reinicie. Lección 21.
   - **A mano, con la documentación oficial:** [StatefulSet](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/) y la página de [la imagen de PostgreSQL](https://github.com/docker-library/docs/blob/master/postgres/README.md#pgdata), que dice en qué carpeta guarda los datos la versión 18.
@@ -176,7 +177,7 @@ El corrector construye tu imagen, crea un clúster con **su** copia de `world/` 
 ### Los compruebas tú
 
 - [ ] **El cuaderno de averías.** `storm/NOTAS.md` tiene una línea por cada capa de «Todo en pie»: qué se veía, qué orden lo enseñó, la causa y el arreglo. Lo apuntaste mientras pasaba.
-  - **A mano, con la guía de la academia:** la sección «Siete capas».
+  - **A mano, con la guía de la academia:** la sección «Ocho capas».
 - [ ] **Dónde va y cuánto cuesta.** `storm/DECISION.md`, de una página: dos opciones descartadas y por qué, el coste al mes de la elegida hoy y en un mes con cuatro tormentas, cuánto se puede perder y cuánto tardar en volver, y qué haría cambiar la decisión. Lecciones 1, 2, 7, 8, 9 y 31.
   - **A mano, con la guía de la academia:** la sección «Dónde va» y la [lección 9](https://andresfernandeznad.github.io/mi-academia/m/nube-infraestructura/cuanto-cuesta).
   - **A mano, con la documentación oficial:** la [calculadora de precios](https://calculator.aws/) de AWS, o la del proveedor que elijas. No hace falta cuenta.
@@ -187,9 +188,14 @@ El corrector construye tu imagen, crea un clúster con **su** copia de `world/` 
 - [ ] **Un pipeline que lo pone en marcha.** `.github/workflows/storm.yml` pasa los tests, crea un clúster con kind, aplica `overlays/local`, espera a que esté listo y hace una petición. También comprueba `cloud/`. Lo has visto en rojo por un fallo puesto a propósito. Lección 30.
   - **A mano, con la guía de la academia:** la sección «El pipeline» y la [lección 30](https://andresfernandeznad.github.io/mi-academia/m/nube-infraestructura/desplegar-desde-git).
   - **A mano, con la documentación oficial:** [sintaxis de un workflow](https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax).
+- [ ] **La puerta de entrada, con Helm.** Has instalado en tu clúster un controlador de entrada con Helm, después de leer lo que iba a crear. Se entra por HTTPS a `https://averias.localhost:8443/api/outages?postcode=28013`, has cambiado un valor, has vuelto atrás, y has provocado y distinguido un `404` y un `503`. Lecciones 12 y 25.
+  - **A mano, con la guía de la academia:** la sección «La puerta» y la [lección 12](https://andresfernandeznad.github.io/mi-academia/m/nube-infraestructura/entrar-desde-fuera).
+  - **A mano, con la documentación oficial:** [HTTPRoute](https://gateway-api.sigs.k8s.io/api-types/httproute/) y [usar Helm](https://helm.sh/docs/intro/using_helm/).
+- [ ] **Un «Access Denied», visto y entendido.** Has probado el rol `storm-app` antes y después de tu cambio: una cosa que puede hacer y dos que ya no. `NOTAS.md` tiene el error y qué tres cosas miraste. Lección 4.
+  - **A mano, con la guía de la academia:** la sección «Los permisos» y la [lección 4](https://andresfernandeznad.github.io/mi-academia/m/nube-infraestructura/identidad-y-permisos).
 - [ ] **Quien despliega no puede todo.** Hay una cuenta de servicio `deployer` que puede cambiar el Deployment `outages` y mirar cómo va, pero no leer secretos ni entrar en otro espacio de nombres. Lo enseñas con cuatro preguntas a `kubectl auth can-i`. Lección 24.
   - **A mano, con la documentación oficial:** [RBAC](https://kubernetes.io/docs/reference/access-authn-authz/rbac/) y [comprobar permisos](https://kubernetes.io/docs/reference/access-authn-authz/authorization/).
-- [ ] **El ensayo general.** Con gente entrando, has apagado de golpe una máquina (`docker stop storm-worker2`), y `NOTAS.md` dice cuántas peticiones se perdieron, cuánto tardaron en volver las copias y en qué se diferencia de vaciarla con `drain`.
+- [ ] **El ensayo general.** Con gente entrando, has apagado de golpe la máquina donde **no** está la base de datos (`docker stop`), y `NOTAS.md` dice cuántas peticiones se perdieron y durante cuánto tiempo, cuándo volvió a haber las copias pedidas y en qué se diferencia de vaciarla con `drain`. Aquí sí se pierden: lo que importa es entender por qué y acotarlo.
   - **A mano, con la guía de la academia:** la sección «Que llegue la gente» y la [lección 22](https://andresfernandeznad.github.io/mi-academia/m/nube-infraestructura/cuando-falta-una-maquina).
 - [ ] **El fallo que no conoces.** Parte 2. Un agente ha metido una avería en el clúster sin decirte cuál, y la has encontrado mirando desde fuera.
   - **Con un agente:** mete el fallo, siguiendo el encargo de la sección «Parte 2».
@@ -202,16 +208,16 @@ El corrector construye tu imagen, crea un clúster con **su** copia de `world/` 
   - **A mano, con la documentación oficial:** [Spring Session con JDBC](https://docs.spring.io/spring-session/reference/configuration/jdbc.html).
 - [ ] **La parte 1 es tuya.** La has escrito sin que una IA te diera el YAML, el código ni la causa de los fallos.
   - **A mano, con la guía de la academia:** el párrafo «Qué haces a mano». Preguntar un concepto sí vale.
-- [ ] **Explícalo sin mirar.** En tres minutos y en voz alta, a alguien que no programa: qué pasa cuando se apaga una máquina en plena tormenta, y por qué nadie lo nota.
+- [ ] **Explícalo sin mirar.** En tres minutos y en voz alta, a alguien que no programa: qué pasa cuando se quita una máquina en plena tormenta, por qué nadie lo nota si se hace con orden, y qué se nota si se apaga de golpe.
   - **A mano, con la guía de la academia:** repasa antes la [lección 22](https://andresfernandeznad.github.io/mi-academia/m/nube-infraestructura/cuando-falta-una-maquina). Después, ciérralo todo.
 - [ ] **Publícalo en tu portfolio.** Tu repositorio, con tu propio README.
   - **A mano, con la guía de la academia:** sigue la sección «Para tu portfolio». El texto lo escribes tú: es lo que tendrás que defender.
 
 ## Parte 1: a mano
 
-### Siete capas
+### Ocho capas
 
-Lo heredado tiene siete fallos, uno debajo de otro. Arreglas uno y aparece el siguiente: es normal, y es el trabajo.
+Lo heredado tiene ocho fallos, uno debajo de otro. Arreglas uno y aparece el siguiente: es normal, y es el trabajo. Los dos últimos dan la misma queja.
 
 - Empieza siempre por `kubectl get pods`, y sigue por donde diga la lección 14.
 - **Una cosa cada vez,** y antes de cambiarla escribe en `storm/NOTAS.md` qué se veía y qué orden te lo dijo.
@@ -271,20 +277,22 @@ kubectl top pods        # dos minutos después
 kubectl get hpa -w
 ```
 
-Para vaciar una máquina y devolverla:
+**Vaciar una máquina.** Mira primero dónde está cada cosa. Vacía la que **no** tiene la base de datos: su disco vive en una máquina y no se muda, así que en la otra se quedaría en `Pending` hasta que vuelva. En la nube pasa lo mismo entre zonas, y es un buen motivo para no tener los datos ahí dentro.
 
 ```bash
-kubectl drain storm-worker2 --ignore-daemonsets --delete-emptydir-data
+kubectl get pods -o wide
+kubectl drain storm-worker2 --ignore-daemonsets --delete-emptydir-data     # o storm-worker
 kubectl uncordon storm-worker2
 ```
 
-Con dos máquinas que trabajan, al vaciar una las copias tienen que caber todas en la otra. Piensa qué regla de reparto lo permite y cuál lo impide.
+Con dos máquinas que trabajan, al vaciar una las copias tienen que caber todas en la otra. Y después de un cambio de versión tienen que seguir repartidas: compruébalo tres o cuatro veces, porque a veces sale bien por suerte. La lección 22 nombra los dos campos que lo arreglan, `matchLabelKeys` y `nodeTaintsPolicy`.
 
 ### Cerrar puertas
 
 - Cumplir *restricted* se comprueba sin romper nada: `kubectl label --dry-run=server --overwrite ns storm pod-security.kubernetes.io/enforce=restricted` dice qué pods no entrarían. Los de `world/` tampoco lo cumplen, y no son cosa tuya.
 - El usuario de la imagen de PostgreSQL es el 999. Con el disco tiene que poder él: busca `fsGroup`.
 - La contraseña heredada está en la historia de Git. Dala por conocida y pon otra.
+- Lo que quites de los ficheros no se borra solo del clúster con `apply`. Cuando dudes, borra el espacio de nombres `storm` y créalo otra vez: es lo que hace el corrector.
 - En tu capa local, el Secret sale de un fichero `.env` que Git no ve, con un `.env.example` al lado. **El corrector copia `.env.example` a `.env`** antes de aplicar.
 - Para la base de datos, comprueba las dos cosas: que `outages` sí llega y que `tools` no. `kubectl exec tools -- nc -zv -w 3 database 5432` tiene que fallar.
 
@@ -299,23 +307,68 @@ storm/k8s/
 
 Cuando las tengas, `storm/k8s` ya no lleva un `kustomization.yaml` propio.
 
-**En producción,** la base de datos y las fotos las pone la nube, y los secretos, un gestor: la capa solo nombra el Secret `database`. Si la base de datos del clúster sobra ahí, puedes quitarla o no, pero dilo en `NOTAS.md`. La imagen es `ghcr.io/<tu usuario>/helpdesk-ia-outages` con un commit entero como etiqueta, aunque todavía no la hayas publicado. La entrada, un Gateway con su HTTPRoute, o un Ingress. El nombre del dominio y el de la clase, invéntalos: esa capa no se aplica.
+Lo que cambia entre sitios va en la capa; los Deployment enteros, solo en la base.
+
+**En producción,** la base de datos y las fotos las pone la nube, y los secretos, un gestor: la capa solo nombra el Secret `database`. Si la base de datos del clúster sobra ahí, puedes quitarla o no, pero dilo en `NOTAS.md`. La imagen es `ghcr.io/<tu usuario>/helpdesk-ia-outages` con un commit entero como etiqueta, aunque todavía no la hayas publicado. La entrada, un Gateway con su HTTPRoute, o un Ingress, con su certificado. El nombre del dominio y el de la clase, invéntalos: esa capa no se aplica. La que sí aplicas está en la sección siguiente.
 
 `kubectl kustomize storm/k8s/overlays/prod` enseña lo que saldría. Léelo entero una vez.
+
+### La puerta
+
+Un Gateway o un Ingress no hacen nada sin un controlador. Instalas [Traefik](https://github.com/traefik/traefik-helm-chart), que es libre, con su *chart* de Helm.
+
+**1. Los tipos nuevos.** Gateway API no viene con Kubernetes:
+
+```bash
+kubectl apply --server-side -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.7.0/standard-install.yaml
+```
+
+**2. Un certificado propio,** para `averias.localhost`:
+
+```bash
+openssl req -x509 -newkey rsa:2048 -nodes -days 30 -subj "//CN=averias.localhost" \
+  -addext "subjectAltName=DNS:averias.localhost" -keyout averias.key -out averias.crt
+kubectl create namespace traefik
+kubectl -n traefik create secret tls averias-tls --cert=averias.crt --key=averias.key
+```
+
+La clave no va a Git. Fuera de Windows, escribe `/CN=` con una sola barra.
+
+**3. Los valores** van en `storm/k8s/traefik.yaml`, y los escribes tú. La lista completa está en el [`values.yaml`](https://github.com/traefik/traefik-helm-chart/blob/v43.4.0/traefik/values.yaml) del *chart*. Hacen falta cuatro cosas: encender el proveedor de Gateway API; añadir al Gateway una entrada HTTPS en el puerto 8443, con tu nombre y tu certificado; dejar que se enganchen rutas de otros espacios de nombres; y que el Service sea `ClusterIP`, porque aquí no hay nube que dé un balanceador.
+
+**4. Lee antes de instalar:**
+
+```bash
+helm template traefik oci://ghcr.io/traefik/helm/traefik --version 43.4.0 -n traefik -f storm/k8s/traefik.yaml | less
+helm install traefik oci://ghcr.io/traefik/helm/traefik --version 43.4.0 -n traefik -f storm/k8s/traefik.yaml --wait
+```
+
+Apunta qué permisos pide en el clúster, y si te parecen razonables.
+
+**5. Tu ruta.** Un HTTPRoute en el espacio `storm`, enganchado a `traefik-gateway`, que manda `/api` a `outages`. Para entrar:
+
+```bash
+kubectl -n traefik port-forward svc/traefik 8443:443
+curl --cacert averias.crt 'https://averias.localhost:8443/api/outages?postcode=28013'
+```
+
+**6. Rómpelo y léelo.** Pide una ruta que no existe. Después deja `outages` a cero copias (quita antes el autoescalado) y pide la buena. Cada error dice algo distinto: apunta cuál es cuál y dónde lo verías sin el navegador (`kubectl describe httproute`).
+
+**7. Cambia y vuelve.** Pon dos copias de Traefik en tus valores, `helm upgrade`, mira `helm history` y haz `helm rollback`. ¿Qué dice ahora tu fichero, y qué hay en el clúster?
 
 ### La nube
 
 `cloud/` describe lo que el operador **ya tiene** en AWS. Para verlo, levanta la imitación en tu ordenador y crea lo que había:
 
 ```bash
-docker run -d --name cloud -p 127.0.0.1:5000:5000 motoserver/moto:5.2.7
+docker run -d --name cloud -p 127.0.0.1:5000:5000 -e INITIAL_NO_AUTH_ACTION_COUNT=1000000000 motoserver/moto:5.2.7
 cd storm/cloud
 tofu init
 tofu apply                                  # crea lo que ya había: léelo antes de decir que sí
 docker exec -i cloud python - < by-hand.py  # lo que alguien hizo a mano
 ```
 
-La base de datos tarda algo más de un minuto. Haz un commit y, **desde aquí, tu trabajo es cambiar los ficheros**, mirar el plan y aplicar solo cuando diga lo que quieres.
+En un Mac, el puerto 5000 puede tenerlo «Receptor AirPlay»: se apaga en Ajustes. La base de datos tarda algo más de un minuto. Haz un commit y, **desde aquí, tu trabajo es cambiar los ficheros**, mirar el plan y aplicar solo cuando diga lo que quieres.
 
 **Antes del primer commit,** mira qué ficheros ha dejado `tofu` en la carpeta y cuáles no pueden ir a Git. `.terraform` ya se ignora.
 
@@ -330,6 +383,7 @@ Cosas que conviene saber:
 
 - **Nacho se conectaba desde casa** a la base de datos abierta. Ya no va a poder. En `NOTAS.md`, di cómo entrará.
 - **El tamaño.** La base de datos atiende unas pocas consultas por segundo, y tu caché para el golpe. Una `db.t4g.medium` sobra para empezar. El disco puede crecer, pero no encoger.
+- **Versiones.** Di cuál del proveedor de AWS usas: sin eso, el mismo código hará otra cosa dentro de un mes.
 - **El estado en S3.** Descríbelo en tu código (bucket `operator-tofu-state`). Aquí no se usa: `rehearsal_override.tf` lo deja en tu disco.
 - **Una regla de red siempre sale como pendiente** en la imitación, porque devuelve el grupo con el número de cuenta delante. Es un defecto suyo; el corrector lo sabe.
 - **Si se para el contenedor `cloud`, lo olvida todo.** Borra `terraform.tfstate*`, recupera los ficheros del principio con `git stash` o `git worktree` y vuelve a crear lo que había.
@@ -340,6 +394,15 @@ Cosas que conviene saber:
 
 - El programa guarda fotos, las lee y tiene que saber si una no existe. No borra nada ni toca las exportaciones, que llevan datos de clientes.
 - El pipeline solo actualiza el servicio: con las acciones `ecs:UpdateService` y `ecs:DescribeServices` sobre `arn:aws:ecs:eu-south-2:*:service/storm/outages` basta. Si en tu decisión eliges otro sitio, explica en `NOTAS.md` qué cambiaría, pero deja este.
+- **Compruébalo como si fueras el programa.** `as-role.py` toma prestado un rol e intenta una cosa. Hazlo primero con lo heredado, y te llevarás un susto:
+
+```bash
+docker exec -i cloud python - storm-app put operator-storm-photos 9.jpg < as-role.py
+docker exec -i cloud python - storm-app delete operator-storm-exports 2026-11.csv < as-role.py
+docker exec -i cloud python - storm-app get operator-storm-photos no-existe.jpg < as-role.py
+```
+
+  Después de tu cambio, la segunda tiene que decir «Access Denied», y la tercera, que no existe. Quita un momento `s3:ListBucket` y mira en qué se convierte la tercera.
 - La confianza nombra tu repositorio y tu rama `main`. Mira el formato que le toca: depende de cuándo se creó el repositorio.
 
 ### Dónde va
@@ -437,7 +500,7 @@ La parte de IA puede quedarse apagada.
 
 Encuentra la causa desde fuera, sin `kubectl diff` contra tus ficheros. Escríbela en `NOTAS.md` y compara. Si te ha durado menos de diez minutos, pide otra que no deje ningún pod en rojo.
 
-**Una cola para los SMS.** Encárgale a otra sesión que añada a `cloud/`, en una rama, una cola para los SMS, otra para los que fallen y el permiso para que `storm-app` envíe. Antes, decide tú y dáselo por escrito: cuántos intentos, cuánto se guardan los fallidos, quién puede leer. La imitación necesita `sqs = "http://localhost:5000"` en sus direcciones: que lo ponga en otro fichero, no en `rehearsal_override.tf`. El programa no cambia todavía: eso es del módulo 3.2.
+**Una cola para los SMS.** Encárgale a otra sesión que añada a `cloud/`, en una rama, una cola para los SMS, otra para los que fallen y el permiso para que `storm-app` envíe. Antes, decide tú y dáselo por escrito: cuántos intentos, cuánto se guardan los fallidos, quién puede leer. El programa no cambia todavía: eso es del módulo 3.2.
 
 Después revisa el plan, no el resumen: si crea algo que no pediste, si algún permiso lleva un asterisco, si los mensajes se cifran, si hay etiqueta de proyecto. `NOTAS.md` dice qué has cambiado de lo que propuso y por qué.
 
@@ -445,7 +508,7 @@ Después revisa el plan, no el resumen: si crea algo que no pediste, si algún p
 
 **Una cuenta de verdad.** Abrir una en AWS pide una tarjeta, y aquí el coste es cero. La imitación no cobra, no comprueba todo lo que comprueba AWS y no tarda lo que tarda. Si en tu trabajo te dan acceso, lo primero es el aviso de gasto y mirar el plan dos veces.
 
-Tampoco se practica montar y actualizar un clúster de producción, una malla de servicios, escribir un *chart* de Helm para otros ni Argo CD: las lecciones 25 y 30 te dicen cuándo hacen falta. Las colas, por dentro, son del módulo 3.2. La página no pide entrar: es pública a propósito. Y `POST` y `PUT` no comprueban quién llama, así que no se podría publicar tal cual; cómo se cierra es el módulo 1.5.
+Tampoco se practica montar y actualizar un clúster de producción, una malla de servicios, escribir un *chart* de Helm para otros ni Argo CD: las lecciones 25 y 30 te dicen cuándo hacen falta. Instalar y cambiar un *chart* ajeno, sí. Las colas, por dentro, son del módulo 3.2. La página no pide entrar: es pública a propósito. Y `POST` y `PUT` no comprueban quién llama, así que no se podría publicar tal cual; cómo se cierra es el módulo 1.5.
 
 ## Para tu portfolio
 
@@ -453,7 +516,7 @@ Crea `storm/README.md` con:
 
 1. **El problema** en dos frases: una página que se caía justo la noche en que hacía falta.
 2. **Un dibujo** del sistema, con qué hay en cada máquina.
-3. **La prueba:** la tabla de peticiones perdidas al cambiar de versión, al vaciar una máquina y al apagarla de golpe, antes y después.
+3. **La prueba:** la tabla de peticiones perdidas al cambiar de versión, al vaciar una máquina y al apagarla de golpe, antes y después de tus cambios.
 4. **Un fallo contado entero,** de la queja al arreglo.
 5. **La decisión,** resumida, con su coste al mes y cuánto sale por cliente.
 6. **Cómo trabajaste con el agente:** qué avería te puso, cuánto tardaste y qué le corregiste a su cola.

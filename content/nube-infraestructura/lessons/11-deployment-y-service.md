@@ -70,6 +70,8 @@ kubectl rollout status deploy/recipes
 
 **La imagen.** En el clúster no está lo que construyes en tu ordenador: la descarga cada nodo de un registro. Con `:latest`, además, la pide siempre de nuevo y nadie sabe cuál hay. En `kind`, las imágenes locales se meten con `kind load docker-image`.
 
+**Cuándo la descarga** lo dice `imagePullPolicy`. Si no lo escribes, Kubernetes lo decide al crear el objeto: `Always` con `:latest`, e `IfNotPresent` con cualquier otra etiqueta. Y ahí se queda: cambiar después la etiqueta no lo cambia. Un `ErrImagePull` con la imagen ya dentro del nodo suele ser eso.
+
 ## Error típico
 
 Poner `replicas: 1` y pensar que ya está «en alta disponibilidad». Repone la copia, sí, pero durante ese minuto no hay nadie.

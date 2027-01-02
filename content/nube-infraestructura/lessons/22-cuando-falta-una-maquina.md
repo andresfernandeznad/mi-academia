@@ -24,7 +24,12 @@ topologySpreadConstraints:
     labelSelector: { matchLabels: { app: recipes } }
 ```
 
-Con `topology.kubernetes.io/zone` se reparte entre edificios. `DoNotSchedule` es más estricto: la copia se queda en `Pending` antes que romper el reparto. Úsalo si prefieres una de menos a dos juntas.
+Con `topology.kubernetes.io/zone` se reparte entre edificios. `DoNotSchedule` es más estricto: la copia se queda en `Pending` antes que romper el reparto.
+
+Dos trampas que solo se ven al cambiar de versión:
+
+- **Las copias viejas también cuentan.** Mientras conviven las dos versiones, las nuevas se reparten «bien» contando con las que se van a ir, y al final pueden quedar dos juntas. `matchLabelKeys: [pod-template-hash]` hace que solo se cuenten las de la misma versión.
+- **Las máquinas donde no puedes entrar también cuentan,** como la que da órdenes o una que se está vaciando. Con `DoNotSchedule`, eso deja copias en `Pending`. `nodeTaintsPolicy: Honor` las deja fuera de la cuenta.
 
 **2. Decir cuántas pueden faltar.** Un PodDisruptionBudget:
 
@@ -51,7 +56,7 @@ kubectl uncordon nodo-2        # ya puede volver
 
 Cada pod se despide como en un cambio de versión, así que también aquí cuenta la espera de `preStop`.
 
-**Cuando una máquina muere de golpe** es distinto. Kubernetes tarda unos 40 segundos en darla por perdida, y cinco minutos más en crear sus pods en otra. Mientras, aguantan las copias que quedan: por eso se calcula el sitio para trabajar **con una menos**.
+**Cuando una máquina muere de golpe** es distinto, y **sí se nota**. Nadie se despide. Kubernetes tarda unos 50 segundos en darla por perdida, y durante ese rato le sigue mandando su parte de la gente: con dos copias, la mitad de las peticiones se queda esperando. Después solo atienden las que quedan, y hasta unos cinco minutos más tarde no crea otras en su lugar. De ahí salen dos costumbres: calcular el sitio para trabajar **con una menos**, y que quien llama tenga un plazo corto y lo intente otra vez si repetir no hace daño.
 
 **Ensáyalo de día,** con gente y con el equipo despierto. Un sistema que nunca ha perdido una máquina no se sabe si aguanta.
 

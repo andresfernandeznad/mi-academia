@@ -42,7 +42,7 @@
     "id": "cambiar-de-version-en-marcha-4",
     "type": "review-change",
     "prompt": "Un agente ha preparado este cambio para «desplegar sin cortes». Encuentra lo que está mal.",
-    "code": " spec:\n   replicas: 3\n   strategy:\n     rollingUpdate:\n-      maxUnavailable: 0\n-      maxSurge: 1\n+      maxUnavailable: 3\n+      maxSurge: 0\n   template:\n     spec:\n+      terminationGracePeriodSeconds: 10\n       containers:\n         - name: recipes\n-          image: ghcr.io/fogones/recipes:3f9c2ab\n+          image: ghcr.io/fogones/recipes:latest\n+          lifecycle:\n+            preStop:\n+              sleep: { seconds: 15 }",
+    "code": " spec:\n   replicas: 3\n   strategy:\n     rollingUpdate:\n-      maxUnavailable: 0\n-      maxSurge: 1\n+      maxUnavailable: 3\n+      maxSurge: 0\n   template:\n     spec:\n+      terminationGracePeriodSeconds: 10\n       containers:\n         - name: recipes\n-          image: ghcr.io/fogones/recipes:3f9c2ab\n+          image: ghcr.io/fogones/recipes:latest\n+          lifecycle:\n+            preStop:\n+              exec: { command: [sleep, \"15\"] }",
     "issues": [
       {
         "lines": [
@@ -66,5 +66,17 @@
       }
     ],
     "explanation": "Cada línea parece ir en la buena dirección, y las tres juntas cortan el servicio. Los números de un despliegue se leen juntos."
+  },
+  {
+    "id": "cambiar-de-version-en-marcha-5",
+    "type": "open-answer",
+    "prompt": "Un despliegue pierde unas pocas peticiones. Las sondas están bien. ¿Cómo averiguas si se pierden al llegar las copias nuevas o al irse las viejas?",
+    "answer": "Meto una carga suave y constante que apunte la hora y el tipo de cada fallo, y hago el cambio de versión mirando a la vez los sucesos de los pods. Comparo las horas: si los fallos caen cuando una copia nueva pasa a estar lista, la sonda dice que sí demasiado pronto. Si caen cuando una vieja recibe la orden de parar, se cierra antes de que dejen de mandarle gente. El tipo ayuda: una conexión rechazada apunta a alguien que ya no escucha. Después cambio una cosa y repito la misma carga.",
+    "criteria": [
+      "Mide con una carga que registra la hora de los fallos",
+      "Relaciona los fallos con la entrada o la salida de copias",
+      "Repite la misma prueba tras cambiar una sola cosa"
+    ],
+    "explanation": "Son pocas y duran un segundo: recargando el navegador no se ven nunca."
   }
 ]
