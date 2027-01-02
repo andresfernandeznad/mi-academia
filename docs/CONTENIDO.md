@@ -204,11 +204,29 @@ Las opciones se **barajan** al mostrarlas, así que da igual en qué posición p
 
 1. Crea `content/<id>/module.json` con el mismo `id` que tiene en `roadmap.json`.
 2. Añade las lecciones y sus preguntas.
-3. Si tiene proyecto práctico, créalo en `proyectos/<id>-<nombre>/` con su guía (ver «Ejercicio práctico»), tests en rojo y una solución de referencia **fuera del repo** que demuestre que los tests se pueden cumplir. Antes de publicarlo:
+3. Comprueba que cubre sus tareas de trabajo (ver «Nivel profesional»).
+4. Si tiene proyecto práctico, créalo en `proyectos/<id>-<nombre>/` con su guía (ver «Ejercicio práctico»), tests en rojo y una solución de referencia **fuera del repo** que demuestre que los tests se pueden cumplir. Antes de publicarlo:
    - resuélvelo solo con las lecciones y los enlaces de la guía, y anota cada concepto que hayas tenido que traer de fuera: es un hueco;
    - prueba varias soluciones equivocadas, sobre todo el «Error típico» de cada lección. Si alguna pasa, falta un test;
    - lo que el ejercicio no practica, lo dice su guía.
-4. Pasa la validación de la sección siguiente.
+5. Pasa la validación de «Validación de lo que se añade al roadmap».
+
+## Nivel profesional
+
+Regla pedida por Andrés el 2 de enero de 2027, para todos los módulos, publicados y futuros: **la teoría y la práctica de un módulo bastan para ser productivo en un trabajo con ese tema.**
+
+**Qué significa ser productivo.** Recibir una tarea normal de ese tema, en un proyecto que ya existe, y entregarla bien con la supervisión habitual de un equipo: entender el código de otros, hacer el cambio, probarlo, encontrar por qué falla y explicar la decisión. No significa tener años de experiencia, y ningún texto de la app lo promete.
+
+**Cómo se aplica al escribir un módulo:**
+
+1. Empieza por las **tareas de trabajo**, no por los temas: entre 8 y 15 cosas que alguien de ese puesto hace en sus primeros meses. Salen de ofertas, de la documentación oficial y de los fallos frecuentes. Van en [TAREAS.md](TAREAS.md).
+2. Cada tarea se **enseña** en una lección y se **practica** en el ordenador: en la guía, en el proyecto o en el reto. Una pregunta en el móvil no cuenta como práctica.
+3. Al menos una práctica parte de **código que ya existe** y otra consiste en **diagnosticar un fallo** con las herramientas del oficio: depurador, registros, traza de una excepción o plan de ejecución.
+4. Se dice qué queda fuera y dónde se aprende. «Fuera» vale si lo cubre otro módulo o si no es habitual, no porque el módulo sea ya largo.
+
+**La cantidad no tiene límite.** Se escriben las lecciones y las prácticas que hagan falta. Lo que sí se mantiene es el tamaño de cada lección, de 5 a 10 minutos: un tema grande son más lecciones, no lecciones más largas. Tampoco se rellena: cada lección tiene que servir a una tarea. Las horas del módulo se recalculan en `roadmap.json`, [DISENO.md](DISENO.md) y [PLAN.md](PLAN.md).
+
+**Al ampliar un módulo publicado** no se pierde lo estudiado: no cambian los `id` de lecciones ni de preguntas, ni los títulos de los objetivos, y el proyecto ya empezado sigue valiendo. Lo nuevo va en lecciones y prácticas añadidas.
 
 ## Mantener el contenido al día
 
@@ -230,6 +248,7 @@ Cada vez que se añade algo al roadmap (un módulo, lecciones, un ejercicio o un
 3. **Preguntas.** La respuesta marcada es la correcta, las demás no lo son, y miden comprensión y no memoria.
 4. **Ejercicio.** Se puede terminar con las lecciones y el apoyo que indica cada objetivo, y deja claro qué va a mano.
 5. **Encaje.** No depende de algo que se enseña después ni repite otro módulo.
+6. **Nivel profesional.** El subagente escribe su propia lista de tareas de trabajo del tema **antes** de leer la de [TAREAS.md](TAREAS.md) y las compara. Para cada una dice dónde se enseña, dónde se practica y si quien termina podría hacerla en un trabajo. Si falta una habitual, no se cumple, aunque el módulo ya sea largo.
 
 **Qué entrega:** «Se cumple» o «No se cumple», con las pruebas de cada punto y los huecos con su fichero. Tiene que poder decir que no, y lo que no haya podido comprobar lo dice.
 

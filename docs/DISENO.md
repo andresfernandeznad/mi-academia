@@ -26,6 +26,7 @@ La decisión clave es **quedarte en Java para la parte de IA** en lugar de cambi
 5. **Un solo roadmap hasta que se demuestre útil.** Criterio de éxito: estudiar al menos 5 días por semana durante 3 semanas seguidas.
 6. **El contenido es código.** Se escribe en ficheros versionados en Git; corregir un error es un commit, no una base de datos.
 7. **Lo que merece la pena aprender entra en el temario.** Si un tema es interesante o indispensable para el perfil destino, se añade al roadmap aunque HelpDesk IA no lo use.
+8. **Cada módulo da nivel para trabajar.** Su teoría y su práctica bastan para resolver las tareas habituales de ese tema en un empleo. La extensión se ajusta a eso, no al revés. Cómo se comprueba: «Nivel profesional» en [CONTENIDO.md](CONTENIDO.md).
 
 ## Temario del roadmap 1
 
@@ -82,7 +83,7 @@ Proyecto de cierre: una CLI que lee un CSV de tickets, los valida y saca estadí
 
 ## Formato de una lección
 
-Cada lección dura entre 5 y 10 minutos, se lee cómoda en el móvil y termina con 3 preguntas. Un módulo tiene entre 8 y 15 lecciones y un proyecto de ordenador. Si el proyecto necesita una herramienta que aún no se ha enseñado, puede añadir una guía corta para hacer en el ordenador, como la de Spring Boot en 1.1.
+Cada lección dura entre 5 y 10 minutos, se lee cómoda en el móvil y termina con 3 preguntas. Un módulo tiene las lecciones que necesite para dar nivel de trabajo, sin máximo, y un proyecto de ordenador. Si el proyecto necesita una herramienta que aún no se ha enseñado, puede añadir una guía corta para hacer en el ordenador, como la de Spring Boot en 1.1.
 
 1. **Por qué importa** (2–3 frases): un problema real de negocio que este concepto resuelve.
 2. **Idea central**: la explicación, con un diagrama o un fragmento de código corto como máximo.

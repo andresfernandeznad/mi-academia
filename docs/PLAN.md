@@ -135,6 +135,7 @@ Es el orden en que se escribe. Se estudia en el orden de los módulos en la app,
 - proyecto en dos partes, con finalidad real, objetivos y salida al portfolio, y una solución de referencia probada fuera del repositorio;
 - un criterio de superación: tests o, si no se puede corregir con tests, una entrega pública valorada con sus objetivos;
 - reto a los 30 días;
+- sus tareas de trabajo enseñadas y practicadas, sin límite de extensión ([nivel profesional](CONTENIDO.md#nivel-profesional));
 - validación de un subagente con veredicto «Se cumple» ([cómo se hace](CONTENIDO.md#validación-de-lo-que-se-añade-al-roadmap));
 - revisión de una persona, no solo de la IA que lo escribió.
 
