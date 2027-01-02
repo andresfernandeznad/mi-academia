@@ -13,7 +13,7 @@
       "id": "fundamentos",
       "title": "1. Fundamentos",
       "modules": [
-        { "id": "http-apis", "title": "HTTP y APIs a fondo", "hours": 15 },
+        { "id": "http-apis", "title": "HTTP y APIs a fondo", "hours": 40 },
         { "id": "bases-de-datos", "title": "Bases de datos", "hours": 20 },
         { "id": "spring-boot-persistencia", "title": "Spring Boot y persistencia", "hours": 20 },
         { "id": "concurrencia-jvm", "title": "Concurrencia y JVM", "hours": 15 },

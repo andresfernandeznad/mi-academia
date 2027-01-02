@@ -1,0 +1,53 @@
+[
+  {
+    "id": "probar-un-cliente-1",
+    "type": "quiz",
+    "prompt": "¿Qué NO puede comprobar MockRestServiceServer?",
+    "options": [
+      "Que envías la cabecera Authorization",
+      "Que cortas a los dos segundos",
+      "Que lees bien el JSON de la respuesta",
+      "Que llamas a la dirección correcta"
+    ],
+    "answer": 1,
+    "explanation": "No hay conexión, así que nada tarda. Para los tiempos hace falta un servidor que escuche y se retrase."
+  },
+  {
+    "id": "probar-un-cliente-2",
+    "type": "quiz",
+    "prompt": "Usas @RestClientTest y el test intenta conectar con el proveedor real. ¿Cuál es la causa más probable?",
+    "options": [
+      "Falta la anotación @SpringBootTest",
+      "El servidor de prueba no se ha arrancado",
+      "Tu cliente fija su propia «requestFactory»",
+      "La dirección no está en las propiedades"
+    ],
+    "answer": 2,
+    "explanation": "El doble funciona cambiando la conexión del builder. Si tu clase la vuelve a cambiar después, gana la tuya."
+  },
+  {
+    "id": "probar-un-cliente-3",
+    "type": "design-decision",
+    "prompt": "Quieres saber que, tras dos 503, tu cliente acaba bien y no insiste de más. ¿Qué compruebas?",
+    "options": [
+      "Solo el resultado final",
+      "El resultado y el número de llamadas",
+      "El resultado y los mensajes del registro"
+    ],
+    "answer": 1,
+    "explanation": "Un cliente que llamase diez veces también acabaría bien. Los mensajes cambian con facilidad y no demuestran lo que salió por la red."
+  },
+  {
+    "id": "probar-un-cliente-4",
+    "type": "open-answer",
+    "prompt": "Un compañero ha integrado un proveedor de SMS. Su test sustituye «SmsClient» por un mock que devuelve «enviado». ¿Qué falta por probar y cómo lo harías?",
+    "answer": "El mock sustituye justo lo nuevo, así que no se ha probado nada de la integración. Con MockRestServiceServer comprobaría la dirección, la credencial, el cuerpo y cómo se leen la respuesta buena, un 429 y una respuesta rara. Con un servidor local, que corta si tarda y qué hace si se cae la conexión. En cada fallo, contaría las llamadas, para no enviar dos SMS. Y una prueba aparte contra su entorno de pruebas, porque nuestros dobles pueden estar equivocados.",
+    "criteria": [
+      "Ve que el mock no prueba el cliente",
+      "Comprueba la petición y la respuesta",
+      "Prueba tiempos o cortes con un servidor",
+      "Cuenta las llamadas"
+    ],
+    "explanation": "El mock de su test sigue siendo útil para probar a quien usa SmsClient."
+  }
+]

@@ -1,0 +1,53 @@
+[
+  {
+    "id": "cliente-desde-contrato-1",
+    "type": "quiz",
+    "prompt": "Generas los tipos y el compilador señala un error en una pantalla. ¿Qué indica?",
+    "options": [
+      "Que el generador no entiende el contrato",
+      "Que la pantalla usa algo que ha cambiado",
+      "Que falta instalar los tipos de Node",
+      "Que hay que editar el fichero generado"
+    ],
+    "answer": 1,
+    "explanation": "Es justo lo que buscabas: saber antes de publicar qué partes no siguen el contrato nuevo."
+  },
+  {
+    "id": "cliente-desde-contrato-2",
+    "type": "quiz",
+    "prompt": "La API devuelve un campo con otro nombre y el contrato no lo dice. ¿Qué hace «(await r.json()) as Booking»?",
+    "options": [
+      "Lanza un error al leerlo",
+      "Nada: el campo saldrá undefined",
+      "Convierte el nombre automáticamente",
+      "Falla al compilar"
+    ],
+    "answer": 1,
+    "explanation": "«as» no comprueba nada al ejecutar. El fallo aparecerá más tarde, donde se use el campo."
+  },
+  {
+    "id": "cliente-desde-contrato-3",
+    "type": "design-decision",
+    "prompt": "El generado dice «phone: string | null» y tu componente espera «string». ¿Qué haces?",
+    "options": [
+      "Editar el fichero generado",
+      "Decidir qué se enseña si no hay",
+      "Escribir «booking.phone!» donde se use"
+    ],
+    "answer": 1,
+    "explanation": "El contrato te avisa de un caso que existe. Los otros dos lo ocultan hasta que llegue una reserva sin teléfono."
+  },
+  {
+    "id": "cliente-desde-contrato-4",
+    "type": "open-answer",
+    "prompt": "Tu equipo mantiene a mano los tipos de una API interna. ¿Cómo lo cambiarías y cómo evitarías que vuelva a desactualizarse?",
+    "answer": "Buscaría el contrato de esa API o lo generaría desde su código y comprobaría que es cierto en las rutas que usamos. Generaría los tipos con un comando del proyecto y sustituiría los nuestros poco a poco. Lo que el compilador señale al hacerlo son diferencias reales. En CI, regeneraría y fallaría si el fichero cambia. El fichero generado llevaría un aviso de no editar.",
+    "criteria": [
+      "Genera desde un contrato comprobado",
+      "Lo hace con un comando repetible",
+      "CI detecta que está desactualizado",
+      "No se edita lo generado"
+    ],
+    "explanation": "Si el contrato está mal, generar solo copia el error más deprisa."
+  }
+]

@@ -1,0 +1,66 @@
+[
+  {
+    "id": "json-sin-sorpresas-1",
+    "type": "quiz",
+    "prompt": "Un campo «int plazas» recibe «\"plazas\": 2.7». Sin configurar nada, ¿qué guarda Spring Boot 4?",
+    "options": [
+      "Nada: responde 400",
+      "2, sin avisar",
+      "3, porque redondea",
+      "2.7, en un double"
+    ],
+    "answer": 1,
+    "explanation": "Jackson acepta el decimal y descarta la parte que sobra. Si importa, recíbelo como BigDecimal y valídalo, o cambia esa opción."
+  },
+  {
+    "id": "json-sin-sorpresas-2",
+    "type": "quiz",
+    "prompt": "¿Qué tipo usas para el día en que caduca un abono?",
+    "options": [
+      "Instant, en UTC",
+      "LocalDate, sin hora",
+      "OffsetDateTime, con +02:00",
+      "long, en milisegundos"
+    ],
+    "answer": 1,
+    "explanation": "Es un día del calendario. Con un momento, cambiaría de día según la zona de quien lo lea."
+  },
+  {
+    "id": "json-sin-sorpresas-3",
+    "type": "design-decision",
+    "prompt": "Un proveedor añade un campo a su respuesta y tu aplicación empieza a fallar al leerla. Habíais activado «fail-on-unknown-properties». ¿Qué haces?",
+    "options": [
+      "Desactivarlo en toda la aplicación",
+      "Hacer tolerantes solo los tipos del proveedor",
+      "Añadir el campo nuevo a tu objeto"
+    ],
+    "answer": 1,
+    "explanation": "Ser estricto con lo que te envían sigue siendo útil. Con lo que lees de otros, no. Añadir el campo lo arregla hasta el próximo."
+  },
+  {
+    "id": "json-sin-sorpresas-4",
+    "type": "quiz",
+    "prompt": "Un identificador es 9007199254740993 en tu API y 9007199254740992 en la web. ¿Qué ha pasado?",
+    "options": [
+      "La web ha redondeado el entero al leerlo",
+      "Jackson lo ha escrito como decimal",
+      "El proxy ha cambiado la respuesta",
+      "La base de datos lo guardó mal"
+    ],
+    "answer": 0,
+    "explanation": "Supera el entero que JavaScript representa con exactitud. Como texto, llega igual."
+  },
+  {
+    "id": "json-sin-sorpresas-5",
+    "type": "open-answer",
+    "prompt": "Diseñas el JSON de una tienda: un pedido tiene identificador de 64 bits, importe, momento de la compra y fecha límite de devolución. ¿Cómo envías cada uno y por qué?",
+    "answer": "El identificador, como texto: un navegador redondea los enteros tan grandes. El importe, en céntimos enteros o como texto decimal, con su moneda, para que nadie lo lea como número con coma flotante. La compra es un momento, así que va con desfase o en UTC. La fecha límite es un día del calendario: 2026-06-30, sin hora, y el contrato dice en qué país termina ese día. Lo fijo con un test que compara el texto JSON.",
+    "criteria": [
+      "El identificador va como texto",
+      "El importe no viaja como decimal binario",
+      "Distingue el momento del día",
+      "Lo comprueba sobre el JSON"
+    ],
+    "explanation": "Casi nadie dice en qué zona termina la fecha límite, y es lo que preguntará el primer cliente de Canarias."
+  }
+]

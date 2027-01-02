@@ -100,7 +100,7 @@ Está en `java.util.concurrent`, salvo `IntFunction` (`java.util.function`), `Li
 
 ## Qué no comprueba
 
-La caché, los cambios parciales, la paginación, el consumo de otras API las operaciones largas ni las versiones de HTTP. Para eso está el repaso diario, y las usarás en los módulos siguientes.
+La caché, los cambios parciales, la paginación, el consumo de otras API, las operaciones largas ni las versiones de HTTP. Para eso está el repaso diario, y las usarás en los módulos siguientes.
 
 ## Para tu portfolio
 

@@ -37,7 +37,7 @@ Deprecation: @1803859200
 Sunset: Wed, 01 Sep 2027 00:00:00 GMT
 ```
 
-`Deprecation` dice desde cuándo está obsoleta (1 de marzo de 2027) y `Sunset`, cuándo se espera que deje de responder. Usan formatos de fecha distintos por razones históricas. Ambas son avisos: nadie las leerá si no lo comunicas también por otra vía.
+`Deprecation` dice desde cuándo está obsoleta (1 de marzo de 2027) y `Sunset`, cuándo se espera que deje de responder. Usan formatos de fecha distintos por razones históricas. Ambas son avisos: nadie las leerá si no lo comunicas también por otra vía. En el taller lo harás con un cliente que no puedes cambiar.
 
 ## Error típico
 

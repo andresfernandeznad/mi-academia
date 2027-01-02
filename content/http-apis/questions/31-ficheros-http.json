@@ -1,0 +1,48 @@
+[
+  {
+    "id": "ficheros-http-1",
+    "type": "quiz",
+    "prompt": "¿Qué comprobación resiste que alguien cambie la extensión de un fichero?",
+    "options": [
+      "El final del nombre que trae",
+      "El tipo que declara la petición",
+      "Los primeros bytes del contenido",
+      "El tamaño total del fichero"
+    ],
+    "answer": 2,
+    "explanation": "El nombre y el tipo los escribe quien envía. El contenido también, pero al menos tiene que parecer lo que dice ser."
+  },
+  {
+    "id": "ficheros-http-2",
+    "type": "find-the-bug",
+    "prompt": "Con este método, alguien puede escribir fuera de la carpeta de fotos. ¿Qué línea lo permite?",
+    "code": "void save(MultipartFile photo) throws IOException {\n    if (photo.isEmpty()) throw new EmptyFile();\n    Path folder = Path.of(\"photos\");\n    Path target = folder.resolve(photo.getOriginalFilename());\n    photo.transferTo(target);\n}",
+    "answer": 4,
+    "explanation": "El nombre puede llevar «../». Usa uno tuyo, como el identificador de la ficha."
+  },
+  {
+    "id": "ficheros-http-3",
+    "type": "design-decision",
+    "prompt": "Los clientes descargan contratos en PDF de 300 MB. ¿Cómo los devuelves?",
+    "options": [
+      "Leyéndolos a un byte[], que es más sencillo",
+      "Enviándolos por partes desde donde están",
+      "En Base64, dentro de un JSON"
+    ],
+    "answer": 1,
+    "explanation": "El servidor no necesita tenerlo entero en memoria. En Base64, además, ocuparía un tercio más."
+  },
+  {
+    "id": "ficheros-http-4",
+    "type": "open-answer",
+    "prompt": "Te piden que los usuarios suban su foto de perfil. ¿Qué límites y comprobaciones pones, y qué respondes en cada caso?",
+    "answer": "Un tamaño máximo en la configuración, con 413 si se pasa. Solo PNG y JPEG, comprobados por los primeros bytes, con 415 si no lo son. El nombre lo pongo yo, a partir del usuario, y no uso el suyo para la ruta. Solo cada persona puede cambiar su foto. Al servirla, pongo su tipo real. Si hay que mostrarla en la página, mejor desde otro dominio o tras volver a generarla. Y pruebo un fichero grande, uno con el tipo falso y uno con «../» en el nombre.",
+    "criteria": [
+      "Límite de tamaño con 413",
+      "Comprueba el contenido y no la etiqueta",
+      "No usa el nombre que llega",
+      "Comprueba quién puede hacerlo"
+    ],
+    "explanation": "El permiso se olvida a menudo: sin él, cualquiera cambia la foto de otro."
+  }
+]

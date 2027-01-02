@@ -1,0 +1,53 @@
+[
+  {
+    "id": "contrato-y-codigo-1",
+    "type": "quiz",
+    "prompt": "¿Cuál de estos cambios puede romper a quien ya usa la API?",
+    "options": [
+      "Añadir un campo opcional a la petición",
+      "Añadir una ruta para consultar facturas",
+      "Hacer obligatorio un campo que era opcional",
+      "Aceptar también fechas con desfase"
+    ],
+    "answer": 2,
+    "explanation": "Quien no lo enviaba empieza a recibir un 400 sin haber cambiado nada."
+  },
+  {
+    "id": "contrato-y-codigo-2",
+    "type": "quiz",
+    "prompt": "Un test compara las respuestas con el contrato y pasa, aunque la API devuelve un campo sin documentar. ¿Por qué?",
+    "options": [
+      "El validador solo mira el código",
+      "El esquema admite campos de más",
+      "El campo es opcional en la API",
+      "Falta la cabecera Content-Type"
+    ],
+    "answer": 1,
+    "explanation": "JSON Schema permite propiedades que no conoce, salvo que pongas additionalProperties: false."
+  },
+  {
+    "id": "contrato-y-codigo-3",
+    "type": "design-decision",
+    "prompt": "Llega el día del «Sunset» y el registro dice que un cliente importante sigue usando el campo viejo. ¿Qué haces?",
+    "options": [
+      "Retirarlo: se avisó con tiempo",
+      "Hablar con ellos y acordar otra fecha",
+      "Mantenerlo para siempre, sin más"
+    ],
+    "answer": 1,
+    "explanation": "El objetivo era que nadie se rompiera. Si no hay fecha nueva, tampoco hay final, y acabas manteniendo dos formas para siempre."
+  },
+  {
+    "id": "contrato-y-codigo-4",
+    "type": "open-answer",
+    "prompt": "Quieres que «autor», que es un texto, pase a ser un objeto con nombre y país. La API la usan tres clientes. Describe cómo lo harías sin romper a ninguno.",
+    "answer": "Añado un campo nuevo, por ejemplo «author_details», y mantengo «autor». Las respuestas llevan los dos y se calculan del mismo dato, para que no se contradigan. En las peticiones acepto cualquiera y rechazo que lleguen los dos. Marco el viejo como deprecated en el contrato, añado Deprecation y Sunset cuando alguien lo use y registro quién es. Escribo a esos clientes. Lo quito cuando el registro lleve un tiempo sin usos.",
+    "criteria": [
+      "Añade al lado, sin cambiar el tipo del viejo",
+      "Los dos no se contradicen",
+      "Avisa y mide quién lo usa",
+      "Retira cuando nadie lo usa"
+    ],
+    "explanation": "Registrar el uso es lo que convierte «creemos que nadie lo usa» en un dato."
+  }
+]

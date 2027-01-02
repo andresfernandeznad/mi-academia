@@ -1,0 +1,48 @@
+[
+  {
+    "id": "cliente-rest-1",
+    "type": "quiz",
+    "prompt": "¿Por qué conviene recibir «RestClient.Builder» en el constructor?",
+    "options": [
+      "Porque trae la configuración de Spring Boot",
+      "Porque RestClient no se puede crear a mano",
+      "Porque así las llamadas son asíncronas",
+      "Porque reintenta cuando hay errores"
+    ],
+    "answer": 0,
+    "explanation": "Lleva los tiempos, el JSON y el enganche de los tests. Con RestClient.create() empiezas sin nada de eso."
+  },
+  {
+    "id": "cliente-rest-2",
+    "type": "find-the-bug",
+    "prompt": "Con el pueblo «Olmeda/Norte» el proveedor responde 404. ¿Qué línea lo causa?",
+    "code": "Forecast forecast(String town) {\n    Answer answer = client.get()\n            .uri(\"/towns/\" + town + \"/forecast\")\n            .retrieve()\n            .body(Answer.class);\n    return new Forecast(answer.rain_percent() >= 50);\n}",
+    "answer": 3,
+    "explanation": "La barra del nombre se interpreta como otra parte de la ruta. Con .uri(\"/towns/{town}/forecast\", town) Spring la codifica."
+  },
+  {
+    "id": "cliente-rest-3",
+    "type": "design-decision",
+    "prompt": "El proveedor devuelve 30 campos y usas tres. ¿Qué escribes?",
+    "options": [
+      "Un record con los 30, por si hacen falta más",
+      "Un record con los tres y un tipo tuyo",
+      "Un Map<String, Object>, que aguanta cambios"
+    ],
+    "answer": 1,
+    "explanation": "Lo que no declaras no puede romperte. Con el Map no hay error al leer, pero lo habrá en cualquier parte del programa."
+  },
+  {
+    "id": "cliente-rest-4",
+    "type": "open-answer",
+    "prompt": "Revisas un cambio que llama a un proveedor de pagos con «RestClient.create()», la clave en una constante y su respuesta devuelta tal cual a la web. ¿Qué pides y por qué?",
+    "answer": "Que la clave salga del código y se dé por buena para revocar, porque ya está en el historial. Que se use el builder de Spring, con tiempos para conectar y leer: sin ellos, un proveedor lento agota nuestros hilos. Que la respuesta se convierta a un tipo nuestro con lo que la web necesita, porque ahora un cambio suyo rompe la web y quizá enseñamos datos que no debemos. Y que se diga qué pasa cuando falla, con un test.",
+    "criteria": [
+      "La clave fuera del código, y cambiarla",
+      "Tiempos límite",
+      "Separa su modelo del propio",
+      "Pregunta qué pasa cuando falla"
+    ],
+    "explanation": "Borrar la clave en otro commit no basta: sigue en el historial."
+  }
+]

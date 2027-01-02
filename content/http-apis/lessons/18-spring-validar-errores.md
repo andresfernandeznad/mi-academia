@@ -62,7 +62,7 @@ Outage find(@PathVariable String id) {
 
 - `@RestControllerAdvice` se aplica a **todos** los controladores.
 - `@ExceptionHandler` elige el método por el tipo de la excepción.
-- `ResponseEntityExceptionHandler` hace que los errores del propio Spring, como un JSON mal escrito, también salgan como `application/problem+json`.
+- `ResponseEntityExceptionHandler` hace que los errores del propio Spring, como un JSON mal escrito, también salgan como `application/problem+json`. A cambio, Spring deja de escribir su causa en el registro. Recupérala ya, en `application.properties`: `spring.mvc.log-resolved-exception=true`. Qué te dirá está en [Por qué Spring responde eso](https://andresfernandeznad.github.io/mi-academia/m/http-apis/spring-por-que-4xx).
 
 Reinicia, repite la petición sin municipio y compárala con la de antes. Verás `"detail": "Invalid request content."`: el formato ya es el estándar, pero **no dice qué campo falla**. La clase que has extendido tiene un método por cada error de Spring, y puedes sobrescribir el que necesites:
 
