@@ -25,9 +25,9 @@
     "type": "design-decision",
     "prompt": "Un ticket puede no tener agente asignado. ¿Cómo lo representas en la clase?",
     "options": [
-      "Campo String agente (nullable) y un accesor Optional<String> agente()",
-      "Campo Optional<String> agente",
-      "Campo String agente con el valor \"\" cuando no hay agente"
+      "Campo que puede ser null y un accesor Optional<String> agente()",
+      "Campo Optional<String> agente, con un accesor que lo devuelve tal cual",
+      "Campo String agente con el valor \"\" cuando todavía no hay agente"
     ],
     "answer": 0,
     "explanation": "Optional está pensado como tipo de retorno: el campo puede ser null por dentro y el accesor obliga a quien llama a tratar la ausencia. Un Optional como campo añade un objeto más y no se serializa bien; la cadena vacía es un valor mágico que nadie recuerda comprobar."

@@ -23,6 +23,7 @@ Alguien añade una nota a un corte mientras otra persona la borra. Hay dos pregu
 // OutageController.java
 @PatchMapping("/{id}")
 Outage change(@PathVariable String id, @RequestBody JsonNode changes) {
+    if (!changes.isObject()) throw new InvalidOutageException("body");
     JsonNode note = changes.get("note");
     if (note == null) return find(id);
     if (note.isNull()) return service.changeNote(id, null);
@@ -39,7 +40,7 @@ Importa `tools.jackson.databind.JsonNode`. Una IA suele proponer `com.fasterxml.
 | `{"note": null}` | Un nodo con `isNull()` | Bórralo |
 | `{"note": "Aviso enviado"}` | Un nodo con `isString()` | Cámbialo |
 
-Un `JsonNode` no lleva anotaciones, así que **`@Valid` no comprueba nada aquí**: lo haces tú, incluido que el cuerpo sea un objeto (`changes.isObject()`) y no una lista. Crea `InvalidOutageException` con un campo `field` y tradúcela en `ApiErrors`:
+Un `JsonNode` no lleva anotaciones, así que **`@Valid` no comprueba nada aquí**: lo haces tú, empezando por que el cuerpo sea un objeto y no una lista. Crea `InvalidOutageException` con un campo `field` y tradúcela en `ApiErrors`:
 
 ```java
 // ApiErrors.java

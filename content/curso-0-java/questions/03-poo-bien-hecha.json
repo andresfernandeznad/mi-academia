@@ -25,9 +25,9 @@
     "type": "design-decision",
     "prompt": "Al cerrar un ticket hay que avisar por email y, pronto, también por Slack. ¿Cómo lo modelas?",
     "options": [
-      "Una interfaz Notificador inyectada en el servicio, con una implementación por canal",
+      "Una interfaz Notificador, con una implementación por canal",
       "Subclases TicketConEmail y TicketConSlack que redefinen cerrar()",
-      "Un if por canal dentro de Ticket.cerrar()"
+      "Un if por canal dentro de Ticket.cerrar(), con un parámetro más"
     ],
     "answer": 0,
     "explanation": "Con la interfaz, cada canal es una clase nueva y el servicio no cambia; además, en los tests inyectas un doble. Las subclases multiplican combinaciones (¿email y Slack a la vez?) y el if hace crecer Ticket con responsabilidades que no son suyas."

@@ -5,9 +5,9 @@
     "prompt": "En un try-with-resources falla el cuerpo y, al cerrar, también falla close(). ¿Qué excepción recibe quien llama?",
     "options": [
       "La del cuerpo, con la de close() como suprimida",
-      "La de close(), porque ocurre la última",
-      "Una excepción nueva que envuelve las dos",
-      "Ninguna: try-with-resources las ignora"
+      "La de close(), porque es la última que ocurre",
+      "Una excepción nueva que envuelve a las otras dos",
+      "Ninguna: try-with-resources las captura y las ignora"
     ],
     "answer": 0,
     "explanation": "Se propaga la excepción original y la del cierre se añade con addSuppressed. Las dos quedan disponibles: getSuppressed() devuelve la segunda."
@@ -48,23 +48,24 @@
   {
     "id": "excepciones-5",
     "type": "review-change",
-    "prompt": "Se encargó importar agentes desde un CSV con id, nombre y turno (MORNING o EVENING). Una línea inválida no detiene la importación: se anota con su número, empezando en 1, y el motivo. También es inválida sin id o con un id repetido. Marca lo que no cumple el encargo.",
-    "code": "+enum Shift { MORNING, EVENING }\n+record Agent(String id, String name, Shift shift) { }\n+\n+ImportResult importLines(List<String> lines) {\n+    var agents = new ArrayList<Agent>();\n+    var errors = new ArrayList<String>();\n+    var seen = new HashSet<String>();\n+    for (int i = 0; i < lines.size(); i++) {\n+        try {\n+            var cols = lines.get(i).split(\";\", -1);\n+            var id = cols[0].strip();\n+            if (id == \"\") continue;\n+            var shift = Shift.valueOf(cols[2].strip());\n+            if (!seen.add(id)) throw new\n+                IllegalArgumentException(\"repetido \" + id);\n+            agents.add(new Agent(id, cols[1], shift));\n+        } catch (Exception e) {\n+            errors.add(\"Línea \" + i + \": dato incorrecto\");\n+        }\n+    }\n+    return new ImportResult(agents, errors);\n+}",
+    "prompt": "Se encargó una clase que guarda y lee las líneas de un informe. El fichero se cierra siempre, también si falla la escritura. Si no se puede escribir o leer, quien llama recibe una excepción con la ruta y la causa original. Marca lo que no cumple el encargo.",
+    "code": "+final class ReportFile {\n+    private final Path path;\n+\n+    ReportFile(Path path) {\n+        this.path = path;\n+    }\n+\n+    void save(List<String> rows) {\n+        try {\n+            var out = Files.newBufferedWriter(path);\n+            for (var row : rows) {\n+                out.write(row);\n+                out.newLine();\n+            }\n+            out.close();\n+        } catch (IOException e) {\n+            throw new UncheckedIOException(\"No se pudo guardar \" + path, e);\n+        }\n+    }\n+\n+    List<String> load() {\n+        try {\n+            return Files.readAllLines(path);\n+        } catch (IOException e) {\n+            return List.of();\n+        }\n+    }\n+}",
     "issues": [
       {
         "lines": [
-          12
+          10,
+          15
         ],
-        "explanation": "Compara con ==, que no es fiable entre textos. Y, cuando se cumple, se salta la línea sin anotar nada: la incidencia desaparece del informe."
+        "explanation": "Si write lanza una excepción, close() no llega a ejecutarse y el fichero queda abierto. Con try-with-resources se cierra siempre."
       },
       {
         "lines": [
-          17,
-          18
+          24,
+          25
         ],
-        "explanation": "El mensaje no dice el motivo, aunque la excepción lo traía, y el número empieza en 0: quien corrija la hoja mirará la línea equivocada. Capturar Exception también hace pasar un fallo del programa por un dato malo."
+        "explanation": "Un fichero que falta o sin permisos parece un informe vacío. Quien llama no se entera del fallo: se pierden la ruta y la causa."
       }
     ],
-    "explanation": "split con -1, el Set para los repetidos y validar antes de reservar el id están bien. Los dos fallos tienen algo en común: el programa no se detiene y parece que funciona."
+    "explanation": "El catch de save está bien: conserva la ruta y pasa e como causa. Los dos fallos no se ven cuando todo va bien; para encontrarlos, pregunta en cada línea qué pasa si falla."
   }
 ]

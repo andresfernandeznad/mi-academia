@@ -143,11 +143,13 @@ Tampoco hay usuarios ni pantallas todavía.
 | `limit` | Avisos por página. El servidor nunca devuelve más de 100, pidan lo que pidan |
 | `cursor` | El valor de `nextCursor` de la página anterior |
 | Respuesta | `items`, con los avisos, y `nextCursor`, que es `null` o no está en la última página |
-| Petición incorrecta | Un error 4xx con el mismo formato que los demás. `limit=0` lo es |
+| Petición incorrecta | Un error 4xx con el mismo formato que los demás. `limit=0` lo es. En el contrato, escribe cada código que devuelvas (`"422"`, no `"4XX"`) |
+
+La corrección busca los cuatro parámetros escritos dentro de `get`, con su nombre: ni compartidos en la ruta ni con `$ref`.
 
 Los tests oficiales de esta parte no vienen en tu copia, para que pienses primero los tuyos. Están en la [rama del corrector](https://github.com/andresfernandeznad/helpdesk-ia-base/tree/grader): míralos solo después.
 
-Este proyecto no practica las lecciones 11 (consumir APIs) ni 12 (operaciones largas): HelpDesk IA aún no llama a nadie. Las usarás cuando clasifique avisos con un modelo de IA.
+Este proyecto no practica las lecciones 11 (consumir APIs) ni 12 (operaciones largas): HelpDesk IA aún no llama a nadie. Las usarás cuando clasifique avisos con un modelo de IA. Tampoco la 15 (versiones de HTTP): eso se configura delante de la aplicación, no en su código.
 
 ## Para tu portfolio
 

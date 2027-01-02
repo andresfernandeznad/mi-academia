@@ -20,7 +20,7 @@ La empresa es un supuesto, pero el problema es real: casi todo cambio de sistema
 - Trabajar guiándote por tests, con una rama y commits pequeños.
 - Escribir tus propios tests y comprobar que detectan fallos.
 
-La herencia, la composición y los comodines de los genéricos solo se comprueban aquí con preguntas: este programa no los necesita. La composición la practicarás en la guía de Spring Boot.
+Algunas partes del módulo solo se comprueban con preguntas, porque este programa no las necesita: la herencia, la composición, `equals` y `hashCode` escritos a mano, los comodines de los genéricos, `try-with-resources` y las zonas horarias. La composición la practicarás en la guía de Spring Boot.
 
 ## Qué necesitas
 
@@ -99,7 +99,7 @@ En este ejercicio todo va a mano. En lo que va a mano, una IA puede aclararte un
   - **A mano, con la guía de la academia:** las secciones «El formato» y «Reglas del importador». Inventa tú los errores: pensarlos es el ejercicio. Guarda el fichero como UTF-8 **sin BOM**: con él, la primera línea no coincide con la cabecera.
 - [ ] **Escribe dos tests tuyos.** En una clase nueva terminada en `Test`, comprueba dos reglas de esta guía con tus propios datos. Rompe el código a propósito: si tus tests siguen en verde, no comprueban nada.
   - **A mano, con la guía de la academia:** la [lección 12](https://andresfernandeznad.github.io/mi-academia/m/curso-0-java/tests).
-- [ ] **Modela un estado con datos.** En una clase de prueba aparte, sin tocar la CLI, representa los estados de un ticket: «en curso» lleva el agente y «cerrado», la fecha y el motivo. Un método describe cualquiera y otro busca el agente, que puede no existir. Listo cuando, al añadir un estado nuevo, el compilador te señala qué falta.
+- [ ] **Modela un estado con datos.** En una clase de prueba aparte, sin tocar la CLI, representa los estados de un ticket: «en curso» lleva el agente y «cerrado», la fecha y el motivo. Un método describe cualquiera y otro busca el agente, que puede no existir. Listo cuando, al añadir un estado nuevo, el compilador te señala qué falta. Después trátalo o quítalo: si subes código que no compila, la corrección no puede comprobar ningún objetivo.
   - **A mano, con la documentación oficial:** [JEP 409: Sealed Classes](https://openjdk.org/jeps/409), [JEP 441: Pattern Matching for switch](https://openjdk.org/jeps/441) y [`Optional`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/Optional.html).
 - [ ] **Explícalo sin mirar el código.** En dos minutos y en voz alta: por qué una línea inválida no detiene la importación y dónde se valida cada dato.
   - **A mano, con la guía de la academia:** repasa antes la [lección 4](https://andresfernandeznad.github.io/mi-academia/m/curso-0-java/records-e-inmutabilidad) y la [lección 10](https://andresfernandeznad.github.io/mi-academia/m/curso-0-java/excepciones). Después, ciérralo todo.
@@ -148,7 +148,7 @@ mvn -q compile
 java -Dstdout.encoding=UTF-8 -cp target/classes dev.miacademia.tickets.Main tickets.csv
 ```
 
-`-Dstdout.encoding=UTF-8`: desde Java 18 los ficheros se leen en UTF-8, pero `System.out` usa la codificación de la consola, que en Windows suele ser `Cp1252` y estropea las tildes y las comillas «».
+`-Dstdout.encoding=UTF-8`: desde Java 18 los ficheros se leen en UTF-8, pero `System.out` usa la codificación de la consola o, si la salida no es una consola (Git Bash, un fichero), la del sistema, que en Windows suele ser `Cp1252`. Con esta opción siempre escribe UTF-8. Si en `cmd` o PowerShell ves mal las tildes, ejecuta antes `chcp 65001`.
 
 `tickets.csv` tiene a propósito una línea en blanco, un id repetido y tres líneas inválidas. La salida esperada empieza así:
 

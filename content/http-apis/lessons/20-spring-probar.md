@@ -65,6 +65,8 @@ Rómpelo a propósito: quita `@PostMapping`, mira qué dice el fallo y vuelve a 
 | Distinguir «ausente» de `null` en un PATCH | La parte 4 y la lección 7 |
 | Que gane solo una de varias ediciones simultáneas | `compute`, en la parte 4, y la lección 6 |
 | Que dos envíos simultáneos no dupliquen | `putIfAbsent`, en la parte 4, y la lección 8. Pregúntate qué ve otra petición entre que reservas la clave y guardas el aviso |
+| Rechazar un campo que no existe en un PATCH | `propertyNames()` de [`JsonNode`](https://github.com/FasterXML/jackson-databind/blob/3.x/src/main/java/tools/jackson/databind/JsonNode.java) da los nombres que han llegado |
+| Usar en un test un valor de la respuesta, como un cursor | `result.getResponse().getContentAsString()` da el cuerpo, y `readTree` de un `JsonMapper` lo convierte en `JsonNode`. El test tiene que declarar `throws Exception` |
 
 ## Error típico
 

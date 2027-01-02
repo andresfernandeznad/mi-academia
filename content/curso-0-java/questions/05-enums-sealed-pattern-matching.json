@@ -23,20 +23,20 @@
   {
     "id": "enums-sealed-pattern-matching-3",
     "type": "design-decision",
-    "prompt": "Cada estado de un ticket lleva datos distintos: «En curso» tiene agente y «Cerrado» tiene fecha y motivo. ¿Cómo lo modelas?",
+    "prompt": "Un aviso se envía por un canal, y cada canal lleva datos distintos: el email tiene dirección y asunto; el SMS, teléfono. ¿Cómo lo modelas?",
     "options": [
-      "Constantes String (\"EN_CURSO\", \"CERRADO\") y campos opcionales en Ticket",
-      "Un enum Estado y campos nullables para agente, fecha y motivo",
-      "Una interfaz sellada Estado con un record por estado"
+      "Constantes String (\"EMAIL\", \"SMS\") y campos opcionales en Aviso",
+      "Un enum Canal y campos nullables para dirección, asunto y teléfono",
+      "Una interfaz sellada Canal con un record por canal"
     ],
     "answer": 2,
-    "explanation": "Con la interfaz sellada, cada estado solo tiene los datos que le corresponden y un switch lo trata sin nulls. El enum basta cuando los estados no llevan datos; los String no los protege el compilador."
+    "explanation": "Con la interfaz sellada, cada canal solo tiene los datos que le corresponden y un switch lo trata sin nulls. El enum basta cuando los casos no llevan datos; los String no los protege el compilador."
   },
   {
     "id": "enums-sealed-pattern-matching-4",
     "type": "open-answer",
     "prompt": "En una revisión, alguien añade default a un switch sobre una interfaz sellada «para que no falle nunca». ¿Qué le dirías?",
-    "answer": "Que justo queremos que falle, pero al compilar. Sin default, al añadir un caso nuevo el compilador señala cada switch que no lo trata. Con default, el caso nuevo cae ahí en silencio y lo descubrimos en producción. Como el conjunto es cerrado, no puede llegar un tipo que no conozcamos al compilar.",
+    "answer": "Que justo queremos que falle, pero al compilar. Sin default, al añadir un caso nuevo el compilador señala cada switch que no lo trata. Con default, el caso nuevo cae ahí en silencio y lo descubrimos en producción. Como el conjunto es cerrado, el compilador conoce todos los casos. Si alguien añadiera uno sin recompilar este código, el switch lanzaría una excepción en lugar de ocultarlo.",
     "criteria": [
       "Dice que default desactiva la comprobación de que están todos los casos",
       "Explica qué pasa al añadir un caso nuevo, con y sin default",

@@ -19,6 +19,8 @@ Nada más. Lo que falta por decidir es parte del trabajo, como con un cliente de
 - Revisar código que no has escrito y detectar lo que falta.
 - Convertir cada corrección en una instrucción para la próxima vez.
 
+Las dependencias inventadas, la inyección de instrucciones, el trabajo en paralelo y las skills, hooks y servidores MCP solo se comprueban aquí con preguntas: este cambio no los necesita. Qué no delegar tampoco lo decides del todo: esta guía ya reparte qué va a mano.
+
 ## Qué necesitas
 
 - La CLI de tickets del Curso 0 **resuelta por ti**, con sus tests en verde.
@@ -55,7 +57,7 @@ En lo que va a mano, una IA puede aclararte un concepto, pero no darte el códig
   - **A mano, con la documentación oficial:** [AGENTS.md](https://agents.md/) explica qué poner. Escríbelo tú, sin generarlo. El resto del fichero es el tutor: déjalo como está.
 - [ ] **Especificación.** Decide el plazo de cada prioridad, si cuentan los cerrados, qué pasa el día exacto del límite, el orden y qué queda fuera. Listo cuando cada decisión tiene un ejemplo con fecha y resultado.
   - **Con un agente:** pídele que te entreviste para encontrar lo que falta por decidir.
-  - **A mano, con la guía de la academia:** las decisiones y sus ejemplos los escribes tú, con la [lección 5](https://andresfernandeznad.github.io/mi-academia/m/desarrollar-con-agentes/especificar). Su ejemplo usa un solo plazo: no te sirve tal cual.
+  - **A mano, con la guía de la academia:** las decisiones y sus ejemplos los escribes tú, con la [lección 5](https://andresfernandeznad.github.io/mi-academia/m/desarrollar-con-agentes/especificar). Su ejemplo es de otra función: copia la forma, no las decisiones.
 - [ ] **Tests.** Los casos, incluido el del límite de cada prioridad. Crea antes el método con un resultado vacío y la fecha de referencia como parámetro: si no compila, no es un rojo válido. Listo cuando los que esperan tickets fallan en la aserción. Los que esperan una lista vacía ya pasan: los comprobarás al final, rompiendo el código.
   - **A mano, con la documentación oficial:** [tests parametrizados de JUnit](https://docs.junit.org/current/writing-tests/parameterized-classes-and-tests.html), útiles para probar los días alrededor del límite.
 - [ ] **Plan.** Un plan sin tocar código. Listo cuando sabes qué ficheros van a cambiar.
@@ -81,7 +83,7 @@ En Claude Code, crea `.claude/settings.json` en la raíz del repositorio antes d
 {
   "permissions": {
     "allow": ["Bash(mvn test *)"],
-    "deny": ["Edit(tickets-cli/src/test/**)"]
+    "deny": ["Edit(/tickets-cli/src/test/**)"]
   }
 }
 ```
@@ -92,6 +94,7 @@ Con cualquiera, compruébalo al final. Cambia `COMMIT` por el de tus tests; no t
 
 ```bash
 git diff COMMIT -- tickets-cli/src/test
+git status --short tickets-cli/src/test
 ```
 
 Esa prueba no depende del agente.
@@ -107,7 +110,7 @@ Esa prueba no depende del agente.
 
 Si tus tests siguen en verde, falta un caso.
 
-**El resultado es correcto.** Calcula a mano, antes de ejecutar, qué tickets de `tickets.csv` saldrían con tus plazos en tres fechas: la víspera de un límite, el día justo y el siguiente. Como referencia, con un único plazo de «más de 14 días» saldría esto:
+**El resultado es correcto.** Calcula a mano, antes de ejecutar, qué tickets de `tickets.csv` saldrían con tus plazos en tres fechas: la víspera de un límite, el día justo y el siguiente. La CLI usa la fecha de hoy, así que esas fechas no se prueban ejecutándola: escribe un test tuyo que importe las líneas de `tickets.csv` y llame a tu método con cada una. En la prueba real, con la fecha de hoy, usa un CSV con fechas recientes. Como referencia, con un único plazo de «más de 14 días» saldría esto:
 
 | Fecha | Estancados |
 | --- | --- |
@@ -117,7 +120,7 @@ Si tus tests siguen en verde, falta un caso.
 
 **La especificación está completa** si otra persona, leyéndola sin preguntarte, rellena tu misma tabla.
 
-**La revisión sirve.** Pide a una sesión nueva que introduzca un fallo en una rama aparte, sin decirte cuál. Encuéntralo leyendo el diff, antes de ejecutar los tests.
+**La revisión sirve.** Pide a una sesión nueva que introduzca un fallo en una rama aparte, sin decirte cuál. Pégale este párrafo: la rama nueva no está en la tabla de `AGENTS.md` y, si no, actuará como tutor. Encuentra el fallo leyendo el diff, antes de ejecutar los tests.
 
 ## Para tu portfolio
 

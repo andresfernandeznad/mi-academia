@@ -2,10 +2,10 @@
   {
     "id": "practica-ampliar-cli-1",
     "type": "find-the-bug",
-    "prompt": "La especificación dice: «estancado es un ticket no cerrado y creado hace MÁS de 14 días». ¿Qué línea no la cumple?",
-    "code": "static List<Ticket> stale(List<Ticket> tickets, LocalDate today) {\n    return tickets.stream()\n        .filter(ticket -> ticket.status() != Status.CLOSED)\n        .filter(ticket -> !ticket.createdOn().isAfter(today.minusDays(14)))\n        .sorted(Comparator.comparing(Ticket::createdOn).thenComparing(Ticket::id))\n        .toList();\n}",
+    "prompt": "La especificación dice: «se archiva un ticket cerrado y creado hace MÁS de 90 días». ¿Qué línea no la cumple?",
+    "code": "static List<Ticket> toArchive(List<Ticket> tickets, LocalDate today) {\n    return tickets.stream()\n        .filter(ticket -> ticket.status() == Status.CLOSED)\n        .filter(ticket -> !ticket.createdOn().isAfter(today.minusDays(90)))\n        .toList();\n}",
     "answer": 4,
-    "explanation": "«No posterior a hace 14 días» incluye el día 14 exacto. Para «más de 14» hace falta createdOn().isBefore(today.minusDays(14)). Solo lo detecta un test con el valor justo del límite."
+    "explanation": "«No posterior a hace 90 días» incluye el día 90 exacto. Para «más de 90» hace falta createdOn().isBefore(today.minusDays(90)). Solo lo detecta un test con el valor justo del límite."
   },
   {
     "id": "practica-ampliar-cli-2",

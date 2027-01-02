@@ -47,7 +47,7 @@
   {
     "id": "problem-details-5",
     "type": "review-change",
-    "prompt": "Se encargó un endpoint para cerrar un aviso, solo si nadie lo ha cambiado desde que se leyó (412 si no). Ningún error enseña detalles internos. service.find ya responde 404 si no existe. Marca los fallos.",
+    "prompt": "Se encargó un endpoint para cerrar un aviso, solo si nadie lo ha cambiado desde que se leyó (412 si no). Ningún error enseña detalles internos. Si no existe, service.find lanza una excepción que otra clase ya traduce a 404. Marca los fallos.",
     "code": "+@GetMapping(\"/tickets/{id}/close\")\n+ResponseEntity<Void> close(@PathVariable String id,\n+        @RequestHeader(\"If-Match\") String version) {\n+    var ticket = service.find(id);\n+    if (!ticket.etag().equals(version)) {\n+        throw new StaleTicketException(id);\n+    }\n+    service.save(ticket.closed());\n+    return ResponseEntity.noContent().build();\n+}\n+\n+@ExceptionHandler\n+ProblemDetail stale(StaleTicketException e) {\n+    return ProblemDetail.forStatusAndDetail(\n+        HttpStatus.PRECONDITION_FAILED,\n+        \"El aviso ha cambiado. Recárgalo.\");\n+}\n+\n+@ExceptionHandler\n+ProblemDetail any(Exception e) {\n+    return ProblemDetail.forStatusAndDetail(\n+        HttpStatus.INTERNAL_SERVER_ERROR,\n+        e.getMessage());\n+}",
     "issues": [
       {
@@ -66,9 +66,10 @@
       },
       {
         "lines": [
+          20,
           23
         ],
-        "explanation": "Envía al cliente el mensaje de cualquier excepción, que puede llevar consultas, tablas o nombres de clases. Para lo inesperado, un texto fijo y el detalle en los logs."
+        "explanation": "Atrapa cualquier excepción y envía su mensaje, que puede llevar consultas, tablas o nombres de clases. Además, al estar en el controlador se adelanta a los manejadores comunes: el 404 de service.find y la falta de If-Match acaban en un 500. Trata aquí solo lo que conoces; para lo inesperado, un texto fijo en el manejador común y el detalle en los logs."
       }
     ],
     "explanation": "El 412 con un texto pensado para personas está bien, y el 204 también. El fallo más difícil es el segundo: con una sola persona probando, nunca aparece."
