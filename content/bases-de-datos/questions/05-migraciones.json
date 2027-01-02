@@ -1,0 +1,47 @@
+[
+  {
+    "id": "migraciones-1",
+    "type": "quiz",
+    "prompt": "V3 ya está aplicada en producción y tiene una errata en el nombre de una columna. ¿Qué haces?",
+    "options": [
+      "Corregir V3 y desplegar",
+      "Cambiarla a mano en producción",
+      "Escribir V4 con el cambio",
+      "Borrar V3 del historial de Flyway"
+    ],
+    "answer": 2,
+    "explanation": "Flyway guarda la huella de cada fichero aplicado. Si editas V3, la validación falla; y un cambio a mano no llega a los demás entornos."
+  },
+  {
+    "id": "migraciones-2",
+    "type": "find-the-bug",
+    "prompt": "La tabla visits ya tiene miles de filas. ¿Qué línea de esta migración falla?",
+    "code": "-- V5__add_zone.sql\nCREATE TABLE zones (code text PRIMARY KEY);\nINSERT INTO zones VALUES ('NORTH'), ('SOUTH');\nALTER TABLE visits ADD COLUMN zone text NOT NULL;\nUPDATE visits SET zone = 'NORTH';",
+    "answer": 4,
+    "explanation": "Las filas que ya existen quedarían con NULL en una columna que no lo admite. Añádela sin NOT NULL, rellénala y pon la restricción al final, o usa un DEFAULT si tiene sentido."
+  },
+  {
+    "id": "migraciones-3",
+    "type": "design-decision",
+    "prompt": "Quieres renombrar «phone» a «contact_phone». Durante el despliegue conviven cinco minutos la versión vieja y la nueva. ¿Qué haces?",
+    "options": [
+      "Añadir la nueva, usar las dos un tiempo y borrar la vieja más adelante",
+      "Renombrarla en una migración, porque cinco minutos de errores son pocos",
+      "Renombrarla y pedir a la gente que no use la aplicación"
+    ],
+    "answer": 0,
+    "explanation": "La versión vieja usa el nombre viejo hasta que desaparece. Hacerlo en fases evita que falle. Si la aplicación puede parar de verdad, parar y renombrar es más simple y también vale."
+  },
+  {
+    "id": "migraciones-4",
+    "type": "open-answer",
+    "prompt": "Una migración de tres órdenes falla en la segunda. ¿En qué estado queda PostgreSQL y qué haces después?",
+    "answer": "Queda como estaba antes de la migración, porque Flyway la ejecuta en una transacción y PostgreSQL también deshace los cambios de esquema. Como no llegó a aplicarse, puedo corregir ese mismo fichero y volver a lanzarla. La excepción son las órdenes que no admiten transacción, como CREATE INDEX CONCURRENTLY.",
+    "criteria": [
+      "Dice que no queda nada aplicado a medias",
+      "Lo justifica con la transacción",
+      "Distingue una migración fallida, que se puede corregir, de una ya aplicada, que no"
+    ],
+    "explanation": "No todas las bases de datos deshacen un CREATE TABLE. Es una ventaja de PostgreSQL que conviene no dar por hecha en otra."
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "restricciones-1",
+    "type": "quiz",
+    "prompt": "La columna «price» solo tiene CHECK (price > 0). ¿Qué pasa si insertas una fila con price NULL?",
+    "options": [
+      "Se rechaza, porque NULL no es mayor que 0",
+      "Se guarda como 0",
+      "Se rechaza, salvo que haya un DEFAULT",
+      "Se acepta, porque la condición no es falsa"
+    ],
+    "answer": 3,
+    "explanation": "CHECK solo rechaza cuando la condición es falsa. Con NULL el resultado es NULL y la fila entra. Si es obligatorio, hace falta NOT NULL."
+  },
+  {
+    "id": "restricciones-2",
+    "type": "find-the-bug",
+    "prompt": "Al dar de baja a un técnico se ha perdido su historial de visitas. ¿Qué línea lo ha causado?",
+    "code": "CREATE TABLE visits (\n  id            bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,\n  technician_id bigint NOT NULL\n                REFERENCES technicians ON DELETE CASCADE,\n  starts_at     timestamptz NOT NULL,\n  UNIQUE (technician_id, starts_at)\n);",
+    "answer": 4,
+    "explanation": "ON DELETE CASCADE borra las visitas al borrar el técnico, sin avisar. Sin esa opción, PostgreSQL rechaza el borrado mientras haya visitas."
+  },
+  {
+    "id": "restricciones-3",
+    "type": "design-decision",
+    "prompt": "La API ya comprueba que no haya dos técnicos con el mismo correo: busca y, si no existe, inserta. ¿Añades además una restricción UNIQUE?",
+    "options": [
+      "Sí, porque dos peticiones pueden buscar a la vez",
+      "No: sería comprobar lo mismo dos veces",
+      "No: basta con meter las dos órdenes en una transacción"
+    ],
+    "answer": 0,
+    "explanation": "Entre la búsqueda y la inserción cabe otra petición, y una transacción con el nivel por defecto no lo impide. UNIQUE lo resuelve en cualquier caso. La comprobación previa solo sirve para dar un mensaje mejor."
+  },
+  {
+    "id": "restricciones-4",
+    "type": "open-answer",
+    "prompt": "Regla: una visita cancelada tiene siempre un motivo, y una que no está cancelada no lo tiene. Escribe la restricción y explica qué dos errores evita.",
+    "answer": "CHECK ((status = 'CANCELLED') = (cancel_reason IS NOT NULL)). Evita una visita cancelada sin motivo y también un motivo en una visita que sigue en pie, por ejemplo si se reactiva y nadie lo borra. «status» tiene que ser NOT NULL: si fuera nulo, la condición daría NULL y pasaría.",
+    "criteria": [
+      "La condición usa las dos columnas en la misma restricción",
+      "Impide la visita cancelada sin motivo",
+      "Impide también el motivo sin cancelación"
+    ],
+    "explanation": "Lo habitual es cubrir solo el primer caso. Comparar las dos condiciones con «=» cubre ambos."
+  }
+]

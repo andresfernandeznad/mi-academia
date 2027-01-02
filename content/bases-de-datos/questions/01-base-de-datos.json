@@ -1,0 +1,48 @@
+[
+  {
+    "id": "base-de-datos-1",
+    "type": "quiz",
+    "prompt": "Tu API guarda los datos en un mapa en memoria. ¿Qué problema aparece justo al arrancar una segunda copia del servidor?",
+    "options": [
+      "Java no permite dos mapas con el mismo nombre",
+      "Cada copia guarda solo los avisos que ha recibido",
+      "La segunda copia borra los datos de la primera",
+      "El mapa se vuelve más lento, pero sigue completo"
+    ],
+    "answer": 1,
+    "explanation": "La memoria es de cada proceso. Un aviso registrado en una copia no existe en la otra. Con una base de datos, las dos son clientes del mismo servidor."
+  },
+  {
+    "id": "base-de-datos-2",
+    "type": "find-the-bug",
+    "prompt": "La tabla tiene 200.000 visitas y este método va cada vez más lento. ¿Qué línea causa el problema de fondo?",
+    "code": "List<Visit> latestFixed(long technicianId) {\n  List<Visit> all = jdbc.query(\"SELECT * FROM visits\", MAPPER);\n  return all.stream()\n      .filter(v -> v.technicianId() == technicianId && v.isFixed())\n      .sorted(comparing(Visit::startsAt).reversed())\n      .limit(20)\n      .toList();\n}",
+    "answer": 2,
+    "explanation": "La consulta trae la tabla entera por la red. El filtro, el orden y el límite tienen que ir en el SQL, que además puede usar un índice."
+  },
+  {
+    "id": "base-de-datos-3",
+    "type": "quiz",
+    "prompt": "En psql escribes «SELECT 1» y pulsas Intro. No aparece ningún resultado. ¿Qué pasa?",
+    "options": [
+      "La conexión se ha cortado",
+      "Falta una tabla en la consulta",
+      "psql solo enseña resultados de tablas propias",
+      "psql espera a que termines la orden con «;»"
+    ],
+    "answer": 3,
+    "explanation": "psql envía la orden al encontrar «;». Mientras tanto puedes seguir en otra línea, y el indicador cambia para avisarte."
+  },
+  {
+    "id": "base-de-datos-4",
+    "type": "open-answer",
+    "prompt": "Una persona del equipo propone guardar los avisos en un fichero JSON y evitar la base de datos. ¿Qué tendríais que programar vosotros que PostgreSQL ya hace?",
+    "answer": "Escribir sin perder datos si el proceso se cae a mitad, evitar que dos peticiones simultáneas se pisen, rechazar datos imposibles y buscar sin leer el fichero entero. Además, con dos servidores habría que compartir el fichero. Para una herramienta personal con un solo proceso, el fichero puede bastar.",
+    "criteria": [
+      "Menciona qué pasa con una caída a mitad de una escritura",
+      "Menciona las escrituras simultáneas",
+      "Menciona las reglas sobre los datos o las búsquedas"
+    ],
+    "explanation": "Se suele pensar solo en guardar. Lo caro es hacerlo bien con fallos y con varias personas a la vez."
+  }
+]
