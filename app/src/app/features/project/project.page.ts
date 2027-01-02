@@ -1,8 +1,11 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
 import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { ProjectRef, WayKind } from '../../content/content.model';
+import { ExerciseKind, ProjectRef, WayKind } from '../../content/content.model';
+import { AskAi } from '../../ask/ask-ai';
 import { ContentService } from '../../content/content.service';
+import { DeliveryForm } from '../../evidence/delivery-form';
+import { exerciseKey } from '../../exercises/exercise-key';
 import { ExerciseProgressService } from '../../exercises/exercise-progress.service';
 import { ObjectivesService } from '../../exercises/objectives.service';
 import { ProjectFeedbackService } from '../../project-status/project-feedback.service';
@@ -11,7 +14,7 @@ import { ProjectStatusService } from '../../project-status/project-status.servic
 
 @Component({
   selector: 'app-project-page',
-  imports: [NgTemplateOutlet, RouterLink],
+  imports: [AskAi, DeliveryForm, NgTemplateOutlet, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './project.page.scss',
   templateUrl: './project.page.html',
@@ -19,6 +22,8 @@ import { ProjectStatusService } from '../../project-status/project-status.servic
 export class ProjectPage {
   /** Bound from the :moduleId route param. */
   readonly moduleId = input.required<string>();
+  /** From the route data: the same page shows the project and the challenge. */
+  readonly kind = input.required<ExerciseKind>();
 
   private readonly content = inject(ContentService);
   private readonly status = inject(ProjectStatusService);
@@ -28,9 +33,20 @@ export class ProjectPage {
   protected readonly feedback = inject(ProjectFeedbackService);
 
   protected readonly module = this.content.module(this.moduleId);
-  protected readonly brief = this.content.projectBrief(this.moduleId);
+  protected readonly brief = this.content.projectBrief(this.moduleId, this.kind);
   // hasValue() first: reading the module throws when the content could not be loaded.
-  protected readonly project = computed(() => (this.content.index.hasValue() ? this.module()?.project : undefined));
+  protected readonly project = computed(() => (this.content.index.hasValue() ? this.module()?.[this.kind() === 'reto' ? 'challenge' : 'project'] : undefined));
+  private readonly key = computed(() => exerciseKey(this.moduleId(), this.kind()));
+  /** What the learner's assistant needs to know: the guide with its objectives and how each one is done. */
+  protected readonly fullHtml = computed(() => {
+    if (!this.brief.hasValue()) return '';
+    const { html, objectives, htmlAfter } = this.brief.value();
+    const items = objectives.map(({ title, html: detail, ways }) => {
+      const how = ways.map((way) => `\n${this.wayLabels[way.kind]} ${way.html}`).join('');
+      return `<li>${title}. ${detail}${how}</li>`;
+    });
+    return `${html}\n<h2>Objetivos</h2>\n<ul>${items.join('\n')}</ul>\n${htmlAfter}`;
+  });
 
   /** With the full name of the repository; undefined while we do not know whose it is. */
   protected readonly tests = computed(() => {
@@ -49,7 +65,7 @@ export class ProjectPage {
 
   protected readonly progress = computed(() => {
     const project = this.project();
-    return project && this.exercises.of(this.moduleId(), project);
+    return project && this.exercises.of(this.key(), project);
   });
   protected readonly passed = computed(() => {
     const tests = this.tests();
@@ -92,6 +108,6 @@ export class ProjectPage {
   }
 
   protected tick(objectiveId: string, event: Event): void {
-    this.objectives.set(this.moduleId(), objectiveId, (event.target as HTMLInputElement).checked);
+    this.objectives.set(this.key(), objectiveId, (event.target as HTMLInputElement).checked);
   }
 }

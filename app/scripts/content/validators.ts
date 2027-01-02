@@ -107,36 +107,36 @@ export interface ProjectEntry {
   tests?: ProjectRef;
 }
 
-/** Validates the optional `project` of `module.json`. */
-export function validateProject(data: unknown): { project?: ProjectEntry; errors: string[] } {
+/** Validates the optional `project` and `challenge` of `module.json`. */
+export function validateProject(data: unknown, field = 'project'): { project?: ProjectEntry; errors: string[] } {
   if (!isRecord(data)) {
-    return { errors: ['project must be an object with brief, time and optionally tests'] };
+    return { errors: [`${field} must be an object with brief, time and optionally tests`] };
   }
   const errors: string[] = [];
   const { brief, time, tests } = data;
   if (typeof brief !== 'string' || !/^[\w.-]+(\/[\w.-]+)*\.md$/.test(brief) || brief.split('/').includes('..')) {
-    errors.push('project.brief must be the path of a .md file from the root of this repository');
+    errors.push(`${field}.brief must be the path of a .md file from the root of this repository`);
   }
   if (!isNonEmptyString(time)) {
-    errors.push('project.time is required');
+    errors.push(`${field}.time is required`);
   }
   if (tests !== undefined) {
     const { repo, workflow, branch, grader } = isRecord(tests) ? tests : {};
     if (grader !== undefined) {
       if (typeof grader !== 'string' || !/^[\w.-]+\/[\w.-]+$/.test(grader)) {
-        errors.push('project.tests.grader must look like "owner/name"');
+        errors.push(`${field}.tests.grader must look like "owner/name"`);
       }
       if (typeof repo !== 'string' || !/^[\w.-]+$/.test(repo)) {
-        errors.push('project.tests.repo must be only a name when there is a grader: each learner has their own copy');
+        errors.push(`${field}.tests.repo must be only a name when there is a grader: each learner has their own copy`);
       }
     } else if (typeof repo !== 'string' || !/^[\w.-]+\/[\w.-]+$/.test(repo)) {
-      errors.push('project.tests.repo must look like "owner/name"');
+      errors.push(`${field}.tests.repo must look like "owner/name"`);
     }
     if (typeof workflow !== 'string' || !/^[\w.-]+\.ya?ml$/.test(workflow)) {
-      errors.push('project.tests.workflow must be a file name ending in .yml or .yaml');
+      errors.push(`${field}.tests.workflow must be a file name ending in .yml or .yaml`);
     }
     if (typeof branch !== 'string' || !/^[\w./-]+$/.test(branch)) {
-      errors.push('project.tests.branch must be a branch name');
+      errors.push(`${field}.tests.branch must be a branch name`);
     }
   }
   return errors.length > 0 ? { errors } : { project: data as unknown as ProjectEntry, errors };

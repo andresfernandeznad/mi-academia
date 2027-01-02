@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { AskAi } from '../../ask/ask-ai';
 import { ContentService } from '../../content/content.service';
 import { OutsideNote } from '../../exercises/outside-note';
 import { LessonQuiz } from '../../quiz/lesson-quiz';
@@ -9,7 +10,7 @@ import { StudyDaysService } from '../../study-days/study-days.service';
 
 @Component({
   selector: 'app-lesson-page',
-  imports: [RouterLink, LessonQuiz, OutsideNote],
+  imports: [AskAi, RouterLink, LessonQuiz, OutsideNote],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './lesson.page.scss',
   template: `
@@ -36,6 +37,7 @@ import { StudyDaysService } from '../../study-days/study-days.service';
         @if (lesson.outside; as task) {
           <app-outside-note [moduleId]="moduleId()" [task]="task" />
         }
+        <app-ask-ai kind="lesson" [title]="lesson.title" [html]="lesson.html" />
         <app-lesson-quiz [questions]="lesson.questions" (answered)="onAnswered($event)" />
       </div>
       <nav class="pager" aria-label="Lecciones">

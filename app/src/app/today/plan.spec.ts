@@ -12,7 +12,7 @@ const module = (id: string, lessons: string[], project = false): ModuleSummary =
 });
 const java = module('java', ['a', 'b', 'c'], true);
 const http = module('http', ['d', 'e']);
-const base = { minutes: 30, spent: 0, due: 0, modules: [java, http], isLessonDone: () => false, pendingProject: () => 'Importar' };
+const base = { minutes: 30, spent: 0, due: 0, modules: [java, http], isLessonDone: () => false, pendingProject: () => 'Importar', challengeDue: () => false };
 
 describe('planToday', () => {
   it('reviews first, then as many lessons as fit', () => {
@@ -31,6 +31,12 @@ describe('planToday', () => {
     expect(planToday({ ...done, minutes: 60, due: 10 }).map((s) => s.kind)).toEqual(['review', 'project']);
     // Too little time to open the computer: the next module goes on.
     expect(planToday({ ...done, minutes: 15 })[0]).toMatchObject({ kind: 'lesson', lesson: { id: 'd' } });
+  });
+
+  it('gives way to a challenge whose day has come, if there is time for it', () => {
+    const due = { ...base, challengeDue: (m: ModuleSummary) => m.id === 'java' };
+    expect(planToday({ ...due, due: 10, minutes: 60 }).map((s) => s.kind)).toEqual(['review', 'challenge']);
+    expect(planToday({ ...due, minutes: 15 })[0].kind).toBe('lesson');
   });
 
   it('counts what has already been studied today', () => {

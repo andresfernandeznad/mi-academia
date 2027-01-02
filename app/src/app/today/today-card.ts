@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { EvidenceService } from '../evidence/evidence.service';
 import { ExerciseProgressService } from '../exercises/exercise-progress.service';
 import { ProgressService } from '../progress/progress.service';
 import { ReviewService } from '../review/review.service';
@@ -54,6 +55,7 @@ import { MINUTES, StudyPlanService } from './study-plan.service';
 })
 export class TodayCard {
   private readonly reviews = inject(ReviewService);
+  private readonly evidence = inject(EvidenceService);
   private readonly exercises = inject(ExerciseProgressService);
   protected readonly progress = inject(ProgressService);
   protected readonly plan = inject(StudyPlanService);
@@ -67,21 +69,28 @@ export class TodayCard {
       due: Math.min(this.reviews.due().length, this.reviews.leftToday()),
       modules: this.progress.modules(),
       isLessonDone: (lesson) => this.progress.isCompleted(lesson),
-      pendingProject: (module) => module.project && this.exercises.of(module.id, module.project).next?.title,
+      challengeDue: (module) => !!this.evidence.of(module).challenge?.due,
+      pendingProject: (module) =>
+        // Delivered: what the learner did not tick after that is no longer pending.
+        this.evidence.of(module).proof ? undefined : module.project && this.exercises.of(module.id, module.project).next?.title,
     }),
   );
 
   protected link(step: Step): string[] {
     if (step.kind === 'review') return ['/repaso'];
-    return ['/m', step.module.id, step.kind === 'lesson' ? step.lesson.id : 'proyecto'];
+    if (step.kind === 'lesson') return ['/m', step.module.id, step.lesson.id];
+    return ['/m', step.module.id, step.kind === 'challenge' ? 'reto' : 'proyecto'];
   }
 
   protected label(step: Step): string {
-    return step.kind === 'review' ? 'Repaso' : step.kind === 'lesson' ? 'Lección' : 'Proyecto, en el ordenador';
+    return { review: 'Repaso', lesson: 'Lección', challenge: 'Reto sin ayuda, en el ordenador', project: 'Proyecto, en el ordenador' }[
+      step.kind
+    ];
   }
 
   protected title(step: Step): string {
     if (step.kind === 'review') return step.count === 1 ? '1 pregunta' : `${step.count} preguntas`;
+    if (step.kind === 'challenge') return step.module.challenge!.title;
     return step.kind === 'lesson' ? step.lesson.title : step.objective;
   }
 

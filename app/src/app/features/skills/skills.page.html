@@ -5,8 +5,8 @@
   <div class="sheet">
     <h1 class="page-title">Mapa de competencias</h1>
     <p class="intro">
-      Lo que piden las ofertas y lo que ya puedes demostrar. Solo cuenta un proyecto que ha pasado los tests originales:
-      leer lecciones o marcar objetivos a mano no es una prueba.
+      Lo que piden las ofertas y lo que ya puedes demostrar. Cuenta un proyecto que ha pasado los tests originales
+      o, si no los tiene, uno que has publicado y valorado tú. Leer lecciones o marcar objetivos no es una prueba.
     </p>
     <fieldset>
       <legend>¿Qué quieres llegar a ser?</legend>
@@ -39,6 +39,9 @@
                 @switch (skill.state) {
                   @case ('proven') {
                     <span class="passed"><span aria-hidden="true">✓</span> Demostrada</span>
+                    @if (skill.delivered > 0) {
+                      · con entregas valoradas por ti
+                    }
                   }
                   @case ('partial') {
                     En parte: {{ skill.proven }} de {{ skill.modules.length }} módulos
@@ -59,12 +62,15 @@
                       @case ('pending') {
                         <a [routerLink]="['/m', row.module.id, 'proyecto']">Supera su proyecto →</a>
                       }
-                      @case ('unproven') {
-                        <span class="meta">Su ejercicio no tiene corrección automática: aún no cuenta</span>
+                      @case ('delivered') {
+                        <a class="proof" [href]="evidence.of(row.module).delivery!.url">✓ Entregado, valorado por ti: ver</a>
                       }
                       @default {
                         <span class="meta">Próximamente</span>
                       }
+                    }
+                    @if (evidence.of(row.module).challenge?.state === 'demonstrated') {
+                      <span class="meta">✓ Reto sin ayuda demostrado</span>
                     }
                   </li>
                 }

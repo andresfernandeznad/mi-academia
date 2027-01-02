@@ -128,11 +128,26 @@ El build exige un título `# …` en la primera línea, enlaces `https` (los rel
 - Alterna los dos apoyos dentro de un ejercicio: si todo lleva guía, no se practica resolver algo solo con la documentación.
 - «Cómo empezar» termina con el párrafo «Qué haces a mano», que explica las etiquetas. Cópialo de otro ejercicio.
 
+**Sin corrección automática.** Si el proyecto no lleva `tests`, el módulo se cierra con una entrega: un enlace público y todos los objetivos marcados. Cuenta en el mapa como «Entregado, valorado por ti», así que los objetivos hacen de rúbrica: cada uno se tiene que poder contestar con sí o no.
+
+**Reto a los 30 días.** Cada módulo con proyecto lleva un reto corto, de 1 a 3 horas, en `proyectos/<nombre>/RETO.md`. Se declara junto a `project` y la app lo abre un mes después de superar el módulo, en `/m/<módulo>/reto`:
+
+```json
+"challenge": { "brief": "proyectos/curso-0-tickets-cli/RETO.md", "time": "1–2 h" }
+```
+
+- Mismo formato y mismas secciones que un ejercicio, sin `tests`: se valora quien lo hace.
+- Otro problema, que mida lo mismo. No una ampliación del original.
+- Sin lecciones, sin la solución anterior y sin IA. Solo la documentación enlazada. Si el módulo trata de agentes, el agente solo construye lo que ya está especificado.
+- Si hace falta algo que no se enseñó, se da hecho en la guía.
+- Un tiempo máximo y una sección «Qué no comprueba». Si contiene una respuesta, va dentro de `<details>`.
+- La rama se llama `reto-<módulo>`, como `reto-1-1`: el `AGENTS.md` del repositorio de prácticas no ayuda en las que empiezan así.
+
 **Corrección automática.** El workflow tiene un paso `Compile` y un paso `Objetivo: <título>` por cada objetivo con tests; el build comprueba que coinciden si el workflow está en este repositorio. Todos se ejecutan aunque falle uno anterior. `report-test-failures.py`, en la rama [`grader`](https://github.com/andresfernandeznad/helpdesk-ia-base/tree/grader) de `helpdesk-ia-base`, publica cada test fallido como anotación, y la app la muestra junto a su objetivo. Usa `grade-curso-0.yml`, de esa misma rama, como plantilla.
 
 **Tutor.** El `AGENTS.md` de `helpdesk-ia-base` hace que el agente de código de cada persona guíe en lo que va a mano sin dar la solución. Lee las etiquetas de la guía. Al añadir un ejercicio, agrega a su tabla la rama, la carpeta y la dirección de la guía.
 
-Ninguna lección puede tener el id `proyecto`, porque es la dirección de esta página.
+Ninguna lección puede tener el id `proyecto`, `reto` o `diagnostico`: son direcciones de la app.
 
 ## Preguntas
 

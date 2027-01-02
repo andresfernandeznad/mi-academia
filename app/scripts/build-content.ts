@@ -35,7 +35,7 @@ for (const lesson of lessons) {
 }
 for (const brief of briefs) {
   mkdirSync(join(outDir, brief.moduleId), { recursive: true });
-  writeFileSync(join(outDir, brief.moduleId, 'proyecto.json'), JSON.stringify(brief));
+  writeFileSync(join(outDir, brief.moduleId, `${brief.kind}.json`), JSON.stringify(brief));
 }
 
 console.log(`Content OK: ${lessons.length} lesson(s) written to ${outDir}`);
