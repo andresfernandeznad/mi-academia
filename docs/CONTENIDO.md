@@ -143,8 +143,25 @@ Un array JSON con **al menos 3 preguntas**. Los `id` tienen que ser **únicos en
 | `quiz` | `options` (2 o más) | Índice de la opción correcta (desde 0) |
 | `find-the-bug` | `code` (obligatorio) | Número de línea del fallo (desde 1) |
 | `design-decision` | `options` (2 o más) | Índice de la opción recomendada; se autoevalúa |
+| `open-answer` | `criteria` (de 2 a 5) | La respuesta modelo, en texto. Se escribe, se compara y se marca qué criterios cumple |
+| `review-change` | `code` (un diff) e `issues` | No lleva. Los fallos van en `issues` |
 
 Todos llevan `id`, `type`, `prompt` y `explanation`. `code` es opcional en `quiz` y `design-decision`.
+
+**Respuesta abierta (`open-answer`).** Al menos una por lección nueva. Pregunta por un porqué o por qué harías en un caso, no por una definición. Cada criterio se contesta con sí o no («dice que el servidor puede haber guardado ya el aviso»), y `explanation` cuenta qué se suele olvidar.
+
+```json
+{ "id": "idempotency-key-4", "type": "open-answer", "prompt": "…", "answer": "…", "criteria": ["…", "…"], "explanation": "…" }
+```
+
+**Revisar un cambio (`review-change`).** Al menos una por módulo, dentro de las preguntas de una lección. `prompt` dice qué se encargó y qué tenía que cumplir. En `code`, cada línea empieza por `+`, `-` o un espacio; que sean cortas y entre 15 y 40. Las líneas de `issues` se cuentan desde 1 dentro de `code`, y marcar cualquiera de las de un fallo vale. Si el cambio está bien, `issues` es `[]`: hazlo a veces, o se aprende que siempre hay algo que marcar.
+
+```json
+{
+  "id": "revisar-cambios-4", "type": "review-change", "prompt": "…", "code": "+…\n …\n-…",
+  "issues": [{ "lines": [4, 5], "explanation": "qué falla y cómo se nota" }], "explanation": "…"
+}
+```
 
 Las opciones se **barajan** al mostrarlas, así que da igual en qué posición pongas la correcta. Aun así, no escribas siempre la correcta primero: cualquiera que lea el JSON aprendería el patrón.
 

@@ -1,9 +1,9 @@
-import { Question } from '../content/content.model';
-import { grade, shuffle } from './grading';
+import { ChoiceQuestion, ReviewChangeQuestion } from '../content/content.model';
+import { grade, reviewChange, shuffle } from './grading';
 
-const quiz: Question = { id: 'q', type: 'quiz', prompt: '?', options: ['a', 'b', 'c'], answer: 1, explanation: '.' };
-const bug: Question = { id: 'b', type: 'find-the-bug', prompt: '?', code: 'x\ny\nz', answer: 3, explanation: '.' };
-const decision: Question = { id: 'd', type: 'design-decision', prompt: '?', options: ['a', 'b'], answer: 0, explanation: '.' };
+const quiz: ChoiceQuestion = { id: 'q', type: 'quiz', prompt: '?', options: ['a', 'b', 'c'], answer: 1, explanation: '.' };
+const bug: ChoiceQuestion = { id: 'b', type: 'find-the-bug', prompt: '?', code: 'x\ny\nz', answer: 3, explanation: '.' };
+const decision: ChoiceQuestion = { id: 'd', type: 'design-decision', prompt: '?', options: ['a', 'b'], answer: 0, explanation: '.' };
 
 describe('grade', () => {
   it('grades a quiz by option index', () => {
@@ -19,6 +19,40 @@ describe('grade', () => {
   it('never auto-grades a design decision', () => {
     expect(grade(decision, 0)).toBe('self-assessed');
     expect(grade(decision, 1)).toBe('self-assessed');
+  });
+});
+
+describe('reviewChange', () => {
+  const change: ReviewChangeQuestion = {
+    id: 'c',
+    type: 'review-change',
+    prompt: '?',
+    code: '+a\n+b\n+c\n d',
+    issues: [
+      { lines: [1, 2], explanation: 'x' },
+      { lines: [3], explanation: 'y' },
+    ],
+    explanation: '.',
+  };
+
+  it('needs every issue, and any of its lines is enough', () => {
+    expect(reviewChange(change, new Set([2, 3])).grade).toBe('correct');
+    const partial = reviewChange(change, new Set([1]));
+    expect(partial.grade).toBe('incorrect');
+    expect(partial.found.length).toBe(1);
+    expect(partial.missed.map((issue) => issue.explanation)).toEqual(['y']);
+  });
+
+  it('counts false alarms as errors', () => {
+    const review = reviewChange(change, new Set([4, 1, 3]));
+    expect(review.falseAlarms).toEqual([4]);
+    expect(review.grade).toBe('incorrect');
+  });
+
+  it('accepts a change without issues only if nothing is marked', () => {
+    const right = { ...change, issues: [] };
+    expect(reviewChange(right, new Set()).grade).toBe('correct');
+    expect(reviewChange(right, new Set([1])).grade).toBe('incorrect');
   });
 });
 
