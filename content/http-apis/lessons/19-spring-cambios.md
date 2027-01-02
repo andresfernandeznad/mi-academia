@@ -64,7 +64,7 @@ Outage changeNote(String id, String note) {
 }
 ```
 
-`compute` lee, decide y guarda **en una sola operación**: otra petición sobre la misma clave espera. Si lanzas una excepción dentro, no cambia nada. La regla es: **todo lo que decidas según el valor actual va dentro**.
+`compute` lee, decide y guarda **en una sola operación**: otra petición sobre la misma clave espera. Si lanzas una excepción dentro, no cambia nada. La regla es: **todo lo que decidas según el valor actual va dentro**. Y guarda juntos los datos que cambian juntos, en un solo `record`: con dos mapas, pueden desajustarse.
 
 Reinicia, crea un corte y pruébalo con su clave:
 
@@ -80,6 +80,8 @@ curl -i -X PATCH -H "Content-Type: application/merge-patch+json" \
 Hacer `get`, comprobar y después `put`. Probando solo, nunca falla. Cambiar `HashMap` por `ConcurrentHashMap` no lo arregla, aunque una IA lo dé por resuelto: cada paso es seguro, pero el conjunto no.
 
 Tampoco metas dentro de `compute` nada lento, como un envío de correo, ni toques ahí el mismo mapa: haces esperar a otras peticiones.
+
+Recuerda el límite: esto protege a **una** instancia de la aplicación. Con varias decide la base de datos, con `UNIQUE` o comprobando la versión, como en las lecciones 6 y 8.
 
 ## Fuentes
 

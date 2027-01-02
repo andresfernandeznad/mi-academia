@@ -35,7 +35,7 @@
   {
     "id": "spring-cambios-4",
     "type": "open-answer",
-    "prompt": "Una IA revisa tu código, ve un get seguido de un put sobre un HashMap y responde: «Cámbialo por ConcurrentHashMap y ya es seguro». ¿Está resuelto? Explica qué puede seguir pasando.",
+    "prompt": "Una IA revisa tu código, ve un get seguido de un put sobre un HashMap y responde: «Cámbialo por ConcurrentHashMap y ya es seguro». ¿Está resuelto? Explica qué puede seguir pasando y cómo lo arreglarías.",
     "answer": "No. ConcurrentHashMap hace segura cada operación, pero siguen siendo dos. Dos peticiones pueden leer el mismo valor, calcular cada una su cambio y guardar: la última borra el trabajo de la primera sin ningún error. La lectura, la decisión y el guardado tienen que ir en una sola operación, como compute o putIfAbsent.",
     "criteria": [
       "Dice que no está resuelto",
