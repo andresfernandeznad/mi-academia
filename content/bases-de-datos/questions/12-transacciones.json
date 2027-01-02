@@ -1,0 +1,47 @@
+[
+  {
+    "id": "transacciones-1",
+    "type": "quiz",
+    "prompt": "En JDBC, sin configurar nada, ejecutas dos UPDATE seguidos y el segundo falla. ¿Qué pasa con el primero?",
+    "options": [
+      "Queda confirmado, aunque el segundo falle",
+      "Se deshace, porque van en la misma conexión",
+      "Queda pendiente hasta que cierres la conexión",
+      "Depende del nivel de aislamiento"
+    ],
+    "answer": 0,
+    "explanation": "Por defecto, JDBC confirma cada orden (autocommit). Para que vayan juntas hay que abrir una transacción. En el módulo siguiente lo hará Spring por ti."
+  },
+  {
+    "id": "transacciones-2",
+    "type": "find-the-bug",
+    "prompt": "A veces el inventario pierde una pieza: sale del almacén y no llega a la furgoneta. ¿Qué línea lo permite?",
+    "code": "connection.setAutoCommit(false);\ntry {\n  removeFromWarehouse(connection, part);\n  checkCapacity(van); // Java only: may throw VanFull\n  addToVan(connection, part, van);\n} catch (VanFull e) {\n  log.warn(\"Could not move part\", e);\n}\nconnection.commit();",
+    "answer": 7,
+    "explanation": "El error se apunta y se sigue hasta el commit. Como nació en Java, PostgreSQL no sabe nada de él y confirma la primera orden a solas. Ahí tiene que ir un rollback y volver a lanzar el error."
+  },
+  {
+    "id": "transacciones-3",
+    "type": "design-decision",
+    "prompt": "Al cerrar una visita hay que guardar el resultado y enviar un SMS por un proveedor externo. ¿En qué orden?",
+    "options": [
+      "Las dos cosas dentro de la transacción, para que sea todo o nada",
+      "Enviar el SMS, y guardar solo si se ha enviado",
+      "Guardar y dejar apuntado el SMS; otro proceso lo envía después"
+    ],
+    "answer": 2,
+    "explanation": "El SMS no se puede deshacer, y esperarlo dentro mantiene bloqueos abiertos. Si apuntas el pendiente en la misma transacción, no se pierde. Lo verás a fondo en el módulo de mensajería."
+  },
+  {
+    "id": "transacciones-4",
+    "type": "open-answer",
+    "prompt": "¿Qué garantiza una transacción que no garantiza ejecutar las mismas órdenes seguidas y muy deprisa?",
+    "answer": "Que o quedan todas o ninguna, aunque el proceso se caiga en medio. También que nadie ve el estado intermedio hasta que se confirma. Ir deprisa solo hace menos probable el fallo: con miles de operaciones, termina ocurriendo.",
+    "criteria": [
+      "Menciona todo o nada ante un fallo",
+      "Menciona que los demás no ven el estado intermedio",
+      "Distingue «poco probable» de «imposible»"
+    ],
+    "explanation": "Una ventana de un milisegundo parece despreciable. Con suficiente tráfico, alguien cae dentro."
+  }
+]

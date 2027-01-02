@@ -1,0 +1,48 @@
+[
+  {
+    "id": "joins-1",
+    "type": "quiz",
+    "prompt": "Quieres ver a todos los técnicos con sus visitas de hoy, también a quien no tiene ninguna. ¿Dónde pones la condición de la fecha?",
+    "options": [
+      "En el WHERE, después de un LEFT JOIN",
+      "En el ON del LEFT JOIN",
+      "Da igual: el resultado es el mismo",
+      "En el HAVING"
+    ],
+    "answer": 1,
+    "explanation": "En el ON decide qué visitas son pareja y conserva a quien no tiene. En el WHERE, las filas con NULL no cumplen la condición y desaparecen."
+  },
+  {
+    "id": "joins-2",
+    "type": "find-the-bug",
+    "prompt": "Hay técnicos sin visitas, pero esta consulta no devuelve ninguno. Algunas visitas aún no tienen técnico. ¿Qué línea falla?",
+    "code": "SELECT t.id, t.name\nFROM technicians t\nWHERE t.active\n  AND t.id NOT IN (SELECT technician_id FROM visits)\nORDER BY t.name;",
+    "answer": 4,
+    "explanation": "La lista contiene un NULL, así que NOT IN nunca es verdadero: o encuentra el valor, o «no se sabe». Con NOT EXISTS funciona."
+  },
+  {
+    "id": "joins-3",
+    "type": "quiz",
+    "prompt": "Una visita tiene 3 piezas y 2 llamadas. ¿Cuántas filas da juntar visits con parts y con calls en la misma consulta?",
+    "options": [
+      "5",
+      "3",
+      "1",
+      "6"
+    ],
+    "answer": 3,
+    "explanation": "Cada pieza se empareja con cada llamada: 3 × 2. Si después sumas precios, el total sale multiplicado por 2."
+  },
+  {
+    "id": "joins-4",
+    "type": "open-answer",
+    "prompt": "Una IA te entrega un informe con «SELECT DISTINCT» y dice que así «elimina duplicados». ¿Qué le preguntas y qué compruebas?",
+    "answer": "Pregunto qué se estaba repitiendo y por qué. Lo normal es que un JOIN con una tabla de varias filas por elemento multiplique el resultado. Compruebo si esa tabla hace falta en la salida; si solo sirve para saber si existe algo, uso EXISTS. También reviso si hay sumas, porque DISTINCT no las corrige.",
+    "criteria": [
+      "Busca la causa de los duplicados en un JOIN",
+      "Propone una alternativa, como EXISTS o resumir antes de juntar",
+      "Avisa de que las sumas o recuentos pueden seguir mal"
+    ],
+    "explanation": "DISTINCT puede ser correcto. El aviso es usarlo sin saber qué se repite."
+  }
+]

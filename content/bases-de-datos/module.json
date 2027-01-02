@@ -1,0 +1,35 @@
+{
+  "id": "bases-de-datos",
+  "description": "PostgreSQL desde los fundamentos: modelar tablas que rechazan datos imposibles, migrar sin perder nada, consultar sin contar de más, leer un plan y crear el índice justo, y proteger los datos cuando varias personas escriben a la vez.",
+  "project": {
+    "brief": "proyectos/bases-de-datos-esquema/README.md",
+    "time": "unas 12 h",
+    "tests": {
+      "repo": "helpdesk-ia",
+      "workflow": "modulo-1-2.yml",
+      "branch": "modulo-1-2",
+      "grader": "andresfernandeznad/helpdesk-ia-base"
+    }
+  },
+  "challenge": {
+    "brief": "proyectos/bases-de-datos-esquema/RETO.md",
+    "time": "2–3 h"
+  },
+  "lessons": [
+    "01-base-de-datos",
+    "02-modelar-tablas",
+    "03-tipos-de-datos",
+    "04-restricciones",
+    "05-migraciones",
+    "06-joins",
+    "07-agregar",
+    "08-ultimo-de-cada-grupo",
+    "09-indices",
+    "10-explain",
+    "11-indices-a-medida",
+    "12-transacciones",
+    "13-aislamiento",
+    "14-reglas-entre-filas",
+    "15-repartir-trabajo"
+  ]
+}
