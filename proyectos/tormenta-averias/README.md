@@ -323,7 +323,7 @@ Un Gateway o un Ingress no hacen nada sin un controlador. Instalas [Traefik](htt
 kubectl apply --server-side -f https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.7.0/standard-install.yaml
 ```
 
-**2. Un certificado propio,** para `averias.localhost`:
+**2. Un certificado propio,** para `averias.localhost`. Primero añade `*.key` al `.gitignore` de tu repositorio: la clave no va a Git.
 
 ```bash
 openssl req -x509 -newkey rsa:2048 -nodes -days 30 -subj "//CN=averias.localhost" \
@@ -332,7 +332,7 @@ kubectl create namespace traefik
 kubectl -n traefik create secret tls averias-tls --cert=averias.crt --key=averias.key
 ```
 
-La clave no va a Git. Fuera de Windows, escribe `/CN=` con una sola barra.
+Fuera de Windows, escribe `/CN=` con una sola barra.
 
 **3. Los valores** van en `storm/k8s/traefik.yaml`, y los escribes tú. La lista completa está en el [`values.yaml`](https://github.com/traefik/traefik-helm-chart/blob/v43.4.0/traefik/values.yaml) del *chart*. Hacen falta cuatro cosas: encender el proveedor de Gateway API; añadir al Gateway una entrada HTTPS en el puerto 8443, con tu nombre y tu certificado; dejar que se enganchen rutas de otros espacios de nombres; y que el Service sea `ClusterIP`, porque aquí no hay nube que dé un balanceador.
 
@@ -345,14 +345,14 @@ helm install traefik oci://ghcr.io/traefik/helm/traefik --version 43.4.0 -n trae
 
 Apunta qué permisos pide en el clúster, y si te parecen razonables.
 
-**5. Tu ruta.** Un HTTPRoute en el espacio `storm`, enganchado a `traefik-gateway`, que manda `/api` a `outages`. Para entrar:
+**5. Tu ruta.** Un HTTPRoute en el espacio `storm`, enganchado a `traefik-gateway`, que manda `/api` a `outages`. Guárdalo en `storm/k8s/door/` y aplícalo a mano, fuera de tus capas. Una capa que usa un tipo que el clúster no conoce no se aplica entera, y el clúster del corrector no tiene los de Gateway API. En un trabajo pasa igual: los tipos se instalan antes, y por separado. Para entrar:
 
 ```bash
 kubectl -n traefik port-forward svc/traefik 8443:443
 curl --cacert averias.crt 'https://averias.localhost:8443/api/outages?postcode=28013'
 ```
 
-**6. Rómpelo y léelo.** Pide una ruta que no existe. Después deja `outages` a cero copias (quita antes el autoescalado) y pide la buena. Cada error dice algo distinto: apunta cuál es cuál y dónde lo verías sin el navegador (`kubectl describe httproute`).
+**6. Rómpelo y léelo.** Pide `/nada` y `/api/nada`: son dos `404`, y los contesta alguien distinto. Mira el cuerpo y di quién es cada uno. Después deja `outages` a cero copias (quita antes el autoescalado) y pide la buena. Por último, escribe mal el nombre del Service en la ruta. Apunta dónde se ve cada fallo sin el navegador: `kubectl get endpointslices` o `kubectl describe httproute`. No es el mismo sitio.
 
 **7. Cambia y vuelve.** Pon dos copias de Traefik en tus valores, `helm upgrade`, mira `helm history` y haz `helm rollback`. ¿Qué dice ahora tu fichero, y qué hay en el clúster?
 
@@ -402,7 +402,12 @@ docker exec -i cloud python - storm-app delete operator-storm-exports 2026-11.cs
 docker exec -i cloud python - storm-app get operator-storm-photos no-existe.jpg < as-role.py
 ```
 
-  Después de tu cambio, la segunda tiene que decir «Access Denied», y la tercera, que no existe. Quita un momento `s3:ListBucket` y mira en qué se convierte la tercera.
+  Después de tu cambio, la segunda tiene que decir «Access Denied», y la tercera, que no existe. En el S3 de verdad, sin `s3:ListBucket` la tercera diría también «Access Denied», para no contar qué hay: la imitación no lo hace. Lo que sí verás aquí es que, sin ese permiso, falla `list`:
+
+```bash
+docker exec -i cloud python - storm-app list operator-storm-photos < as-role.py
+```
+
 - La confianza nombra tu repositorio y tu rama `main`. Mira el formato que le toca: depende de cuándo se creó el repositorio.
 
 ### Dónde va
