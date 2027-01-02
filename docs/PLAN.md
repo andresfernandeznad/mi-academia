@@ -126,7 +126,7 @@ El temario pasa a **25 módulos y unas 405 horas**, repartidas en un tronco com�
 | Salida product engineer | **5.2 UX y accesibilidad, 5.3 Métricas y experimentos, 5.4 React para quien viene de Angular** (nuevos) | Pendiente |
 | Salida FDE | **6.1 Python para IA y datos, 6.2 Integrar sistemas de un cliente, 6.3 Llevar un despliegue con un cliente** (nuevos) | Pendiente |
 
-Es el orden en que se escribe. Se estudia en el orden de los módulos en la app, salvo 5.1, que va antes de la fase 3.
+Es el orden en que se escribe. Se estudia en el orden de los módulos en la app, salvo 5.1, que va antes de la fase 3. Antes de publicar 5.1, «Hoy» tiene que respetar ese orden; entonces se quita el aviso de [COMO-ESTUDIAR.md](COMO-ESTUDIAR.md).
 
 **Por qué 1.3 va después de Bases de datos.** JPA genera SQL por ti: para saber si lo hace bien hay que entender antes tablas, índices y transacciones. Además, el proyecto de HTTP guarda los avisos en memoria a propósito. En 1.2 se diseña el esquema y en 1.3 la aplicación empieza a usarlo.
 
@@ -174,7 +174,7 @@ Son **funciones de la plataforma, no temario**: no añaden módulos ni horas de 
 | **Invitar a otra persona** | Hitos A y B, C3, C4 y las fases 0 y 1 con contenido |
 | **Completa** | Hitos A a D y F, y la comprobación con otra persona. El hito E no termina: es mantenimiento |
 
-**Siguientes pasos, en orden:** confirmar la sincronización (A1), probar el proyecto de HTTP con una copia resuelta (C3), escribir 1.2 y 1.3 con sus proyectos, y después F1 y F2. El resto sigue el orden de los hitos, con F3 a F5 a continuación de las tareas en las que se apoyan.
+**Siguientes pasos, en orden:** confirmar la sincronización (A1), probar el proyecto de HTTP con una copia resuelta (C3), escribir 1.2 y 1.3 con sus proyectos, y probar F2 con un segundo agente. El resto sigue el orden de los hitos, con F3 a F5 a continuación de las tareas en las que se apoyan.
 
 ## Decisiones pendientes
 

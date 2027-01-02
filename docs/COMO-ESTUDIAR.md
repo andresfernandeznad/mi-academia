@@ -19,7 +19,7 @@ Un módulo está **superado** cuando pasan los tests de su proyecto, no cuando h
 
 ## Cada día
 
-Abre la app y sigue el plan de «Hoy». Primero va el repaso, porque caduca; después, la siguiente lección o el proyecto. El plan se ajusta a los minutos que tengas.
+Abre la app y sigue el plan de «Hoy». Primero va el repaso, porque caduca; después, la siguiente lección o el proyecto. El plan se ajusta a los minutos que tengas. Hay una excepción: al terminar la fase 2, abre tú «Descubrir qué construir» (5.1) antes de empezar la fase 3. «Hoy» lo propone más tarde.
 
 - **Con 15 minutos** basta para el repaso y, a veces, una lección. Un día corto cuenta igual.
 - **Para el proyecto,** reserva una hora o más y el ordenador.
@@ -47,6 +47,7 @@ Para las lecciones basta el móvil. Para los proyectos necesitas esto, todo grat
 | [Node](https://nodejs.org/en/download) 24 | Angular, a partir de la fase 2 | `node -v` dice 24 |
 | [Docker](https://docs.docker.com/get-started/get-docker/) | Base de datos y contenedores, a partir de «Bases de datos» | `docker run hello-world` |
 | Un agente de código, el que prefieras | Las partes con agente. Mira antes si tu plan tiene coste o límites | Le pides que liste los ficheros de una carpeta |
+| [Ollama](https://ollama.com/download) | Ejecutar un modelo de IA en tu ordenador, a partir de la fase 4. Necesita memoria y disco libres; la guía dirá qué modelo usar | `ollama --version` |
 
 Para el primer módulo solo hacen falta Git, el JDK y Maven. Deja el resto para cuando lo pida cada guía.
 
