@@ -1,0 +1,47 @@
+[
+  {
+    "id": "escribir-un-dockerfile-1",
+    "type": "find-the-bug",
+    "prompt": "La imagen se construye bien, pero cada cambio de una línea de código vuelve a instalar todas las dependencias. ¿Qué línea lo provoca?",
+    "code": "FROM node:24 AS build\nWORKDIR /build\nCOPY . .\nRUN npm ci\nRUN npm run build\nFROM node:24-alpine\nCOPY --from=build /build/dist /app\nUSER node\nCMD [\"node\", \"/app/main.js\"]",
+    "answer": 3,
+    "explanation": "Copiar todo antes de instalar hace que cualquier cambio invalide el paso de «npm ci». Primero package.json y package-lock.json, después la instalación y después el código."
+  },
+  {
+    "id": "escribir-un-dockerfile-2",
+    "type": "quiz",
+    "prompt": "Un Dockerfile copia una clave privada, la usa para descargar algo y la borra con RUN rm en el paso siguiente. ¿Está a salvo?",
+    "options": [
+      "Sí, porque la última capa ya no la tiene",
+      "Sí, siempre que la imagen sea privada",
+      "No: el borrado solo vale si va al final del todo",
+      "No: sigue en la capa anterior y se puede sacar"
+    ],
+    "answer": 3,
+    "explanation": "Cada paso añade una capa y las anteriores no cambian. Para esto existen los secretos de construcción (RUN --mount=type=secret), que no quedan en ninguna."
+  },
+  {
+    "id": "escribir-un-dockerfile-3",
+    "type": "quiz",
+    "prompt": "¿Qué gana una imagen con dos etapas?",
+    "options": [
+      "Que la final solo lleva el resultado, sin herramientas de construir",
+      "Que se construye en dos ordenadores a la vez",
+      "Que funciona igual en Windows y en Linux",
+      "Que el código queda cifrado en la primera etapa"
+    ],
+    "answer": 0,
+    "explanation": "Pesa menos, tarda menos en viajar y hay menos programas con fallos conocidos dentro."
+  },
+  {
+    "id": "escribir-un-dockerfile-4",
+    "type": "open-answer",
+    "prompt": "Un agente te entrega un Dockerfile que funciona. ¿Qué cuatro cosas miras antes de aceptarlo?",
+    "answer": "Que tenga dos etapas y la final no lleve herramientas de construir. Que las dependencias se instalen antes de copiar el código, para aprovechar la caché. Que no se ejecute como root. Y que exista un .dockerignore y no entre ningún secreto, mirándolo con docker history o abriendo la imagen. También la versión de la base: ni latest ni una que no exista.",
+    "criteria": [
+      "Nombra al menos tres: caché, etapas, usuario, secretos, versión de la base",
+      "Dice cómo lo comprueba en alguna, no solo leyendo"
+    ],
+    "explanation": "Que funcione es lo mínimo. Lo demás no se nota hasta que pesa, tarda o se filtra."
+  }
+]

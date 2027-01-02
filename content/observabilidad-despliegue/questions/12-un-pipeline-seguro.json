@@ -1,0 +1,47 @@
+[
+  {
+    "id": "un-pipeline-seguro-1",
+    "type": "find-the-bug",
+    "prompt": "Cualquiera puede abrir una propuesta en este repositorio. ¿Qué línea le deja ejecutar lo que quiera?",
+    "code": "on: pull_request\npermissions:\n  contents: read\njobs:\n  greet:\n    runs-on: ubuntu-latest\n    steps:\n      - uses: actions/checkout@v7\n      - run: echo \"Hola, ${{ github.event.pull_request.title }}\"",
+    "answer": 9,
+    "explanation": "El título se pega en la orden antes de ejecutarla: un título con $(…) es código. Se pasa por una variable de entorno y se usa \"$TITLE\"."
+  },
+  {
+    "id": "un-pipeline-seguro-2",
+    "type": "quiz",
+    "prompt": "¿Por qué se pone el commit entero en «uses: alguien/accion@…»?",
+    "options": [
+      "Porque GitHub lo exige en los repositorios públicos",
+      "Porque su autor puede mover una etiqueta a otro código",
+      "Porque así la acción se descarga más deprisa",
+      "Porque con una etiqueta no funciona Dependabot"
+    ],
+    "answer": 1,
+    "explanation": "Un commit no cambia. Dependabot sabe proponer la subida y actualizar el comentario con la versión."
+  },
+  {
+    "id": "un-pipeline-seguro-3",
+    "type": "quiz",
+    "prompt": "¿Cuándo es peligroso «pull_request_target»?",
+    "options": [
+      "Cuando se usa para poner una etiqueta a la propuesta",
+      "Cuando el repositorio es privado y solo entra el equipo",
+      "Cuando descarga y ejecuta el código de quien propone",
+      "Cuando no tiene puesto un timeout-minutes"
+    ],
+    "answer": 2,
+    "explanation": "Se ejecuta con los permisos y secretos del repositorio. Junto a código ajeno, es darle las llaves a un desconocido."
+  },
+  {
+    "id": "un-pipeline-seguro-4",
+    "type": "open-answer",
+    "prompt": "Un analizador encuentra 47 fallos conocidos en tu imagen. Tu jefe pide «cero». ¿Cómo lo enfocas?",
+    "answer": "No todos pesan igual. Separo los graves que tienen arreglo y afectan a algo que mi programa usa o que está expuesto; esos, ya. Muchos se van de golpe actualizando la imagen base o usando una más pequeña. Los que no tienen arreglo o no se alcanzan, quedan apuntados con su motivo y se revisan. Y pongo Dependabot para que no se vuelva a acumular. Cero un día no significa cero mañana.",
+    "criteria": [
+      "Prioriza por gravedad, arreglo disponible y exposición",
+      "Propone algo que lo mantenga en el tiempo"
+    ],
+    "explanation": "Actualizar la base suele quitar la mayoría. Un cero forzado acaba en una lista de excepciones que nadie lee."
+  }
+]

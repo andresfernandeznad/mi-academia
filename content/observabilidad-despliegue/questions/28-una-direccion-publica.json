@@ -1,0 +1,52 @@
+[
+  {
+    "id": "una-direccion-publica-1",
+    "type": "quiz",
+    "prompt": "Detrás de un proxy, todas las peticiones parecen venir de la misma IP. ¿Qué se rompe?",
+    "options": [
+      "La caché del navegador, que mezcla a las personas",
+      "El certificado, que solo vale para una dirección",
+      "Un límite de intentos por IP, que bloquea a todos a la vez",
+      "El DNS, que no sabe a qué servidor mandar a la gente"
+    ],
+    "answer": 2,
+    "explanation": "Tu programa ve la IP del proxy. La de verdad viene en X-Forwarded-For, y solo es de fiar si la pone un proxy tuyo."
+  },
+  {
+    "id": "una-direccion-publica-2",
+    "type": "quiz",
+    "prompt": "La web entra en un bucle de redirecciones al poner https delante. ¿Por qué?",
+    "options": [
+      "El certificado ha caducado y el navegador reintenta",
+      "El programa cree que le hablan por http y redirige siempre",
+      "El DNS apunta a la vez al servidor viejo y al nuevo",
+      "Las cookies no caben en la cabecera de la petición"
+    ],
+    "answer": 1,
+    "explanation": "El proxy quita el candado y pasa http. Con las cabeceras X-Forwarded-* y forward-headers-strategy, el programa sabe que fuera era https."
+  },
+  {
+    "id": "una-direccion-publica-3",
+    "type": "quiz",
+    "prompt": "Haces copias de la base de datos cada noche desde hace un año. ¿Qué te falta para contar con ellas?",
+    "options": [
+      "Guardarlas también en el repositorio de código",
+      "Pasarlas a un formato que se pueda leer a mano",
+      "Hacerlas cada hora en vez de cada noche",
+      "Haber restaurado una y saber cuánto se tarda"
+    ],
+    "answer": 3,
+    "explanation": "Hasta entonces es un fichero del que esperas algo. Al restaurar salen los permisos que faltan, las versiones distintas y las copias vacías."
+  },
+  {
+    "id": "una-direccion-publica-4",
+    "type": "open-answer",
+    "prompt": "Vas a publicar tu proyecto en un alojamiento gratuito para enseñarlo en entrevistas. ¿Qué límites compruebas y qué haces con cada uno?",
+    "answer": "Si se duerme, cuánto tarda en despertar: lo aviso en la portada o lo abro antes de la entrevista. Cuánta memoria da, y mido mi programa con ese límite. Si el disco se borra: los datos van en la base de datos. Si la base de datos caduca: elijo una que no, o guardo cómo volver a llenarla. Qué pasa al llegar al tope: que se pare, no que cobre, así que no doy tarjeta. Y datos inventados, con una cuenta de demostración limitada.",
+    "criteria": [
+      "Comprueba al menos tres: sueño, memoria, disco, caducidad, cobro",
+      "Dice qué hace con ellos, no solo que existen"
+    ],
+    "explanation": "Nadie espera un servicio perfecto en un portfolio. Que sepas sus límites y los digas es lo que se valora."
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "id": "preguntar-a-las-metricas-1",
+    "type": "quiz",
+    "prompt": "Una gráfica de «tickets_sold_total» solo sube, y no dice nada. ¿Qué consulta responde a «¿cuántas vendemos por segundo?»",
+    "options": [
+      "max(tickets_sold_total)",
+      "avg(tickets_sold_total[5m])",
+      "sum(rate(tickets_sold_total[5m]))",
+      "sum(tickets_sold_total) / 60"
+    ],
+    "answer": 2,
+    "explanation": "Un contador se mira por su ritmo. rate también corrige los reinicios, cuando vuelve a cero."
+  },
+  {
+    "id": "preguntar-a-las-metricas-2",
+    "type": "quiz",
+    "prompt": "Las métricas se envían cada minuto y «rate(…[1m])» sale vacío. ¿Por qué?",
+    "options": [
+      "En un minuto no hay dos apuntes que comparar",
+      "La métrica no existe con ese nombre exacto",
+      "rate no funciona con ventanas menores de una hora",
+      "El programa se ha reiniciado en ese minuto"
+    ],
+    "answer": 0,
+    "explanation": "Para medir cuánto crece hacen falta al menos dos apuntes, y conviene que quepan cuatro."
+  },
+  {
+    "id": "preguntar-a-las-metricas-3",
+    "type": "find-the-bug",
+    "prompt": "Se busca el p95 por ruta, y sale vacío. ¿Qué línea sobra o está mal?",
+    "code": "histogram_quantile(0.95,\n  sum by (uri) (\n    rate(http_server_requests_milliseconds_bucket[5m])\n  )\n)",
+    "answer": 2,
+    "explanation": "Falta «le» en el by: sin los límites de cada escalón no se puede calcular el percentil. Es sum by (le, uri)."
+  },
+  {
+    "id": "preguntar-a-las-metricas-4",
+    "type": "open-answer",
+    "prompt": "Un agente te da una consulta para «el porcentaje de errores». ¿Cómo compruebas que mide lo que dice?",
+    "answer": "Miro en el explorador que la métrica y las etiquetas existan con ese nombre. Después provoco algo que sepa contar: cien peticiones, diez de ellas con error 500, y miro si sale un 10 %. Me fijo en qué cuenta como error: si incluye los 4xx, si divide entre todas las peticiones y qué da cuando no hay ninguna.",
+    "criteria": [
+      "Comprueba el resultado con una cantidad conocida",
+      "Revisa qué cuenta como error o qué divide"
+    ],
+    "explanation": "Una consulta equivocada no da error: da un número, y alguien decidirá con él."
+  }
+]

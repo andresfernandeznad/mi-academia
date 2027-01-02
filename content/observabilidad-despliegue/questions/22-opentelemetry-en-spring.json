@@ -1,0 +1,52 @@
+[
+  {
+    "id": "opentelemetry-en-spring-1",
+    "type": "quiz",
+    "prompt": "¿Qué gana un programa que envía sus datos con OpenTelemetry?",
+    "options": [
+      "Que se puede cambiar quién los recibe sin tocar el código",
+      "Que las trazas ocupan menos que en otros formatos",
+      "Que no hace falta decidir qué métricas interesan",
+      "Que Grafana solo entiende ese protocolo"
+    ],
+    "answer": 0,
+    "explanation": "El programa habla un idioma común. Cambiar de herramienta es cambiar una dirección."
+  },
+  {
+    "id": "opentelemetry-en-spring-2",
+    "type": "quiz",
+    "prompt": "Las métricas llegan al panel, pero de diez peticiones solo ves una traza. ¿Qué pasa?",
+    "options": [
+      "Que nueve peticiones han fallado antes de empezar",
+      "Que falta la dependencia que dibuja el SQL",
+      "Que las trazas tardan una hora en aparecer",
+      "Que por defecto se guarda una de cada diez"
+    ],
+    "answer": 3,
+    "explanation": "Es management.tracing.sampling.probability, que vale 0,1. En tu ordenador, ponlo a 1."
+  },
+  {
+    "id": "opentelemetry-en-spring-3",
+    "type": "quiz",
+    "prompt": "No llega nada al panel. En el log del programa: «Failed to export… Connection refused: localhost:4318». El programa está en un contenedor. ¿Cuál es el arreglo?",
+    "options": [
+      "Publicar el puerto 4318 del programa",
+      "Enviar a la dirección del servicio que escucha, por su nombre",
+      "Cambiar OTLP por Zipkin, que usa otro puerto",
+      "Subir la frecuencia con la que se envían las métricas"
+    ],
+    "answer": 1,
+    "explanation": "Dentro del contenedor, localhost es él mismo. OTEL_EXPORTER_OTLP_ENDPOINT lleva el nombre del otro servicio."
+  },
+  {
+    "id": "opentelemetry-en-spring-4",
+    "type": "open-answer",
+    "prompt": "Un agente ha configurado la observabilidad y «no da ningún error», pero tampoco llegan datos. ¿Cómo lo investigas?",
+    "answer": "Las propiedades que no existen se ignoran sin avisar, así que compruebo cada una en la documentación de mi versión: puede haber mezclado las de Spring Boot 3. Miro si el log dice al arrancar adónde envía. Desde dentro del contenedor pruebo si ese nombre y ese puerto responden. Hago varias peticiones y espero el intervalo. Y miro el muestreo. Cambio una cosa cada vez.",
+    "criteria": [
+      "Sospecha de propiedades inventadas o de otra versión",
+      "Comprueba la conexión desde donde está el programa"
+    ],
+    "explanation": "El silencio es lo normal cuando una propiedad está mal escrita. Por eso se mira si funciona, no si da error."
+  }
+]

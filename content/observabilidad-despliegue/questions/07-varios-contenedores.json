@@ -1,0 +1,47 @@
+[
+  {
+    "id": "varios-contenedores-1",
+    "type": "find-the-bug",
+    "prompt": "«api» arranca antes de que la base de datos acepte conexiones, y falla una de cada tres veces. ¿Qué línea hay que cambiar?",
+    "code": "services:\n  db:\n    image: postgres:18\n    healthcheck:\n      test: [\"CMD-SHELL\", \"pg_isready -h 127.0.0.1\"]\n  api:\n    build: api\n    depends_on:\n      db:\n        condition: service_started",
+    "answer": 10,
+    "explanation": "service_started solo espera a que el contenedor exista. Con service_healthy espera a que el healthcheck diga que sí."
+  },
+  {
+    "id": "varios-contenedores-2",
+    "type": "quiz",
+    "prompt": "En compose.yaml, «db» tiene «ports: 5433:5432». ¿Con qué dirección la encuentra otro servicio del mismo fichero?",
+    "options": [
+      "db:5433",
+      "localhost:5433",
+      "db:5432",
+      "host.docker.internal:5432"
+    ],
+    "answer": 2,
+    "explanation": "El 5433 es solo para entrar desde tu ordenador. Entre contenedores se usa el nombre del servicio y el puerto de dentro."
+  },
+  {
+    "id": "varios-contenedores-3",
+    "type": "quiz",
+    "prompt": "El healthcheck usa curl y el servicio sale como «unhealthy», aunque desde tu navegador contesta bien. ¿Qué es lo más probable?",
+    "options": [
+      "Que el programa contesta demasiado despacio",
+      "Que la imagen no tiene curl dentro",
+      "Que hay que publicar el puerto del healthcheck",
+      "Que curl necesita un usuario con permisos de root"
+    ],
+    "answer": 1,
+    "explanation": "Se ejecuta dentro del contenedor, con lo que haya ahí. docker inspect enseña qué contestó: «curl: not found»."
+  },
+  {
+    "id": "varios-contenedores-4",
+    "type": "open-answer",
+    "prompt": "Alguien propone poner «sleep 15» al arrancar la API para esperar a la base de datos. ¿Qué problema tiene y qué harías?",
+    "answer": "Quince segundos sobran en un ordenador rápido y no llegan en uno lento, así que falla a veces. Además, solo cubre el arranque: si la base de datos se cae un rato después, la API tiene que aguantarlo igual. Usaría un healthcheck en la base de datos y condition: service_healthy, y comprobaría que la API se recupera sola si la base de datos se reinicia.",
+    "criteria": [
+      "Explica por qué un tiempo fijo no es fiable",
+      "Propone esperar a una condición, y no a un tiempo"
+    ],
+    "explanation": "Esperar a una condición en lugar de a un tiempo vale también para los tests y para los despliegues."
+  }
+]

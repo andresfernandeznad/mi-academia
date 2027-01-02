@@ -1,0 +1,52 @@
+[
+  {
+    "id": "objetivos-y-alertas-1",
+    "type": "quiz",
+    "prompt": "¿Cuál de estas alertas merece despertar a alguien?",
+    "options": [
+      "La CPU lleva diez minutos por encima del 85 %",
+      "Ha fallado una copia de seguridad de las siete diarias",
+      "El 8 % de las compras falla desde hace cinco minutos",
+      "Hay una versión nueva de una biblioteca con un fallo"
+    ],
+    "answer": 2,
+    "explanation": "Lo nota la gente y hay algo que hacer ya. Las demás son tareas para mañana o pistas para el panel."
+  },
+  {
+    "id": "objetivos-y-alertas-2",
+    "type": "quiz",
+    "prompt": "Con un objetivo del 99 % y 20.000 compras al mes, llevas 190 fallidas y quedan veinte días. ¿Qué haces?",
+    "options": [
+      "Frenar los cambios con riesgo y arreglar lo que más falla",
+      "Nada, porque todavía no se ha incumplido el objetivo",
+      "Bajar el objetivo al 98 %, que es más realista",
+      "Publicar más deprisa, antes de que se acabe el margen"
+    ],
+    "answer": 0,
+    "explanation": "El presupuesto son 200 y quedan 10. Para eso sirve: decide cuándo arriesgar y cuándo parar, sin discutirlo cada vez."
+  },
+  {
+    "id": "objetivos-y-alertas-3",
+    "type": "quiz",
+    "prompt": "El programa se ha caído del todo y la alerta de «más del 5 % de errores» no suena. ¿Por qué?",
+    "options": [
+      "Porque el umbral del 5 % es demasiado alto",
+      "Porque las alertas solo miran cada media hora",
+      "Porque una caída total no cuenta como error",
+      "Porque no hay peticiones ni datos que dividir"
+    ],
+    "answer": 3,
+    "explanation": "Un programa muerto no informa de sus errores. Que falten datos tiene que ser otra alerta, o parte de la misma."
+  },
+  {
+    "id": "objetivos-y-alertas-4",
+    "type": "open-answer",
+    "prompt": "Escribe un objetivo de servicio para la venta de entradas y la alerta que pondrías. Explica los números.",
+    "answer": "Objetivo: el 99,5 % de las compras de los últimos 30 días acaba bien y en menos de 3 segundos. Lo propongo al cine con lo que cuesta: con 30.000 compras, 150 pueden ir mal. Alerta: más del 5 % de las compras falla durante 5 minutos, o no llegan datos. El 5 % y los 5 minutos evitan que suene por un pico y aun así avisan en minutos de algo que gasta el margen muy deprisa. El aviso enlaza al panel y dice qué mirar primero.",
+    "criteria": [
+      "El objetivo dice qué, cuánto y en qué plazo",
+      "La alerta es de un síntoma, con duración y una acción"
+    ],
+    "explanation": "Los números se hablan con el negocio. Lo técnico es poder medirlos."
+  }
+]

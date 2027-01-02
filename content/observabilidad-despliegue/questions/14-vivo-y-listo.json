@@ -1,0 +1,51 @@
+[
+  {
+    "id": "vivo-y-listo-1",
+    "type": "quiz",
+    "prompt": "¿Qué debería mirar la comprobación de «vivo»?",
+    "options": [
+      "La base de datos y los servicios de los que depende",
+      "Solo lo que se arregla reiniciando el programa",
+      "Lo mismo que la de «listo», para no tener dos",
+      "La memoria y la CPU que quedan en el servidor"
+    ],
+    "answer": 1,
+    "explanation": "Si dice que no, lo reinician. Reiniciar tu programa no arregla la base de datos de nadie."
+  },
+  {
+    "id": "vivo-y-listo-2",
+    "type": "quiz",
+    "prompt": "Con la base de datos caída, «listo» tarda 30 segundos en contestar 503. ¿Qué lo explica?",
+    "options": [
+      "Actuator guarda la respuesta en una caché de 30 segundos",
+      "Spring reintenta la comprobación diez veces seguidas",
+      "El 503 siempre espera a que acaben las peticiones",
+      "Espera una conexión del pool hasta que vence su plazo"
+    ],
+    "answer": 3,
+    "explanation": "El pool espera por defecto 30 segundos. Quien pregunta se cansa antes, así que ese plazo tiene que ser corto."
+  },
+  {
+    "id": "vivo-y-listo-3",
+    "type": "design-decision",
+    "prompt": "Una tienda usa un servicio externo para recomendar productos. Si falla, la tienda se ve igual, sin esa franja. ¿Dónde pones su comprobación?",
+    "options": [
+      "En una métrica y un aviso, fuera de «vivo» y de «listo»",
+      "En «listo», porque la página no está completa sin las recomendaciones",
+      "En «vivo», para que el reinicio vuelva a abrir la conexión con él"
+    ],
+    "answer": 0,
+    "explanation": "Se puede atender sin él. Ponerlo en «listo» deja a la tienda sin vender por algo prescindible."
+  },
+  {
+    "id": "vivo-y-listo-4",
+    "type": "open-answer",
+    "prompt": "Todas las copias de tu API comparten una base de datos. ¿Qué pasa si la incluyes en «listo» y se cae? ¿Lo harías?",
+    "answer": "Todas las copias dirían a la vez que no están listas, y quien llama no encontraría a ninguna: un error del balanceador en lugar de uno mío. Si sin base de datos no puedo contestar a nada, decirlo es cierto y evita aceptar peticiones que van a fallar. Si algunas rutas funcionan sin ella, o quiero dar mi propio mensaje, la dejaría fuera. Lo decidiría según lo que pueda hacer el programa sin ella, y probándolo.",
+    "criteria": [
+      "Dice que se apartan todas a la vez",
+      "Da una decisión con un motivo ligado a lo que el programa puede hacer"
+    ],
+    "explanation": "No hay una respuesta única, y Spring lo deja a tu criterio. Lo que no vale es no haberlo pensado."
+  }
+]

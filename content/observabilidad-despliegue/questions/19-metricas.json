@@ -1,0 +1,52 @@
+[
+  {
+    "id": "metricas-1",
+    "type": "quiz",
+    "prompt": "¿Cuál de estas etiquetas es un problema en una métrica de compras?",
+    "options": [
+      "channel: web, taquilla o aplicación",
+      "email: el correo de quien compra",
+      "result: pagada, rechazada o caducada",
+      "room: una de las doce salas del cine"
+    ],
+    "answer": 1,
+    "explanation": "Cada valor distinto es una serie más, guardada para siempre. Con cien mil clientes son cien mil series. Y además es un dato personal."
+  },
+  {
+    "id": "metricas-2",
+    "type": "quiz",
+    "prompt": "El pool de conexiones está al 100 %. ¿Qué otro número te dice si es un problema?",
+    "options": [
+      "Cuántas peticiones por segundo hay en total",
+      "Cuánta CPU usa la base de datos en ese momento",
+      "Cuántas conexiones se han abierto desde el arranque",
+      "Cuántos hilos esperan a que les den una conexión"
+    ],
+    "answer": 3,
+    "explanation": "Estar lleno puede ser aprovecharlo bien. La cola es la que dice que no alcanza."
+  },
+  {
+    "id": "metricas-3",
+    "type": "quiz",
+    "prompt": "Cuatro servidores informan de su p95: 200, 210, 190 y 1.800 ms. ¿Cuál es el p95 de todos?",
+    "options": [
+      "No se puede saber con esos cuatro números",
+      "600 ms, que es la media de los cuatro",
+      "1.800 ms, que es el peor de los cuatro",
+      "205 ms, que es el valor del medio"
+    ],
+    "answer": 0,
+    "explanation": "Falta saber cuántas peticiones tuvo cada uno y cómo se reparten. Hay que sumar los histogramas y calcularlo al final."
+  },
+  {
+    "id": "metricas-4",
+    "type": "open-answer",
+    "prompt": "Solo puedes poner cuatro gráficas para la venta de entradas. ¿Cuáles eliges y por qué?",
+    "answer": "Entradas vendidas por minuto, porque es lo que importa al negocio y nota fallos que no dan error. Parte de las peticiones de compra que falla. El p95 de lo que tarda comprar. Y cuántos esperan una conexión, o cómo va la pasarela de pago, para tener una pista de la causa. CPU y memoria las dejo para otra página: no dicen si se vende.",
+    "criteria": [
+      "Incluye una medida del negocio",
+      "Incluye errores y un percentil, no la media"
+    ],
+    "explanation": "Las tres primeras dicen si algo va mal; la última, por dónde empezar."
+  }
+]

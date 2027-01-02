@@ -1,0 +1,52 @@
+[
+  {
+    "id": "que-es-un-contenedor-1",
+    "type": "quiz",
+    "prompt": "La API está en un contenedor y PostgreSQL en otro. La API busca la base de datos en localhost:5432. ¿Qué pasa?",
+    "options": [
+      "Funciona, porque los dos están en el mismo ordenador",
+      "Funciona solo si el puerto 5432 está publicado",
+      "No conecta: localhost es el propio contenedor de la API",
+      "No conecta: PostgreSQL no acepta conexiones por red"
+    ],
+    "answer": 2,
+    "explanation": "Cada contenedor tiene su red. Se llega al otro por su nombre en la red que comparten."
+  },
+  {
+    "id": "que-es-un-contenedor-2",
+    "type": "quiz",
+    "prompt": "Entras en un contenedor, corriges un fichero a mano y funciona. ¿Qué pasará mañana, al desplegar otra vez?",
+    "options": [
+      "El cambio sigue: queda guardado en la imagen",
+      "El cambio sigue si el contenedor se llama igual",
+      "Docker pregunta si quieres conservar el cambio",
+      "El cambio se pierde, porque estaba en ese contenedor"
+    ],
+    "answer": 3,
+    "explanation": "Lo que escribe un contenedor vive en él y se borra con él. La imagen no cambia nunca: se corrige la receta y se construye otra."
+  },
+  {
+    "id": "que-es-un-contenedor-3",
+    "type": "quiz",
+    "prompt": "Un programa muestra «los pases de hoy». En tu ordenador va bien. En el contenedor, entre las 00:00 y las 02:00 enseña los de ayer. ¿Por qué?",
+    "options": [
+      "Porque el contenedor está en UTC y el código usa la zona del sistema",
+      "Porque el reloj del contenedor se atrasa con el uso",
+      "Porque la caché del navegador guarda los pases de ayer",
+      "Porque la imagen se construyó ayer y guarda esa fecha"
+    ],
+    "answer": 0,
+    "explanation": "El código depende de dónde se ejecuta. La zona del negocio tiene que estar escrita en el código; cambiar la del contenedor solo mueve el problema."
+  },
+  {
+    "id": "que-es-un-contenedor-4",
+    "type": "open-answer",
+    "prompt": "Explica a alguien que usa máquinas virtuales qué es un contenedor y en qué se parecen y se diferencian.",
+    "answer": "Un contenedor es un proceso normal del sistema que ve sus propios ficheros, red y procesos y tiene un límite de recursos. Se parece a una máquina virtual en que lleva su ambiente y está separado de los demás. Se diferencia en que no arranca un sistema operativo: comparte el núcleo con el ordenador, así que empieza en milisegundos y ocupa menos, y su aislamiento es menor.",
+    "criteria": [
+      "Dice que es un proceso aislado que comparte el núcleo",
+      "Da al menos una consecuencia práctica, como el arranque, el tamaño o el aislamiento"
+    ],
+    "explanation": "La diferencia importante es el núcleo compartido: de ahí salen la rapidez y el menor aislamiento."
+  }
+]

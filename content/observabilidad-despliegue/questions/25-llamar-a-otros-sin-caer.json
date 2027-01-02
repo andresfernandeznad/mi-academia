@@ -1,0 +1,68 @@
+[
+  {
+    "id": "llamar-a-otros-sin-caer-1",
+    "type": "find-the-bug",
+    "prompt": "Cuando la pasarela de pago va lenta, deja de funcionar toda la web. ¿Qué línea lo provoca?",
+    "code": "@Service\nclass Sales {\n  @Transactional\n  public Sale pay(long saleId) {\n    Sale sale = sales.lock(saleId);\n    Receipt receipt = gateway.charge(sale.cents());\n    sales.markPaid(saleId, receipt.id());\n    return sale;\n  }\n}",
+    "answer": 6,
+    "explanation": "La llamada se hace con la transacción abierta: retiene una conexión y una fila bloqueada mientras espera. Hay que sacarla de ahí, y volver a comprobar al guardar."
+  },
+  {
+    "id": "llamar-a-otros-sin-caer-2",
+    "type": "quiz",
+    "prompt": "¿Por qué un servicio lento hace más daño que uno caído?",
+    "options": [
+      "Porque sus errores no quedan registrados",
+      "Porque retiene tus hilos y conexiones mientras espera",
+      "Porque los navegadores reintentan solo si tarda",
+      "Porque uno caído lo arregla la plataforma sola"
+    ],
+    "answer": 1,
+    "explanation": "El caído contesta «no» enseguida y sigues. El lento te va quitando los turnos uno a uno."
+  },
+  {
+    "id": "llamar-a-otros-sin-caer-3",
+    "type": "review-change",
+    "prompt": "Se pidió a un agente: «Si el programa de asientos no contesta en 2 segundos, vende sin elegir butaca. Que su lentitud no afecte a lo demás». Marca lo que no aceptarías.",
+    "code": " @Service\n class Shop {\n-  private final RestClient seats;\n+  private final RestClient seats = RestClient.create(\"http://seats:8081\");\n \n+  @Transactional\n   Ticket sell(Sale sale) {\n-    Seat seat = seats.get().uri(\"/free\").retrieve().body(Seat.class);\n+    Seat seat = null;\n+    for (int i = 0; i < 5 && seat == null; i++) {\n+      try {\n+        seat = seats.get().uri(\"/free\").retrieve().body(Seat.class);\n+      } catch (RuntimeException e) {\n+        // se vuelve a intentar\n+      }\n+    }\n     return tickets.save(sale, seat);\n   }\n }",
+    "issues": [
+      {
+        "lines": [
+          4
+        ],
+        "explanation": "Un cliente hecho a mano: sin el plazo de 2 segundos que se pidió, y sin el builder de Spring, así que tampoco sigue la traza. Además, la dirección queda escrita."
+      },
+      {
+        "lines": [
+          6
+        ],
+        "explanation": "Ahora la llamada ocurre con la transacción abierta: la conexión se retiene mientras se espera. Es lo contrario de lo que se pedía."
+      },
+      {
+        "lines": [
+          10
+        ],
+        "explanation": "Cinco intentos seguidos, sin pausa. Multiplica la espera por cinco y remata a un servicio que ya va mal."
+      },
+      {
+        "lines": [
+          13,
+          14
+        ],
+        "explanation": "El fallo desaparece: ni log ni métrica. Nadie sabrá cuántas entradas se venden sin butaca."
+      }
+    ],
+    "explanation": "El resultado compila, y con el servicio de asientos sano funciona igual que antes. Solo se ve mal el día malo, y por eso hay que probarlo con el otro parado."
+  },
+  {
+    "id": "llamar-a-otros-sin-caer-4",
+    "type": "open-answer",
+    "prompt": "Sacas una llamada lenta de la transacción. ¿Qué puede ir mal ahora que antes no podía, y cómo lo evitas?",
+    "answer": "Entre que leo los datos y guardo pasa un rato sin bloqueo, y otra persona puede cambiar lo que leí: por ejemplo, quedarse con la misma butaca. Por eso, dentro de la transacción corta del final vuelvo a comprobar lo que decide, con la fila bloqueada o con una restricción única en la base de datos, y si ya no vale, contesto que no. Lo pruebo con varias peticiones a la vez.",
+    "criteria": [
+      "Explica que los datos pueden cambiar entre leer y guardar",
+      "Vuelve a comprobar dentro, con bloqueo o restricción"
+    ],
+    "explanation": "Es el precio de no retener la conexión. Un test con peticiones simultáneas es lo que demuestra que está bien."
+  }
+]

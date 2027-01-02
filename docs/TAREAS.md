@@ -117,3 +117,26 @@ El proyecto es `compensations`; «tu HelpDesk IA» son los tres objetivos que se
 | Encargar tests a un agente, y revisar los de otra persona | `quien-prueba-a-los-tests`, `la-suite-en-equipo` | Proyecto: «Un fichero que se abre bien», «Mira qué se te escapa» y «Revisa al agente» |
 
 **Fuera:** carga y rendimiento, y publicar desde la integración continua, en 2.3. Herramientas de contratos entre equipos (Pact, Spring Cloud Contract): se explica cuándo compensan y no se practican, porque con un repositorio basta un fichero compartido. Comparar capturas de pantalla y probar en varios navegadores no se enseña.
+
+## 2.3 Observabilidad y despliegue
+
+El proyecto es `oncall`; «tu HelpDesk IA» son los objetivos que se hacen sobre los módulos 1.5 y 2.1.
+
+| Tarea de trabajo | Se enseña | Se practica |
+| --- | --- | --- |
+| Empaquetar un programa de Java, de Node o una web en una imagen pequeña y segura | `que-es-un-contenedor`, `escribir-un-dockerfile`, `java-en-un-contenedor`, `la-web-en-produccion` | Proyecto: «Una imagen que se puede publicar». Tu HelpDesk IA. Reto |
+| Dejar el sistema entero listo para que otra persona lo arranque | `varios-contenedores`, `configuracion-y-secretos` | Proyecto: «Todo arranca con una orden». Reto |
+| Averiguar por qué un contenedor no arranca o no está sano | `linux-de-guardia`, `un-contenedor-que-no-arranca` | Proyecto: «El fallo que no conoces». Reto |
+| Escribir un pipeline que prueba, construye y publica, con los permisos justos | `integracion-continua`, `una-imagen-por-commit`, `un-pipeline-seguro` | Proyecto: «Un pipeline que publica» y «La imagen que sale del pipeline» |
+| Arreglar un pipeline en rojo, y revisar cambios en él | `un-pipeline-en-rojo`, `un-pipeline-seguro` | Proyecto: «La imagen que sale del pipeline» y «El pipeline, revisado» |
+| Publicar una versión sin cortar a nadie, y volver atrás | `vivo-y-listo`, `desplegar-sin-cortes`, `volver-atras` | Proyecto: «Dice si está vivo…», «Parar sin cortar a nadie» y «Volver atrás, ensayado» |
+| Cambiar una tabla con el programa en marcha | `cambiar-tablas-sin-parar` | Proyecto: «Cambiar la tabla sin parar» |
+| Dejar logs que sirvan a quien está de guardia, sin datos personales | `logs-que-se-buscan` | Proyecto: «Logs que se pueden buscar» |
+| Instrumentar un programa: métricas del negocio, percentiles y trazas entre servicios | `metricas`, `trazas`, `opentelemetry-en-spring` | Proyecto: «Números que dicen cómo va» y «Un viaje que cruza los dos programas» |
+| Montar un panel y una alerta que merezca la pena | `preguntar-a-las-metricas`, `objetivos-y-alertas` | Proyecto: «El panel y la alerta» |
+| Encontrar la causa de una lentitud o de un atasco, y demostrarla | `diagnosticar-una-lentitud`, `llamar-a-otros-sin-caer` | Proyecto: avisos 1 y 2, con su informe. Reto |
+| Encontrar una fuga de memoria en producción | `mirar-dentro-de-la-jvm` | Proyecto: aviso 3 |
+| Llevar una incidencia y escribir su informe | `llevar-una-incidencia` | Proyecto: «Los informes de los avisos». Reto |
+| Publicar una aplicación en internet, con HTTPS, y poder recuperar sus datos | `una-direccion-publica` | Tu HelpDesk IA: «En una dirección pública». Proyecto: «Una copia que se restaura» |
+
+**Fuera:** varias copias a la vez, Kubernetes, infraestructura como código, permisos y coste de la nube, en 2.4. Cortacircuitos y mensajes que no se pueden perder, en 3.2. El perfilado de CPU se enseña en 1.4. Administrar servidores Linux a fondo no es habitual en este puesto.

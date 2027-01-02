@@ -1,0 +1,52 @@
+[
+  {
+    "id": "volver-atras-1",
+    "type": "quiz",
+    "prompt": "Las compras fallan desde un despliegue de hace cinco minutos. No sabes por qué. ¿Qué haces?",
+    "options": [
+      "Buscar la causa en los logs antes de tocar nada",
+      "Subir un arreglo con lo que parezca más probable",
+      "Reiniciar el servicio y esperar a ver si mejora",
+      "Volver a la versión anterior y buscar la causa después"
+    ],
+    "answer": 3,
+    "explanation": "El despliegue es lo que cambió. Deshacerlo no necesita entenderlo, y deja de doler ya."
+  },
+  {
+    "id": "volver-atras-2",
+    "type": "quiz",
+    "prompt": "¿En qué caso volver a la versión anterior puede empeorar las cosas?",
+    "options": [
+      "Cuando la nueva ya ha guardado datos que la anterior no entiende",
+      "Cuando la anterior tiene un fallo conocido y menos importante",
+      "Cuando han pasado más de diez minutos del despliegue",
+      "Cuando el equipo ya casi ha encontrado la causa"
+    ],
+    "answer": 0,
+    "explanation": "El código vuelve; los datos, no. Ahí se arregla hacia delante, y por eso las migraciones se preparan para las dos versiones."
+  },
+  {
+    "id": "volver-atras-3",
+    "type": "quiz",
+    "prompt": "Un interruptor lleva un año encendido para todo el mundo. ¿Qué haces con él?",
+    "options": [
+      "Dejarlo: nunca se sabe cuándo habrá que apagarlo",
+      "Borrarlo, junto con el camino antiguo del código",
+      "Cambiarle el nombre para que se vea que es viejo",
+      "Apagarlo un día al mes, para comprobar que funciona"
+    ],
+    "answer": 1,
+    "explanation": "El camino antiguo lleva un año sin probarse. Si alguien lo apaga por error, sale un código que ya no encaja con el resto."
+  },
+  {
+    "id": "volver-atras-4",
+    "type": "open-answer",
+    "prompt": "Tu equipo dice que puede volver atrás «cuando quiera», pero nunca lo ha hecho. ¿Cómo lo ensayarías?",
+    "answer": "Un día tranquilo y avisando: despliego en el entorno de pruebas la versión de ahora, meto datos, vuelvo a la anterior con el procedimiento de siempre y compruebo que arranca con la base de datos ya migrada, que lee los datos nuevos y que se puede comprar. Cronometro y apunto lo que falla: permisos, variables, imágenes borradas. Después lo repito en producción con un cambio sin riesgo.",
+    "criteria": [
+      "Incluye la base de datos ya migrada y datos nuevos",
+      "Comprueba que funciona de verdad y mide el tiempo"
+    ],
+    "explanation": "Lo que suele fallar no es la imagen, sino lo que la rodea."
+  }
+]

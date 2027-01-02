@@ -1,0 +1,51 @@
+[
+  {
+    "id": "desplegar-sin-cortes-1",
+    "type": "quiz",
+    "prompt": "Parar tu contenedor tarda siempre 10 segundos justos y acaba con el código 137. ¿Qué sospechas?",
+    "options": [
+      "Que hay siempre una petición de 10 segundos en marcha",
+      "Que la señal de parar no le llega a tu programa",
+      "Que la base de datos tarda en cerrar las conexiones",
+      "Que el contenedor tiene muy poca memoria asignada"
+    ],
+    "answer": 1,
+    "explanation": "Agota el plazo entero cada vez y lo matan. Suele haber un intérprete en medio: ENTRYPOINT sin corchetes o un script sin «exec»."
+  },
+  {
+    "id": "desplegar-sin-cortes-2",
+    "type": "quiz",
+    "prompt": "Tu petición más larga tarda 15 s. Spring espera 20 s al parar y Docker, los 10 de siempre. ¿Qué pasa al desplegar?",
+    "options": [
+      "Spring avisa a Docker y este alarga su plazo",
+      "Las peticiones largas terminan, porque Spring espera 20 s",
+      "No se corta nada: las peticiones pasan a la versión nueva",
+      "Docker mata el programa a los 10 s y corta las largas"
+    ],
+    "answer": 3,
+    "explanation": "Manda el plazo más corto, y es el de fuera. Tienen que ir de menor a mayor: petición, programa, quien lo para."
+  },
+  {
+    "id": "desplegar-sin-cortes-3",
+    "type": "design-decision",
+    "prompt": "Cambias el cálculo del precio de las entradas. Un fallo costaría dinero y no se vería en los errores. ¿Cómo lo publicas?",
+    "options": [
+      "Azul y verde: se cambia todo de golpe y, si algo va mal, se vuelve en un segundo",
+      "Canario: un 5 % de la gente, comparando el importe medio con el de la versión anterior",
+      "Poco a poco, sin mirar nada más, porque los tests ya cubren el cálculo"
+    ],
+    "answer": 1,
+    "explanation": "El fallo no da error, así que hay que comparar resultados. Volver deprisa no ayuda si nadie se entera de que hay que volver."
+  },
+  {
+    "id": "desplegar-sin-cortes-4",
+    "type": "open-answer",
+    "prompt": "Cada despliegue deja unas pocas compras con error. Describe qué miras para averiguar por qué.",
+    "answer": "Veo a qué hora exacta son los errores respecto a la parada y al arranque. Si es al parar: con qué código termina el contenedor y cuánto tarda, para saber si le llega la señal y si el plazo alcanza. Si es al arrancar: si recibe gente antes de estar listo. Lo reproduzco en mi ordenador: lanzo una compra lenta y paro el contenedor a la mitad. Y miro si en ese rato hay dos versiones que no se entienden con la base de datos.",
+    "criteria": [
+      "Distingue entre lo que pasa al parar y al arrancar",
+      "Propone reproducirlo con una petición a medias"
+    ],
+    "explanation": "Son tres causas distintas con el mismo síntoma: parada brusca, recibir gente antes de tiempo y versiones incompatibles."
+  }
+]
