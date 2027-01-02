@@ -72,6 +72,16 @@ describe('ProjectPage', () => {
     expect(page.querySelector('a.back')?.getAttribute('href')).toBe('/m/curso-0-java');
   });
 
+  it('says how each objective is done and with what support', async () => {
+    const page = await open();
+
+    for (const objective of objectives(page)) {
+      expect(text(objective.querySelector('.way'))).toBe('A mano, con la documentación oficial: dev.java');
+    }
+    // A link inside a label would also tick the objective.
+    expect(page.querySelector('label a')).toBeNull();
+  });
+
   it('explains what will happen before the first push', async () => {
     const page = await open();
 

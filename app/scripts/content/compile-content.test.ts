@@ -170,6 +170,7 @@ Ejecuta \`mvn test\`.
 ### Los comprueban los tests
 
 - [ ] **Leer estados.** Con \`parse\`.
+  - **A mano, con la guía de la academia:** la \`regla\` 1.
 
 ## Para tu portfolio
 `;
@@ -205,6 +206,7 @@ Ejecuta \`mvn test\`.
     assert.equal(briefs[0].moduleId, 'curso-0-java');
     assert.match(briefs[0].html, /<h2>Cómo empezar<\/h2>\n<p>Ejecuta <code>mvn test<\/code>/);
     assert.equal(briefs[0].objectives[0].html, 'Con <code>parse</code>.');
+    assert.deepEqual(briefs[0].objectives[0].ways, [{ kind: 'guide', html: 'la <code>regla</code> 1.' }]);
     assert.match(briefs[0].htmlAfter, /^<h2>Para tu portfolio<\/h2>/);
   });
 

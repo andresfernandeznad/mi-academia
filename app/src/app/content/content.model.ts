@@ -82,9 +82,22 @@ export interface ObjectiveSummary {
   tested: boolean;
 }
 
+/**
+ * Who writes it and with what support: by hand with the official documentation, by hand with a
+ * guide of the academy (a lesson or the brief itself), or with a code agent.
+ */
+export type WayKind = 'docs' | 'guide' | 'agent';
+
+export interface Way {
+  kind: WayKind;
+  html: string;
+}
+
 export interface Objective extends ObjectiveSummary {
   /** What to do and how to know it is done, rendered from Markdown at build time. */
   html: string;
+  /** At least one. Several when part is done by hand and part with an agent. */
+  ways: Way[];
 }
 
 /** What the index says about a project: enough to list it and show its progress. */

@@ -80,9 +80,10 @@ export function compileContent(contentDir: string, repoDir = join(contentDir, '.
     if (!parsed.brief) return undefined;
 
     const { title, before, after } = parsed.brief;
-    const objectives = parsed.brief.objectives.map(({ markdown, ...objective }) => ({
+    const objectives = parsed.brief.objectives.map(({ markdown, ways, ...objective }) => ({
       ...objective,
       html: marked.parseInline(markdown, { async: false }),
+      ways: ways.map((way) => ({ kind: way.kind, html: marked.parseInline(way.markdown, { async: false }) })),
     }));
     checkGraded(briefFile, objectives, tests);
     briefs.push({
@@ -96,7 +97,7 @@ export function compileContent(contentDir: string, repoDir = join(contentDir, '.
       title,
       time,
       ...(tests && { tests }),
-      objectives: objectives.map(({ html: _, ...summary }) => summary),
+      objectives: objectives.map(({ html: _, ways: __, ...summary }) => summary),
     };
   };
 

@@ -56,7 +56,11 @@ export const briefFixture: ProjectBrief = {
   moduleId: 'curso-0-java',
   title: 'Importador de tickets',
   html: '<p>Una CLI.</p><h2>Cómo empezar</h2><pre><code>mvn test</code></pre>',
-  objectives: projectFixture.objectives.map((objective) => ({ ...objective, html: `Detalle de ${objective.id}.` })),
+  objectives: projectFixture.objectives.map((objective) => ({
+    ...objective,
+    html: `Detalle de ${objective.id}.`,
+    ways: [{ kind: 'docs', html: '<a href="https://dev.java/learn/">dev.java</a>' }],
+  })),
   htmlAfter: '<h2>Para tu portfolio</h2>',
 };
 

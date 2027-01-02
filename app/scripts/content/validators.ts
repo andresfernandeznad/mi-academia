@@ -1,6 +1,6 @@
 import { marked } from 'marked';
 import { parse as parseYaml } from 'yaml';
-import type { Lesson, Objective, OutsideTask, ProjectRef, Question, QuestionType } from '../../src/app/content/content.model.ts';
+import type { Lesson, Objective, OutsideTask, ProjectRef, Question, QuestionType, WayKind } from '../../src/app/content/content.model.ts';
 
 export type ParsedLesson = Omit<Lesson, 'moduleId' | 'questions' | 'html'> & { markdown: string };
 
@@ -17,6 +17,11 @@ const BRIEF_SECTIONS = [
 ];
 const TESTED_OBJECTIVES = '### Los comprueban los tests';
 const OWN_OBJECTIVES = '### Los compruebas tú';
+const WAYS: Record<string, WayKind> = {
+  'A mano, con la documentación oficial': 'docs',
+  'A mano, con la guía de la academia': 'guide',
+  'Con un agente': 'agent',
+};
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -142,7 +147,7 @@ export interface ParsedBrief {
   /** Markdown before and after the objectives, which the app renders itself. */
   before: string;
   after: string;
-  objectives: (Omit<Objective, 'html'> & { markdown: string })[];
+  objectives: (Omit<Objective, 'html' | 'ways'> & { markdown: string; ways: { kind: WayKind; markdown: string }[] })[];
 }
 
 const slugify = (text: string) =>
@@ -185,12 +190,24 @@ export function parseBrief(source: string): { brief?: ParsedBrief; errors: strin
     const text = line.trim();
     if (text === '') continue;
     const item = /^- \[ \] \*\*(.+?)\.?\*\* (.+)$/.exec(text);
+    const way = /^ {2}- \*\*(.+?):\*\* (.+)$/.exec(line.trimEnd());
     if (text === TESTED_OBJECTIVES) tested = true;
     else if (text === OWN_OBJECTIVES) tested = false;
     else if (item && tested !== undefined) {
-      objectives.push({ id: slugify(item[1]), title: item[1], tested, markdown: item[2] });
+      objectives.push({ id: slugify(item[1]), title: item[1], tested, markdown: item[2], ways: [] });
+    } else if (way && Object.hasOwn(WAYS, way[1]) && objectives.length > 0) {
+      objectives.at(-1)!.ways.push({ kind: WAYS[way[1]], markdown: way[2] });
     } else {
-      errors.push(`"## Objetivos" only takes "- [ ] **Title.** text" lines under its two headings: ${text}`);
+      errors.push(`"## Objetivos" only takes "- [ ] **Title.** text" lines under its two headings, each with its "  - **${Object.keys(WAYS).join(' | ')}:** text" lines: ${text}`);
+    }
+  }
+  for (const { title, ways } of objectives) {
+    if (ways.length === 0) {
+      const [docs, guide, agent] = Object.keys(WAYS);
+      errors.push(`objective "${title}" must say how it is done: "${docs}", "${guide}" or "${agent}"`);
+    }
+    if (ways.some((way) => way.kind === 'docs' && !way.markdown.includes('](https://'))) {
+      errors.push(`objective "${title}" must link the official documentation it needs`);
     }
   }
   if (objectives.length === 0) errors.push('the brief needs at least one objective');

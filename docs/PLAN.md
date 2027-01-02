@@ -101,7 +101,7 @@ Sin esto no se debe invitar a nadie más.
 | C5 | **Preguntar a tu propia IA:** botón que copia un prompt con la lección y la orden de guiar sin dar la solución | S | Funciona con cualquier asistente y la app no llama a ninguna API |
 | C6 | **Reto a los 30 días:** ejercicio corto sin ayuda, distinto del original, que propone la pantalla «Hoy» | M | La página del módulo muestra si está superado, demostrado o por reforzar |
 
-**Regla de todos los ejercicios, también los de los retos (C6):** parten de una idea de negocio o de una finalidad real, tienen una guía con objetivos y terminan en algo presentable en un portfolio. Cuando hay que salir de la app, se dice qué abrir, cómo hacerlo y qué se aprende. El formato está en [CONTENIDO.md](CONTENIDO.md) y el build lo exige.
+**Regla de todos los ejercicios, también los de los retos (C6):** parten de una idea de negocio o de una finalidad real, tienen una guía con objetivos y terminan en algo presentable en un portfolio. Cuando hay que salir de la app, se dice qué abrir, cómo hacerlo y qué se aprende. Cada objetivo indica si va a mano, con la documentación oficial o con una guía de la academia, o con un agente. El formato está en [CONTENIDO.md](CONTENIDO.md) y el build lo exige.
 
 **Cómo se copia `helpdesk-ia` (A3 y C3).** Decidido el 30 de diciembre de 2026: cada persona, también Andrés, crea su `helpdesk-ia` desde la plantilla [`helpdesk-ia-base`](https://github.com/andresfernandeznad/helpdesk-ia-base). Se descartó el fork porque sus commits no cuentan en el perfil de GitHub y porque la solución de Andrés quedaría junto a los enunciados. La rama `grader` de la base guarda los tests originales y el workflow que corrige cada copia. Falta probarlo con una copia resuelta y decidir cómo se traen los módulos nuevos (al preparar el 1.2).
 
@@ -135,6 +135,7 @@ El temario pasa a **25 módulos y unas 400 horas**, repartidas en un tronco com�
 - lecciones y preguntas verificadas contra sus fuentes, con al menos una respuesta abierta por lección y una revisión de cambios por módulo;
 - proyecto en dos partes, con finalidad real, objetivos y salida al portfolio, y una solución de referencia probada fuera del repositorio;
 - reto a los 30 días;
+- validación de un subagente con veredicto «Se cumple» ([cómo se hace](CONTENIDO.md#validación-de-lo-que-se-añade-al-roadmap));
 - revisión de una persona, no solo de la IA que lo escribió.
 
 **Ritmo:** se prepara **un módulo por delante** del que se estudia. Escribir los 25 de golpe los dejaría anticuados y sin aprender de los anteriores.
