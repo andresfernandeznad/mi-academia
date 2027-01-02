@@ -1,0 +1,72 @@
+[
+  {
+    "id": "reglas-entre-filas-1",
+    "type": "quiz",
+    "prompt": "Nora y Hugo dejan la guardia a la vez, cada uno en su fila, con REPEATABLE READ. ¿Qué pasa?",
+    "options": [
+      "Una de las dos falla con el error 40001",
+      "La segunda espera a la primera y ve su cambio",
+      "Se produce un interbloqueo",
+      "Se confirman las dos y no queda nadie de guardia"
+    ],
+    "answer": 3,
+    "explanation": "Cada una cambia una fila distinta, así que no chocan. REPEATABLE READ solo detecta cambios sobre la misma fila. SERIALIZABLE sí cancela una."
+  },
+  {
+    "id": "reglas-entre-filas-2",
+    "type": "find-the-bug",
+    "prompt": "Este código usa SERIALIZABLE y a veces responde con un error que se arregla solo al repetir. ¿Qué línea no trata bien el caso?",
+    "code": "try (var tx = begin(SERIALIZABLE)) {\n  if (countOnCall(tx) > 1) leaveShift(tx, technician);\n  tx.commit();\n} catch (SQLException e) {\n  throw new InternalError(e);\n}",
+    "answer": 5,
+    "explanation": "Con el código 40001 hay que repetir la transacción entera, incluida la cuenta, con un número máximo de intentos. Los demás errores sí se propagan."
+  },
+  {
+    "id": "reglas-entre-filas-3",
+    "type": "design-decision",
+    "prompt": "Regla: «una furgoneta no puede tener dos conductores activos». ¿Cómo la proteges?",
+    "options": [
+      "Con un índice único parcial sobre la furgoneta",
+      "Con SERIALIZABLE y reintentos",
+      "Bloqueando la fila de la furgoneta antes de comprobar"
+    ],
+    "answer": 0,
+    "explanation": "La regla es «como mucho uno», y eso es unicidad. El índice la garantiza sin código. Las otras dos también funcionan, pero todo el código tiene que acordarse de usarlas."
+  },
+  {
+    "id": "reglas-entre-filas-4",
+    "type": "open-answer",
+    "prompt": "Un equipo protege la regla «máximo 5 visitas por técnico y día» contando las visitas con FOR UPDATE antes de insertar otra. ¿Por qué puede fallar y qué harías?",
+    "answer": "Bloquea las filas que ya existen, pero no impide que otra transacción inserte una nueva. Dos pueden contar 4 y añadir una cada una. Bloquearía la fila del técnico, que es común a las dos, antes de contar; o usaría SERIALIZABLE con reintentos.",
+    "criteria": [
+      "Explica que no se pueden bloquear filas que aún no existen",
+      "Propone bloquear una fila común o usar SERIALIZABLE",
+      "Si usa SERIALIZABLE, menciona repetir; si bloquea, que todo el código lo haga"
+    ],
+    "explanation": "Si hay alguna visita, la segunda transacción puede esperar por las filas existentes y parecer que funciona. El caso de cero visitas, sin nada que bloquear, lo deja claro."
+  },
+  {
+    "id": "reglas-entre-filas-5",
+    "type": "review-change",
+    "prompt": "Encargo: «reservar una visita en una franja horaria, con un máximo de visitas por franja, aunque dos clientes reserven a la vez. Si está completa, decirlo. El cliente recibe un correo solo si la reserva existe». Un agente entrega este cambio. Marca lo que no aceptarías.",
+    "code": "+void book(long slotId, String customer) {\n+  try (var tx = connect()) {\n+    tx.setAutoCommit(false);\n+    int max = queryInt(tx,\n+        \"SELECT max_visits FROM slots WHERE id = ?\", slotId);\n+    int booked = queryInt(tx,\n+        \"SELECT count(*) FROM bookings WHERE slot_id = ?\", slotId);\n+    if (booked >= max) throw new SlotFull(slotId);\n+    update(tx,\n+        \"INSERT INTO bookings (slot_id, customer) VALUES (?, ?)\",\n+        slotId, customer);\n+    mailer.sendConfirmation(customer, slotId);\n+    tx.commit();\n+  }\n+}",
+    "issues": [
+      {
+        "lines": [
+          4,
+          5,
+          6,
+          7,
+          8
+        ],
+        "explanation": "Lee la franja sin bloquearla. Dos clientes cuentan lo mismo y los dos reservan la última plaza. Con FOR UPDATE en la lectura de la franja (línea 5), el segundo espera y ya ve la reserva del primero. También valdría SERIALIZABLE con reintentos."
+      },
+      {
+        "lines": [
+          12
+        ],
+        "explanation": "El correo sale antes de confirmar. Si el commit falla, el cliente tiene un correo de una reserva que no existe. Además, la transacción queda abierta mientras responde el servidor de correo."
+      }
+    ],
+    "explanation": "Lo demás es correcto: los valores van como parámetros, y salir con SlotFull sin hacer commit cierra la conexión y deshace. Ninguno de los dos fallos aparece probando con un solo usuario."
+  }
+]

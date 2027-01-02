@@ -1,0 +1,48 @@
+[
+  {
+    "id": "explain-1",
+    "type": "quiz",
+    "prompt": "En un plan lees «Index Cond: (town = 'Robledal')», «Filter: (status = 'OPEN')» y «Rows Removed by Filter: 9000». ¿Qué significa?",
+    "options": [
+      "El índice ha descartado 9.000 filas sin leerlas",
+      "Faltan 9.000 filas en el resultado",
+      "El índice está dañado",
+      "Ha leído 9.000 filas que después ha tirado"
+    ],
+    "answer": 3,
+    "explanation": "Index Cond es lo que el índice se ahorra. Filter se comprueba después de leer. Un índice que incluya el estado evitaría ese trabajo."
+  },
+  {
+    "id": "explain-2",
+    "type": "find-the-bug",
+    "prompt": "Solo querías medir y has perdido datos. ¿En qué línea?",
+    "code": "SELECT count(*) FROM sms WHERE sent_at < '2026-01-01';\nEXPLAIN DELETE FROM sms WHERE sent_at < '2026-01-01';\nEXPLAIN ANALYZE DELETE FROM sms WHERE sent_at < '2026-01-01';\nSELECT count(*) FROM sms;",
+    "answer": 3,
+    "explanation": "ANALYZE ejecuta la orden. EXPLAIN a secas solo enseña el plan. Para medir un DELETE sin perder nada, hazlo entre BEGIN y ROLLBACK."
+  },
+  {
+    "id": "explain-3",
+    "type": "quiz",
+    "prompt": "La misma consulta tarda 90 ms la primera vez y 3 ms la segunda. ¿Con qué dato comparas dos versiones de un índice?",
+    "options": [
+      "Con los bloques de «Buffers»",
+      "Con el menor de los tiempos",
+      "Con el coste estimado",
+      "Con el número de líneas del plan"
+    ],
+    "answer": 0,
+    "explanation": "El tiempo depende de la máquina y de lo que ya estaba en memoria. El número de bloques mide el trabajo y apenas cambia entre ejecuciones."
+  },
+  {
+    "id": "explain-4",
+    "type": "open-answer",
+    "prompt": "Un nodo del plan estima 12 filas y devuelve 48.000. ¿Por qué importa y qué pruebas primero?",
+    "answer": "El planificador elige el método según las filas que espera. Con 12 puede elegir uno que va bien para pocas y que repite 48.000 veces un trabajo. Lo primero es lanzar ANALYZE sobre la tabla, por si las estadísticas están anticuadas tras una carga grande, y volver a mirar el plan.",
+    "criteria": [
+      "Dice que la estimación decide el plan elegido",
+      "Propone actualizar las estadísticas con ANALYZE",
+      "Vuelve a mirar el plan antes de crear índices"
+    ],
+    "explanation": "Es fácil culpar a la falta de un índice. Con una estimación tan equivocada, puede que el índice ya exista y no se elija."
+  }
+]

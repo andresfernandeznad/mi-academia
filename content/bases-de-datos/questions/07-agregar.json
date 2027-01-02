@@ -1,0 +1,47 @@
+[
+  {
+    "id": "agregar-1",
+    "type": "quiz",
+    "prompt": "De 10 visitas, 4 no tienen hora de fin. ¿Qué devuelven count(*) y count(ends_at)?",
+    "options": [
+      "10 y 10",
+      "6 y 6",
+      "10 y 6",
+      "10 y 4"
+    ],
+    "answer": 2,
+    "explanation": "count(*) cuenta filas. count(columna) solo cuenta las filas en las que esa columna no es nula."
+  },
+  {
+    "id": "agregar-2",
+    "type": "find-the-bug",
+    "prompt": "Hugo no tiene visitas, pero el informe dice que tiene 1. ¿Qué línea hay que cambiar?",
+    "code": "SELECT t.name,\n       count(*) AS visits\nFROM technicians t\nLEFT JOIN visits v ON v.technician_id = t.id\nGROUP BY t.id, t.name\nORDER BY visits;",
+    "answer": 2,
+    "explanation": "Hugo tiene una fila con NULL en las columnas de visits, y count(*) la cuenta. count(v.id) da 0."
+  },
+  {
+    "id": "agregar-3",
+    "type": "design-decision",
+    "prompt": "Dirección pide «el tiempo típico de una visita». Casi todas duran 20 minutos y unas pocas, todo el día. ¿Qué das?",
+    "options": [
+      "La media: es lo que todo el mundo entiende",
+      "La mediana, y aparte cuántas son muy largas",
+      "La media, quitando a mano las más largas"
+    ],
+    "answer": 1,
+    "explanation": "Unas pocas visitas largas arrastran la media hasta un valor que no describe a ninguna. La mediana describe lo típico, y las largas son otra información que no conviene esconder."
+  },
+  {
+    "id": "agregar-4",
+    "type": "open-answer",
+    "prompt": "Te entregan una consulta que calcula la duración media por pueblo. ¿Qué tres visitas inventarías para comprobar que no miente?",
+    "answer": "Una visita sin terminar, para ver que no cuenta como cero. Una con varias piezas o llamadas, para ver que no se cuenta varias veces si hay un JOIN. Y una en el límite exacto del periodo, a las 00:00 del día siguiente, para ver que queda fuera. Con tan pocas, calculo el resultado a mano antes de ejecutarla.",
+    "criteria": [
+      "Incluye un dato ausente o una visita sin terminar",
+      "Incluye un caso que se pueda contar dos veces o que caiga en el límite de fechas",
+      "Calcula el resultado esperado antes de ejecutar"
+    ],
+    "explanation": "Con datos «normales» pasan casi todas las consultas equivocadas. Los fallos están en los nulos, los duplicados y los límites."
+  }
+]

@@ -1,0 +1,48 @@
+[
+  {
+    "id": "aislamiento-1",
+    "type": "quiz",
+    "prompt": "Dos transacciones en READ COMMITTED ejecutan a la vez «UPDATE stock SET units = units - 1 WHERE id = 1», con 10 unidades. ¿Cuántas quedan?",
+    "options": [
+      "9: la segunda pisa a la primera",
+      "8: la segunda espera a la primera",
+      "8 o 9, según cuál acabe antes",
+      "10: se cancelan las dos"
+    ],
+    "answer": 1,
+    "explanation": "El cálculo ocurre dentro de la orden. La segunda espera el bloqueo de la fila y usa la versión ya confirmada. El problema aparece si lees antes y escribes un valor ya calculado."
+  },
+  {
+    "id": "aislamiento-2",
+    "type": "find-the-bug",
+    "prompt": "Con dos peticiones a la vez se pierde una unidad en el recuento. ¿Qué línea escribe un valor que puede estar anticuado?",
+    "code": "connection.setAutoCommit(false);\nint units = selectUnits(connection, partId);\nif (units == 0) throw new OutOfStock(partId);\nupdate(connection, \"UPDATE stock SET units = ? WHERE id = ?\", units - 1, partId);\nconnection.commit();",
+    "answer": 4,
+    "explanation": "«units» se leyó en otra orden. Una sola orden lo resuelve: UPDATE stock SET units = units - 1 WHERE id = ? AND units > 0, y comprobar que ha cambiado una fila."
+  },
+  {
+    "id": "aislamiento-3",
+    "type": "quiz",
+    "prompt": "Un informe lanza tres consultas y los totales tienen que cuadrar entre sí mientras entran datos. ¿Qué nivel basta?",
+    "options": [
+      "READ COMMITTED",
+      "Ninguno: hay que bloquear las tablas",
+      "REPEATABLE READ",
+      "READ UNCOMMITTED"
+    ],
+    "answer": 2,
+    "explanation": "Las tres ven la misma foto, hecha en la primera orden. Con READ COMMITTED, cada consulta vería datos más nuevos que la anterior."
+  },
+  {
+    "id": "aislamiento-4",
+    "type": "open-answer",
+    "prompt": "Alguien dice: «está dentro de una transacción, así que no puede haber problemas de concurrencia». ¿Qué le contestas? Usa un ejemplo.",
+    "answer": "Una transacción garantiza todo o nada, pero con el nivel por defecto no impide que otra lea lo mismo a la vez. Si las dos leen 10 y las dos guardan 9, se pierde una resta y ninguna falla. Hay que calcular en el propio UPDATE, comprobar una versión o usar un nivel más estricto y repetir.",
+    "criteria": [
+      "Distingue atomicidad de aislamiento",
+      "Da un ejemplo en el que dos transacciones leen el mismo valor",
+      "Propone al menos una solución válida"
+    ],
+    "explanation": "Es una de las confusiones más comunes, también en código generado: se añade una transacción y se da por resuelto."
+  }
+]

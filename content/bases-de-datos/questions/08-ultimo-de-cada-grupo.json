@@ -1,0 +1,48 @@
+[
+  {
+    "id": "ultimo-de-cada-grupo-1",
+    "type": "quiz",
+    "prompt": "¿Qué devuelve «SELECT technician_id, max(starts_at), max(result) FROM visits GROUP BY technician_id»?",
+    "options": [
+      "La última visita de cada técnico, con su resultado",
+      "Un error, porque result es texto",
+      "Una fila por visita",
+      "La última fecha y un resultado que puede ser de otra"
+    ],
+    "answer": 3,
+    "explanation": "Cada max se calcula por su cuenta. La fecha y el resultado pueden venir de visitas distintas, y no hay ningún error que lo avise."
+  },
+  {
+    "id": "ultimo-de-cada-grupo-2",
+    "type": "find-the-bug",
+    "prompt": "Quieres la última visita de cada técnico y te sale la primera. ¿Qué línea corriges?",
+    "code": "WITH ranked AS (\n  SELECT technician_id, starts_at, result,\n         row_number() OVER (\n           PARTITION BY technician_id\n           ORDER BY starts_at, id\n         ) AS position\n  FROM visits\n)\nSELECT * FROM ranked WHERE position = 1;",
+    "answer": 5,
+    "explanation": "Sin DESC, la numeración empieza por la más antigua. Hay que invertir las dos columnas: «starts_at DESC, id DESC»."
+  },
+  {
+    "id": "ultimo-de-cada-grupo-3",
+    "type": "quiz",
+    "prompt": "¿Por qué el filtro «position = 1» va en una consulta exterior?",
+    "options": [
+      "Porque WHERE se evalúa antes que las ventanas",
+      "Porque PostgreSQL solo permite un WHERE por consulta",
+      "Porque así usa el índice",
+      "Solo por claridad: dentro también funcionaría"
+    ],
+    "answer": 0,
+    "explanation": "Cuando se evalúa el WHERE, row_number() todavía no existe. Ponerlo dentro da un error."
+  },
+  {
+    "id": "ultimo-de-cada-grupo-4",
+    "type": "open-answer",
+    "prompt": "¿Qué diferencia hay entre GROUP BY y una función de ventana con PARTITION BY? Pon un caso para cada uno.",
+    "answer": "GROUP BY junta las filas de cada grupo y devuelve una, con resúmenes: cuántas visitas hizo cada técnico. La ventana calcula sobre el grupo, pero conserva todas las filas: cada visita junto a su posición, o junto a la media de ese técnico. Si necesito datos de una fila concreta del grupo, uso la ventana.",
+    "criteria": [
+      "Dice que GROUP BY deja una fila por grupo",
+      "Dice que la ventana conserva todas las filas",
+      "Da un caso correcto para cada uno"
+    ],
+    "explanation": "La pregunta que decide es qué necesitas al final: un resumen o una fila concreta."
+  }
+]
