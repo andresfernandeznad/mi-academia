@@ -1,0 +1,52 @@
+[
+  {
+    "id": "la-infraestructura-en-ficheros-1",
+    "type": "quiz",
+    "prompt": "Alguien abrió un puerto a mano en la web de la nube. Al día siguiente, el plan de otra persona quiere cerrarlo. ¿Por qué?",
+    "options": [
+      "El estado está estropeado y hay que repararlo",
+      "El proveedor revisa los puertos abiertos cada noche",
+      "Los ficheros no dicen que esté abierto",
+      "La otra persona ha cambiado esa regla sin querer"
+    ],
+    "answer": 2,
+    "explanation": "Es una deriva. O se lleva al fichero, si era buena idea, o se deja que el plan la quite."
+  },
+  {
+    "id": "la-infraestructura-en-ficheros-2",
+    "type": "quiz",
+    "prompt": "¿Qué hace «tofu plan»?",
+    "options": [
+      "Enseña qué cambiaría, sin tocar nada",
+      "Crea los recursos nuevos, pero no borra",
+      "Comprueba solo la sintaxis",
+      "Descarga los proveedores"
+    ],
+    "answer": 0,
+    "explanation": "Consulta y compara. La sintaxis la mira «validate», y los proveedores los baja «init»."
+  },
+  {
+    "id": "la-infraestructura-en-ficheros-3",
+    "type": "quiz",
+    "prompt": "La contraseña de la base de datos está en una variable marcada «sensitive». ¿Dónde se puede leer todavía?",
+    "options": [
+      "En ningún sitio, porque queda cifrada",
+      "En la salida de «tofu plan»",
+      "En el fichero del proveedor",
+      "En el estado, en claro"
+    ],
+    "answer": 3,
+    "explanation": "«sensitive» solo la tapa en pantalla. Mejor que la cree el servicio y no pase por tus ficheros."
+  },
+  {
+    "id": "la-infraestructura-en-ficheros-4",
+    "type": "open-answer",
+    "prompt": "Un compañero dice que escribir la infraestructura en ficheros es perder el tiempo, que a clics tarda diez minutos. ¿Qué le respondes?",
+    "answer": "Que los diez minutos son la primera vez. Después hay que montar otro entorno igual, saber qué cambió la semana que falló algo, que otra persona revise antes de abrir un puerto, y volver a levantarlo si se pierde. Con clics nada de eso queda escrito. Para probar un servicio una tarde, los clics están bien; para lo que va a quedarse, ficheros.",
+    "criteria": [
+      "Da motivos concretos, no «es buena práctica»",
+      "Reconoce cuándo los clics valen"
+    ],
+    "explanation": "Admitir el caso en que tiene razón hace que te escuche en los demás."
+  }
+]

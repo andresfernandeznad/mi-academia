@@ -1,0 +1,51 @@
+{
+  "id": "nube-infraestructura",
+  "description": "Poner un sistema en la nube y que aguante el peor día: dónde va y cuánto cuesta, permisos y redes, Kubernetes de la avería al autoescalado, y una infraestructura escrita en ficheros que se cambia sin destruir nada.",
+  "project": {
+    "brief": "proyectos/tormenta-averias/README.md",
+    "time": "unas 34 h",
+    "tests": {
+      "repo": "helpdesk-ia",
+      "workflow": "modulo-2-4.yml",
+      "branch": "modulo-2-4",
+      "grader": "andresfernandeznad/helpdesk-ia-base"
+    }
+  },
+  "challenge": {
+    "brief": "proyectos/tormenta-averias/RETO.md",
+    "time": "3–4 h"
+  },
+  "lessons": [
+    "01-que-es-la-nube",
+    "02-elegir-donde-va",
+    "03-redes-en-la-nube",
+    "04-identidad-y-permisos",
+    "05-sin-claves-guardadas",
+    "06-un-almacen-de-ficheros",
+    "07-una-base-de-datos-gestionada",
+    "08-colas-funciones-y-caches",
+    "09-cuanto-cuesta",
+    "10-por-que-kubernetes",
+    "11-deployment-y-service",
+    "12-entrar-desde-fuera",
+    "13-configurar-en-kubernetes",
+    "14-un-pod-que-no-arranca",
+    "15-un-servicio-que-no-contesta",
+    "16-cuanto-pide-y-cuanto-puede",
+    "17-tres-preguntas-a-cada-pod",
+    "18-cambiar-de-version-en-marcha",
+    "19-varias-copias-un-programa",
+    "20-una-sola-vez",
+    "21-datos-dentro-del-cluster",
+    "22-cuando-falta-una-maquina",
+    "23-crecer-con-la-gente",
+    "24-cerrado-por-defecto",
+    "25-un-sistema-varios-sitios",
+    "26-la-infraestructura-en-ficheros",
+    "27-leer-un-plan",
+    "28-cambiar-sin-destruir",
+    "29-el-estado-y-los-modulos",
+    "30-desplegar-desde-git",
+    "31-cuando-se-cae-la-region"
+  ]
+}

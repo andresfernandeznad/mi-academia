@@ -1,0 +1,52 @@
+[
+  {
+    "id": "el-estado-y-los-modulos-1",
+    "type": "quiz",
+    "prompt": "¿Por qué no se guarda «terraform.tfstate» en Git?",
+    "options": [
+      "Porque Git no admite ficheros tan grandes",
+      "Porque cambia el formato en cada versión",
+      "Porque guarda secretos en claro y dos personas lo pisarían",
+      "Porque se puede generar otra vez desde los ficheros"
+    ],
+    "answer": 2,
+    "explanation": "No se puede regenerar: es la única memoria de qué objeto real es cada línea. Va en un almacén compartido, con cerrojo y versiones."
+  },
+  {
+    "id": "el-estado-y-los-modulos-2",
+    "type": "quiz",
+    "prompt": "Creas tres buckets con «count» y una lista. Quitas el segundo de la lista. ¿Qué dice el plan?",
+    "options": [
+      "Solo borrar el segundo",
+      "Borrar y crear también el tercero, porque cambia su número",
+      "Borrar los tres",
+      "Nada, porque las listas no se siguen"
+    ],
+    "answer": 1,
+    "explanation": "El tercero pasa a ser el segundo. Con «for_each» y nombres, cada uno tiene una dirección que no depende del orden."
+  },
+  {
+    "id": "el-estado-y-los-modulos-3",
+    "type": "quiz",
+    "prompt": "¿Cuándo merece la pena un módulo?",
+    "options": [
+      "Cuando un fichero pasa de cien líneas",
+      "Siempre, uno por cada recurso del proveedor",
+      "Solo si se publica para que lo usen otras empresas",
+      "Cuando se repite o recoge una decisión"
+    ],
+    "answer": 3,
+    "explanation": "Un módulo que solo pasa valores es un rodeo. Uno que dice «así son nuestras bases de datos» evita errores."
+  },
+  {
+    "id": "el-estado-y-los-modulos-4",
+    "type": "open-answer",
+    "prompt": "«Error acquiring the state lock»: el cerrojo lleva puesto dos horas. ¿Qué haces?",
+    "answer": "Leo el mensaje: dice quién lo puso, cuándo y con qué operación. Pregunto a esa persona o miro si ese pipeline sigue en marcha. Solo cuando sé que nadie está aplicando, lo quito con «force-unlock» y su identificador. Después hago un plan, porque si se cortó a medias puede haber cosas creadas y otras no, y termino lo que quedó.",
+    "criteria": [
+      "Comprueba que nadie está aplicando",
+      "Hace un plan después para ver en qué quedó"
+    ],
+    "explanation": "El cerrojo molesta justo cuando está haciendo su trabajo."
+  }
+]

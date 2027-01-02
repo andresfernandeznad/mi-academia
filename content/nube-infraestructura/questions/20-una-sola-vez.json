@@ -1,0 +1,53 @@
+[
+  {
+    "id": "una-sola-vez-1",
+    "type": "quiz",
+    "prompt": "¿Qué hace «skip locked» en «select … for update skip locked»?",
+    "options": [
+      "Espera a que las filas queden libres y luego las coge",
+      "Coge las filas aunque otro las tenga bloqueadas",
+      "Se salta las filas que otra transacción tiene cogidas",
+      "Quita los bloqueos que llevan demasiado tiempo"
+    ],
+    "answer": 2,
+    "explanation": "Así varias copias se reparten la lista sin esperarse y sin coger la misma fila."
+  },
+  {
+    "id": "una-sola-vez-2",
+    "type": "quiz",
+    "prompt": "Una copia marca un aviso como enviado, y muere justo antes de enviarlo. ¿Qué pasa con ese aviso?",
+    "options": [
+      "No sale nunca, y nadie lo sabe",
+      "Lo envía otra copia al minuto",
+      "Sale dos veces",
+      "La base de datos deshace la marca"
+    ],
+    "answer": 0,
+    "explanation": "La marca ya estaba confirmada. Apuntar antes es «como mucho una vez»: evita repetidos a cambio de perder."
+  },
+  {
+    "id": "una-sola-vez-3",
+    "type": "quiz",
+    "prompt": "Las copias cogen filas con una marca de hora y, pasado un minuto sin terminar, otra puede cogerlas. El proveedor empieza a tardar 90 segundos. ¿Qué ocurre?",
+    "options": [
+      "Las filas quedan bloqueadas para siempre",
+      "Las copias esperan en orden a que acabe",
+      "El proveedor descarta los repetidos por su cuenta",
+      "Otra copia las coge también, y salen repetidas"
+    ],
+    "answer": 3,
+    "explanation": "El plazo tiene que ser bastante mayor que lo que puede durar el envío, con un tiempo máximo en la llamada."
+  },
+  {
+    "id": "una-sola-vez-4",
+    "type": "open-answer",
+    "prompt": "Cada noche se cobra la cuota a 2.000 alumnos con una tarea programada. Va a haber tres copias. ¿Cómo evitas cobrar dos veces?",
+    "answer": "Cada cobro es una fila con una restricción única por alumno y mes, así que no puede haber dos encargos. Las copias cogen filas con «for update skip locked» y una marca de hora. Al llamar al proveedor mando un identificador fijo de ese cobro: si me muero después de cobrar y antes de apuntarlo, el reintento lleva el mismo y el proveedor no cobra otra vez. Y comparo lo cobrado por el proveedor con mis filas, para encontrar lo que no cuadre.",
+    "criteria": [
+      "Evita que dos copias cojan el mismo cobro",
+      "Usa un identificador que el proveedor reconoce al reintentar",
+      "Trata el caso de morir entre cobrar y apuntar"
+    ],
+    "explanation": "Repartir las filas resuelve las copias. El identificador resuelve la muerte en medio. Hacen falta los dos."
+  }
+]

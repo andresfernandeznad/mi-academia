@@ -1,0 +1,53 @@
+[
+  {
+    "id": "cuanto-pide-y-cuanto-puede-1",
+    "type": "quiz",
+    "prompt": "Un programa de Java arranca en 6 segundos en tu ordenador y en 45 en el clúster, donde tiene «limits: cpu: 200m». ¿Por qué?",
+    "options": [
+      "La red del clúster es más lenta que la de tu casa",
+      "La imagen se descarga entera en cada arranque",
+      "El sistema lo frena al gastar su parte de CPU",
+      "Java no está preparado para arrancar en contenedores"
+    ],
+    "answer": 2,
+    "explanation": "Arrancar Java gasta mucha CPU durante unos segundos. Con un quinto de procesador como techo, ese trabajo se alarga. El límite de CPU no mata: frena."
+  },
+  {
+    "id": "cuanto-pide-y-cuanto-puede-2",
+    "type": "quiz",
+    "prompt": "Los nodos están al 15 % de CPU real y un pod nuevo se queda en «Pending» por «Insufficient cpu». ¿Cómo puede ser?",
+    "options": [
+      "Se cuenta lo reservado, no lo que se gasta",
+      "El 85 % restante es para el sistema operativo",
+      "La medida de CPU llega con horas de retraso",
+      "El pod pide una máquina con otra arquitectura"
+    ],
+    "answer": 0,
+    "explanation": "Los demás han reservado más de lo que usan. Ajustar esas reservas a lo que se mide libera sitio y dinero."
+  },
+  {
+    "id": "cuanto-pide-y-cuanto-puede-3",
+    "type": "quiz",
+    "prompt": "Un contenedor de Java con 512 MiB de límite y el montón al 90 % muere con «OOMKilled» sin ningún error de Java. ¿Por qué?",
+    "options": [
+      "El montón tiene una fuga que no se ha detectado",
+      "El disco del nodo está lleno de logs",
+      "El recolector de basura está desactivado en contenedores",
+      "Lo que no es montón no cabe en el resto"
+    ],
+    "answer": 3,
+    "explanation": "El montón es solo una parte. Como el total pasa el límite, lo mata el sistema, y Java no llega a decir nada."
+  },
+  {
+    "id": "cuanto-pide-y-cuanto-puede-4",
+    "type": "open-answer",
+    "prompt": "Te piden los «requests» y «limits» de un servicio que nunca ha estado en el clúster. ¿Cómo los eliges?",
+    "answer": "Empiezo con una estimación holgada, lo pongo en pruebas y le doy la carga de un día normal y la del día grande, arranque incluido. Con lo medido: memoria, el máximo más un margen, igual en reserva y en límite; CPU, lo que usa normalmente como reserva, y sin límite o con uno alto para no frenar el arranque. Apunto de dónde salen los números y los reviso a las pocas semanas con datos de verdad.",
+    "criteria": [
+      "Mide con carga, no copia",
+      "Trata distinto memoria y CPU",
+      "Prevé revisarlos"
+    ],
+    "explanation": "Unos números sin origen escrito se copian de servicio en servicio durante años."
+  }
+]

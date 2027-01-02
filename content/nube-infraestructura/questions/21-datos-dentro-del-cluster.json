@@ -1,0 +1,52 @@
+[
+  {
+    "id": "datos-dentro-del-cluster-1",
+    "type": "quiz",
+    "prompt": "Un PostgreSQL en un StatefulSet tiene un PVC y, al borrar el pod, los datos desaparecen. ¿Qué es lo más probable?",
+    "options": [
+      "Los PVC se borran siempre junto con el pod",
+      "El disco está montado en otra carpeta",
+      "Un StatefulSet no conserva datos entre reinicios",
+      "El pod ha vuelto en otro espacio de nombres"
+    ],
+    "answer": 1,
+    "explanation": "El disco dura, pero está vacío: los datos se escribían en otra parte. Solo se descubre con la prueba de borrar el pod."
+  },
+  {
+    "id": "datos-dentro-del-cluster-2",
+    "type": "quiz",
+    "prompt": "¿Por qué no conviene un Deployment para una base de datos con disco?",
+    "options": [
+      "Porque un Deployment no admite volúmenes que duren",
+      "Porque es bastante más lento leyendo del disco",
+      "Porque puede haber dos copias sobre los mismos datos",
+      "Porque no se le puede poner un Service delante"
+    ],
+    "answer": 2,
+    "explanation": "Por defecto arranca la nueva antes de quitar la vieja. Un StatefulSet nunca tiene dos pods con el mismo nombre."
+  },
+  {
+    "id": "datos-dentro-del-cluster-3",
+    "type": "quiz",
+    "prompt": "Pones «replicas: 3» en un StatefulSet con la imagen oficial de PostgreSQL. ¿Qué tienes?",
+    "options": [
+      "Tres bases de datos que no se conocen",
+      "Una principal y dos réplicas que la copian",
+      "Una base de datos tres veces más rápida",
+      "Un error, porque la imagen no lo permite"
+    ],
+    "answer": 0,
+    "explanation": "Kubernetes crea tres discos y tres procesos. Copiar datos entre ellos es cosa de PostgreSQL y de quien lo configure, o de un operador."
+  },
+  {
+    "id": "datos-dentro-del-cluster-4",
+    "type": "open-answer",
+    "prompt": "Alguien propone tener la base de datos de producción dentro del clúster «para ahorrar». ¿Qué le preguntas?",
+    "answer": "Quién del equipo sabe recuperar PostgreSQL y Kubernetes a las tres de la mañana; cómo se harán las copias, dónde se guardan y cuándo se ha probado a recuperarlas; qué pasa si cae la zona donde está el disco; cómo se suben las versiones, y cuánto se ahorra de verdad contando esas horas. Si hay buenas respuestas y un operador que lo lleve, es una opción. Si no, la gestionada suele salir más barata.",
+    "criteria": [
+      "Pregunta por las copias y por probar a recuperarlas",
+      "Cuenta el tiempo de las personas como coste"
+    ],
+    "explanation": "Arrancar una base de datos en un pod es fácil. Lo que se paga es todo lo que viene después."
+  }
+]

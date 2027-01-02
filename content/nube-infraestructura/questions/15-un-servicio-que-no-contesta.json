@@ -1,0 +1,53 @@
+[
+  {
+    "id": "un-servicio-que-no-contesta-1",
+    "type": "quiz",
+    "prompt": "Un Service no contesta y su lista de «endpointslices» está vacía. Hay tres pods «Running» pero «0/1». ¿Qué es lo más probable?",
+    "options": [
+      "El targetPort no es el puerto del programa",
+      "Ningún pod está listo para recibir",
+      "El DNS del clúster no funciona",
+      "Falta una NetworkPolicy que lo permita"
+    ],
+    "answer": 1,
+    "explanation": "Un targetPort equivocado no vacía la lista. Hay que mirar por qué falla la sonda «readiness»."
+  },
+  {
+    "id": "un-servicio-que-no-contesta-2",
+    "type": "quiz",
+    "prompt": "La lista de direcciones está bien y, al llamar al Service, contesta «connection refused». ¿Qué miras?",
+    "options": [
+      "Si el programa escucha en ese targetPort",
+      "Si el selector encaja con las etiquetas",
+      "Si el espacio de nombres es el mismo",
+      "Si hay una NetworkPolicy que lo impide"
+    ],
+    "answer": 0,
+    "explanation": "Se llega a la máquina y nadie escucha ahí. Una NetworkPolicy haría que se quedase esperando."
+  },
+  {
+    "id": "un-servicio-que-no-contesta-3",
+    "type": "quiz",
+    "prompt": "Desde el pod «web», en el espacio «front», «http://recipes» no se resuelve. El Service «recipes» está en el espacio «cocina». ¿Qué falta?",
+    "options": [
+      "Crear un balanceador para el Service",
+      "Reiniciar el pod «web»",
+      "Llamarlo «http://recipes.cocina»",
+      "Abrir el puerto 53 en el Service"
+    ],
+    "answer": 2,
+    "explanation": "El nombre corto solo busca en el propio espacio de nombres."
+  },
+  {
+    "id": "un-servicio-que-no-contesta-4",
+    "type": "open-answer",
+    "prompt": "Una de cada tres llamadas a un servicio falla. Hay tres copias, todas «1/1». ¿Cómo encuentras la mala y qué haces con ella?",
+    "answer": "Saco la dirección de cada pod con «kubectl get pods -o wide» y llamo a cada uno directamente desde otro pod, varias veces. El que falla siempre es el culpable. Antes de borrarlo guardo sus logs, en qué nodo está, qué versión de la imagen tiene y cuándo arrancó, y lo comparo con los buenos. Después lo saco del reparto o lo borro para que la gente deje de sufrir. Y miro por qué su sonda decía que estaba listo.",
+    "criteria": [
+      "Habla con cada copia por su dirección",
+      "Guarda pistas antes de borrarla",
+      "Se pregunta por qué la sonda no lo vio"
+    ],
+    "explanation": "Una fracción redonda de fallos, un tercio o la mitad, es casi siempre una copia distinta de las demás."
+  }
+]

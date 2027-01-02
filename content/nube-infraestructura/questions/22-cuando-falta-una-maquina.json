@@ -1,0 +1,53 @@
+[
+  {
+    "id": "cuando-falta-una-maquina-1",
+    "type": "quiz",
+    "prompt": "Hay tres copias y un PodDisruptionBudget correcto, y al morir una máquina se cae todo. ¿Por qué?",
+    "options": [
+      "El presupuesto tenía que ser de dos copias",
+      "Faltaba una sonda de arranque en cada copia",
+      "El Service tarda un minuto en elegir otra copia",
+      "Las tres copias estaban en esa máquina"
+    ],
+    "answer": 3,
+    "explanation": "El PDB solo regula lo que se quita a propósito. Repartir se pide con «topologySpreadConstraints» o con antiafinidad."
+  },
+  {
+    "id": "cuando-falta-una-maquina-2",
+    "type": "quiz",
+    "prompt": "Un programa tiene 2 copias y «minAvailable: 2». ¿Qué pasará cuando quieran actualizar las máquinas?",
+    "options": [
+      "No se podrá vaciar ninguna que tenga una copia",
+      "Se creará una tercera copia automáticamente",
+      "Se ignorará el presupuesto al cabo de un minuto",
+      "Se quitarán las dos copias a la vez"
+    ],
+    "answer": 0,
+    "explanation": "No sobra ninguna, así que nunca da permiso. Hace falta una copia más, o permitir que falte una."
+  },
+  {
+    "id": "cuando-falta-una-maquina-3",
+    "type": "quiz",
+    "prompt": "«kubectl drain nodo-2» termina bien. ¿Qué falta después del mantenimiento?",
+    "options": [
+      "Volver a desplegar los programas",
+      "Borrar y crear otra vez el nodo",
+      "«kubectl uncordon nodo-2», para que vuelva a aceptar pods",
+      "Nada: vuelve solo al encenderse"
+    ],
+    "answer": 2,
+    "explanation": "Vaciar también lo marca como cerrado. Si se olvida, el clúster se queda con una máquina menos sin avisar."
+  },
+  {
+    "id": "cuando-falta-una-maquina-4",
+    "type": "open-answer",
+    "prompt": "Quieres comprobar que el sistema aguanta perder una máquina. ¿Cómo organizas el ensayo?",
+    "answer": "Lo hago de día, con el equipo avisado, primero en pruebas. Miro antes dónde está cada copia y si hay sitio en las demás. Pongo una carga suave que cuente errores, vacío una máquina y apunto cuántas peticiones se pierden y cuánto tarda en haber otra vez las copias pedidas. Decido de antemano cuándo lo paro. Después otra prueba, apagándola de golpe, que es distinta. Lo que falle se arregla y se repite.",
+    "criteria": [
+      "Mide los errores de la gente durante el ensayo",
+      "Decide antes cuándo se para",
+      "Distingue vaciar de morir de golpe"
+    ],
+    "explanation": "Un ensayo sin medida es una anécdota. Y uno sin botón de parar es una avería."
+  }
+]

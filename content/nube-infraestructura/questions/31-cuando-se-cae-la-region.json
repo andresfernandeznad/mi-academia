@@ -1,0 +1,51 @@
+[
+  {
+    "id": "cuando-se-cae-la-region-1",
+    "type": "quiz",
+    "prompt": "Las copias se hacen cada noche a las 3:00. A las 22:00 se pierde la base de datos. ¿Qué parte del objetivo describe lo perdido?",
+    "options": [
+      "El RTO: cuánto se tarda en volver",
+      "El porcentaje de disponibilidad del mes",
+      "El tiempo de retención de las copias",
+      "El RPO: 19 horas de datos"
+    ],
+    "answer": 3,
+    "explanation": "El RPO dice cuántos datos puedes perder, y lo fija cada cuánto se copia. El RTO es cuánto tardas en volver a funcionar."
+  },
+  {
+    "id": "cuando-se-cae-la-region-2",
+    "type": "quiz",
+    "prompt": "¿Cuál es la causa más común de una pérdida o una caída seria?",
+    "options": [
+      "Que se caiga una región entera del proveedor",
+      "Un cambio del propio equipo",
+      "Un incendio en un edificio",
+      "Un ataque desde otro país"
+    ],
+    "answer": 1,
+    "explanation": "Por eso lo primero es publicar en pequeño, poder volver atrás y tener copias probadas. Nada de eso lo da una segunda región."
+  },
+  {
+    "id": "cuando-se-cae-la-region-3",
+    "type": "design-decision",
+    "prompt": "Una escuela con 2.000 alumnos puede estar parada medio día y perder como mucho una hora de datos. ¿Qué preparas?",
+    "options": [
+      "Copias continuas de la base en otra región, todo descrito en ficheros y un ensayo dos veces al año",
+      "El sistema entero atendiendo a la vez en dos regiones",
+      "El sistema en dos proveedores distintos, con los datos sincronizados"
+    ],
+    "answer": 0,
+    "explanation": "Cumple los dos números con un coste pequeño. Las otras dos pagan todos los meses por minutos que nadie ha pedido."
+  },
+  {
+    "id": "cuando-se-cae-la-region-4",
+    "type": "open-answer",
+    "prompt": "«Tenemos copias todos los días». ¿Qué preguntas haces para saber si de verdad sirven?",
+    "answer": "Cuándo se recuperó una por última vez y cuánto tardó. Cómo se comprobó que los datos estaban completos. Dónde se guardan y si quien entre en la cuenta podría borrarlas. Cuántos días hacia atrás hay, por si el error se descubre tarde. Si incluyen también los ficheros y los secretos, y no solo la base de datos. Y quién sabe hacerlo además de la persona que lo montó.",
+    "criteria": [
+      "Pregunta por una recuperación real",
+      "Pregunta si se pueden borrar junto con el original"
+    ],
+    "explanation": "Lo que se tiene no son copias: son recuperaciones que han funcionado."
+  }
+]

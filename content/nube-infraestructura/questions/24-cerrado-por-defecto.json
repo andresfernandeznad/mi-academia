@@ -1,0 +1,52 @@
+[
+  {
+    "id": "cerrado-por-defecto-1",
+    "type": "quiz",
+    "prompt": "Con «readOnlyRootFilesystem: true», un programa de Spring no arranca: no puede escribir en /tmp. ¿Qué haces?",
+    "options": [
+      "Ejecutarlo como administrador del contenedor",
+      "Montar un volumen temporal en /tmp",
+      "Quitar la opción, porque Spring no la admite",
+      "Guardar los temporales en la base de datos"
+    ],
+    "answer": 1,
+    "explanation": "Un «emptyDir» da justo el sitio que necesita, y el resto sigue sin poderse cambiar."
+  },
+  {
+    "id": "cerrado-por-defecto-2",
+    "type": "quiz",
+    "prompt": "Aplicas una NetworkPolicy que cierra la base de datos. No da error. ¿Cómo sabes que protege?",
+    "options": [
+      "Porque «kubectl get networkpolicy» la enseña",
+      "Porque el programa sigue funcionando",
+      "Probando a conectar desde un pod que no debería poder",
+      "Porque Kubernetes la valida al aplicarla"
+    ],
+    "answer": 2,
+    "explanation": "Si la pieza de red del clúster no las aplica, todo eso se cumple igual y no protege nada."
+  },
+  {
+    "id": "cerrado-por-defecto-3",
+    "type": "quiz",
+    "prompt": "Cierras también la salida de un pod, dejando solo el puerto 5432 hacia la base de datos. Deja de funcionar con «UnknownHost». ¿Qué falta?",
+    "options": [
+      "Dejar salir hacia el DNS, en el puerto 53",
+      "Reiniciar la base de datos",
+      "Permitir la entrada en el puerto 5432 del programa",
+      "Dar al pod una cuenta de servicio"
+    ],
+    "answer": 0,
+    "explanation": "Antes de conectar hay que convertir el nombre en una dirección, y eso también es tráfico de salida."
+  },
+  {
+    "id": "cerrado-por-defecto-4",
+    "type": "open-answer",
+    "prompt": "Un pod de miniaturas ha sido atacado a través de una foto. ¿Qué querrías que estuviera configurado para que no pase de ahí?",
+    "answer": "Que no sea administrador, no pueda escribir en la imagen ni ganar privilegios; que no lleve credencial del clúster; que la red solo le deje hablar con lo que necesita, así que no llega a la base de pagos; que su rol en la nube solo lea y escriba las fotos; que tenga límites de memoria y CPU, y que sus logs estén fuera del pod. Con eso, quien entra puede estropear miniaturas.",
+    "criteria": [
+      "Cubre el pod, la red y los permisos",
+      "Razona qué podría hacer el atacante en cada caso"
+    ],
+    "explanation": "Son capas: ninguna es perfecta, y cada una quita un paso siguiente."
+  }
+]

@@ -1,0 +1,53 @@
+[
+  {
+    "id": "cuanto-cuesta-1",
+    "type": "quiz",
+    "prompt": "Una máquina cuesta 0,20 € la hora y está siempre encendida. ¿Cuánto es al mes, más o menos?",
+    "options": [
+      "6 €",
+      "146 €",
+      "48 €",
+      "480 €"
+    ],
+    "answer": 1,
+    "explanation": "Un mes tiene unas 730 horas. 0,20 × 730 = 146. Ese número, 730, es el que convierte cualquier precio por hora."
+  },
+  {
+    "id": "cuanto-cuesta-2",
+    "type": "quiz",
+    "prompt": "Un entorno de pruebas igual que el de producción cuesta 600 € al mes, y se usa en horario de oficina. ¿Qué ahorra más con menos riesgo?",
+    "options": [
+      "Firmar un compromiso de tres años para bajar el precio",
+      "Reescribir los programas en funciones que se paguen por uso",
+      "Borrar las copias de seguridad antiguas de producción",
+      "Apagarlo de noche y en fin de semana, y reducirlo"
+    ],
+    "answer": 3,
+    "explanation": "De 168 horas que tiene la semana se usan unas 50. Comprometerse tres años con ese tamaño sería fijar el desperdicio."
+  },
+  {
+    "id": "cuanto-cuesta-3",
+    "type": "quiz",
+    "prompt": "Has puesto un presupuesto de 50 € con aviso. Un error gasta 400 €. ¿Qué ocurre?",
+    "options": [
+      "Te avisa, y el gasto sigue",
+      "Se apagan los servicios al llegar a 50 €",
+      "El proveedor perdona lo que pase de 50 €",
+      "No se pueden crear recursos nuevos"
+    ],
+    "answer": 0,
+    "explanation": "Es un aviso, no un tope, y los datos de coste llegan con horas de retraso. Para cortar hay que preparar una acción aparte."
+  },
+  {
+    "id": "cuanto-cuesta-4",
+    "type": "open-answer",
+    "prompt": "La factura ha pasado de 400 a 900 € en un mes. ¿Cómo encuentras el motivo en media hora?",
+    "answer": "Comparo los dos meses agrupando por servicio y ordeno por lo que más ha subido. Dentro de ese, agrupo por tipo de uso, por etiqueta de proyecto o entorno y por día, para ver cuándo empezó. Con la fecha busco qué se cambió: un despliegue, un entorno nuevo, los logs en detalle. Si algo no tiene etiqueta, miro quién lo creó en el registro de llamadas. Después pongo el aviso que habría evitado enterarse un mes tarde.",
+    "criteria": [
+      "Compara por servicio y ordena por importe",
+      "Busca el día en que empezó y lo une con un cambio",
+      "Deja un aviso para la próxima vez"
+    ],
+    "explanation": "Es el mismo método que con una lentitud: dónde, desde cuándo y qué cambió."
+  }
+]

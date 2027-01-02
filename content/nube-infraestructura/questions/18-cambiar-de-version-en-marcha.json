@@ -1,0 +1,70 @@
+[
+  {
+    "id": "cambiar-de-version-en-marcha-1",
+    "type": "quiz",
+    "prompt": "Las sondas son correctas y, aun así, en cada despliegue hay «connection refused» durante un segundo. ¿Qué lo arregla?",
+    "options": [
+      "Esperar unos segundos en «preStop» antes de cerrar",
+      "Subir el número de copias",
+      "Alargar «terminationGracePeriodSeconds» a 120",
+      "Poner «maxSurge: 0»"
+    ],
+    "answer": 0,
+    "explanation": "El programa se cierra antes de que todos sepan que no hay que mandarle gente. Más tiempo de gracia no ayuda: ya ha dejado de escuchar."
+  },
+  {
+    "id": "cambiar-de-version-en-marcha-2",
+    "type": "quiz",
+    "prompt": "Con «maxUnavailable: 0» y una versión que no llega a estar lista, ¿qué ve la gente?",
+    "options": [
+      "Un error hasta que alguien vuelva atrás",
+      "La mitad de las peticiones con error",
+      "Una página de mantenimiento",
+      "La versión anterior, como si nada"
+    ],
+    "answer": 3,
+    "explanation": "No se quita ninguna copia vieja hasta que una nueva esté lista. El cambio se queda atascado, y por eso alguien tiene que enterarse."
+  },
+  {
+    "id": "cambiar-de-version-en-marcha-3",
+    "type": "quiz",
+    "prompt": "Después de «kubectl rollout undo», todo va bien. ¿Qué falta por hacer?",
+    "options": [
+      "Borrar el ReplicaSet de la versión mala",
+      "Llevar también la vuelta atrás a Git",
+      "Reiniciar los nodos en los que estuvo",
+      "Nada, porque Kubernetes actualiza el repositorio"
+    ],
+    "answer": 1,
+    "explanation": "El fichero sigue pidiendo la versión mala. La urgencia se resuelve a mano; la verdad se corrige en Git."
+  },
+  {
+    "id": "cambiar-de-version-en-marcha-4",
+    "type": "review-change",
+    "prompt": "Un agente ha preparado este cambio para «desplegar sin cortes». Encuentra lo que está mal.",
+    "code": " spec:\n   replicas: 3\n   strategy:\n     rollingUpdate:\n-      maxUnavailable: 0\n-      maxSurge: 1\n+      maxUnavailable: 3\n+      maxSurge: 0\n   template:\n     spec:\n+      terminationGracePeriodSeconds: 10\n       containers:\n         - name: recipes\n-          image: ghcr.io/fogones/recipes:3f9c2ab\n+          image: ghcr.io/fogones/recipes:latest\n+          lifecycle:\n+            preStop:\n+              sleep: { seconds: 15 }",
+    "issues": [
+      {
+        "lines": [
+          7,
+          8
+        ],
+        "explanation": "«maxUnavailable: 3» con 3 copias deja que se quiten todas a la vez: hay un corte hasta que arranquen las nuevas."
+      },
+      {
+        "lines": [
+          11,
+          18
+        ],
+        "explanation": "La espera de 15 segundos no cabe en los 10 de «terminationGracePeriodSeconds»: el programa muere de golpe, sin terminar lo que tenía a medias."
+      },
+      {
+        "lines": [
+          15
+        ],
+        "explanation": "La etiqueta «latest» no dice qué versión hay, no cambia el molde en el siguiente despliegue y no permite volver a una concreta."
+      }
+    ],
+    "explanation": "Cada línea parece ir en la buena dirección, y las tres juntas cortan el servicio. Los números de un despliegue se leen juntos."
+  }
+]

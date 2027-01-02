@@ -1,0 +1,53 @@
+[
+  {
+    "id": "sin-claves-guardadas-1",
+    "type": "quiz",
+    "prompt": "La confianza de un rol comprueba que el testigo lo firma GitHub y lleva «aud» de AWS, pero no mira el «sub». ¿Quién puede usar ese rol?",
+    "options": [
+      "Nadie, porque AWS exige el «sub» siempre",
+      "Quien sea administrador de tu organización de GitHub",
+      "Solo los repositorios de tu organización",
+      "Cualquier repositorio de GitHub, de cualquier persona"
+    ],
+    "answer": 3,
+    "explanation": "GitHub firma los testigos de todo el mundo. Lo que dice de quién es cada uno es el «sub»."
+  },
+  {
+    "id": "sin-claves-guardadas-2",
+    "type": "quiz",
+    "prompt": "El «sub» permitido es «repo:fogones/recetas:ref:refs/heads/main». Un workflow de una propuesta de cambio intenta asumir el rol. ¿Qué pasa?",
+    "options": [
+      "Puede, porque es del mismo repositorio",
+      "No puede, porque su «sub» no lleva esa rama",
+      "Puede, pero solo para leer",
+      "No puede, porque las propuestas de cambio no reciben testigo nunca"
+    ],
+    "answer": 1,
+    "explanation": "El de una propuesta de cambio termina en «:pull_request». Es lo que quieres: nadie despliega código sin fusionar."
+  },
+  {
+    "id": "sin-claves-guardadas-3",
+    "type": "quiz",
+    "prompt": "Alguien ha subido una clave de la nube al repositorio y la ha borrado en el siguiente commit, cinco minutos después. ¿Qué es lo primero?",
+    "options": [
+      "Anular la clave en la nube",
+      "Reescribir la historia de Git",
+      "Hacer privado el repositorio",
+      "Comprobar si alguien ha visto el commit"
+    ],
+    "answer": 0,
+    "explanation": "Hay programas que leen los repositorios públicos en segundos. Mientras la clave valga, todo lo demás llega tarde. Después se mira qué se hizo con ella."
+  },
+  {
+    "id": "sin-claves-guardadas-4",
+    "type": "open-answer",
+    "prompt": "Un equipo despliega con una clave permanente guardada en GitHub. ¿Cómo lo cambias a OIDC sin dejar de poder desplegar ni un día?",
+    "answer": "Creo el proveedor de identidad y un rol nuevo, con la condición del repositorio y la rama exactos y solo los permisos que usa el despliegue. Cambio el workflow en una rama y lo pruebo contra un entorno de pruebas, con su propio rol. Cuando funciona, lo paso a main. Dejo la clave vieja unos días, miro en la nube cuándo se usó por última vez y, cuando nadie la usa, la desactivo; si nada se queja, la borro. Así siempre hay un camino que funciona.",
+    "criteria": [
+      "Monta lo nuevo al lado de lo viejo antes de quitar nada",
+      "Comprueba que la clave ya no se usa antes de borrarla",
+      "Limita el rol a un repositorio y una rama"
+    ],
+    "explanation": "Es el patrón de casi toda migración: añadir, cambiar, comprobar y solo entonces quitar."
+  }
+]

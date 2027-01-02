@@ -1,0 +1,53 @@
+[
+  {
+    "id": "cambiar-sin-destruir-1",
+    "type": "quiz",
+    "prompt": "Cambias «aws_s3_bucket.b» por «aws_s3_bucket.photos» en el fichero, sin nada más. ¿Qué dirá el plan?",
+    "options": [
+      "Nada, porque el bucket real tiene el mismo nombre",
+      "Un cambio de nombre, sin riesgo",
+      "Un error de sintaxis",
+      "Destruir uno y crear otro"
+    ],
+    "answer": 3,
+    "explanation": "Para la herramienta son dos cosas distintas. Un bloque «moved» le dice que es la misma."
+  },
+  {
+    "id": "cambiar-sin-destruir-2",
+    "type": "quiz",
+    "prompt": "Adoptas con «import» un bucket hecho a mano y el plan dice «1 to import, 1 to change». ¿Qué haces primero?",
+    "options": [
+      "Ajustar el fichero hasta que solo importe",
+      "Aplicar, porque el cambio es pequeño",
+      "Borrar el bucket y crearlo desde el fichero",
+      "Quitar el bloque «import»"
+    ],
+    "answer": 0,
+    "explanation": "La diferencia indica que tu descripción no es la realidad. Primero se describe lo que hay; mejorar va en otro cambio."
+  },
+  {
+    "id": "cambiar-sin-destruir-3",
+    "type": "quiz",
+    "prompt": "Vas a ordenar nombres y módulos, y además reducir la máquina de la base de datos. ¿Cómo lo haces?",
+    "options": [
+      "Todo junto, para aplicar una sola vez y acabar antes",
+      "Primero la máquina, y el orden si sobra tiempo",
+      "En dos cambios: primero mover y luego la máquina",
+      "Cambiando a mano el nombre en el estado"
+    ],
+    "answer": 2,
+    "explanation": "Un plan que solo mueve se revisa en un minuto. Mezclado, nadie puede distinguir lo buscado de lo accidental."
+  },
+  {
+    "id": "cambiar-sin-destruir-4",
+    "type": "open-answer",
+    "prompt": "La base de datos de producción no está cifrada y activarlo obliga a crearla de nuevo. ¿Cómo lo planteas?",
+    "answer": "No como un «apply», sino como una migración. Hago una copia, creo a partir de ella una base cifrada al lado, y ensayo entero el proceso para saber cuánto tarda. El día acordado paro las escrituras, paso lo último, cambio la dirección en el programa, compruebo con datos y dejo la vieja parada unos días por si hay que volver. En los ficheros, la nueva es otro recurso y la vieja se quita al final. Aviso del corte y de cuánto va a durar.",
+    "criteria": [
+      "No pierde datos: parte de una copia y compara",
+      "Lo ensaya y mide el tiempo",
+      "Conserva la forma de volver atrás"
+    ],
+    "explanation": "Si no se admite un corte, hay que replicar de una a otra mientras tanto, que es más trabajo. Se decide con el negocio."
+  }
+]

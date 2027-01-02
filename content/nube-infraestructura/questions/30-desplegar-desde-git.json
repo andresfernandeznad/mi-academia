@@ -1,0 +1,53 @@
+[
+  {
+    "id": "desplegar-desde-git-1",
+    "type": "quiz",
+    "prompt": "El pipeline acaba en verde y la versión nueva está en «CrashLoopBackOff». ¿Qué le falta?",
+    "options": [
+      "Esperar a que el cambio acabe, y fallar si no",
+      "Ejecutar «kubectl apply» dos veces seguidas",
+      "Borrar los pods viejos antes de aplicar",
+      "Usar «--dry-run» en el último paso del pipeline"
+    ],
+    "answer": 0,
+    "explanation": "«apply» solo apunta el deseo. Sin esperar al resultado, el verde significa «he pedido», no «funciona»."
+  },
+  {
+    "id": "desplegar-desde-git-2",
+    "type": "quiz",
+    "prompt": "¿Qué gana un equipo con un programa dentro del clúster que aplica lo que dice Git?",
+    "options": [
+      "Que los despliegues no necesitan pruebas",
+      "Que se pueden editar los objetos a mano sin riesgo",
+      "Que nadie de fuera necesita entrar, y lo que se aparte de Git se ve",
+      "Que la base de datos vuelve atrás con un «revert»"
+    ],
+    "answer": 2,
+    "explanation": "Las credenciales no salen del clúster y las diferencias quedan a la vista. La base de datos sigue sus propias reglas."
+  },
+  {
+    "id": "desplegar-desde-git-3",
+    "type": "quiz",
+    "prompt": "En una propuesta de cambio, el pipeline enseña el plan de infraestructura. ¿Qué rol debería usar?",
+    "options": [
+      "El mismo que aplica en producción",
+      "Uno que solo puede leer",
+      "El de la persona que abrió la propuesta",
+      "Ninguno, porque el plan no consulta la nube"
+    ],
+    "answer": 1,
+    "explanation": "El código de la propuesta aún no lo ha revisado nadie, y se ejecuta al hacer el plan. Con permiso para escribir, abrir una propuesta bastaría para cambiar producción."
+  },
+  {
+    "id": "desplegar-desde-git-4",
+    "type": "open-answer",
+    "prompt": "Sábado por la noche: cambiaste a mano un límite de memoria en producción y la web ha vuelto. ¿Qué haces antes de irte a dormir, y el lunes?",
+    "answer": "Esta noche: lo apunto donde lo vea todo el mundo, con qué cambié y por qué, y abro el cambio en Git con ese mismo valor, o paro los despliegues automáticos para que nadie lo deshaga. El lunes: lo fusiono, compruebo que lo que hay y Git coinciden, y busco la causa, porque subir la memoria ha quitado el síntoma. Y veo por qué no avisó nadie antes.",
+    "criteria": [
+      "Evita que el siguiente despliegue deshaga el arreglo",
+      "Deja constancia para los demás",
+      "No da por cerrada la causa"
+    ],
+    "explanation": "Tocar a mano en una urgencia está bien. Lo que hace daño es que solo lo sepas tú."
+  }
+]
