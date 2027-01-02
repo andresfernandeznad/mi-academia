@@ -23,7 +23,7 @@ Abre la app y sigue el plan de «Hoy». Primero va el repaso, porque caduca; des
 
 - **Con 15 minutos** basta para el repaso y, a veces, una lección. Un día corto cuenta igual.
 - **Para el proyecto,** reserva una hora o más y el ordenador.
-- **Un ritmo de 6 a 8 horas por semana** da para el tronco común en 9 a 12 meses. Es una estimación.
+- **Un ritmo de 6 a 8 horas por semana** da para el tronco común en 14 a 19 meses. Es una estimación.
 
 En «Tu plan» eliges la salida, los días por semana, los minutos y un recordatorio para el calendario.
 
