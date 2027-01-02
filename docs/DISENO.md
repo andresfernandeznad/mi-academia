@@ -13,7 +13,7 @@ El roadmap 1 te lleva de full stack Java + Angular a **full stack del futuro con
 | Fundamentos | HTTP, bases de datos, concurrencia, seguridad, patrones | Sin ellos no puedes juzgar si el código generado por una IA es correcto |
 | Diseño de sistemas | Elegir arquitectura, modelar el dominio, gestionar compromisos | Es criterio y contexto de negocio, no generación de código |
 | Ingeniería de producto con IA | LLMs dentro del backend: salida estructurada, RAG, herramientas, evaluación | Es la competencia que más crece y la menos cubierta por perfiles clásicos |
-| Full stack actual | Angular moderno + Java moderno + calidad (tests, observabilidad) | Es tu base y tu ventaja: no empiezas de cero |
+| Full stack actual | Angular moderno + Java moderno + calidad (tests, observabilidad) | Tu experiencia es la ventaja, pero el backend no se da por sabido: se trabaja desde los fundamentos |
 
 La decisión clave es **quedarte en Java para la parte de IA** en lugar de cambiar a Python. Spring AI y LangChain4j ya cubren salida estructurada, RAG, tool calling y MCP. HelpDesk IA usará Spring Boot, así que Spring AI será el framework principal de la fase 4 y LangChain4j queda como comparación.
 
@@ -29,7 +29,7 @@ La decisión clave es **quedarte en Java para la parte de IA** en lugar de cambi
 
 ## Temario del roadmap 1
 
-Son 7 fases (de la 0 a la 6), con 24 módulos y unas 385 horas estimadas. El **tronco común** son las fases 0 a 4 y el módulo 5.1: unas 305 horas, entre 9 y 12 meses a 6–8 horas por semana. El resto de la fase 5 es la salida a product engineer (35 horas) y la fase 6, la salida a FDE (45 horas). El proyecto vivo es **HelpDesk IA**, que gestiona averías y reclamaciones de un operador local de internet. Cada módulo le añade una pieza.
+Son 7 fases (de la 0 a la 6), con 25 módulos y unas 400 horas estimadas. El **tronco común** son las fases 0 a 4 y el módulo 5.1: unas 320 horas, entre 9 y 12 meses a 6–8 horas por semana. El resto de la fase 5 es la salida a product engineer (35 horas) y la fase 6, la salida a FDE (45 horas). El proyecto vivo es **HelpDesk IA**, que gestiona averías y reclamaciones de un operador local de internet. Cada módulo le añade una pieza.
 
 | Fase | Módulo | Qué aprendes | Qué añade a HelpDesk IA | Horas aprox. | Fuente principal |
 | --- | --- | --- | --- | --- | --- |
@@ -37,8 +37,9 @@ Son 7 fases (de la 0 a la 6), con 24 módulos y unas 385 horas estimadas. El **t
 | 0. Arranque | 0.2 Desarrollar con agentes | Dar contexto, especificar, dividir el trabajo, verificar, revisar cambios y saber cuándo no delegar | Instrucciones del repositorio y primera ampliación hecha con un agente | 15 | [Claude Code: buenas prácticas](https://code.claude.com/docs/en/best-practices) |
 | 1. Fundamentos | 1.1 HTTP y APIs a fondo | Métodos, códigos, caché, idempotencia, REST bien hecho, consumo de APIs, operaciones largas, versiones de HTTP | API de tickets en Spring Boot con contrato OpenAPI | 15 | [MDN HTTP](https://developer.mozilla.org/en-US/docs/Web/HTTP) |
 | 1. Fundamentos | 1.2 Bases de datos | Modelado, índices, transacciones, niveles de aislamiento | Esquema PostgreSQL y migraciones | 20 | [PostgreSQL docs](https://www.postgresql.org/docs/current/) |
-| 1. Fundamentos | 1.3 Concurrencia y JVM | Hilos, virtual threads, java.util.concurrent, memoria y GC | Servicio de asignación concurrente | 15 | [dev.java](https://dev.java/learn/) |
-| 1. Fundamentos | 1.4 Seguridad web | OWASP Top 10 y API Security Top 10, CORS, Spring Security, OAuth2/OIDC | Login y roles | 15 | [OWASP Top 10](https://owasp.org/www-project-top-ten/) |
+| 1. Fundamentos | 1.3 Spring Boot y persistencia | Inyección de dependencias, configuración, capas, validación, `@Transactional`, JPA y Hibernate: ciclo de vida de una entidad, relaciones, N+1, bloqueo optimista y cuándo usar SQL directo | Los avisos pasan de la memoria a PostgreSQL | 15 | [Spring Boot](https://docs.spring.io/spring-boot/reference/index.html) y [Spring Data JPA](https://docs.spring.io/spring-data/jpa/reference/index.html) |
+| 1. Fundamentos | 1.4 Concurrencia y JVM | Hilos, virtual threads, java.util.concurrent, memoria y GC | Servicio de asignación concurrente | 15 | [dev.java](https://dev.java/learn/) |
+| 1. Fundamentos | 1.5 Seguridad web | OWASP Top 10 y API Security Top 10, CORS, Spring Security, OAuth2/OIDC | Login y roles | 15 | [OWASP Top 10](https://owasp.org/www-project-top-ten/) |
 | 2. Full stack actual | 2.1 Angular moderno | Signals, standalone, change detection sin Zone.js | Frontend de tickets | 15 | [angular.dev](https://angular.dev) |
 | 2. Full stack actual | 2.2 Tests de verdad | Pirámide de tests, Testcontainers, tests de contrato | Suite que corre en CI | 20 | [Testcontainers](https://testcontainers.com/guides/) |
 | 2. Full stack actual | 2.3 Observabilidad y despliegue | Logs, métricas, trazas, Docker, CI/CD | App en contenedores y pipeline | 15 | [OpenTelemetry](https://opentelemetry.io/docs/) |

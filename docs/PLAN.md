@@ -2,11 +2,16 @@
 
 Todo lo que falta para que Andrés, u otra persona con un perfil parecido, pueda prepararse por su cuenta usando esta app. El objetivo es ser un **desarrollador full stack del futuro, con IA**, que además pueda pivotar a **product engineer** o a **forward deployed engineer** (FDE).
 
-Versión del 30 de diciembre de 2026. Este documento dice **qué falta y en qué orden**. Lo ya hecho y la deuda técnica están en [ROADMAP.md](ROADMAP.md), el temario, en [DISENO.md](DISENO.md), y los datos del sector que lo justifican, en [SECTOR.md](SECTOR.md).
+Versión del 2 de enero de 2027. Este documento dice **qué falta y en qué orden**. Lo ya hecho y la deuda técnica están en [ROADMAP.md](ROADMAP.md), el temario, en [DISENO.md](DISENO.md), y los datos del sector que lo justifican, en [SECTOR.md](SECTOR.md).
 
 ## Para quién y qué significa «terminado»
 
 **Perfil de entrada:** desarrollador con experiencia (unos 3 años o más) en Java, Angular o un stack parecido, que lee español, tiene cuenta de GitHub y un ordenador donde programar. No es un curso para empezar a programar desde cero.
+
+**El backend no se da por sabido.** Es habitual llevar años en proyectos full stack y haber tocado el servidor solo para mantener o ampliar lo que ya existía, a menudo guiado por una IA. Por eso, en Java, la fase 1, los tests y la arquitectura:
+- las lecciones parten de los fundamentos y explican el porqué, no solo la receta;
+- la parte a mano va siempre antes que la parte con agente, y no se delega hasta tenerla en verde;
+- el diagnóstico permite saltarse lecciones, pero no la parte a mano del proyecto.
 
 **La app está completa cuando** una persona con ese perfil, sin ayuda de Andrés:
 
@@ -38,7 +43,7 @@ Comprobado en el código el 30 de diciembre de 2026, incluidos los PR 1, 2 y 3, 
 
 En cada módulo se sigue el mismo ciclo:
 
-1. **Diagnóstico.** Respondes sin leer. Lo que ya sabes se da por hecho.
+1. **Diagnóstico.** Respondes sin leer. Te saltas las lecciones que ya dominas, no el proyecto.
 2. **Entender.** Lecciones cortas en el móvil, respondiendo con tus palabras antes de ver opciones.
 3. **Construir a mano.** El núcleo del proyecto lo escribes tú. La IA solo resuelve dudas de concepto.
 4. **Construir con un agente.** Escribes la especificación y los tests, delegas la ampliación, revisas el cambio completo y explicas por qué lo aceptas.
@@ -83,7 +88,7 @@ Sin esto no se debe invitar a nadie más.
 | B7 | **Documentación dentro de la app:** objetivo, salidas, método, temario con lo que se aprende en cada módulo y situación del sector, generada desde estos mismos documentos | M | Se entiende todo sin abrir GitHub, funciona sin conexión y no hay texto duplicado que mantener |
 | B8 | **Elegir salida:** tronco común más product engineer, FDE o ambas. Se puede cambiar sin perder progreso | M | El roadmap y «Hoy» muestran solo lo que toca, y las horas totales se ajustan |
 
-**Carga de repaso (B4).** El intervalo máximo era de 16 días. Con 24 módulos de unas 13 lecciones y 3 preguntas serían unas 936 tarjetas y, con todas en la última caja, unas 59 preguntas al día. Añadir cajas de 35 y 90 días lo baja a unas 10, más las que se fallen. El límite es de 20 repasos al día, con opción de seguir. La base de datos solo admite cajas de 1 a 5, pero no ha hecho falta migrarla: las dos nuevas se deducen del intervalo (ver [ARQUITECTURA.md](ARQUITECTURA.md)). Se empieza ampliando Leitner; FSRS queda para cuando haya historial con el que ajustar algo.
+**Carga de repaso (B4).** El intervalo máximo era de 16 días. Con 25 módulos de unas 13 lecciones y 3 preguntas serían unas 975 tarjetas y, con todas en la última caja, unas 61 preguntas al día. Añadir cajas de 35 y 90 días lo baja a unas 11, más las que se fallen. El límite es de 20 repasos al día, con opción de seguir. La base de datos solo admite cajas de 1 a 5, pero no ha hecho falta migrarla: las dos nuevas se deducen del intervalo (ver [ARQUITECTURA.md](ARQUITECTURA.md)). Se empieza ampliando Leitner; FSRS queda para cuando haya historial con el que ajustar algo.
 
 ### Hito C. Practicar como se trabaja hoy
 
@@ -102,21 +107,21 @@ Sin esto no se debe invitar a nadie más.
 
 ### Hito D. Contenido completo
 
-El temario pasa a **24 módulos y unas 385 horas**, repartidas en un tronco común y dos salidas. El detalle está en [DISENO.md](DISENO.md). Las horas son estimaciones y bajan con lo que se salte en el diagnóstico.
+El temario pasa a **25 módulos y unas 400 horas**, repartidas en un tronco común y dos salidas. El detalle está en [DISENO.md](DISENO.md). Las horas son estimaciones y bajan con lo que se salte en el diagnóstico.
 
 | Camino | Módulos | Horas | A 6–8 h por semana |
 | --- | --- | --- | --- |
-| Tronco común: full stack con IA | Fases 0 a 4 y 5.1 | 305 | 9–12 meses |
-| Tronco + product engineer | + 5.2, 5.3 y 5.4 | 340 | 10–13 meses |
-| Tronco + FDE | + 6.1, 6.2 y 6.3 | 350 | 10–14 meses |
-| Todo | Los 24 | 385 | 11–15 meses |
+| Tronco común: full stack con IA | Fases 0 a 4 y 5.1 | 320 | 9–12 meses |
+| Tronco + product engineer | + 5.2, 5.3 y 5.4 | 355 | 10–14 meses |
+| Tronco + FDE | + 6.1, 6.2 y 6.3 | 365 | 11–14 meses |
+| Todo | Los 25 | 400 | 12–15 meses |
 
 | Orden | Módulos | Estado |
 | --- | --- | --- |
 | 1 | 0.1 Java esencial | Hecho |
 | 2 | 1.1 HTTP y APIs | Lecciones y proyecto publicados; faltan las respuestas abiertas (C1), la revisión de cambios (C2) y el reto (C6) |
 | 3 | **0.2 Desarrollar con agentes** (nuevo) | 15 lecciones escritas, con una práctica guiada sobre la CLI del Curso 0; faltan las respuestas abiertas (C1), la revisión de cambios (C2) y el reto a los 30 días (C6). Caduca antes que el resto: revisarlo en marzo de 2027 |
-| 4 | 1.2 Bases de datos, 1.3 Concurrencia, 1.4 Seguridad web | Pendiente |
+| 4 | 1.2 Bases de datos, **1.3 Spring Boot y persistencia** (nuevo), 1.4 Concurrencia, 1.5 Seguridad web | Pendiente; el siguiente es 1.2 |
 | 5 | 2.1 Angular, 2.2 Tests, 2.3 Observabilidad y despliegue, **2.4 Nube e infraestructura** (nuevo) | Pendiente |
 | 6 | **5.1 Descubrir qué construir** (nuevo) | Pendiente; se adelanta para decidir con usuarios qué hace la IA de la fase 4 |
 | 7 | 3.1 Arquitectura, 3.2 Mensajería, 3.3 Más allá de REST | Pendiente |
@@ -124,13 +129,15 @@ El temario pasa a **24 módulos y unas 385 horas**, repartidas en un tronco com�
 | Salida product engineer | **5.2 UX y accesibilidad, 5.3 Métricas y experimentos, 5.4 React para quien viene de Angular** (nuevos) | Pendiente |
 | Salida FDE | **6.1 Python para IA y datos, 6.2 Integrar sistemas de un cliente, 6.3 Llevar un despliegue con un cliente** (nuevos) | Pendiente |
 
+**Por qué 1.3 va después de Bases de datos.** JPA genera SQL por ti: para saber si lo hace bien hay que entender antes tablas, índices y transacciones. Además, el proyecto de HTTP guarda los avisos en memoria a propósito. En 1.2 se diseña el esquema y en 1.3 la aplicación empieza a usarlo.
+
 **Un módulo está terminado cuando** tiene:
 - lecciones y preguntas verificadas contra sus fuentes, con al menos una respuesta abierta por lección y una revisión de cambios por módulo;
 - proyecto en dos partes, con finalidad real, objetivos y salida al portfolio, y una solución de referencia probada fuera del repositorio;
 - reto a los 30 días;
 - revisión de una persona, no solo de la IA que lo escribió.
 
-**Ritmo:** se prepara **un módulo por delante** del que se estudia. Escribir los 24 de golpe los dejaría anticuados y sin aprender de los anteriores.
+**Ritmo:** se prepara **un módulo por delante** del que se estudia. Escribir los 25 de golpe los dejaría anticuados y sin aprender de los anteriores.
 
 ### Hito E. Mantenerlo vivo
 
@@ -166,7 +173,7 @@ Son **funciones de la plataforma, no temario**: no añaden módulos ni horas de 
 | **Invitar a otra persona** | Hitos A y B, C3, C4 y las fases 0 y 1 con contenido |
 | **Completa** | Hitos A a D y F, y la comprobación con otra persona. El hito E no termina: es mantenimiento |
 
-**Siguientes pasos, en orden:** confirmar la sincronización (A1), crear `helpdesk-ia` con el proyecto de HTTP (C3) junto con A3, B4 y después F1 y F2. El resto sigue el orden de los hitos, con F3 a F5 a continuación de las tareas en las que se apoyan.
+**Siguientes pasos, en orden:** confirmar la sincronización (A1), probar el proyecto de HTTP con una copia resuelta (C3), escribir 1.2 y 1.3 con sus proyectos, y después F1 y F2. El resto sigue el orden de los hitos, con F3 a F5 a continuación de las tareas en las que se apoyan.
 
 ## Decisiones pendientes
 
