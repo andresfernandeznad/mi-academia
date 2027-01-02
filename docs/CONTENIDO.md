@@ -92,7 +92,7 @@ El build exige un título `# …` en la primera línea, enlaces `https` (los rel
 | `## Objetivos` | La lista que se va completando |
 | `## Para tu portfolio` | Cómo publicarlo y qué contar, incluido qué venía dado |
 
-**Objetivos.** Van en una o dos listas, con estos títulos exactos y una línea por objetivo:
+**Objetivos.** Van en una o dos listas, con estos títulos exactos. Cada objetivo tiene una línea y, debajo, cómo se hace:
 
 ```markdown
 ## Objetivos
@@ -100,14 +100,31 @@ El build exige un título `# …` en la primera línea, enlaces `https` (los rel
 ### Los comprueban los tests
 
 - [ ] **Leer prioridades y estados.** Qué hay que conseguir, qué tests lo comprueban y qué lecciones ayudan.
+  - **A mano, con la guía de la academia:** la lección o la sección de la guía que hay que seguir.
 
 ### Los compruebas tú
 
 - [ ] **Prueba con datos tuyos.** Qué hacer y cómo saber que está terminado.
+  - **A mano, con la documentación oficial:** [la página concreta](https://dev.java/learn/).
+  - **Con un agente:** qué se le encarga.
 ```
 
 - Escribe resultados que se puedan comprobar, no tareas («el informe dice qué corregir», no «hacer el informe»), y nunca la solución.
 - La app guarda los marcados por el título: si lo cambias, se desmarcan.
+
+**Qué se hace a mano y con qué apoyo.** Cada objetivo lleva debajo al menos una línea con sangría de dos espacios y una de estas etiquetas exactas. El build lo exige:
+
+| Etiqueta | Cuándo se usa | Qué lleva |
+| --- | --- | --- |
+| `**A mano, con la documentación oficial:**` | La documentación basta por sí sola y conviene aprender a leerla | El enlace a la página concreta, no a la portada. Obligatorio |
+| `**A mano, con la guía de la academia:**` | Hace falta una explicación paso a paso, o la documentación está dispersa | La lección, con su enlace completo a la app, o la sección de la propia guía |
+| `**Con un agente:**` | La persona ya domina la parte a mano | Qué se encarga y qué no puede tocar |
+
+- «A mano» significa que la IA no escribe código. Puede aclarar un concepto.
+- Si un objetivo mezcla las dos formas, lleva una línea por cada una, en el orden en que se hacen.
+- La especificación, los tests y la revisión de lo que hace un agente van siempre a mano.
+- Alterna los dos apoyos dentro de un ejercicio: si todo lleva guía, no se practica resolver algo solo con la documentación.
+- «Cómo empezar» termina con el párrafo «Qué haces a mano», que explica las etiquetas. Cópialo de otro ejercicio.
 
 **Corrección automática.** El workflow tiene un paso `Compile` y un paso `Objetivo: <título>` por cada objetivo con tests; el build comprueba que coinciden si el workflow está en este repositorio. Todos se ejecutan aunque falle uno anterior. [`report-test-failures.py`](../.github/scripts/report-test-failures.py) publica cada test fallido como anotación, y la app la muestra junto a su objetivo. Usa [`curso-0-tickets-cli.yml`](../.github/workflows/curso-0-tickets-cli.yml) como plantilla.
 

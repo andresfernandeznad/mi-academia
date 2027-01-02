@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, input, signal, untracked } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { ProjectRef } from '../../content/content.model';
+import { ProjectRef, WayKind } from '../../content/content.model';
 import { ContentService } from '../../content/content.service';
 import { ExerciseProgressService } from '../../exercises/exercise-progress.service';
 import { ObjectivesService } from '../../exercises/objectives.service';
@@ -10,7 +11,7 @@ import { ProjectStatusService } from '../../project-status/project-status.servic
 
 @Component({
   selector: 'app-project-page',
-  imports: [RouterLink],
+  imports: [NgTemplateOutlet, RouterLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './project.page.scss',
   templateUrl: './project.page.html',
@@ -36,6 +37,12 @@ export class ProjectPage {
     const tests = this.project()?.tests;
     return tests && this.repos.resolve(tests);
   });
+  private readonly wayLabels: Record<WayKind, string> = {
+    docs: 'A mano, con la documentación oficial:',
+    guide: 'A mano, con la guía de la academia:',
+    agent: 'Con un agente:',
+  };
+
   /** Whether the form to change the repository is open, and whether what was typed is not valid. */
   protected readonly editingRepo = signal(false);
   protected readonly invalidRepo = signal(false);
@@ -66,6 +73,10 @@ export class ProjectPage {
         void this.feedback.refresh(tests);
       });
     });
+  }
+
+  protected wayLabel(kind: WayKind): string {
+    return this.wayLabels[kind];
   }
 
   protected result(tests: ProjectRef | undefined, title: string) {

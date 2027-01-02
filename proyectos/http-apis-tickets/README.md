@@ -2,7 +2,7 @@
 
 Una API en Spring Boot que recibe averías y reclamaciones, da una clave para seguirlas y no pierde ni duplica ninguna. Es el proyecto del módulo de HTTP y la primera pieza de **HelpDesk IA** en el servidor.
 
-**Se hace en el ordenador, no en la app.** Tienes un contrato, una aplicación vacía y unos tests que fallan. La parte 1 la programas tú; la parte 2, con un agente.
+**Se hace en el ordenador, no en la app.** Tienes un contrato, una aplicación vacía y unos tests que fallan. La parte 1 la programas tú. En la parte 2 escribes el contrato y los tests, y un agente programa.
 
 ## Para qué sirve
 
@@ -64,26 +64,47 @@ git push -u origin modulo-1-1
 
 Cada push a `modulo-1-1` pide la corrección en GitHub, con los tests originales y no con los de tu copia. En esta página, indica cuál es tu repositorio y verás qué objetivos cumples y qué falla.
 
+**Qué haces a mano.** Cada objetivo dice quién lo escribe y con qué apoyo:
+
+- **A mano, con la documentación oficial:** escribes tú, consultando solo los enlaces que se indican. Así aprendes a resolverlo sin una guía.
+- **A mano, con la guía de la academia:** escribes tú, siguiendo la lección o la sección que se indica.
+- **Con un agente:** se lo encargas, y tú decides qué se pide y revisas lo que entrega.
+
+En lo que va a mano, una IA puede aclararte un concepto, pero no darte el código.
+
 ## Objetivos
 
 ### Los comprueban los tests
 
-- [ ] **Registrar y seguir un aviso.** Parte 1, a mano. Un cliente avisa y encuentra su caso con la clave que recibe. Tests: `RegisterTicketTest`. Lecciones 2, 3 y 4.
-- [ ] **Errores que dicen qué corregir.** Parte 1, a mano. Cada error sigue el contrato y nombra los campos que están mal. Tests: `ExplainErrorsTest`. Lecciones 3 y 9.
-- [ ] **Corregir solo una parte.** Parte 1, a mano. Atención cambia un dato y el resto queda igual; si algo está mal, no cambia nada. Tests: `CorrectTicketTest`. Lección 7.
-- [ ] **Editar a la vez sin perder nada.** Parte 1, a mano. Quien guarda sobre datos viejos recibe un aviso en lugar de borrar el trabajo de otra persona. Tests: `ConcurrentEditTest`. Lección 6.
-- [ ] **Reintentar sin duplicar.** Parte 1, a mano. Pulsar «Enviar» diez veces a la vez crea un solo aviso. Tests: `SafeRetryTest`. Lección 8.
-- [ ] **Tests propios del listado.** Parte 2, con un agente. Los escribes tú antes de delegar, fuera del paquete `grading`. Lección 10.
-- [ ] **Contrato ampliado.** Parte 2, con un agente. Documentas `GET /tickets` en `contract/openapi.yaml` sin quitar nada de lo que había. Lecciones 13 y 14.
-- [ ] **Listado de pendientes.** Parte 2, con un agente. Se recorren todos los avisos sin repetir ni perder ninguno mientras entran otros. Lección 10.
+- [ ] **Registrar y seguir un aviso.** Un cliente avisa y encuentra su caso con la clave que recibe. Tests: `RegisterTicketTest`. Lecciones 2, 3 y 4.
+  - **A mano, con la documentación oficial:** [controladores de Spring MVC](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller.html) y [`ResponseEntity`](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-methods/responseentity.html).
+- [ ] **Errores que dicen qué corregir.** Cada error sigue el contrato y nombra los campos que están mal. Tests: `ExplainErrorsTest`. Lecciones 3 y 9.
+  - **A mano, con la documentación oficial:** [validación](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-controller/ann-validation.html) y [respuestas de error](https://docs.spring.io/spring-framework/reference/web/webmvc/mvc-ann-rest-exceptions.html) en Spring MVC.
+- [ ] **Corregir solo una parte.** Atención cambia un dato y el resto queda igual; si algo está mal, no cambia nada. Tests: `CorrectTicketTest`. Lección 7.
+  - **A mano, con la documentación oficial:** [RFC 7396](https://www.rfc-editor.org/rfc/rfc7396.html), que define JSON Merge Patch en pocas páginas y con ejemplos.
+- [ ] **Editar a la vez sin perder nada.** Quien guarda sobre datos viejos recibe un aviso en lugar de borrar el trabajo de otra persona. Tests: `ConcurrentEditTest`.
+  - **A mano, con la guía de la academia:** la [lección 6](https://andresfernandeznad.github.io/mi-academia/m/http-apis/etag-condicionales). Su «Error típico» usa SQL; aquí la comprobación atómica la haces en memoria.
+- [ ] **Reintentar sin duplicar.** Pulsar «Enviar» diez veces a la vez crea un solo aviso. Tests: `SafeRetryTest`.
+  - **A mano, con la guía de la academia:** la [lección 8](https://andresfernandeznad.github.io/mi-academia/m/http-apis/idempotency-key) para las reglas. Como aún no hay base de datos, mira además qué métodos de [`ConcurrentHashMap`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/concurrent/ConcurrentHashMap.html) son atómicos.
+- [ ] **Tests propios del listado.** Parte 2. Están escritos antes de delegar, fuera del paquete `grading`.
+  - **A mano, con la guía de la academia:** la tabla de la parte 2 y la [lección 10](https://andresfernandeznad.github.io/mi-academia/m/http-apis/paginacion). Los escribes tú: son lo que controla al agente.
+- [ ] **Contrato ampliado.** Parte 2. `GET /tickets` está en `contract/openapi.yaml`, sin quitar nada de lo que había. Lecciones 13 y 14.
+  - **A mano, con la documentación oficial:** [rutas](https://learn.openapis.org/specification/paths.html) y [parámetros](https://learn.openapis.org/specification/parameters.html) en OpenAPI.
+- [ ] **Listado de pendientes.** Parte 2. Se recorren todos los avisos sin repetir ni perder ninguno mientras entran otros. Lección 10.
+  - **Con un agente:** escribe él todo el código, sin permiso para tocar tus tests ni el contrato.
 
 ### Los compruebas tú
 
-- [ ] **La parte 1 es tuya.** La has escrito sin que una IA te diera el código. Preguntarle un concepto sí vale.
+- [ ] **La parte 1 es tuya.** La has escrito sin que una IA te diera el código.
+  - **A mano, con la guía de la academia:** la sección «Parte 1: a mano». Preguntar un concepto sí vale.
 - [ ] **Reproduce el corte de fibra.** Arranca la API con `mvn spring-boot:run` y, desde la terminal, registra un aviso, reenvíalo con la misma clave y edítalo dos veces con la misma versión. Tienes que poder predecir cada respuesta.
+  - **A mano, con la documentación oficial:** [peticiones HTTP con curl](https://curl.se/docs/httpscripting.html): método, cabeceras y cuerpo.
 - [ ] **Revisa al agente.** Has leído el cambio entero y has apuntado qué corregiste y por qué.
+  - **A mano, con la guía de la academia:** la [lección 9](https://andresfernandeznad.github.io/mi-academia/m/desarrollar-con-agentes/revisar-cambios), del módulo «Desarrollar con agentes».
 - [ ] **Explícalo sin mirar el código.** En tres minutos y en voz alta: qué pasa si dos envíos con la misma clave llegan en el mismo instante.
-- [ ] **Publícalo en tu portfolio.** Sigue la sección «Para tu portfolio».
+  - **A mano, con la guía de la academia:** repasa antes la [lección 8](https://andresfernandeznad.github.io/mi-academia/m/http-apis/idempotency-key). Después, ciérralo todo.
+- [ ] **Publícalo en tu portfolio.** Tu repositorio, con tu propio README.
+  - **A mano, con la guía de la academia:** sigue la sección «Para tu portfolio». El texto lo escribes tú: es lo que tendrás que defender.
 
 ## Parte 1: a mano
 
@@ -98,8 +119,8 @@ Tampoco hay usuarios ni pantallas todavía.
 **El encargo:** «Quiero ver lo pendiente de cada municipio, lo más reciente primero, sin que se me escape ninguno mientras entran avisos nuevos».
 
 1. **Instrucciones.** Escribe un `AGENTS.md` corto: comandos, reglas y trampas de tu proyecto.
-2. **Contrato.** Añade `GET /tickets` a `contract/openapi.yaml` y sube `info.version`. La tabla de abajo es lo mínimo; el resto lo decides tú.
-3. **Tests.** Escribe los tuyos y míralos fallar.
+2. **Contrato.** Añade tú `GET /tickets` a `contract/openapi.yaml` y sube `info.version`. La tabla de abajo es lo mínimo; el resto lo decides tú.
+3. **Tests.** Escribe los tuyos, a mano, y míralos fallar.
 4. **Construcción.** Encárgaselo al agente en una sesión limpia, sin permiso para tocar los tests ni el contrato.
 5. **Revisión.** Lee el cambio completo antes de subirlo.
 

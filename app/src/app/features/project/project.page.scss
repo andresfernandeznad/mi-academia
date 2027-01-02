@@ -130,6 +130,17 @@ header {
     display: block;
   }
 
+  // By hand or with an agent: the line style differs too, not only the text.
+  .way {
+    margin: 8px 0 0;
+    padding-left: 12px;
+    border-left: 3px solid var(--accent-ink);
+
+    &.agent {
+      border-left: 3px dashed var(--border-strong);
+    }
+  }
+
   .passed {
     color: var(--correct);
   }

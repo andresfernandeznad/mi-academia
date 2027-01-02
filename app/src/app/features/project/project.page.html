@@ -138,6 +138,7 @@
                     {{ done ? 'Cumplido' : result ? 'No pasa todavía' : 'Sin comprobar' }}
                   </span>
                   <span class="detail" [innerHTML]="objective.html"></span>
+                  <ng-container [ngTemplateOutlet]="ways" [ngTemplateOutletContext]="{ $implicit: objective.ways }" />
                   @if (!done && result && result.failures.length > 0) {
                     <details [open]="progress()?.next?.id === objective.id">
                       <summary>
@@ -152,10 +153,14 @@
                 </div>
               } @else {
                 <input type="checkbox" [id]="'objective-' + objective.id" [checked]="done" (change)="tick(objective.id, $event)" />
-                <label [for]="'objective-' + objective.id">
-                  <strong>{{ objective.title }}</strong>
-                  <span class="detail" [innerHTML]="objective.html"></span>
-                </label>
+                <div>
+                  <label [for]="'objective-' + objective.id">
+                    <strong>{{ objective.title }}</strong>
+                    <span class="detail" [innerHTML]="objective.html"></span>
+                  </label>
+                  <!-- Outside the label: its links must not tick the objective. -->
+                  <ng-container [ngTemplateOutlet]="ways" [ngTemplateOutletContext]="{ $implicit: objective.ways }" />
+                </div>
               }
             </li>
           }
@@ -173,3 +178,11 @@
 } @else {
   <p class="state">Cargando el ejercicio…</p>
 }
+
+<ng-template #ways let-ways>
+  @for (way of ways; track $index) {
+    <p class="way" [class.agent]="way.kind === 'agent'">
+      <strong>{{ wayLabel(way.kind) }}</strong>&ngsp;<span [innerHTML]="way.html"></span>
+    </p>
+  }
+</ng-template>

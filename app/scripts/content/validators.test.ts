@@ -221,10 +221,13 @@ Una CLI.
 ### Los comprueban los tests
 
 - [ ] **Leer estados.** Con \`parse\`.
+  - **A mano, con la documentación oficial:** [Enum](https://dev.java/learn/).
 
 ### Los compruebas tú
 
 - [ ] **¿Publícalo?** En tu portfolio.
+  - **A mano, con la guía de la academia:** decide qué contar.
+  - **Con un agente:** que lo revise.
 
 ## Reglas
 
@@ -241,8 +244,23 @@ Texto.
     assert.match(brief?.before ?? '', /^Una CLI\.[\s\S]+1\. Clona el repositorio\.$/);
     assert.match(brief?.after ?? '', /^## Reglas\n\nTexto\.\n\n## Para tu portfolio$/);
     assert.deepEqual(brief?.objectives, [
-      { id: 'leer-estados', title: 'Leer estados', tested: true, markdown: 'Con `parse`.' },
-      { id: 'publicalo', title: '¿Publícalo?', tested: false, markdown: 'En tu portfolio.' },
+      {
+        id: 'leer-estados',
+        title: 'Leer estados',
+        tested: true,
+        markdown: 'Con `parse`.',
+        ways: [{ kind: 'docs', markdown: '[Enum](https://dev.java/learn/).' }],
+      },
+      {
+        id: 'publicalo',
+        title: '¿Publícalo?',
+        tested: false,
+        markdown: 'En tu portfolio.',
+        ways: [
+          { kind: 'guide', markdown: 'decide qué contar.' },
+          { kind: 'agent', markdown: 'que lo revise.' },
+        ],
+      },
     ]);
   });
 
@@ -260,8 +278,19 @@ Texto.
 
   it('rejects objectives that it cannot read, empty or repeated', () => {
     assert.match(parseBrief(valid.replace('- [ ] **Leer estados.**', '- Leer estados.')).errors[0], /only takes .* Leer estados/);
-    assert.deepEqual(parseBrief(valid.replace(/^- \[ \].*$/gm, '')).errors, ['the brief needs at least one objective']);
+    assert.deepEqual(parseBrief(valid.replace(/^ *- .*$/gm, '')).errors, ['the brief needs at least one objective']);
     assert.deepEqual(parseBrief(valid.replace('¿Publícalo?', 'Leer estados')).errors, ['objective titles must be unique']);
+  });
+
+  it('requires each objective to say what is done by hand, with what support, or with an agent', () => {
+    const docs = '  - **A mano, con la documentación oficial:** [Enum](https://dev.java/learn/).\n';
+    assert.deepEqual(parseBrief(valid.replace(docs, '')).errors, [
+      'objective "Leer estados" must say how it is done: "A mano, con la documentación oficial", "A mano, con la guía de la academia" or "Con un agente"',
+    ]);
+    assert.deepEqual(parseBrief(valid.replace(docs, '  - **A mano, con la documentación oficial:** búscala.\n')).errors, [
+      'objective "Leer estados" must link the official documentation it needs',
+    ]);
+    assert.match(parseBrief(valid.replace('**Con un agente:**', '**Con IA:**')).errors[0], /only takes .*Con IA/);
   });
 
   it('rejects relative links, which would be broken inside the app', () => {

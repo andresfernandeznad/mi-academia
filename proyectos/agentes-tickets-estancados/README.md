@@ -38,18 +38,37 @@ mvn test
 
 Los tests tienen que pasar antes de cambiar nada. Después abre el agente en esa carpeta y sigue los objetivos en orden, con un commit en cada uno.
 
+**Qué haces a mano.** Cada objetivo dice quién lo escribe y con qué apoyo:
+
+- **A mano, con la documentación oficial:** escribes tú, consultando solo los enlaces que se indican. Así aprendes a resolverlo sin una guía.
+- **A mano, con la guía de la academia:** escribes tú, siguiendo la lección o la sección que se indica.
+- **Con un agente:** se lo encargas, y tú decides qué se pide y revisas lo que entrega.
+
+En lo que va a mano, una IA puede aclararte un concepto, pero no darte el código.
+
 ## Objetivos
 
 ### Los compruebas tú
 
 - [ ] **Instrucciones.** Escribe un `AGENTS.md` de menos de 30 líneas: comandos, reglas y trampas. Listo cuando el agente ejecuta los tests sin que se lo expliques.
-- [ ] **Especificación.** Pide al agente que te entreviste. Decide el plazo, si cuentan los cerrados, qué pasa el día exacto del límite, el orden y qué queda fuera. Listo cuando cada decisión tiene un ejemplo.
-- [ ] **Tests.** Escribe tú los casos, incluido el del límite. Listo cuando fallan por el motivo correcto.
-- [ ] **Plan.** Pide un plan sin tocar código y corrígelo. Listo cuando sabes qué ficheros van a cambiar.
+  - **A mano, con la documentación oficial:** [AGENTS.md](https://agents.md/) explica qué poner. Escríbelo tú, sin generarlo.
+- [ ] **Especificación.** Decide el plazo, si cuentan los cerrados, qué pasa el día exacto del límite, el orden y qué queda fuera. Listo cuando cada decisión tiene un ejemplo.
+  - **Con un agente:** pídele que te entreviste para encontrar lo que falta por decidir.
+  - **A mano, con la guía de la academia:** las decisiones y sus ejemplos los escribes tú, con la [lección 5](https://andresfernandeznad.github.io/mi-academia/m/desarrollar-con-agentes/especificar).
+- [ ] **Tests.** Los casos, incluido el del límite. Listo cuando fallan por el motivo correcto.
+  - **A mano, con la documentación oficial:** [tests parametrizados de JUnit](https://docs.junit.org/current/writing-tests/parameterized-classes-and-tests.html), útiles para probar los días alrededor del límite.
+- [ ] **Plan.** Un plan sin tocar código. Listo cuando sabes qué ficheros van a cambiar.
+  - **Con un agente:** pídele el plan y que no escriba nada todavía.
+  - **A mano, con la guía de la academia:** lo corriges tú, con la [lección 6](https://andresfernandeznad.github.io/mi-academia/m/desarrollar-con-agentes/dividir-trabajo).
 - [ ] **Construcción.** En una sesión limpia, con permiso para ejecutar `mvn test` y sin permiso para cambiar los tests. Listo cuando pasan los nuevos y los antiguos, sin modificar.
-- [ ] **Revisión.** Lee el diff en el orden de la lección 9. Después, pide otra revisión a una sesión nueva. Listo cuando has comparado qué encontró cada una.
+  - **Con un agente:** escribe él todo el código. Antes de encargarlo, repasa la [lección 8](https://andresfernandeznad.github.io/mi-academia/m/desarrollar-con-agentes/tests-y-trampas) y la [lección 11](https://andresfernandeznad.github.io/mi-academia/m/desarrollar-con-agentes/permisos-aislamiento).
+- [ ] **Revisión.** El cambio completo, leído dos veces. Listo cuando has comparado qué encontró cada revisión.
+  - **A mano, con la guía de la academia:** la primera es tuya: lee el diff en el orden de la [lección 9](https://andresfernandeznad.github.io/mi-academia/m/desarrollar-con-agentes/revisar-cambios).
+  - **Con un agente:** después, pide la segunda a una sesión nueva.
 - [ ] **Prueba real.** Ejecuta la CLI con `tickets.csv` y con un caso que el agente no haya visto. Listo cuando el aviso es el que esperaría la responsable de soporte.
-- [ ] **Publícalo en tu portfolio.** Sigue la sección «Para tu portfolio».
+  - **A mano, con la guía de la academia:** el comando está en «Probarlo con el CSV de ejemplo», en la guía del Curso 0. El caso nuevo lo inventas tú.
+- [ ] **Publícalo en tu portfolio.** La petición, tus decisiones y una demo.
+  - **A mano, con la guía de la academia:** sigue la sección «Para tu portfolio». El texto lo escribes tú: es lo que tendrás que defender.
 
 ## Para tu portfolio
 

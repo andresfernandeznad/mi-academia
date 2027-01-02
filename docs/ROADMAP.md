@@ -2,7 +2,7 @@
 
 Estado de la plataforma, qué viene después y la deuda técnica conocida. El temario de estudio está en [DISENO.md](DISENO.md); esto trata de la **app**.
 
-Última actualización: 30 de diciembre de 2026.
+Última actualización: 2 de enero de 2027.
 
 ## Estado: MVP completo
 
@@ -26,6 +26,7 @@ Además del plan original:
 - **Identidad de la PWA** (feature 3): iconos y favicon propios.
 - **Módulos superados** (feature 4): el Curso 0 se marca como «Superado» cuando los tests de su proyecto pasan en GitHub Actions.
 - **Ejercicios prácticos** (primera parte de C4): guía con finalidad real, objetivos que se van completando, qué falla en el último push y cómo llevarlo al portfolio. Hay un apartado propio en `/ejercicios`, y las lecciones avisan de lo que se hace fuera de la app.
+- **Qué se hace a mano:** cada objetivo de un ejercicio dice si se escribe a mano, con la documentación oficial o con una guía de la academia, o si se encarga a un agente.
 - **Días de estudio y racha** (feature 1): racha, «X de 5 días esta semana» y los siete días marcados en el roadmap.
 - **Progreso por cuenta** (tarea A2 del [plan](PLAN.md)): cada cuenta ve y sincroniza solo lo suyo en un dispositivo compartido. El progreso guardado sin cuenta se une a la tuya cuando lo confirmas.
 - **Repaso sostenible** (tarea B4 del [plan](PLAN.md)): intervalos de hasta 90 días y un máximo de 20 repasos al día, con opción de seguir.

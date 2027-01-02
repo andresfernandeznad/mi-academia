@@ -63,21 +63,36 @@ Cada push ejecuta los tests en GitHub. La app lee el resultado de la rama `curso
 
 Si el repositorio no es tuyo, haz antes un fork y clona el tuyo. La app todavía solo comprueba los tests del repositorio original.
 
+**Qué haces a mano.** Cada objetivo dice quién lo escribe y con qué apoyo:
+
+- **A mano, con la documentación oficial:** escribes tú, consultando solo los enlaces que se indican. Así aprendes a resolverlo sin una guía.
+- **A mano, con la guía de la academia:** escribes tú, siguiendo la lección o la sección que se indica.
+
+En este ejercicio todo va a mano. En lo que va a mano, una IA puede aclararte un concepto, pero no darte el código.
+
 ## Objetivos
 
 ### Los comprueban los tests
 
-- [ ] **Leer prioridades y estados.** `Priority.parse` y `Status.parse`. Tests: `PriorityTest` y `StatusTest`. Lecciones 2 y 5.
+- [ ] **Leer prioridades y estados.** `Priority.parse` y `Status.parse`. Tests: `PriorityTest` y `StatusTest`.
+  - **A mano, con la guía de la academia:** la [lección 2](https://andresfernandeznad.github.io/mi-academia/m/curso-0-java/tipos-y-texto) para limpiar el texto y la [lección 5](https://andresfernandeznad.github.io/mi-academia/m/curso-0-java/enums-sealed-pattern-matching) para los enums.
 - [ ] **Tickets siempre válidos.** No se puede crear un `Ticket` incorrecto. Tests: `TicketTest`. Lección 4.
-- [ ] **Importar sin detenerse.** `TicketImporter` separa los tickets válidos de los errores, e `ImportResult` no se puede modificar. Tests: `TicketImporterTest`. Lecciones 4, 7, 10 y 11.
+  - **A mano, con la documentación oficial:** los constructores compactos en [JEP 395: Records](https://openjdk.org/jeps/395).
+- [ ] **Importar sin detenerse.** `TicketImporter` separa los tickets válidos de los errores, e `ImportResult` no se puede modificar. Tests: `TicketImporterTest`.
+  - **A mano, con la guía de la academia:** la sección «Reglas del importador» dice qué hacer en cada caso. Para el cómo, la [lección 4](https://andresfernandeznad.github.io/mi-academia/m/curso-0-java/records-e-inmutabilidad), la [lección 7](https://andresfernandeznad.github.io/mi-academia/m/curso-0-java/colecciones), la [lección 10](https://andresfernandeznad.github.io/mi-academia/m/curso-0-java/excepciones) y la [lección 11](https://andresfernandeznad.github.io/mi-academia/m/curso-0-java/fechas).
 - [ ] **Contar el trabajo.** `TicketStats` cuenta por estado y por prioridad. Tests: `TicketStatsTest`. Lecciones 7 y 9.
+  - **A mano, con la documentación oficial:** [`Collectors`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/stream/Collectors.html), en especial `groupingBy` y `counting`, y [`EnumMap`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/util/EnumMap.html).
 - [ ] **Informe para la oficina.** `Report` escribe el texto que leerá quien corrija la hoja. Tests: `ReportTest`. Lección 2.
+  - **A mano, con la documentación oficial:** [`StringBuilder`](https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/StringBuilder.html). El texto exacto está en `ReportTest`.
 
 ### Los compruebas tú
 
 - [ ] **Prueba con datos tuyos.** Crea un CSV de al menos 10 filas con errores que no estén en `tickets.csv`. El informe tiene que decir qué corregir en cada una.
+  - **A mano, con la guía de la academia:** las secciones «El formato» y «Reglas del importador». Inventa tú los errores: pensarlos es el ejercicio.
 - [ ] **Explícalo sin mirar el código.** En dos minutos y en voz alta: por qué una línea inválida no detiene la importación y dónde se valida cada dato.
-- [ ] **Publícalo en tu portfolio.** Sigue la sección «Para tu portfolio».
+  - **A mano, con la guía de la academia:** repasa antes la [lección 4](https://andresfernandeznad.github.io/mi-academia/m/curso-0-java/records-e-inmutabilidad) y la [lección 10](https://andresfernandeznad.github.io/mi-academia/m/curso-0-java/excepciones). Después, ciérralo todo.
+- [ ] **Publícalo en tu portfolio.** Un repositorio público con tu propio README.
+  - **A mano, con la guía de la academia:** sigue la sección «Para tu portfolio». El texto lo escribes tú: es lo que tendrás que defender.
 
 ## El formato
 
