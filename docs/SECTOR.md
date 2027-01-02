@@ -38,7 +38,7 @@ Lleva un producto, casi siempre de IA o datos, a funcionar **dentro de un client
 - [OpenAI en Madrid](https://jobs.ashbyhq.com/openai/14c5d693-7e85-4c26-8ca7-0b6f68fe6ace/application) pide llevar el despliegue desde el descubrimiento hasta producción y viajar hasta un 50 %.
 - [Un portal especializado](https://deployaijobs.com/fde-jobs-in-spain/) recogía unas dos docenas de puestos de FDE y perfiles cercanos en España: es un mercado pequeño.
 
-**Antes de elegir FDE:** suele implicar viajes y trato constante con clientes. Eso no se aprende con lecciones, así que conviene probarlo con un cliente real (módulo 6.3).
+**Antes de elegir FDE:** suele implicar viajes y trato constante con clientes. Eso no se aprende con lecciones, así que conviene probarlo con un cliente real (módulo 6.3). Un cliente simulado sirve para practicar el método, no para saber si te gusta ese trato.
 
 ## Qué pide el sector y dónde se aprende
 
@@ -52,7 +52,7 @@ Lleva un producto, casi siempre de IA o datos, a funcionar **dentro de un client
 | Diseño de sistemas | Sí | Sí | Sí | 3.1–3.3 |
 | Programar con agentes y verificar | Sí | Sí | Sí | 0.2 |
 | LLM, RAG, evaluación y agentes | Sí | Sí | Central | 4.1–4.4 |
-| Hablar con usuarios y priorizar | Ayuda | Central | Central | 5.1 |
+| Hablar con usuarios, priorizar y proponer con precio y alcance | Ayuda | Central | Central | 5.1 |
 | UX, métricas y experimentos | Ayuda | Central | Ayuda | 5.2, 5.3 |
 | Python | Ayuda | Ayuda | Central | 6.1 |
 | Integrar sistemas y datos ajenos | Ayuda | Ayuda | Central | 6.2 |

@@ -184,7 +184,7 @@ Son **funciones de la plataforma, no temario**: no añaden módulos ni horas de 
 | Base de datos compartida con `studyplanner` | Aceptable solo para Andrés. Antes de invitar a alguien, un proyecto propio: hoy las cuentas de las dos apps son las mismas | Invitar a otra persona |
 | Dónde publicar HelpDesk IA a 0 € | Sin decidir: hay que investigar alojamiento para Spring Boot y PostgreSQL. Con un modelo local, la parte de IA solo funciona en el ordenador | 2.3 y 5.1 |
 | Quién prueba HelpDesk IA | Entre 3 y 5 personas que atiendan peticiones en su trabajo | 5.1 |
-| Cliente real para la salida FDE | Un negocio pequeño o una asociación con datos propios, sin coste y con alcance cerrado | 6.3 |
+| Cliente real para la salida FDE | Un negocio pequeño, una asociación o un conocido con un problema y datos propios, sin coste y con alcance cerrado. Si no aparece ninguno, otra persona hace de cliente con un guion de la academia, y el portfolio lo dice | 6.3 |
 
 ## Lo que no entra
 
