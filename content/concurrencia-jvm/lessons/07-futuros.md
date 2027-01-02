@@ -40,7 +40,7 @@ CompletableFuture.supplyAsync(() -> clients.find(id), executor)
     .exceptionally(error -> VisitCard.unavailable(id));
 ```
 
-Te lo encontrarás en muchas bibliotecas, y en Angular ya conoces la idea con las promesas. Tiene dos sorpresas: sin el segundo parámetro usa un grupo de hilos **común a toda la aplicación**, y `cancel(true)` **no interrumpe** la tarea: solo marca el resultado como cancelado.
+Te lo encontrarás en muchas bibliotecas, y en Angular ya conoces la idea con las promesas. Cómo se leen las cadenas largas está en [Leer CompletableFuture](https://andresfernandeznad.github.io/mi-academia/m/concurrencia-jvm/leer-completablefuture). Tiene dos sorpresas: sin el segundo parámetro usa un grupo de hilos **común a toda la aplicación**, y `cancel(true)` **no interrumpe** la tarea: solo marca el resultado como cancelado.
 
 **¿Cuál uso?** Con hilos virtuales, bloquear es barato, y el código de siempre, con `submit` y `get`, se lee y se depura mejor. Reserva `CompletableFuture` para cuando una biblioteca te lo dé o necesites combinar eventos de verdad.
 

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "leer-un-volcado-1",
+    "type": "quiz",
+    "prompt": "Tres volcados iguales. 40 hilos en `Semaphore.acquire`, llamados desde `MapClient.route`. El semáforo tiene 5 permisos. No hay ningún otro hilo dentro de `MapClient`, ni nadie leyendo de la red. ¿Qué ocurre?",
+    "options": [
+      "El servicio de mapas está caído y las 5 llamadas en marcha no terminan",
+      "Hacen falta más permisos: con 40 personas, 5 son muy pocos",
+      "Los 5 permisos se cogieron y no se devolvieron, seguramente por un fallo",
+      "Hay un interbloqueo, y el JDK lo habría anunciado al final del volcado"
+    ],
+    "answer": 2,
+    "explanation": "Si las 5 llamadas siguieran en marcha, habría 5 hilos leyendo de la red. No hay nadie, así que los permisos se perdieron: falta un `release()` en un `finally`. Con más permisos tardaría más en pararse. El JDK solo avisa de los cerrojos."
+  },
+  {
+    "id": "leer-un-volcado-2",
+    "type": "find-the-bug",
+    "prompt": "Este es un trozo de un volcado, de una aplicación que no contesta. ¿Qué línea dice a qué hay que ponerle un plazo?",
+    "code": "\"http-nio-8080-exec-14\" … runnable\n   java.lang.Thread.State: RUNNABLE\n    at sun.nio.ch.SocketDispatcher.read0(Native Method)\n    at java.net.Socket$SocketInputStream.read\n    at org.apache.hc.core5.http.impl.io.SessionInputBufferImpl.fillBuffer\n    at org.springframework.web.client.RestTemplate.doExecute\n    … (más líneas de Spring)\n    at es.agenda.weather.WeatherClient.forecast(WeatherClient.java:31)\n    at es.agenda.visit.VisitController.detail(VisitController.java:52)",
+    "answer": 8,
+    "explanation": "Es la primera línea vuestra contando desde arriba: quien llama a otro sistema. Pone `RUNNABLE` porque Java no distingue entre trabajar y leer de la red, pero ese hilo está esperando. `VisitController` es quien lo pidió, y el plazo no va ahí."
+  },
+  {
+    "id": "leer-un-volcado-3",
+    "type": "quiz",
+    "prompt": "¿Qué hilo de estos **no** merece tu atención?",
+    "options": [
+      "Uno `BLOCKED` en la misma línea vuestra en los tres volcados",
+      "Uno `RUNNABLE` en la misma línea vuestra en los tres volcados",
+      "Uno `WAITING` en `ThreadPoolExecutor.getTask` en los tres volcados",
+      "Uno `TIMED_WAITING` en `HikariPool.getConnection` en los tres volcados"
+    ],
+    "answer": 2,
+    "explanation": "`getTask` es un hilo de un grupo sin nada que hacer. Los otros tres llevan veinte segundos en el mismo sitio de vuestro código."
+  },
+  {
+    "id": "leer-un-volcado-4",
+    "type": "open-answer",
+    "prompt": "Te pasan un volcado: 200 hilos de Tomcat en `HikariPool.getConnection` y 10 hilos en `SocketDispatcher.read`, bajo `InvoiceClient.send`, bajo `InvoiceService.close`. Te piden subir el grupo de conexiones a 200. ¿Qué contestas?",
+    "answer": "Que las 200 personas esperan una conexión y no es eso lo que hay que arreglar. Las diez las tienen los hilos de `InvoiceService.close`, que están esperando a otro sistema, el de facturas, con la transacción abierta. Con 200 conexiones, 200 cierres esperarían a la vez y además cargaríamos la base de datos. Propongo sacar la llamada de la transacción y ponerle un plazo. Para confirmarlo, miro los otros dos volcados y, en la base de datos, si esas sesiones están `idle in transaction`.",
+    "criteria": [
+      "Distingue víctimas de causa",
+      "Identifica quién tiene las conexiones y qué hace",
+      "Explica por qué subir el grupo no lo arregla",
+      "Propone sacar la llamada de la transacción y un plazo",
+      "Busca una segunda prueba"
+    ],
+    "explanation": "Seguir la cadena hasta el final: 200 esperan a 10, y 10 esperan a una sola empresa."
+  }
+]

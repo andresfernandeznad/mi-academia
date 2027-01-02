@@ -1,0 +1,49 @@
+[
+  {
+    "id": "volcado-del-heap-1",
+    "type": "quiz",
+    "prompt": "Una caché de traducciones retiene 700 MB. Tiene 50.000 entradas y la aplicación, 400 textos en 3 idiomas. ¿Qué miras primero?",
+    "options": [
+      "Cuánto ocupa cada traducción, por si alguna es enorme",
+      "Las claves, para ver por qué hay tantas",
+      "La fecha de caducidad, que debe de ser demasiado larga",
+      "El tamaño del heap, que se ha quedado corto para 50.000"
+    ],
+    "answer": 1,
+    "explanation": "Tendría que haber unas 1.200 claves. Si hay 50.000, es que la clave lleva algo de más, o que no tiene `equals`. La caducidad y el tope también pueden faltar, pero con la clave mal la caché no acierta nunca."
+  },
+  {
+    "id": "volcado-del-heap-2",
+    "type": "find-the-bug",
+    "prompt": "La memoria crece con cada consulta de tarifas. En el volcado, `recent` tiene miles de entradas y muchas parecen iguales. ¿Qué línea hace que no se reconozcan?",
+    "code": "class TariffCache {\n    private final Map<Query, Tariff> recent = new ConcurrentHashMap<>();\n\n    static class Query {\n        final String zone;\n        final int hours;\n        Query(String zone, int hours) { this.zone = zone; this.hours = hours; }\n    }\n\n    Tariff find(String zone, int hours) {\n        return recent.computeIfAbsent(new Query(zone, hours), tariffs::load);\n    }\n}",
+    "answer": 4,
+    "explanation": "`Query` es una clase sin `equals` ni `hashCode`, así que dos con los mismos datos son claves distintas. Con `record Query(String zone, int hours)` se arregla. Seguirá faltando un tope, pero como mucho habrá una entrada por zona y horas."
+  },
+  {
+    "id": "volcado-del-heap-3",
+    "type": "quiz",
+    "prompt": "La aplicación cae todos los días 1 a las 8:00, cuando se genera el informe del mes. El resto del mes, el suelo de memoria es plano. ¿Qué es?",
+    "options": [
+      "Una fuga pequeña que tarda un mes en llenar la memoria",
+      "Un pico: el informe carga demasiado de una vez",
+      "Un heap corto, que se arregla doblando `-Xmx`",
+      "Una fuga en la caché del informe, que se reinicia cada mes"
+    ],
+    "answer": 1,
+    "explanation": "Con una fuga, el suelo subiría durante el mes. Aquí es plano y revienta en un momento concreto. El informe tiene que leer y escribir por partes. Doblar la memoria aguanta hasta que haya el doble de datos."
+  },
+  {
+    "id": "volcado-del-heap-4",
+    "type": "open-answer",
+    "prompt": "En una reunión proponen: «subimos el heap de 2 a 8 GB y reiniciamos cada noche». La aplicación cae cada cuatro días. ¿Qué dices, y qué pides?",
+    "answer": "Que con el cuádruple de memoria caería cada dos semanas, y que el reinicio tapa la prueba. Si el suelo sube a ritmo constante, es una fuga, y el volcado dice dónde en una mañana. Pido permiso para sacar uno a los dos días, a una hora tranquila, porque para la aplicación unos segundos, y guardarlo en un sitio con acceso limitado, porque lleva datos de clientes. Como medida de paso acepto el reinicio nocturno, con fecha para quitarlo, y dejo puesto `HeapDumpOnOutOfMemoryError`.",
+    "criteria": [
+      "Explica por qué más memoria solo retrasa",
+      "Propone una prueba concreta: el volcado",
+      "Avisa de la parada y de los datos que contiene",
+      "Acepta una medida temporal con fecha de fin"
+    ],
+    "explanation": "Decir «no» sin alternativa no ayuda a quien tiene que dormir esta noche. Una medida provisional con fecha, y la prueba en marcha, sí."
+  }
+]

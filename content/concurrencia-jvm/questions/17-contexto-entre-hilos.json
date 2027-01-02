@@ -1,0 +1,49 @@
+[
+  {
+    "id": "contexto-entre-hilos-1",
+    "type": "find-the-bug",
+    "prompt": "De vez en cuando, una persona ve la web en el idioma de otra. ¿Después de qué línea falta algo para que no ocurra?",
+    "code": "protected void doFilterInternal(HttpServletRequest request,\n        HttpServletResponse response, FilterChain chain) throws … {\n    var language = request.getHeader(\"X-Language\");\n    if (language != null) {\n        CurrentLanguage.set(language);\n    }\n    chain.doFilter(request, response);\n}",
+    "answer": 7,
+    "explanation": "Falta borrarlo cuando termina la petición, en un `finally`. El hilo vuelve al grupo con el idioma puesto, y la siguiente petición sin cabecera lo hereda. Poner un valor por defecto cuando no llega también lo taparía aquí, pero el hilo seguiría sucio para cualquier otro uso."
+  },
+  {
+    "id": "contexto-entre-hilos-2",
+    "type": "quiz",
+    "prompt": "Con `InheritableThreadLocal` y un ejecutor de 4 hilos, las pruebas con una persona salen bien. En producción, los partes salen a nombre de siempre las mismas cuatro. ¿Por qué?",
+    "options": [
+      "El ejecutor reparte las tareas siempre entre los mismos usuarios",
+      "El valor se copió al crear cada hilo, y no vuelve a copiarse",
+      "`InheritableThreadLocal` no funciona con más de un procesador",
+      "Faltó llamar a `remove()` en el hilo de la petición"
+    ],
+    "answer": 1,
+    "explanation": "Un grupo crea sus hilos una vez, con las primeras peticiones. Cada uno heredó a quien había entonces y se quedó con él. Hay que copiar en cada tarea, no en cada hilo."
+  },
+  {
+    "id": "contexto-entre-hilos-3",
+    "type": "quiz",
+    "prompt": "Dentro de un método `@Transactional` guardas una visita y llamas a un `@Async` que la busca por su identificador. A veces no la encuentra. ¿Qué ocurre?",
+    "options": [
+      "El método asíncrono usa otra base de datos, porque tiene su propia configuración",
+      "Hibernate guarda la visita en la caché del primer hilo y no la escribe nunca",
+      "El otro hilo busca antes de que se haya confirmado tu transacción",
+      "Falta `@Transactional(readOnly = true)` en el método asíncrono"
+    ],
+    "answer": 2,
+    "explanation": "La transacción no viaja. El otro hilo usa otra conexión y solo ve lo confirmado. Si llega antes de tu `COMMIT`, no hay nada. Se lanza después de confirmar, como en «Avisar cuando ya es verdad», del módulo anterior."
+  },
+  {
+    "id": "contexto-entre-hilos-4",
+    "type": "open-answer",
+    "prompt": "En el log de producción, las líneas de los trabajos en segundo plano salen sin el identificador de la petición. Un compañero propone pasarlo como parámetro a los 14 métodos `@Async`. ¿Qué te parece?",
+    "answer": "Pasarlo como parámetro es lo mejor para datos que el trabajo usa, como quién lo pidió. Pero este identificador solo sirve para el log y es de todas las tareas: con 14 métodos, alguno se olvidará, y el que se añada mañana también. Pondría un solo `TaskDecorator` que copie el contexto al enviar, lo ponga al empezar y lo limpie en un `finally`. Y un test que envíe dos tareas seguidas de peticiones distintas por el mismo hilo, y compruebe que cada línea lleva el suyo, y que una tarea sin identificador no hereda el anterior.",
+    "criteria": [
+      "Distingue entre datos del trabajo y datos del log",
+      "Propone un sitio único: el `TaskDecorator`",
+      "Menciona la limpieza en `finally`",
+      "Propone un test que reutilice el hilo"
+    ],
+    "explanation": "No hay un «siempre». Un parámetro es explícito, y el decorador evita olvidos en lo que es común a todo."
+  }
+]

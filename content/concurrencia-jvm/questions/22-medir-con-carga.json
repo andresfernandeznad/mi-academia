@@ -1,0 +1,49 @@
+[
+  {
+    "id": "medir-con-carga-1",
+    "type": "quiz",
+    "prompt": "Con 50 personas, un servicio da 200 respuestas por segundo. Con 100 personas, también 200. ¿Cuánto tarda ahora cada respuesta, más o menos?",
+    "options": [
+      "0,25 segundos, lo mismo que con 50",
+      "0,5 segundos, el doble",
+      "1 segundo, porque hay el doble de gente y el doble de cola",
+      "No se puede saber sin el p95"
+    ],
+    "answer": 1,
+    "explanation": "100 a la vez entre 200 por segundo son 0,5 segundos. Con 50 eran 0,25. El rendimiento no ha subido, así que la gente de más solo espera."
+  },
+  {
+    "id": "medir-con-carga-2",
+    "type": "quiz",
+    "prompt": "Tras activar hilos virtuales, el rendimiento de una ruta no cambia. Esa ruta llama a un proveedor que admite 10 peticiones a la vez, con un semáforo. ¿Por qué?",
+    "options": [
+      "Los hilos virtuales necesitan unos minutos de uso para calentar",
+      "El semáforo no funciona bien con hilos virtuales y los retiene",
+      "El límite son las 10 llamadas a la vez, no los hilos",
+      "Falta quitar el límite de Tomcat, que sigue en 200"
+    ],
+    "answer": 2,
+    "explanation": "Había de sobra con los hilos que tenía. Lo que frena es lo que admite el proveedor, y eso no cambia. Lo que sí habrá cambiado es cuánta gente puede estar esperando a la vez."
+  },
+  {
+    "id": "medir-con-carga-3",
+    "type": "find-the-bug",
+    "prompt": "Alguien enseña este código para demostrar que su versión es diez veces más rápida que la anterior, medida justo antes en el mismo `main`. ¿Qué línea hace que el resultado no valga, aunque el código medido sea correcto?",
+    "code": "long start = System.nanoTime();\nfor (int i = 0; i < 1_000; i++) {\n    newVersion.price(order);\n}\nlong took = System.nanoTime() - start;\nIO.println(\"Nueva: \" + took / 1_000 + \" ns por llamada\");",
+    "answer": 3,
+    "explanation": "El resultado de `price` no se usa, así que la JVM puede acabar quitando el cálculo. Además, la segunda medida del `main` encuentra código ya compilado. JMH existe para evitar las dos cosas. Y si `price` llama a la base de datos, lo que hace falta es una prueba de carga."
+  },
+  {
+    "id": "medir-con-carga-4",
+    "type": "open-answer",
+    "prompt": "Un cambio sube el rendimiento de 120 a 180 respuestas por segundo y el p95 pasa de 300 a 900 ms. No hay errores. ¿Lo subirías?",
+    "answer": "Depende de para qué se usa. Si es un proceso que prepara miles de partes, sí: acaba antes y nadie espera cada uno. Si es una pantalla, no todavía: una de cada veinte personas espera tres veces más que antes. Miraría con cuánta gente se ha medido. Si es mucha más de la que hay en un día normal, repetiría con la real, porque quizá ahí el p95 no empeore. Y buscaría por qué crece la espera: seguramente el cambio deja entrar a más a la vez y ahora hacen cola en otro sitio.",
+    "criteria": [
+      "Pregunta para qué se usa",
+      "Interpreta el p95 en personas",
+      "Cuestiona la carga con la que se ha medido",
+      "Busca dónde está ahora la cola"
+    ],
+    "explanation": "Rendimiento y latencia tiran muchas veces en direcciones distintas. La decisión no está en los números, sino en quién espera."
+  }
+]

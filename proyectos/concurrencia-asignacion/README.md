@@ -194,6 +194,8 @@ Los tests oficiales de esta parte no vienen en tu copia, para que pienses primer
 
 Tampoco hay `CompletableFuture`, recolectores distintos de G1 ni Flight Recorder. Están en las lecciones porque te los encontrarás. El reparto es sencillo a propósito: mejorar las rutas es otro problema, y no es de concurrencia.
 
+**Código de otros.** Aquí lo escribes todo tú, en Java sin Spring. Arreglar una aplicación ajena que se atasca, con sus volcados, sus grabaciones y sus pruebas de carga, se practica después, en el taller [La aplicación que se atasca](https://andresfernandeznad.github.io/mi-academia/m/concurrencia-jvm/taller).
+
 ## Para tu portfolio
 
 Escribe un `README.md` en `assignment/` con:

@@ -1,0 +1,49 @@
+[
+  {
+    "id": "trabajo-en-segundo-plano-1",
+    "type": "quiz",
+    "prompt": "Con `core-size=4`, `max-size=20` y la cola por defecto, llegan 300 tareas de golpe. ¿Cuántas se hacen a la vez?",
+    "options": [
+      "20, y las otras 280 esperan en la cola hasta que se libera un hilo",
+      "4, y las demás esperan en la cola",
+      "20, y las que no caben se rechazan con `TaskRejectedException`",
+      "Empieza con 4 y sube poco a poco hasta 20 mientras haya cola"
+    ],
+    "answer": 1,
+    "explanation": "Solo se crean hilos por encima de `core-size` cuando la cola está llena, y la de por defecto no se llena nunca. Para llegar a 20 hay que poner `queue-capacity`, o subir `core-size`."
+  },
+  {
+    "id": "trabajo-en-segundo-plano-2",
+    "type": "find-the-bug",
+    "prompt": "Faltan facturas desde hace semanas y en el log no hay ningún error. ¿Qué línea hace que no se vea?",
+    "code": "@Async\npublic CompletableFuture<Void> sendInvoice(UUID visitId) {\n    mailer.send(invoices.of(visitId));\n    return CompletableFuture.completedFuture(null);\n}\n\npublic void close(UUID visitId) {\n    visits.close(visitId);\n    invoicing.sendInvoice(visitId);\n}",
+    "answer": 9,
+    "explanation": "La excepción se queda dentro del `CompletableFuture`, y esa línea lo descarta. Hay que mirarlo, con `whenComplete` o parecido. O mejor: que `sendInvoice` atrape el error, apunte la visita y deje un estado. Con `void` al menos habría salido la traza."
+  },
+  {
+    "id": "trabajo-en-segundo-plano-3",
+    "type": "design-decision",
+    "prompt": "Una tienda sube 5.000 fotos y cada una hay que reducirla, 2 segundos de cálculo. El servidor tiene 4 procesadores. ¿Cómo lo planteas?",
+    "options": [
+      "`@Async` por foto, con 50 hilos y la cola sin límite, y se contesta al momento",
+      "4 hilos y una cola con tope; si no caben todas, se dice antes de empezar, y el estado se puede consultar",
+      "Reducirlas dentro de la petición, con `parallelStream`, y contestar al terminar"
+    ],
+    "answer": 1,
+    "explanation": "Reducir una foto es cálculo: con 4 procesadores, más de 4 hilos no ayudan. Son unos 40 minutos, así que hace falta un estado que consultar. La tercera opción deja a la tienda esperando y ocupa el grupo común. Si además no se pueden perder al reiniciar, la lista va en la base de datos."
+  },
+  {
+    "id": "trabajo-en-segundo-plano-4",
+    "type": "open-answer",
+    "prompt": "Heredas esto: un `@Async void` que avisa a los clientes, con la configuración por defecto. Te dicen que «a veces no llegan». ¿Qué cambias y en qué orden?",
+    "answer": "Primero, que se vea: atrapo la excepción dentro del método y apunto en el log de qué cliente era, y guardo un estado por aviso: pendiente, enviado o fallido. Con eso sé cuántos fallan y por qué. Después miro si se pierden al apagar: la cola está en memoria, así que compruebo cuánto espera la aplicación al cerrarse y cuántos suele haber pendientes. Luego pongo un tope a la cola y decido qué se contesta cuando no cabe. Si perder un aviso es grave, lo que hace falta es apuntarlo en la base de datos antes de contestar y que un proceso envíe lo pendiente.",
+    "criteria": [
+      "Empieza por ver los fallos, con un identificador",
+      "Deja un estado consultable",
+      "Piensa en lo que se pierde al apagar",
+      "Pone un límite a la cola y decide qué pasa al llenarse",
+      "Propone la base de datos si no se puede perder"
+    ],
+    "explanation": "El orden es lo importante. Sin saber cuántos fallan ni por qué, cualquier cambio es a ciegas."
+  }
+]

@@ -1,0 +1,51 @@
+[
+  {
+    "id": "leer-completablefuture-1",
+    "type": "find-the-bug",
+    "prompt": "Cada consulta tarda 200 ms y hay 10 técnicos. Esto tendría que tardar unos 200 ms y tarda 2 segundos. ¿Qué línea lo estropea?",
+    "code": "List<Agenda> today(List<Technician> technicians) {\n    return technicians.stream()\n            .map(t -> supplyAsync(() -> agenda.of(t), executor))\n            .map(CompletableFuture::join)\n            .toList();\n}",
+    "answer": 4,
+    "explanation": "Un `Stream` lleva cada elemento por todos los pasos antes de empezar con el siguiente: lanza uno, lo espera, lanza otro. Hay que guardar los futuros en una lista y hacer `join` en una segunda tubería."
+  },
+  {
+    "id": "leer-completablefuture-2",
+    "type": "quiz",
+    "prompt": "¿Qué devuelve esta cadena si `load` lanza una excepción?",
+    "code": "supplyAsync(() -> load(id), executor)\n    .exceptionally(error -> EMPTY)\n    .thenApply(report -> report.withTitle(title))\n    .join();",
+    "options": [
+      "`null`, porque `load` no devolvió nada",
+      "`EMPTY`, sin pasar por `withTitle`",
+      "La excepción, envuelta en `CompletionException`",
+      "`EMPTY` con el título puesto"
+    ],
+    "answer": 3,
+    "explanation": "El fallo salta hasta el `exceptionally`, que lo cambia por `EMPTY`. A partir de ahí la cadena sigue con normalidad, así que `withTitle` se aplica a `EMPTY`. Si no quieres título en ese caso, el `exceptionally` va al final."
+  },
+  {
+    "id": "leer-completablefuture-3",
+    "type": "quiz",
+    "prompt": "Una llamada a un sistema lento lleva `orTimeout(1, SECONDS)` y usa un ejecutor de 10 hilos. El sistema se cuelga. ¿Qué pasa al cabo de un rato?",
+    "options": [
+      "Cada petición falla en un segundo y el ejecutor sigue libre",
+      "Fallan en un segundo, pero los 10 hilos acaban ocupados",
+      "`orTimeout` cancela las llamadas, pero la conexión HTTP queda abierta",
+      "Las peticiones esperan hasta que el sistema conteste"
+    ],
+    "answer": 1,
+    "explanation": "`orTimeout` termina el futuro, no la tarea. Diez llamadas después no queda ningún hilo, y hasta las peticiones a sistemas sanos caducan en la cola. El plazo también va en el cliente HTTP."
+  },
+  {
+    "id": "leer-completablefuture-4",
+    "type": "open-answer",
+    "prompt": "Revisas un cambio que pide datos a tres sistemas con `supplyAsync`, los une con `allOf(...).join()` y termina con `.exceptionally(e -> null)`. ¿Qué preguntas haces?",
+    "answer": "Qué ejecutor usa: sin él va al grupo común, que es para calcular. Qué plazo tiene cada llamada, en el cliente y en conjunto: `allOf` espera al más lento, y sin plazo, para siempre. Qué tiene que ver la persona si falla uno de los tres: ahora uno malo tira los otros dos, y `null` no dice cuál. Propondría tratar el fallo en cada llamada, devolver lo que haya y los nombres de los que faltan, y dejar el error en el log. Y pediría un test con uno de los tres colgado.",
+    "criteria": [
+      "Pregunta por el ejecutor",
+      "Pregunta por los plazos",
+      "Cuestiona el `null` y el error perdido",
+      "Plantea qué se hace con un fallo parcial",
+      "Pide un test del caso malo"
+    ],
+    "explanation": "Un buen comentario aquí no es «no uses `CompletableFuture`», sino qué ocurrirá el día que uno de los tres no conteste."
+  }
+]

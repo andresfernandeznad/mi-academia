@@ -32,7 +32,7 @@ Se evita, por orden de preferencia, así:
 2. Si hacen falta dos, **siempre en el mismo orden**, decidido por algo fijo, como el identificador. No por el orden en que llegan los parámetros.
 3. **No llamar a código ajeno con un cerrojo cogido:** no sabes cuáles va a pedir.
 
-**Pararse sin interbloqueo** es aún más habitual. Un método espera tareas que están en la cola de su mismo grupo de hilos, que está lleno de métodos como él. O todos esperan una conexión que nadie devuelve. El efecto es el mismo.
+**Pararse sin interbloqueo** es aún más habitual. Un método espera tareas que están en la cola de su mismo grupo de hilos, que está lleno de métodos como él. O todos esperan una conexión que nadie devuelve. El efecto es el mismo. Cómo se encuentra está en [Parada y sin interbloqueo](https://andresfernandeznad.github.io/mi-academia/m/concurrencia-jvm/leer-un-volcado).
 
 **Cómo verlo.** El JDK trae `jcmd`:
 

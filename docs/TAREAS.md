@@ -151,6 +151,30 @@ Auditado el 2 de enero de 2027. «Proyecto» es la API de avisos con PostgreSQL 
 
 No se practica aquí: el envío garantizado de mensajes (3.2), las métricas del grupo de conexiones (2.3), los usuarios y permisos (1.5) ni los hilos virtuales (1.4). La caché de aplicación se ve en 3.2. La caché de segundo nivel, la herencia de entidades y Spring Batch no entran: se aprenden con la documentación cuando hacen falta.
 
+## 1.4 Concurrencia y JVM
+
+Auditado el 2 de enero de 2027. «Proyecto» es el repartidor de averías y «taller», «La aplicación que se atasca».
+
+| Tarea en el trabajo | Lección | Práctica |
+| --- | --- | --- |
+| Encontrar y arreglar una carrera, con un test que la demuestre | 1 a 5 y 15 | Proyecto y taller, avería 1 |
+| Pedir varias cosas a la vez, con plazo y fallo parcial | 7, 10 y 21 | Proyecto, reto y taller, cambio 1 |
+| Limitar llamadas a otro sistema | 9 | Proyecto y taller, avería 2 |
+| Leer un volcado de una aplicación parada | 11 y 18 | Proyecto (`Stuck`) y taller, avería 2 |
+| Trabajo en segundo plano con tope y fallos visibles | 6 y 16 | Taller, averías 3 y 5 |
+| Rechazar cuando no cabe más | 9 y 16 | Taller, avería 5 |
+| Conservar usuario y traza al cambiar de hilo | 5 y 17 | Taller, averías 4 y 5 |
+| Procesador al 100 % | 19 | Taller, avería 6 |
+| Fuga de memoria | 12, 14 y 20 | Proyecto (`Leak`) y taller, avería 7 |
+| Leer el log del recolector | 13 | Proyecto (`Leak`) |
+| Apagar sin dejar trabajo a medias | 10 y 16 | Proyecto y taller, cambio 2 |
+| Arreglar un test que falla a veces | 15 | Taller, `NoticeTest` |
+| Medir con carga y decidir | 15 y 22 | Taller, la pregunta del jefe |
+| Activar hilos virtuales en un servicio | 8 y 22 | Proyecto (en Java) y taller (en Spring) |
+| Revisar concurrencia de otra persona | 1 a 15 | Proyecto (`ShiftPanel`) y taller, la revisión |
+
+No se practica aquí: varias copias de la aplicación sobre los mismos datos (1.2 y 1.3), el grupo de conexiones agotado (1.3), la memoria de un contenedor y las métricas en producción (2.3), ni las colas de mensajes (3.2). `StampedLock`, `ForkJoinPool` propio, Reactor y el ajuste fino del recolector no entran: no son tareas habituales de este puesto.
+
 ## 2.2 Tests de verdad
 
 El proyecto es `compensations`; «tu HelpDesk IA» son los tres objetivos que se hacen sobre los módulos 1.3, 1.5 y 2.1.

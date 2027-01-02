@@ -43,13 +43,13 @@ void oneUnitIsReservedOnce() throws Exception {
 
 **4. Mira si el test vale.** Quita el `synchronized` y ejecútalo. Si sigue en verde, no prueba nada. Es la comprobación que más gente se salta.
 
-**5. No uses `sleep` para esperar.** Si pones poco, falla a veces; si pones mucho, es lento. Haz que el doble de prueba avise con un `CountDownLatch` cuando llegue al punto que te interesa. Así decides tú el orden.
+**5. No uses `sleep` para esperar.** Si pones poco, falla a veces; si pones mucho, es lento. Haz que el doble de prueba avise con un `CountDownLatch` cuando llegue al punto que te interesa. Así decides tú el orden. Si no puedes poner un aviso, pregunta cada poco hasta que se cumpla, con un plazo: la librería Awaitility, que ya viene con los tests de Spring Boot, lo hace con `await().atMost(…).until(…)`.
 
 Un verde dice «no lo he visto fallar». La seguridad la da el razonamiento: **qué datos se comparten y qué los protege**. El test vigila que nadie lo estropee.
 
 **Medir.** Para saber si algo es más rápido:
 
-- En un **servicio**, mide desde fuera y con carga parecida a la real, cuántas operaciones por segundo y cuánto tardan **las peores**. La media esconde la que tarda 900 ms.
+- En un **servicio**, mide desde fuera y con carga parecida a la real, cuántas operaciones por segundo y cuánto tardan **las peores**. La media esconde la que tarda 900 ms. Cómo se hace está en [Medir un servicio con carga](https://andresfernandeznad.github.io/mi-academia/m/concurrencia-jvm/medir-con-carga).
 - Un **trozo de código** no se mide con `System.nanoTime()` en un `main`. La JVM compila sobre la marcha y borra cálculos cuyo resultado no usas. Para eso está **JMH**, del propio OpenJDK.
 - **Una cosa cada vez,** con el antes y el después apuntados, y en qué máquina.
 

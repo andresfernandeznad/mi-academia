@@ -16,7 +16,7 @@
         { "id": "http-apis", "title": "HTTP y APIs a fondo", "hours": 40 },
         { "id": "bases-de-datos", "title": "Bases de datos", "hours": 36 },
         { "id": "spring-boot-persistencia", "title": "Spring Boot y persistencia", "hours": 45 },
-        { "id": "concurrencia-jvm", "title": "Concurrencia y JVM", "hours": 15 },
+        { "id": "concurrencia-jvm", "title": "Concurrencia y JVM", "hours": 40 },
         { "id": "seguridad-web", "title": "Seguridad web", "hours": 15 }
       ]
     },
