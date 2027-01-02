@@ -1,0 +1,54 @@
+[
+  {
+    "id": "encontrar-lo-lento-1",
+    "type": "quiz",
+    "prompt": "En una hora: la consulta A tiene 12 llamadas de 2 s, y la B, 90.000 de 5 ms. ¿Por cuál empiezas si la queja es «todo va lento»?",
+    "options": [
+      "Por B: suma 450 segundos frente a 24",
+      "Por A: cada llamada tarda 400 veces más",
+      "Por A: las de 5 ms ya no se pueden mejorar",
+      "Por las dos a la vez, con un índice en cada una"
+    ],
+    "answer": 0,
+    "explanation": "Lo que ocupa al servidor es el total. Además, 90.000 llamadas en una hora invitan a preguntar si hacen falta todas."
+  },
+  {
+    "id": "encontrar-lo-lento-2",
+    "type": "quiz",
+    "prompt": "Un índice tiene idx_scan = 0 y las estadísticas se pusieron a cero ayer. ¿Qué concluyes?",
+    "options": [
+      "Que nadie lo ha usado desde ayer, y nada más",
+      "Que se puede borrar: nadie lo necesita",
+      "Que está dañado y hay que reconstruirlo",
+      "Que la tabla es pequeña y no lo necesita"
+    ],
+    "answer": 0,
+    "explanation": "Faltan el cierre de mes y todo lo que no ocurrió ayer. Mira también si protege una regla o acompaña a una clave foránea."
+  },
+  {
+    "id": "encontrar-lo-lento-3",
+    "type": "design-decision",
+    "prompt": "La agenda hace 8.000 consultas «SELECT … FROM pac WHERE num = $1» por minuto, de 0,1 ms cada una, para pintar listas de 50 citas. ¿Qué propones?",
+    "options": [
+      "Traer los 50 pacientes con una sola consulta",
+      "Añadir un índice sobre la columna num",
+      "Guardar los pacientes en memoria una hora",
+      "Subir la máquina de la base de datos"
+    ],
+    "answer": 0,
+    "explanation": "La consulta ya va por la clave primaria: no puede ser más rápida. Lo que cuesta es ir y volver 50 veces por lista. Se ve con más detalle en el módulo de Spring Boot."
+  },
+  {
+    "id": "encontrar-lo-lento-4",
+    "type": "open-answer",
+    "prompt": "Un compañero dice: «He quitado la mitad del tiempo de la consulta más lenta y los usuarios no notan nada». ¿Qué crees que ha pasado y qué le pedirías que mirara?",
+    "answer": "Que ha elegido por la media y no por el total. Si esa consulta se ejecuta pocas veces, quitarle la mitad no libera casi nada al servidor. Le pediría las consultas ordenadas por tiempo total durante un rato de carga normal, con cuántas veces se llama cada una. Con la primera, su plan con un valor real. Después del cambio, la misma medición con la misma carga. Si en la base no hay ninguna que destaque, puede que el tiempo no esté ahí.",
+    "criteria": [
+      "Distingue tiempo medio de tiempo total",
+      "Pide las llamadas de cada consulta",
+      "Mide antes y después con la misma carga",
+      "Contempla que el problema no esté en la base"
+    ],
+    "explanation": "«La más lenta» y «la que más frena» suelen ser consultas distintas."
+  }
+]

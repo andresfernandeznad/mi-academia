@@ -104,21 +104,21 @@ Sin esto no se debe invitar a nadie más.
 
 ### Hito D. Contenido completo
 
-El temario pasa a **25 módulos y unas 502 horas**, repartidas en un tronco común y dos salidas. El detalle está en [DISENO.md](DISENO.md). Las horas son estimaciones y bajan con lo que se salte en el diagnóstico.
+El temario pasa a **25 módulos y unas 518 horas**, repartidas en un tronco común y dos salidas. El detalle está en [DISENO.md](DISENO.md). Las horas son estimaciones y bajan con lo que se salte en el diagnóstico.
 
 | Camino | Módulos | Horas | A 6–8 h por semana |
 | --- | --- | --- | --- |
-| Tronco común: full stack con IA | Fases 0 a 4 y 5.1 | 422 | 12–16 meses |
-| Tronco + product engineer | + 5.2, 5.3 y 5.4 | 457 | 13–18 meses |
-| Tronco + FDE | + 6.1, 6.2 y 6.3 | 467 | 13–18 meses |
-| Todo | Los 25 | 502 | 14–19 meses |
+| Tronco común: full stack con IA | Fases 0 a 4 y 5.1 | 438 | 13–17 meses |
+| Tronco + product engineer | + 5.2, 5.3 y 5.4 | 473 | 14–18 meses |
+| Tronco + FDE | + 6.1, 6.2 y 6.3 | 483 | 14–19 meses |
+| Todo | Los 25 | 518 | 15–20 meses |
 
 | Orden | Módulos | Estado |
 | --- | --- | --- |
 | 1 | 0.1 Java esencial | 29 lecciones, proyecto, taller sobre código heredado y reto publicados. Su parte con agente es el ejercicio de 0.2 |
 | 2 | 1.1 HTTP y APIs | 31 lecciones, guía de Spring Boot, proyecto, taller sobre una API heredada y reto publicados |
 | 3 | **0.2 Desarrollar con agentes** (nuevo) | 27 lecciones, proyecto sobre la CLI del Curso 0, taller sobre un programa heredado y reto publicados. Caduca antes que el resto: revisarlo en marzo de 2027 |
-| 4 | 1.2 Bases de datos, **1.3 Spring Boot y persistencia** (nuevo), 1.4 Concurrencia, 1.5 Seguridad web | Publicados: 15 lecciones, proyecto y reto cada uno |
+| 4 | 1.2 Bases de datos, **1.3 Spring Boot y persistencia** (nuevo), 1.4 Concurrencia, 1.5 Seguridad web | 1.2: 25 lecciones, proyecto, taller sobre una base heredada y reto. Los demás: 15 lecciones, proyecto y reto cada uno |
 | 5 | 2.1 Angular, 2.2 Tests, 2.3 Observabilidad y despliegue, **2.4 Nube e infraestructura** (nuevo) | 2.1, 2.2 y 2.3 publicados, con proyecto y reto. El siguiente es 2.4 |
 | 6 | **5.1 Descubrir qué construir** (nuevo) | Pendiente; se adelanta para decidir con usuarios qué hace la IA de la fase 4 |
 | 7 | 3.1 Arquitectura, 3.2 Mensajería, 3.3 Más allá de REST | Pendiente |

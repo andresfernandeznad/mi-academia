@@ -1,0 +1,49 @@
+[
+  {
+    "id": "informes-por-fecha-1",
+    "type": "quiz",
+    "prompt": "En un informe por días con LEFT JOIN a un calendario, los domingos sin citas muestran «1». ¿Qué ha pasado?",
+    "options": [
+      "Se usa count(*), que cuenta el calendario",
+      "Falta coalesce alrededor de la suma",
+      "El filtro de las citas está en el WHERE",
+      "generate_series ha repetido los domingos"
+    ],
+    "answer": 0,
+    "explanation": "Un domingo sin citas tiene una fila, la del calendario con lo demás a nulo. count(c.num) no cuenta nulos. Con el filtro en el WHERE, ese domingo no saldría."
+  },
+  {
+    "id": "informes-por-fecha-2",
+    "type": "find-the-bug",
+    "prompt": "El informe tiene que enseñar los 30 días de septiembre, pero solo salen los que tienen citas. ¿Qué línea lo causa?",
+    "code": "SELECT d.dia, count(c.num) AS citas\nFROM dias d\nLEFT JOIN cit c ON c.momento::date = d.dia\nWHERE c.est <> 9\nGROUP BY d.dia\nORDER BY d.dia;",
+    "answer": 4,
+    "explanation": "En un día sin citas, c.est es nulo y «NULL <> 9» no es verdadero, así que el WHERE quita la fila. La condición tiene que ir en el ON."
+  },
+  {
+    "id": "informes-por-fecha-3",
+    "type": "quiz",
+    "prompt": "La columna «momento» es timestamptz. ¿Qué filtro incluye justo el 5 de mayo de Madrid y puede usar su índice?",
+    "options": [
+      "momento >= timestamp '2026-05-05' AT TIME ZONE 'Europe/Madrid' AND momento < timestamp '2026-05-06' AT TIME ZONE 'Europe/Madrid'",
+      "(momento AT TIME ZONE 'Europe/Madrid')::date >= date '2026-05-05' AND (momento AT TIME ZONE 'Europe/Madrid')::date < date '2026-05-06'",
+      "momento >= timestamptz '2026-05-05 00:00+00' AND momento < timestamptz '2026-05-06 00:00+00' AND extract(day FROM momento) = 5",
+      "date_trunc('day', momento, 'Europe/Madrid') = date_trunc('day', timestamp '2026-05-05' AT TIME ZONE 'Europe/Madrid', 'Europe/Madrid')"
+    ],
+    "answer": 0,
+    "explanation": "La columna queda sola a un lado y los límites son instantes. Las que envuelven la columna en una función dan el día bien, pero recorren la tabla. La de +00 usa los días de UTC."
+  },
+  {
+    "id": "informes-por-fecha-4",
+    "type": "open-answer",
+    "prompt": "Dirección dice: «El informe de ventas de marzo no coincide con el de la tienda». ¿Qué tres causas mirarías primero y cómo las distinguirías?",
+    "answer": "La zona horaria: comparo las ventas de las primeras y las últimas horas del mes, que son las que cambian de lado. Qué se cuenta: si uno incluye anuladas, devoluciones o impuestos y el otro no, lo veo comparando los totales por estado. Filas de más o de menos por la unión: cuento ventas distintas en los dos. Lo más rápido es pedir el detalle por día: si la diferencia está en los extremos, es la zona; si está repartida, es lo que se cuenta.",
+    "criteria": [
+      "Zona horaria o límites del mes",
+      "Qué estados o conceptos se incluyen",
+      "Filas multiplicadas o perdidas en la unión",
+      "Un método para distinguirlas, como comparar por días"
+    ],
+    "explanation": "Antes de tocar la consulta, localiza qué filas sobran o faltan. Con dos totales distintos no se puede depurar."
+  }
+]

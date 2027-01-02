@@ -1,0 +1,55 @@
+[
+  {
+    "id": "permisos-y-copias-1",
+    "type": "quiz",
+    "prompt": "La aplicación puede insertar en «cit», pero al hacerlo recibe «permission denied for table sala». ¿Qué está pasando?",
+    "options": [
+      "Un disparador de «cit» modifica «sala» con sus permisos",
+      "La tabla «cit» tiene una clave foránea hacia «sala»",
+      "Falta USAGE sobre el esquema donde está «sala»",
+      "El permiso de INSERT no incluye las demás columnas"
+    ],
+    "answer": 0,
+    "explanation": "Los disparadores se ejecutan como quien los provoca. La comprobación de una clave foránea no necesita permisos del usuario."
+  },
+  {
+    "id": "permisos-y-copias-2",
+    "type": "quiz",
+    "prompt": "Ejecutas «GRANT SELECT ON ALL TABLES IN SCHEMA public TO informes». La semana que viene, una migración crea «factura». ¿Puede leerla?",
+    "options": [
+      "No: faltan los privilegios por defecto del dueño",
+      "Sí: ALL TABLES incluye las futuras del esquema",
+      "Sí, si la tabla se crea en el esquema public",
+      "No: las tablas nuevas siempre hay que concederlas a mano"
+    ],
+    "answer": 0,
+    "explanation": "GRANT actúa sobre lo que existe en ese momento. ALTER DEFAULT PRIVILEGES, lanzado por quien crea las tablas, lo deja preparado."
+  },
+  {
+    "id": "permisos-y-copias-3",
+    "type": "design-decision",
+    "prompt": "La base pesa 300 GB, la copia nocturna tarda una hora y nunca se ha restaurado. Solo tienes una mañana. ¿Qué haces?",
+    "options": [
+      "Restaurarla en otra base, medir el tiempo y comparar recuentos",
+      "Programar la copia dos veces al día para perder menos datos",
+      "Cambiar a un formato comprimido para que tarde menos",
+      "Comprobar que el fichero existe y que pesa lo esperado"
+    ],
+    "answer": 0,
+    "explanation": "Hasta que no se restaura no se sabe si vale ni cuánto se tardaría. Dos copias sin probar no son mejores que una."
+  },
+  {
+    "id": "permisos-y-copias-4",
+    "type": "open-answer",
+    "prompt": "La aplicación de tu equipo se conecta con el dueño de las tablas. Quieres cambiarlo por un usuario con los permisos justos sin provocar errores en producción. ¿Cómo lo harías?",
+    "answer": "Averiguo qué usa la aplicación: tablas, secuencias, vistas, funciones y lo que toquen los disparadores, mirando el código y las consultas que se ejecutan. Creo el rol con esos permisos en un script y pongo los privilegios por defecto para las tablas futuras. En pruebas, la aplicación entra con él y paso toda la batería de tests, buscando errores 42501. Las migraciones siguen con el dueño, así que hacen falta dos conexiones configuradas. Después, en producción, cambio la conexión, vigilo el registro y dejo preparada la vuelta atrás.",
+    "criteria": [
+      "Averigua qué objetos usa de verdad",
+      "Separa el usuario de las migraciones",
+      "Lo prueba antes en otro entorno con ese usuario",
+      "Piensa en las tablas futuras",
+      "Vigila y puede volver atrás"
+    ],
+    "explanation": "Lo que se olvida casi siempre son las secuencias, los disparadores y las migraciones, que necesitan otro usuario."
+  }
+]

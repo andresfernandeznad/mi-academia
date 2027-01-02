@@ -1,0 +1,50 @@
+[
+  {
+    "id": "corregir-datos-1",
+    "type": "quiz",
+    "prompt": "Vas a cambiar 200 citas y el UPDATE, dentro de una transacción, responde «UPDATE 3917». ¿Qué haces?",
+    "options": [
+      "ROLLBACK, y revisar el WHERE con un SELECT",
+      "COMMIT, y corregir las que sobran después",
+      "Dejar la transacción abierta y preguntar",
+      "Lanzar otro UPDATE que devuelva las demás"
+    ],
+    "answer": 0,
+    "explanation": "Aún no ha pasado nada. Dejarla abierta mientras preguntas bloquea esas filas para toda la aplicación."
+  },
+  {
+    "id": "corregir-datos-2",
+    "type": "find-the-bug",
+    "prompt": "El script une fichas repetidas y, al acabar, hay citas de pacientes que no existen. No hay clave foránea. ¿Qué línea está en mal sitio?",
+    "code": "BEGIN;\nDELETE FROM pac USING sobran s WHERE s.num = pac.num AND s.num <> s.queda;\nUPDATE cit SET num_pac = s.queda FROM sobran s\n  JOIN pac p ON p.num = s.num WHERE s.num = cit.num_pac AND s.num <> s.queda;\nCOMMIT;",
+    "answer": 2,
+    "explanation": "Borra primero. Cuando llega el UPDATE, la unión con «pac» ya no encuentra las fichas borradas y no mueve nada. Primero se mueve lo que cuelga y al final se borra. Con una clave foránea, la base habría avisado."
+  },
+  {
+    "id": "corregir-datos-3",
+    "type": "quiz",
+    "prompt": "Insertas a mano una sala con «id = 90» en una tabla cuyo contador va por 12. ¿Qué pasará?",
+    "options": [
+      "Nada hasta el alta 90, que fallará",
+      "La siguiente alta llevará el número 91",
+      "La siguiente alta fallará por repetida",
+      "La base rechaza la inserción a mano"
+    ],
+    "answer": 0,
+    "explanation": "El contador no mira la tabla. Fallará meses después, en la alta que toque, y nadie lo relacionará contigo. Una columna «generated always» sí la rechazaría si no lo pides expresamente."
+  },
+  {
+    "id": "corregir-datos-4",
+    "type": "open-answer",
+    "prompt": "Te piden: «Borra los pacientes de prueba de producción». Explica qué harías desde que lo lees hasta que terminas.",
+    "answer": "Pregunto cómo se reconoce uno de prueba y quién lo confirma. Con ese criterio hago un SELECT, cuento y enseño la lista. Busco qué cuelga de ellos: citas, recetas, facturas, también sin clave foránea, y acordamos qué pasa con eso. Guardo una copia de las filas. Escribo el script con los borrados en orden, lo ensayo con ROLLBACK, compruebo recuentos antes y después, y pido que alguien lo lea. Lo ejecuto, compruebo otra vez y lo dejo en Git.",
+    "criteria": [
+      "Concreta el criterio y quién lo confirma",
+      "Cuenta y enseña las filas antes de borrar",
+      "Busca qué depende de ellas",
+      "Guarda lo que había y ensaya con ROLLBACK",
+      "Queda escrito y revisado"
+    ],
+    "explanation": "Casi todo el trabajo va antes del DELETE. «De prueba» es una idea de quien lo pide, no una columna."
+  }
+]
