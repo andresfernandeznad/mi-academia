@@ -1,0 +1,47 @@
+[
+  {
+    "id": "limitar-llamadas-1",
+    "type": "find-the-bug",
+    "prompt": "El límite de 20 envíos se respeta al principio, pero el proveedor se queja de que a veces llegan más. Coincide con los cierres de la aplicación, que interrumpen a quien espera. ¿Qué línea está mal colocada?",
+    "code": "void send(Sms sms) throws InterruptedException {\n    try {\n        permits.acquire();\n        client.send(sms);\n    } finally {\n        permits.release();\n    }\n}",
+    "answer": 3,
+    "explanation": "Si la interrupción llega mientras espera, no ha cogido ningún permiso, pero el finally devuelve uno. El acquire va antes del try."
+  },
+  {
+    "id": "limitar-llamadas-2",
+    "type": "quiz",
+    "prompt": "El proveedor admite 20 envíos a la vez. Tienes un Semaphore(20) y tres servidores. ¿Cuántos pueden llegarle?",
+    "options": [
+      "20, porque el semáforo los cuenta todos",
+      "Ninguno más hasta que uno de los tres termine",
+      "Unos 7 por servidor: se reparten solos",
+      "60, porque cada proceso tiene el suyo"
+    ],
+    "answer": 3,
+    "explanation": "El semáforo vive en la memoria de un proceso. Hay que repartir el límite entre los servidores o llevarlo a un sitio común."
+  },
+  {
+    "id": "limitar-llamadas-3",
+    "type": "design-decision",
+    "prompt": "La web permite pedir una ruta en el mapa. El servicio de mapas admite 10 a la vez, y en una avería llegan 500 personas. ¿Qué haces con las que no caben?",
+    "options": [
+      "Esperar un poco y, si no hay sitio, decir «inténtalo en un minuto»",
+      "Hacerlas esperar a todas, sin decir nada, hasta que les toque",
+      "Lanzarlas igualmente y que decida el servicio de mapas"
+    ],
+    "answer": 0,
+    "explanation": "Hay una persona delante: una respuesta rápida, aunque sea un «ahora no», vale más que dos minutos en blanco. Con un proceso nocturno, esperar el turno sería lo correcto."
+  },
+  {
+    "id": "limitar-llamadas-4",
+    "type": "open-answer",
+    "prompt": "La aplicación deja de enviar SMS a los tres días de arrancar. No hay errores y el resto funciona. El código usa un semáforo de 20 permisos. ¿Qué sospechas y cómo lo compruebas?",
+    "answer": "Que algunos permisos no se devuelven, por ejemplo porque una excepción salta el release. Cada fallo se lleva uno y, cuando se acaban los 20, todos esperan en acquire para siempre. Lo comprobaría con un volcado de hilos, que los enseñaría parados ahí, o apuntando availablePermits en el log. El arreglo es devolverlo en un finally.",
+    "criteria": [
+      "Sospecha que se pierden permisos",
+      "Explica cómo comprobarlo, con un volcado o mirando los permisos libres",
+      "Propone devolverlo en un finally"
+    ],
+    "explanation": "Lo que se agota poco a poco no da error: se para. Con las conexiones a la base de datos pasa igual."
+  }
+]

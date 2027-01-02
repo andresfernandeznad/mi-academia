@@ -1,0 +1,52 @@
+[
+  {
+    "id": "hilos-virtuales-1",
+    "type": "quiz",
+    "prompt": "¿En cuál de estos casos notarás más los hilos virtuales?",
+    "options": [
+      "Comprimir 5.000 fotos de instalaciones",
+      "Una consulta SQL que tarda 8 segundos",
+      "Atender 5.000 peticiones que esperan a otro servicio",
+      "Ordenar en memoria una lista de dos millones de visitas"
+    ],
+    "answer": 2,
+    "explanation": "Sirven para esperar muchas cosas a la vez. Comprimir y ordenar es calcular, y una consulta lenta sigue siendo igual de lenta."
+  },
+  {
+    "id": "hilos-virtuales-2",
+    "type": "quiz",
+    "prompt": "Activas los hilos virtuales en Spring Boot. Todas las peticiones usan la base de datos y el grupo tiene 10 conexiones. ¿Dónde se espera ahora?",
+    "options": [
+      "En ningún sitio: cada petición tiene su conexión",
+      "En la cola para conseguir un hilo del servidor",
+      "En el recolector, que no da abasto con tantos hilos",
+      "En la cola para conseguir una conexión"
+    ],
+    "answer": 3,
+    "explanation": "El atasco se mueve al siguiente recurso limitado. Por eso conviene saber qué se está esperando antes de cambiar nada."
+  },
+  {
+    "id": "hilos-virtuales-3",
+    "type": "design-decision",
+    "prompt": "Un artículo de 2023 dice que hay que cambiar todos los synchronized por ReentrantLock para usar hilos virtuales. Tu proyecto va con Java 25. ¿Qué haces?",
+    "options": [
+      "Cambiarlos todos: no cuesta nada y así sirve para cualquier versión de Java",
+      "Dejarlos: desde Java 24 synchronized no bloquea el hilo de plataforma",
+      "No usar hilos virtuales en las clases que tengan synchronized"
+    ],
+    "answer": 1,
+    "explanation": "Era un consejo correcto para Java 21. Ahora el cambio solo añade la obligación de soltar el cerrojo a mano. En una versión antigua, la respuesta sería otra."
+  },
+  {
+    "id": "hilos-virtuales-4",
+    "type": "open-answer",
+    "prompt": "Para «controlar» los hilos virtuales, un agente los crea con un grupo fijo de 50. ¿Qué problema ves y qué harías para no pasar de 50 llamadas a la vez?",
+    "answer": "Los grupos existen para reutilizar hilos caros, y los virtuales son baratos: se crea uno por tarea. Además, el grupo limita todo lo que pasa por él, no las llamadas que interesan, y otra parte del código puede llamar al mismo servicio sin pasar por ahí. Usaría un hilo virtual por tarea y un semáforo de 50 alrededor de la llamada, compartido por todos.",
+    "criteria": [
+      "Dice que los hilos virtuales no se agrupan porque son baratos",
+      "Propone un semáforo u otro límite alrededor de la llamada",
+      "Ese límite lo comparten todos los que llaman"
+    ],
+    "explanation": "Cuántos hilos hay y cuántas llamadas puede recibir otro servicio son dos preguntas distintas. Antes, el grupo respondía a las dos sin querer."
+  }
+]

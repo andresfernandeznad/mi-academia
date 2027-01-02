@@ -1,0 +1,48 @@
+[
+  {
+    "id": "visibilidad-1",
+    "type": "quiz",
+    "prompt": "Un hilo repite «while (running)» y otro pone «running = false» sobre un campo normal. ¿Por qué podría no pararse nunca?",
+    "options": [
+      "Porque nada obliga al primero a ver lo que escribió el segundo",
+      "Porque un boolean no se puede compartir entre hilos sin copiarlo",
+      "Porque la asignación se queda a medias y vale las dos cosas",
+      "Porque el segundo hilo necesita tener más prioridad"
+    ],
+    "answer": 0,
+    "explanation": "Sin una relación «ocurre antes que», el compilador puede leer la variable una vez y no volver a mirarla. Con volatile, cada lectura ve la última escritura."
+  },
+  {
+    "id": "visibilidad-2",
+    "type": "quiz",
+    "prompt": "¿Cuál de estos campos queda bien solo con «volatile»?",
+    "options": [
+      "Un contador de visitas al que suman muchos hilos a la vez",
+      "El saldo de piezas, que baja si queda alguna",
+      "La tarifa vigente: un objeto inmutable que se cambia entero",
+      "Un ArrayList al que van añadiendo elementos varios hilos a la vez"
+    ],
+    "answer": 2,
+    "explanation": "El valor nuevo no depende del anterior y se cambia de una vez. En los demás hay que leer, decidir y escribir, y volatile no impide que otro se cuele."
+  },
+  {
+    "id": "visibilidad-3",
+    "type": "find-the-bug",
+    "prompt": "El panel enseña a veces un total antiguo, aunque las sumas son correctas. ¿Qué línea falta por proteger?",
+    "code": "class DayTotal {\n    private int minutes = 0;\n    synchronized void add(int spent) {\n        minutes += spent;\n    }\n    int total() { return minutes; }\n}",
+    "answer": 6,
+    "explanation": "Quien lee sin el cerrojo no tiene relación con quien escribe, y puede ver un valor viejo. total() necesita el mismo synchronized que add()."
+  },
+  {
+    "id": "visibilidad-4",
+    "type": "open-answer",
+    "prompt": "Un agente ha arreglado un bucle que no se paraba añadiendo «System.out.println» dentro, «para depurar», y desde entonces funciona. ¿Aceptas el cambio?",
+    "answer": "No. El println cambia lo que el compilador puede optimizar y por dentro usa un cerrojo, así que tapa el síntoma, pero nada de eso está pensado para garantizar que el bucle vea el cambio. En cuanto alguien lo quite, vuelve. La variable tiene que ser volatile, que es lo que asegura que la lectura ve la última escritura.",
+    "criteria": [
+      "Rechaza el cambio aunque la prueba pase",
+      "Explica que el println tapa el problema de visibilidad, no lo resuelve a propósito",
+      "Propone volatile u otra relación «ocurre antes que»"
+    ],
+    "explanation": "La pregunta útil ante cualquier arreglo de este tipo es qué regla lo garantiza, no si ha dejado de fallar."
+  }
+]

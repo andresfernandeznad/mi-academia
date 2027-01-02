@@ -1,0 +1,47 @@
+[
+  {
+    "id": "fugas-de-memoria-1",
+    "type": "quiz",
+    "prompt": "¿Cuál de estas series, tomadas después de cada limpieza y con la misma carga, apunta a una fuga?",
+    "options": [
+      "60, 210, 58, 205 y 61 MB",
+      "300, 302, 299, 301 y 300 MB",
+      "60, 85, 112, 140 y 171 MB",
+      "180, 150, 120, 90 y 60 MB"
+    ],
+    "answer": 2,
+    "explanation": "El suelo sube sin volver atrás. 300 MB estables pueden ser mucho, pero no son una fuga: es lo que la aplicación necesita tener."
+  },
+  {
+    "id": "fugas-de-memoria-2",
+    "type": "find-the-bug",
+    "prompt": "Cada pantalla abierta se apunta aquí para recibir los cambios de la agenda. Cerrar una pantalla no avisa a nadie. ¿Qué línea hace que ninguna se libere?",
+    "code": "@Service\nclass AgendaUpdates {\n    private final List<Screen> screens = new CopyOnWriteArrayList<>();\n    void open(Screen screen) {\n        screens.add(screen);\n    }\n    void changed(Visit visit) {\n        for (var screen : screens) screen.show(visit);\n    }\n}",
+    "answer": 5,
+    "explanation": "El servicio vive lo mismo que la aplicación, y su lista sujeta todas las pantallas que se abrieron alguna vez. Apuntarse necesita siempre su contrario: un close() que la quite."
+  },
+  {
+    "id": "fugas-de-memoria-3",
+    "type": "design-decision",
+    "prompt": "Para encontrar una fuga en producción necesitas un volcado del heap. Un proveedor externo se ofrece a analizarlo si se lo mandas. ¿Qué haces?",
+    "options": [
+      "Mandarlo comprimido y con contraseña",
+      "Analizarlo dentro y borrarlo al terminar",
+      "Mandar solo la mitad del fichero"
+    ],
+    "answer": 1,
+    "explanation": "Dentro hay nombres, direcciones y contraseñas en claro. A un tercero, si acaso, un histograma, que solo tiene nombres de clases y cantidades. Y avisa antes de sacarlo: la aplicación se para mientras se escribe."
+  },
+  {
+    "id": "fugas-de-memoria-4",
+    "type": "open-answer",
+    "prompt": "Un agente arregla una fuga en una caché de tarifas llamando a «cache.clear()» cada noche. ¿Qué te parece y qué le pides?",
+    "answer": "Es un reinicio nocturno con otro nombre: si un día entra más trabajo, se llena antes de la noche, y al vaciarla de golpe todas las peticiones van a la vez a por el dato. Falta una regla que diga cuándo sobra cada tarifa: un número máximo de elementos o una caducidad. Le pediría eso y una prueba que meta más elementos del máximo y compruebe que no crece.",
+    "criteria": [
+      "Explica que puede llenarse antes o que no ataca la causa",
+      "Pide una regla: tamaño máximo o caducidad",
+      "Propone comprobar que deja de crecer"
+    ],
+    "explanation": "Una caché es una decisión sobre qué olvidar. Si nadie la ha tomado, es una fuga."
+  }
+]

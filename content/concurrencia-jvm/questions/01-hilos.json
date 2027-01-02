@@ -1,0 +1,48 @@
+[
+  {
+    "id": "hilos-1",
+    "type": "quiz",
+    "prompt": "Un @Service de Spring tiene un campo «private int visitsToday» que suma cada petición. ¿Cuántas copias de ese campo hay con 50 peticiones a la vez?",
+    "options": [
+      "Una por petición, porque cada hilo tiene la suya",
+      "Una por cada procesador del servidor",
+      "Una sola, que comparten todos los hilos",
+      "Ninguna hasta que alguien la lee"
+    ],
+    "answer": 2,
+    "explanation": "El servicio es un único objeto y está en el heap. Lo que tiene cada hilo son sus variables locales, no los campos."
+  },
+  {
+    "id": "hilos-2",
+    "type": "quiz",
+    "prompt": "Dos hilos ejecutan «counter++» mil veces cada uno sobre el mismo campo, que empieza en 0. ¿Qué puede valer al final?",
+    "options": [
+      "2.000 o menos, según se hayan cruzado",
+      "Siempre 2.000, porque es una sola instrucción",
+      "Más de 2.000, porque se suma dos veces",
+      "1.000 exactos, porque uno pisa al otro"
+    ],
+    "answer": 0,
+    "explanation": "Son tres pasos: leer, sumar y escribir. Si los dos leen el mismo valor, una de las sumas se pierde. Nunca se inventan sumas de más."
+  },
+  {
+    "id": "hilos-3",
+    "type": "find-the-bug",
+    "prompt": "Cada técnico puede llevar tres visitas al día. Los lunes, a veces, alguien acaba con cuatro. ¿En qué línea se decide con un dato que quizá ya no es cierto?",
+    "code": "boolean take(String technician, Visit visit) {\n    var mine = visits.get(technician);\n    visit.markReceived();\n    if (mine.size() < 3) {\n        mine.add(visit);\n        return true;\n    }\n    return false;\n}",
+    "answer": 4,
+    "explanation": "Entre comprobar el tamaño y añadir puede entrar otro hilo que ha visto lo mismo. Comprobar y añadir tienen que ser una sola operación."
+  },
+  {
+    "id": "hilos-4",
+    "type": "open-answer",
+    "prompt": "Un compañero dice: «He lanzado la prueba diez veces y nunca se venden dos unidades, así que no hay carrera». ¿Qué le contestas?",
+    "answer": "Que no la haya visto no dice que no exista. El hueco entre leer y escribir dura muy poco, y en su prueba quizá ni siquiera llegan dos a la vez. Le pediría mirar el código: qué dato comparten los hilos y qué impide que otro se cuele entre la comprobación y el cambio. Si no hay nada, el fallo está ahí y saldrá con más carga.",
+    "criteria": [
+      "Explica que no ver el fallo no demuestra que no exista",
+      "Señala el hueco entre comprobar y cambiar",
+      "Propone razonar qué dato se comparte y qué lo protege"
+    ],
+    "explanation": "Con concurrencia, el orden de ejecución cambia en cada máquina. Por eso pesa más el razonamiento que el número de pruebas en verde."
+  }
+]

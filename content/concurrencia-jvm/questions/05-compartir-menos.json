@@ -1,0 +1,48 @@
+[
+  {
+    "id": "compartir-menos-1",
+    "type": "quiz",
+    "prompt": "«record Shift(List<Visit> visits)». Lo creas con una lista que sigues usando fuera. ¿Es inmutable?",
+    "options": [
+      "No: quien conserva la lista puede cambiarla",
+      "Sí: los record no pueden cambiar",
+      "Sí, si todos los Visit son también record",
+      "No, porque los record no tienen campos final"
+    ],
+    "answer": 0,
+    "explanation": "El record no deja cambiar qué lista tiene, pero sí lo que hay dentro. Con List.copyOf en el constructor, deja de depender de la original."
+  },
+  {
+    "id": "compartir-menos-2",
+    "type": "quiz",
+    "prompt": "Un método devuelve «Collections.unmodifiableMap(units)» y otro hilo sigue cambiando units. ¿Qué ve quien lo ha recibido?",
+    "options": [
+      "Una excepción en cuanto cambia el original",
+      "Los valores de cuando se llamó al método",
+      "Un mapa vacío hasta que se sincroniza",
+      "Los cambios, según van pasando"
+    ],
+    "answer": 3,
+    "explanation": "Es una ventana al mapa original, no una copia. Impide que quien lo recibe escriba, pero no que lo vea moverse. Para una foto, Map.copyOf con el cerrojo cogido."
+  },
+  {
+    "id": "compartir-menos-3",
+    "type": "find-the-bug",
+    "prompt": "Dos personas piden su plan a la vez y una recibe visitas de la otra. ¿Qué línea hay que mover?",
+    "code": "@Service\nclass PlanService {\n    private final VisitRepository repository;\n    private final List<Visit> plan = new ArrayList<>();\n    List<Visit> planFor(String technician) {\n        plan.clear();\n        plan.addAll(repository.pendingOf(technician));\n        return List.copyOf(plan);\n    }\n}",
+    "answer": 4,
+    "explanation": "El servicio es uno solo y la lista también. Como variable local, cada petición tendría la suya y no haría falta ningún cerrojo."
+  },
+  {
+    "id": "compartir-menos-4",
+    "type": "open-answer",
+    "prompt": "Un método con @Transactional guarda una visita y, para ir más rápido, guarda sus piezas en otro hilo con un ejecutor. La visita falla y se deshace, pero las piezas se quedan. ¿Por qué?",
+    "answer": "Spring guarda la transacción en el hilo que la empezó, con un ThreadLocal. El hilo del ejecutor es otro, así que no está en esa transacción: usa otra conexión y confirma por su cuenta. Lo que tiene que salir o deshacerse junto va en el mismo hilo.",
+    "criteria": [
+      "Dice que la transacción va ligada al hilo",
+      "Explica que el otro hilo trabaja fuera de ella y confirma aparte",
+      "Concluye que lo que va junto se hace en el mismo hilo"
+    ],
+    "explanation": "Lo mismo pasa con otros datos ligados al hilo, como el usuario que ha iniciado sesión o los datos que se añaden al log."
+  }
+]
