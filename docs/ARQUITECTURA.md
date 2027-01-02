@@ -48,6 +48,8 @@ Angular 22: componentes standalone, signals, sin Zone.js y `OnPush`. Cada págin
 | `exercises/` | Objetivos marcados a mano (`ObjectivesService`), avance de cada ejercicio y el aviso de «fuera de la app» |
 | `skills/` | Qué habilidades están demostradas (`skills.ts`, puro) y la salida elegida (`StudyPathService`) |
 | `today/` | Qué toca hoy (`plan.ts`, puro), el ritmo elegido (`StudyPlanService`) y el recordatorio `.ics` (`reminder.ts`, puro) |
+| `evidence/` | Entregas (`DeliveriesService`) y qué demuestra cada módulo (`evidence.ts`, puro) |
+| `ask/` | El texto para la IA de cada persona |
 | `account/` | De quién es el progreso que se ve (`ActiveAccount`) y cómo se une el guardado sin cuenta (`UnclaimedProgressService`) |
 | `storage/` | Apertura de la base IndexedDB de cada cuenta y sus versiones |
 | `review/` | Leitner puro (`leitner.ts`), `ReviewService` y el puerto `ReviewRepository` con sus adaptadores (IndexedDB y memoria) |
@@ -109,8 +111,17 @@ Así se cambia el almacenamiento sin tocar la lógica, y los tests no dependen d
 
 - Las habilidades, sus niveles y sus módulos **se leen en el build de la tabla de [SECTOR.md](SECTOR.md)** ([`compile-skills.ts`](../app/scripts/content/compile-skills.ts)). Así la revisión trimestral del sector actualiza también la app. El build falla si un módulo no existe o no aparece en la tabla.
 - `track` en `roadmap.json` marca los módulos que solo son de una salida (`product` o `fde`). Los demás son de todos.
-- Solo cuenta como prueba un proyecto superado. Una habilidad queda demostrada cuando la tienen todos sus módulos de la salida elegida; el mapa no suma lecciones ni objetivos marcados a mano.
+- Cuenta como prueba un proyecto superado o, si no tiene tests, una entrega: enlace público y todos los objetivos marcados. El mapa dice siempre cuál de las dos es. Una habilidad queda demostrada cuando la tienen todos sus módulos de la salida elegida.
 - La salida elegida se guarda en `localStorage`, por cuenta y dispositivo.
+
+### Entregas y reto a los 30 días
+
+- `EvidenceService` junta las dos pruebas de un módulo y el estado de su reto. Lo usan el roadmap, la página del módulo, «Hoy» y el mapa.
+- El reto se abre 30 días después de superar el módulo. El día sale de la ejecución correcta más antigua que devuelve GitHub, para que sea el mismo en todos los dispositivos, o de la entrega.
+- Un reto cerrado con objetivos sin cumplir queda «por reforzar» y se propone otra vez a los 30 días.
+- Proyecto y reto comparten página (`features/project/`) y formato de guía. El progreso se guarda con la clave del módulo o con `<módulo>/reto`.
+- Las entregas se guardan en `localStorage`, por cuenta, y van en la copia de seguridad.
+- El botón «Preguntar a tu IA» solo copia texto: la app no llama a ninguna API.
 
 ### Resultado del último push
 

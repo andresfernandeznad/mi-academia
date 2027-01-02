@@ -11,6 +11,10 @@
       "grader": "andresfernandeznad/helpdesk-ia-base"
     }
   },
+  "challenge": {
+    "brief": "proyectos/curso-0-tickets-cli/RETO.md",
+    "time": "1–2 h"
+  },
   "lessons": [
     "01-java-hoy",
     "02-tipos-y-texto",

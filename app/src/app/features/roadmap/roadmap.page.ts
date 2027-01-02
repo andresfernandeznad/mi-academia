@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, effect, inject, untracked } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ContentService } from '../../content/content.service';
+import { EvidenceService } from '../../evidence/evidence.service';
 import { ProgressService } from '../../progress/progress.service';
 import { ProjectStatusService } from '../../project-status/project-status.service';
 import { ReviewService } from '../../review/review.service';
@@ -106,8 +107,17 @@ import { TodayCard } from '../../today/today-card';
                         <span class="sub">
                           {{ done.done }} de {{ done.total }} {{ done.total === 1 ? 'lección' : 'lecciones' }}
                         </span>
-                        @if (module.project?.tests && projects.of(module.project!.tests!) === 'passed') {
-                          <span class="sub"><span class="passed"><span aria-hidden="true">✓</span> Superado</span></span>
+                        @let proof = evidence.of(module);
+                        @if (proof.proof) {
+                          <span class="sub">
+                            <span class="passed">
+                              <span aria-hidden="true">✓</span>
+                              {{ proof.challenge?.state === 'demonstrated' ? 'Demostrado' : proof.proof === 'tests' ? 'Superado' : 'Entregado' }}
+                            </span>
+                            @if (proof.challenge?.state === 'reinforce') {
+                              · por reforzar
+                            }
+                          </span>
                         }
                         <span class="bar" aria-hidden="true">
                           <span class="bar-fill" [style.width.%]="(done.done / done.total) * 100"></span>
@@ -140,7 +150,8 @@ export class RoadmapPage {
   protected readonly content = inject(ContentService);
   protected readonly progress = inject(ProgressService);
   protected readonly studyDays = inject(StudyDaysService);
-  protected readonly projects = inject(ProjectStatusService);
+  protected readonly evidence = inject(EvidenceService);
+  private readonly projects = inject(ProjectStatusService);
   protected readonly plan = inject(StudyPlanService);
   private readonly reviews = inject(ReviewService);
   private readonly path = inject(StudyPathService);

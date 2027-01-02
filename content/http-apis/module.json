@@ -11,6 +11,10 @@
       "grader": "andresfernandeznad/helpdesk-ia-base"
     }
   },
+  "challenge": {
+    "brief": "proyectos/http-apis-tickets/RETO.md",
+    "time": "2–3 h"
+  },
   "lessons": [
     "01-anatomia-peticion",
     "02-metodos",

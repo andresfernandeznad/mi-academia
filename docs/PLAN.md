@@ -33,7 +33,6 @@ Comprobado en el código el 30 de diciembre de 2026, incluidos los PR 1, 2 y 3, 
 | La sincronización no funciona: el proyecto de Supabase ya no existe | A todos | A1 |
 | ~~El progreso del navegador no está separado por cuenta. Si entra otra persona en el mismo dispositivo, se sube a su cuenta el progreso de la anterior~~ | A quien comparta dispositivo | A2, hecho |
 | ~~«Superado» del Curso 0 consulta siempre el repositorio de Andrés~~ | A cualquier otra persona | A3, hecho |
-| El repositorio es público, pero no tiene licencia: nadie más tiene permiso claro para reutilizarlo | A cualquier otra persona | A5 |
 | No hay bienvenida, ni explicación del método, ni prueba de nivel | A quien llega nuevo | B1, B2, B7 |
 | Las lecciones ya escritas solo tienen preguntas de elegir: la app ya admite respuestas abiertas y revisar un cambio | A todos | C1, C2 |
 | Solo hay contenido para 3 módulos y proyecto para 2 | A todos | C3, D |
@@ -71,7 +70,7 @@ Sin esto no se debe invitar a nadie más.
 | A2 | **Hecho.** **Separar el progreso por cuenta** en el dispositivo. El progreso anónimo se une a la primera cuenta que entra, previa confirmación | M | Con dos cuentas en un navegador, ninguna ve ni sube datos de la otra, y nadie pierde progreso al actualizar |
 | A3 | **Hecho.** **«Superado» por persona:** consultar el repositorio de prácticas de quien estudia, no uno fijo | M | Dos personas con resultados distintos ven cada una el suyo |
 | A4 | **Hecho.** **Exportar, importar y borrar** el progreso desde «Cuenta» | M | Se recupera todo en un navegador limpio desde el fichero; al borrar, desaparecen las filas de Supabase y los datos locales |
-| A5 | **Aviso hecho** (`/privacidad`); falta elegir la licencia. **Licencia y aviso de privacidad:** qué se guarda, dónde y cómo borrarlo | S | Hay `LICENSE` y una página enlazada desde «Cuenta» |
+| A5 | **Hecho.** **Licencia y aviso de privacidad:** qué se guarda, dónde y cómo borrarlo | S | Hay `LICENSE` y una página enlazada desde «Cuenta» |
 | A6 | **Hecho.** **Tests de extremo a extremo** de lección, repaso, sin conexión y cambio de cuenta | M | Se ejecutan antes de publicar y un fallo lo impide |
 
 ### Hito B. Saber qué estudiar cada día
@@ -97,8 +96,8 @@ Sin esto no se debe invitar a nadie más.
 | C2 | **Hecho en la app;** falta una por módulo ya escrito. **Revisar un cambio completo:** un diff con varios fallos o ninguno, y marcas dónde está cada uno | L | Distingue fallos encontrados, omitidos y falsas alarmas, y es usable a 390 px |
 | C3 | **Empezado: módulo 1.1.** **Repositorio `helpdesk-ia`** (Spring Boot + Angular) con el proyecto de cada módulo, sus tests y su workflow | L | Otra persona lo copia, resuelve un módulo y la app se lo marca como superado |
 | C4 | **Guía de ejercicio en dos partes:** a mano y con un agente. **Hecho:** la guía con finalidad, objetivos, resultado del último push y portfolio, en todos los módulos con ejercicio. **Falta:** las dos partes en un mismo módulo | M | El módulo 1.1 tiene sus dos partes y se siguen sin leer el repositorio entero |
-| C5 | **Preguntar a tu propia IA:** botón que copia un prompt con la lección y la orden de guiar sin dar la solución | S | Funciona con cualquier asistente y la app no llama a ninguna API |
-| C6 | **Reto a los 30 días:** ejercicio corto sin ayuda, distinto del original, que propone la pantalla «Hoy» | M | La página del módulo muestra si está superado, demostrado o por reforzar |
+| C5 | **Hecho.** **Preguntar a tu propia IA:** botón que copia un prompt con la lección y la orden de guiar sin dar la solución | S | Funciona con cualquier asistente y la app no llama a ninguna API |
+| C6 | **Hecho en la app,** con los retos de 0.1, 0.2 y 1.1; cada módulo nuevo trae el suyo. **Reto a los 30 días:** ejercicio corto sin ayuda, distinto del original, que propone la pantalla «Hoy» | M | La página del módulo muestra si está superado, demostrado o por reforzar |
 
 **Regla de todos los ejercicios, también los de los retos (C6):** parten de una idea de negocio o de una finalidad real, tienen una guía con objetivos y terminan en algo presentable en un portfolio. Cuando hay que salir de la app, se dice qué abrir, cómo hacerlo y qué se aprende. Cada objetivo indica si va a mano, con la documentación oficial o con una guía de la academia, o con un agente. El formato está en [CONTENIDO.md](CONTENIDO.md) y el build lo exige.
 
@@ -118,8 +117,8 @@ El temario pasa a **25 módulos y unas 405 horas**, repartidas en un tronco com�
 | Orden | Módulos | Estado |
 | --- | --- | --- |
 | 1 | 0.1 Java esencial | Hecho |
-| 2 | 1.1 HTTP y APIs | Lecciones y proyecto publicados, con una guía de Spring Boot de 5 lecciones antes del proyecto; faltan las respuestas abiertas (C1) de las 15 primeras lecciones, la revisión de cambios (C2) y el reto (C6) |
-| 3 | **0.2 Desarrollar con agentes** (nuevo) | 15 lecciones escritas, con una práctica guiada sobre la CLI del Curso 0; faltan las respuestas abiertas (C1), la revisión de cambios (C2) y el reto a los 30 días (C6). Caduca antes que el resto: revisarlo en marzo de 2027 |
+| 2 | 1.1 HTTP y APIs | Lecciones y proyecto publicados, con una guía de Spring Boot de 5 lecciones antes del proyecto; faltan las respuestas abiertas (C1) de las 15 primeras lecciones y la revisión de cambios (C2) |
+| 3 | **0.2 Desarrollar con agentes** (nuevo) | 15 lecciones escritas, con una práctica guiada sobre la CLI del Curso 0; faltan las respuestas abiertas (C1), y la revisión de cambios (C2). Caduca antes que el resto: revisarlo en marzo de 2027 |
 | 4 | 1.2 Bases de datos, **1.3 Spring Boot y persistencia** (nuevo), 1.4 Concurrencia, 1.5 Seguridad web | Pendiente; el siguiente es 1.2 |
 | 5 | 2.1 Angular, 2.2 Tests, 2.3 Observabilidad y despliegue, **2.4 Nube e infraestructura** (nuevo) | Pendiente |
 | 6 | **5.1 Descubrir qué construir** (nuevo) | Pendiente; se adelanta para decidir con usuarios qué hace la IA de la fase 4 |
@@ -133,6 +132,7 @@ El temario pasa a **25 módulos y unas 405 horas**, repartidas en un tronco com�
 **Un módulo está terminado cuando** tiene:
 - lecciones y preguntas verificadas contra sus fuentes, con al menos una respuesta abierta por lección y una revisión de cambios por módulo;
 - proyecto en dos partes, con finalidad real, objetivos y salida al portfolio, y una solución de referencia probada fuera del repositorio;
+- un criterio de superación: tests o, si no se puede corregir con tests, una entrega pública valorada con sus objetivos;
 - reto a los 30 días;
 - validación de un subagente con veredicto «Se cumple» ([cómo se hace](CONTENIDO.md#validación-de-lo-que-se-añade-al-roadmap));
 - revisión de una persona, no solo de la IA que lo escribió.
@@ -156,7 +156,7 @@ Son **funciones de la plataforma, no temario**: no añaden módulos ni horas de 
 
 | Id | Qué | Se apoya en | Tamaño | Hecho cuando |
 | --- | --- | --- | --- | --- |
-| F1 | **Hecho con proyectos superados;** los retos (C6) y las revisiones (C2) se sumarán como prueba cuando existan. **Mapa de competencias con pruebas:** cada habilidad de la tabla de [SECTOR.md](SECTOR.md), enlazada a lo que la demuestra, y lo que falta para full stack, product engineer o FDE | A3, B8, C2, C3, C6 | L | Cada habilidad demostrada enlaza a un proyecto superado, un reto sin ayuda o una revisión acertada. Leer lecciones no cuenta como prueba, y lo que no la tiene aparece como pendiente |
+| F1 | **Hecho** con proyectos superados, entregas valoradas por quien estudia (módulos sin tests) y retos demostrados. Las revisiones (C2) no cuentan como prueba: son preguntas de una lección. **Mapa de competencias con pruebas:** cada habilidad de la tabla de [SECTOR.md](SECTOR.md), enlazada a lo que la demuestra, y lo que falta para full stack, product engineer o FDE | A3, B8, C2, C3, C6 | L | Cada habilidad demostrada enlaza a un proyecto superado, un reto sin ayuda o una revisión acertada. Leer lecciones no cuenta como prueba, y lo que no la tiene aparece como pendiente |
 | F2 | **Hecho; falta probarlo con un segundo agente.** Está en el `AGENTS.md` de `helpdesk-ia-base` y se probó con un agente de Claude. **Tutor en tu propio asistente:** instrucciones para tu agente de código, incluidas en el repositorio de prácticas, que conocen el ejercicio, hacen preguntas y revisan sin dar la solución. Amplía C5, que solo copia un prompt de la lección | C3, C5 | M | Probado en el módulo 1.1 con dos agentes distintos: ante «dame la solución», ambos responden con preguntas o pistas. La app no llama a ninguna API |
 | F3 | **Simulacros de trabajo real:** una caída con sus logs, un cliente que pide algo ambiguo o un cambio de un agente con fallos escondidos. Decides y comparas con una decisión razonada. El tercer tipo reutiliza C2 | C1, C2 | L | Hay un simulacro de cada tipo, se hacen sin ayuda y la comparación usa criterios visibles, revisados por una persona |
 | F4 | **Portfolio generado:** página pública con tus proyectos, el problema que resuelven y las decisiones que tomaste | C3, F1 | M | Se genera con lo que ya hay en la app y en tu repositorio, se publica en tu GitHub a 0 € y solo incluye lo que eliges, tras verlo antes |

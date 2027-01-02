@@ -13,8 +13,9 @@ Para quien ya trabaja programando, unos 3 años o más, con Java, Angular o algo
 3. **Proyecto a mano.** En el ordenador, sin que una IA te dé el código. Cada objetivo dice con qué apoyarte.
 4. **Proyecto con un agente.** Tú decides, escribes los tests y revisas. El agente construye.
 5. **Repaso.** Las preguntas vuelven cada vez más espaciadas, hasta 20 al día.
+6. **Reto.** Un mes después, un ejercicio corto sin ayuda.
 
-Un módulo está **superado** cuando pasan los tests de su proyecto, no cuando has leído sus lecciones.
+Un módulo está **superado** cuando pasan los tests de su proyecto, no cuando has leído sus lecciones. Si el proyecto no tiene tests, lo cierras con un enlace público y tu propia valoración.
 
 ## Cada día
 

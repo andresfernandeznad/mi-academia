@@ -28,3 +28,19 @@
   margin-bottom: 12px;
   color: var(--accent-ink);
 }
+
+.challenge {
+  max-width: var(--measure);
+  margin-bottom: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+
+  h2 {
+    margin: 0 0 4px;
+    font-size: 1rem;
+  }
+
+  p {
+    margin: 0 0 12px;
+  }
+}

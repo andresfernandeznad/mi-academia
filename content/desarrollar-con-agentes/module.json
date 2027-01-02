@@ -5,6 +5,10 @@
     "brief": "proyectos/agentes-tickets-estancados/README.md",
     "time": "2–3 h"
   },
+  "challenge": {
+    "brief": "proyectos/agentes-tickets-estancados/RETO.md",
+    "time": "1–2 h"
+  },
   "lessons": [
     "01-bucle-agente",
     "02-contexto-agente",

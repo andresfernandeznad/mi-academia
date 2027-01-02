@@ -250,6 +250,23 @@ Ejecuta \`mvn test\`.
     ]);
   });
 
+  it('compiles the challenge of a module, which has no tests', () => {
+    const own = brief.replace(/### Los comprueban los tests/, '### Los compruebas tú');
+    write('proyectos/curso-0/RETO.md', own);
+    const module = (challenge: object) =>
+      write('curso-0-java/module.json', JSON.stringify({ id: 'curso-0-java', lessons: ['01-java-hoy', '02-tipos'], challenge }));
+    module({ brief: 'proyectos/curso-0/RETO.md', time: '1 h' });
+    const { index, briefs, errors } = compileContent(dir, dir);
+    assert.deepEqual(errors, []);
+    assert.equal(index.phases[0].modules[0].challenge?.time, '1 h');
+    assert.equal(briefs[0].kind, 'reto');
+
+    module({ brief: 'proyectos/curso-0/RETO.md', time: '1 h', tests });
+    assert.deepEqual(compileContent(dir, dir).errors, [
+      'curso-0-java/module.json: a challenge has no tests, the learner grades it',
+    ]);
+  });
+
   it('reports a lesson that points to the project of a module without one', () => {
     write(
       'curso-0-java/lessons/01-java-hoy.md',

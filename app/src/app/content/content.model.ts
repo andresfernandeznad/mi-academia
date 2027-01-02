@@ -136,9 +136,13 @@ export interface ProjectSummary {
   objectives: ObjectiveSummary[];
 }
 
-/** Compiled to /content/<module>/proyecto.json from the README of the project. */
+/** The practice project of a module, or the short exercise without help of 30 days later. Also its address. */
+export type ExerciseKind = 'proyecto' | 'reto';
+
+/** Compiled to /content/<module>/<kind>.json from the guide of the exercise. */
 export interface ProjectBrief {
   moduleId: string;
+  kind: ExerciseKind;
   title: string;
   /** README up to its objectives, without the title, rendered from Markdown at build time. */
   html: string;
@@ -162,6 +166,8 @@ export interface ModuleSummary {
   description?: string;
   /** Absent when the module has no practice project yet. */
   project?: ProjectSummary;
+  /** Graded by the learner, so without tests. */
+  challenge?: ProjectSummary;
   lessons: LessonSummary[];
 }
 

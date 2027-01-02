@@ -3,6 +3,7 @@ import { httpResource } from '@angular/common/http';
 import { RouterLink } from '@angular/router';
 import { ModuleSummary, ProjectRef, Skill } from '../../content/content.model';
 import { ContentService } from '../../content/content.service';
+import { EvidenceService } from '../../evidence/evidence.service';
 import { LearnerRepoService } from '../../project-status/learner-repo.service';
 import { ProjectStatusService } from '../../project-status/project-status.service';
 import { Evidence, pathSkills } from '../../skills/skills';
@@ -19,6 +20,7 @@ import { STUDY_PATHS, StudyPathService } from '../../skills/study-path.service';
 export class SkillsPage {
   protected readonly content = inject(ContentService);
   protected readonly path = inject(StudyPathService);
+  protected readonly evidence = inject(EvidenceService);
   private readonly status = inject(ProjectStatusService);
   private readonly repos = inject(LearnerRepoService);
 
@@ -56,9 +58,8 @@ export class SkillsPage {
   }
 
   private evidenceOf(module: ModuleSummary): Evidence {
-    if (!module.available) return 'soon';
-    const tests = module.project?.tests;
-    if (!tests) return 'unproven';
-    return this.status.of(tests) === 'passed' ? 'proven' : 'pending';
+    if (!module.project) return 'soon';
+    const { proof } = this.evidence.of(module);
+    return !proof ? 'pending' : proof === 'tests' ? 'proven' : 'delivered';
   }
 }
