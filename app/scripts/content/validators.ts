@@ -2,7 +2,11 @@ import { marked } from 'marked';
 import { parse as parseYaml } from 'yaml';
 import type { Lesson, Objective, OutsideTask, ProjectRef, Question, QuestionType, WayKind } from '../../src/app/content/content.model.ts';
 
-export type ParsedLesson = Omit<Lesson, 'moduleId' | 'questions' | 'html'> & { markdown: string };
+export type ParsedLesson = Omit<Lesson, 'moduleId' | 'questions' | 'html'> & {
+  markdown: string;
+  /** "YYYY-MM-DD" of the last time it was checked against its sources. */
+  reviewed?: string;
+};
 
 const REQUIRED_SECTIONS = ['## Por qué importa', '## Idea central', '## Error típico', '## Fuentes'];
 const QUESTION_TYPES: QuestionType[] = ['quiz', 'find-the-bug', 'design-decision', 'open-answer', 'review-change'];
@@ -51,7 +55,7 @@ export function parseLesson(slug: string, source: string): { lesson?: ParsedLess
   }
 
   const errors: string[] = [];
-  const { id, title, minutes, sources, outside } = meta;
+  const { id, title, minutes, sources, outside, reviewed } = meta;
   const markdown = match[2].trim();
 
   if (!isNonEmptyString(id) || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(id)) {
@@ -77,6 +81,9 @@ export function parseLesson(slug: string, source: string): { lesson?: ParsedLess
   if (outside !== undefined && !isOutsideTask(outside)) {
     errors.push('outside needs open, how and learn texts, and optionally project: true');
   }
+  if (reviewed !== undefined && (typeof reviewed !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(reviewed) || Number.isNaN(Date.parse(reviewed)))) {
+    errors.push('reviewed must be a date like 2027-01-31');
+  }
   for (const section of REQUIRED_SECTIONS) {
     if (!new RegExp(`^${section}\\s*$`, 'm').test(markdown)) {
       errors.push(`missing section "${section}"`);
@@ -93,6 +100,7 @@ export function parseLesson(slug: string, source: string): { lesson?: ParsedLess
       minutes: minutes as number,
       sources: sources as string[],
       ...(outside !== undefined && { outside: outside as OutsideTask }),
+      ...(reviewed !== undefined && { reviewed: reviewed as string }),
       markdown,
     },
     errors,

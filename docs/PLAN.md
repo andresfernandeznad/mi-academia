@@ -144,11 +144,11 @@ Es el orden en que se escribe. Se estudia en el orden de los módulos en la app,
 
 | Id | Qué | Tamaño | Hecho cuando |
 | --- | --- | --- | --- |
-| E1 | **Avisar de un error** desde la lección o la pregunta, con una issue ya rellenada | S | La issue incluye el id del contenido |
-| E2 | **Caducidad del contenido:** fecha de revisión por lección y comprobación mensual de enlaces | M | Un enlace roto o una lección sin revisar en 6 meses aparece en una lista |
-| E3 | **Estadísticas para decidir:** qué fallas más y qué módulo reforzar | M | Cada dato lleva a una acción |
-| E4 | **Búsqueda** en las lecciones, también sin conexión | M | Encuentra por título y contenido |
-| E5 | **Resaltado de sintaxis** en el build | S | No añade JavaScript a la app |
+| E1 | **Hecho.** **Avisar de un error** desde la lección o la pregunta, con una issue ya rellenada | S | La issue incluye el id del contenido |
+| E2 | **Hecho.** **Caducidad del contenido:** fecha de revisión por lección y comprobación mensual de enlaces | M | Un enlace roto o una lección sin revisar en 6 meses aparece en una lista |
+| E3 | **Hecho.** **Estadísticas para decidir:** qué fallas más y qué módulo reforzar | M | Cada dato lleva a una acción |
+| E4 | **Hecho.** **Búsqueda** en las lecciones, también sin conexión | M | Encuentra por título y contenido |
+| E5 | **Hecho** en lecciones y guías; el código de las preguntas sigue sin color. **Resaltado de sintaxis** en el build | S | No añade JavaScript a la app |
 | E6 | **Revisión trimestral del temario** con ofertas y fuentes actuales | S | [SECTOR.md](SECTOR.md) tiene fecha nueva y queda anotado qué se añade, qué se quita y por qué |
 
 ### Hito F. Demostrar lo que sabes hacer

@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, input, linkedSignal, output } from '@angular/core';
 import { ChoiceQuestion, Question } from '../content/content.model';
+import { ReportLink } from '../report/report-link';
 import { ChangeReviewCard } from './change-review-card';
 import { Result, grade, shuffle } from './grading';
 import { OpenAnswerCard } from './open-answer-card';
@@ -16,7 +17,7 @@ interface Choice {
 
 @Component({
   selector: 'app-question-card',
-  imports: [ChangeReviewCard, OpenAnswerCard],
+  imports: [ChangeReviewCard, OpenAnswerCard, ReportLink],
   changeDetection: ChangeDetectionStrategy.OnPush,
   styleUrl: './question-card.scss',
   template: `
@@ -77,6 +78,9 @@ interface Choice {
         }
       </div>
     }
+    @if (finished()) {
+      <app-report-link kind="la pregunta" [id]="q.id" />
+    }
   `,
 })
 export class QuestionCard {
@@ -116,7 +120,11 @@ export class QuestionCard {
     return !q || q.type === 'find-the-bug' ? undefined : q.options[q.answer];
   });
 
+  /** Whatever its type: some cards grade themselves. */
+  protected readonly finished = linkedSignal({ source: this.question, computation: () => false });
+
   protected emit(result: Result): void {
+    this.finished.set(true);
     this.answered.emit({ questionId: this.question().id, ...result });
   }
 

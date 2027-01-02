@@ -7,6 +7,9 @@
         <span class="badge" [attr.aria-label]="dueCount() + ' pendientes'">{{ dueCount() }}</span>
       }
     </a>
+    <a routerLink="/buscar" routerLinkActive="is-active" class="icon-link" aria-label="Buscar" title="Buscar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6" /><path d="M15.5 15.5 21 21" /></svg>
+    </a>
     <a routerLink="/cuenta" routerLinkActive="is-active" class="icon-link" aria-label="Cuenta y sincronización" title="Cuenta y sincronización">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7" /></svg>
     </a>

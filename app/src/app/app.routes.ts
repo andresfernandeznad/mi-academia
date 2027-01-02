@@ -33,6 +33,8 @@ export const routes: Routes = [
   { path: 'plan', loadComponent: () => import('./features/plan/plan.page').then((m) => m.PlanPage) },
   { path: 'guia', loadComponent: () => import('./features/guide/guide.page').then((m) => m.GuidePage) },
   { path: 'guia/:guideId', loadComponent: () => import('./features/guide/guide.page').then((m) => m.GuidePage) },
+  { path: 'buscar', loadComponent: () => import('./features/search/search.page').then((m) => m.SearchPage) },
+  { path: 'reforzar', loadComponent: () => import('./features/stats/stats.page').then((m) => m.StatsPage) },
   { path: 'repaso', loadComponent: () => import('./features/review/review.page').then((m) => m.ReviewPage) },
   { path: 'cuenta', loadComponent: () => import('./features/account/account.page').then((m) => m.AccountPage) },
   { path: 'privacidad', loadComponent: () => import('./features/privacy/privacy.page').then((m) => m.PrivacyPage) },
